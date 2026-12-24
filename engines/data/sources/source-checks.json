@@ -138,8 +138,8 @@
    "status": 403,
    "ok": true,
    "title": "SNAP Eligibility | Food and Nutrition Administration (FY2027 table: $1,330 net / $1,729 gross for 1; $4,750 resources for 60+; page updated Nov 3, 2026)",
-   "finalUrl": "https://www.fna.usda.gov/snap/recipient/eligibility",
-   "url": "https://www.fna.usda.gov/snap/recipient/eligibility",
+   "finalUrl": "https://www.fns.usda.gov/snap/recipient/eligibility",
+   "url": "https://www.fns.usda.gov/snap/recipient/eligibility",
    "checkedAt": "2026-11-15",
    "method": "manual: web fetch (Chromium gets 403 Access Denied from the box)",
    "browserResult": "403 Access Denied"
@@ -193,8 +193,8 @@
    "status": 403,
    "ok": true,
    "title": "Broad-Based Categorical Eligibility (BBCE) | Food and Nutrition Administration (November 2026 chart; page updated Nov 12, 2026)",
-   "finalUrl": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-   "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+   "finalUrl": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+   "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
    "checkedAt": "2026-11-15",
    "method": "manual: web fetch (Chromium gets 403 Access Denied from the box)",
    "browserResult": "403 Access Denied"
@@ -219,8 +219,8 @@
    "status": 403,
    "ok": true,
    "title": "SNAP State Directory of Resources | Food and Nutrition Administration",
-   "finalUrl": "https://www.fna.usda.gov/snap/state-directory",
-   "url": "https://www.fna.usda.gov/snap/state-directory",
+   "finalUrl": "https://www.fns.usda.gov/snap/state-directory",
+   "url": "https://www.fns.usda.gov/snap/state-directory",
    "checkedAt": "2026-11-15",
    "method": "manual: web fetch (Chromium gets 403 Access Denied from the box)",
    "browserResult": "403 Access Denied"
