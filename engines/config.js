@@ -281,8 +281,8 @@ const engines = [
     // Lead with the Aid & Attendance max payment, a concrete hook.
     seoTitle: '[state] Veterans Benefits [currentYear]: [titleHook]',
     citySeoTitle: '[city], [stateAbbr] Veterans Benefits ([currentYear])',
-    metaDescription: 'VA pension with Aid & Attendance pays up to $2,424/mo for a single veteran (Dec 2025 rates). [state] [currentYear] veteran benefits, property tax rules and how to apply through a VSO.',
-    cityMetaDescription: 'Senior veterans in [city], [stateAbbr] may qualify for VA pension with Aid & Attendance (up to $2,424/mo, single veteran) in [currentYear]. VA locations, state benefits and caregiver support.',
+    metaDescription: 'VA pension with Aid & Attendance pays up to $2,512/mo for a single veteran (Dec 2026 rates). [state] [currentYear] veteran benefits, property tax rules and how to apply through a VSO.',
+    cityMetaDescription: 'Senior veterans in [city], [stateAbbr] may qualify for VA pension with Aid & Attendance (up to $2,512/mo, single veteran) in [currentYear]. VA locations, state benefits and caregiver support.',
     schemaType: 'Article',
     relatedEngines: ['medicare', 'home-care', 'assisted-living', 'disability-benefits'],
     dataSchema: {

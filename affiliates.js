@@ -132,7 +132,7 @@
       subtitle: 'Compare official long-term care planning guides alongside life and final expense protection options.',
       partners: [
         { key: 'acl-ltc', name: 'ACL LongTermCare.gov', url: 'https://acl.gov/ltc', tagline: 'Official federal guide to long-term care costs and planning' },
-        { key: 'medicaid-gov', name: 'Medicaid.gov Long-Term Services', url: 'https://www.medicaid.gov/medicaid/long-term-services-supports/index.html', tagline: 'Federal overview of Medicaid nursing home and HCBS coverage' },
+        { key: 'medicaid-gov', name: 'Medicaid.gov Long-Term Services', url: 'https://www.medicaid.gov/medicaid/long-term-services-supports', tagline: 'Federal overview of Medicaid nursing home and HCBS coverage' },
         { key: 'everyday-life', name: 'Everyday Life Insurance', url: 'https://everyday-life.sjv.io/QYogJx', tagline: 'Compare senior life and final expense insurance options online' },
         { key: 'naela', name: 'NAELA Elder Law Directory', url: 'https://www.naela.org/findlawyer', tagline: 'Locate a qualified elder law attorney for Medicaid planning' }
       ]

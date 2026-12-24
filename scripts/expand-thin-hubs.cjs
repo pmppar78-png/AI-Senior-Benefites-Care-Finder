@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const part1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part1.json'), 'utf8'));
 const part2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part2.json'), 'utf8'));
 const allGuides = { ...part1, ...part2 };
+const HUB_DATE_MODIFIED = '2026-12-24';
 
 function esc(s) {
   return String(s)
@@ -45,7 +46,7 @@ function buildGuideHtml(urlPath, g) {
 
   const faqsHtml = g.faqs.map(f =>
     '        <div class="faq-item">\n' +
-    '          <button type="button" class="faq-question">' + esc(f.q) + '</button>\n' +
+    '          <button type="button" class="faq-question" aria-expanded="false">' + esc(f.q) + '</button>\n' +
     '          <div class="faq-answer"><p>' + esc(f.a) + '</p></div>\n' +
     '        </div>'
   ).join('\n');
@@ -75,6 +76,13 @@ ${rowsHtml}
 
 ${sectionsHtml}
 
+    <section class="section hub-sources-section">
+      <h2>Official Primary Sources</h2>
+      <ul style="line-height:1.7;">
+${sourcesHtml}
+      </ul>
+    </section>
+
     <section class="section hub-faq-section">
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
@@ -82,13 +90,23 @@ ${faqsHtml}
       </div>
     </section>
 
-    <section class="section hub-sources-section">
-      <h2>Official Primary Sources</h2>
-      <ul style="line-height:1.7;">
-${sourcesHtml}
-      </ul>
-    </section>
     <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    <!-- ESG146_FAQ_ACCORDION -->
+    <script>
+    (function() {
+      document.querySelectorAll('.hub-faq-section .faq-question').forEach(function(btn) {
+        if (btn.getAttribute('data-faq-bound') === '1') return;
+        btn.setAttribute('data-faq-bound', '1');
+        if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', function() {
+          var item = btn.closest('.faq-item');
+          if (!item) return;
+          var open = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+    })();
+    </script>
     <!-- WAVE1_HUB_GUIDE_END -->`;
 }
 
@@ -114,6 +132,8 @@ for (const [urlPath, guide] of Object.entries(allGuides)) {
   }
   // Refresh stale byline date to match the 2026 expansion
   html = html.replace(/(<p class="page-byline"[^>]*>[\s\S]*?Updated\s*<time\s+datetime=")[^"]*("[^>]*>)[^<]*(<\/time>)/g, '$12026-12-24$2December 24, 2026$3');
+  // ESG-146: keep schema dateModified current on the 38 expanded hubs
+  html = html.replace(/("dateModified":\s*")\d{4}-\d{2}-\d{2}(")/g, '$1' + HUB_DATE_MODIFIED + '$2');
   fs.writeFileSync(filePath, html, 'utf8');
   updated++;
 }

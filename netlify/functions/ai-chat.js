@@ -11,6 +11,19 @@ function isAllowedOrigin(origin) {
   return ALLOWED_ORIGINS.has(origin) || NETLIFY_PREVIEW_ORIGIN.test(origin);
 }
 
+// ESG-146: a request with no Origin header is only accepted when its Referer is a
+// page on the apex or www site (same-origin browser requests). Bare curl/scripts
+// with neither header are rejected.
+function refererIsAllowed(referer) {
+  if (!referer) return false;
+  try {
+    const u = new URL(String(referer));
+    return u.protocol === "https:" && (u.hostname === "seniorbenefitscarefinder.com" || u.hostname === "www.seniorbenefitscarefinder.com");
+  } catch (e) {
+    return false;
+  }
+}
+
 function getCorsHeaders(origin) {
   const allowOrigin = origin && isAllowedOrigin(origin) ? origin : "https://seniorbenefitscarefinder.com";
   return {
@@ -64,6 +77,12 @@ exports.handler = async (event) => {
   const corsHeaders = getCorsHeaders(reqOrigin);
   // Handle CORS preflight
   if (event.httpMethod === "OPTIONS") {
+    if (!reqOrigin) {
+      const optReferer = (event.headers && (event.headers.referer || event.headers.Referer || event.headers.referrer)) || "";
+      if (!refererIsAllowed(optReferer)) {
+        return { statusCode: 403, headers: corsHeaders, body: "" };
+      }
+    }
     if (reqOrigin && !isAllowedOrigin(reqOrigin)) {
       return { statusCode: 403, headers: corsHeaders, body: "" };
     }
@@ -76,6 +95,17 @@ exports.handler = async (event) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({ error: "Origin not allowed." }),
     };
+  }
+
+  if (!reqOrigin) {
+    const reqReferer = (event.headers && (event.headers.referer || event.headers.Referer || event.headers.referrer)) || "";
+    if (!refererIsAllowed(reqReferer)) {
+      return {
+        statusCode: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ error: "Origin not allowed." }),
+      };
+    }
   }
 
   if (event.httpMethod !== "POST") {
@@ -223,4 +253,5 @@ exports.handler = async (event) => {
 };
 
 exports.isAllowedOrigin = isAllowedOrigin;
+exports.refererIsAllowed = refererIsAllowed;
 exports.getCorsHeaders = getCorsHeaders;

@@ -40,13 +40,13 @@ const FIXED = [
     'These programs may help with Part D premiums, deductibles or copays, or provide standalone coverage. As of 2026 only about a dozen states run one.'],
   ['Extra Help eliminates the Medicare Part D "donut hole" coverage gap, so you continue to pay low copays throughout the year.',
     'With Extra Help you pay low copays all year, and the 2026 $2,100 Part D out-of-pocket cap applies to everyone with Part D.'],
-  // VA pension with Aid & Attendance: MAPR $29,093/yr for a veteran with no dependents (VA, effective Dec 1, 2025)
-  ['Up to $2,431/month for veterans needing daily help.', 'Up to $2,424/month for a single veteran who needs daily help (VA rates effective Dec 1, 2025).'],
-  ['Up to $2,431/month for veterans who need help with daily activities.', 'Up to $2,424/month for a single veteran who needs help with daily activities (VA rates effective Dec 1, 2025).'],
-  ['— Up to $2,431/mo (2026)', '— Up to $2,424/mo (2026)'],
-  ['— Up to $2,431/mo for Veterans', '— Up to $2,424/mo for Veterans'],
-  ['(2026) — Up to $2,431/mo', '(2026) — Up to $2,424/mo'],
-  ['pays up to $2,431/month.', 'pays up to $2,424/month for a single veteran.'],
+  // VA pension with Aid & Attendance: MAPR $30,141/yr for a veteran with no dependents (VA, effective Dec 1, 2026)
+  ['Up to $2,431/month for veterans needing daily help.', 'Up to $2,512/month for a single veteran who needs daily help (VA rates effective Dec 1, 2026).'],
+  ['Up to $2,431/month for veterans who need help with daily activities.', 'Up to $2,512/month for a single veteran who needs help with daily activities (VA rates effective Dec 1, 2026).'],
+  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (2026)'],
+  ['— Up to $2,431/mo for Veterans', '— Up to $2,512/mo for Veterans'],
+  ['(2026) — Up to $2,431/mo', '(2026) — Up to $2,512/mo'],
+  ['pays up to $2,431/month.', 'pays up to $2,512/month for a single veteran.'],
   // Medicare Part A deductible 2026 (CMS fact sheet, Nov 14, 2025)
   ['covering costs like the Part A deductible ($1,632 in 2026)', 'covering costs like the Part A deductible ($1,736 in 2026)'],
   // Spousal impoverishment 2026 (CMS CIB, Dec 9, 2025)
@@ -74,7 +74,7 @@ const FIXED = [
   ['except the Part B annual deductible ($257 in 2026)', 'except the Part B annual deductible ($283 in 2026)'],
 ];
 
-// ---- 1b. VA pension and Aid & Attendance body text (rates effective Dec 1, 2025) ----
+// ---- 1b. VA pension and Aid & Attendance body text (rates effective Dec 1, 2026) ----
 // Veterans: va.gov/pension/veterans-pension-rates/ ; survivors: VA Survivors Pension rates.
 const VA = SRC.federal.vaPension;
 const M = VA.mapr;
@@ -83,13 +83,13 @@ const VA_S = A(SRC.sources.va_survivors_pension_rates.url, 'VA Survivors Pension
 const mo = n => usd(n / 12);
 FIXED.push(
   ['Aid & Attendance rates for 2026 are adjusted for cost of living. Single veterans can receive over $2,200/month, married veterans over $2,600/month, and surviving spouses over $1,400/month. These amounts include the basic pension plus the A&A enhancement.',
-    `VA sets a maximum annual pension rate (MAPR) for each household type, and your payment is that rate minus your countable income. For rates effective December 1, 2025, the MAPR with Aid & Attendance is ${usd(M.aidAttendance)} a year (up to ${mo(M.aidAttendance)} a month) for a veteran with no dependents, ${usd(M.aidAttendanceOneDependent)} (${mo(M.aidAttendanceOneDependent)} a month) for a veteran with one dependent, and ${usd(VA.survivorMapr.aidAttendance)} (${mo(VA.survivorMapr.aidAttendance)} a month) for a surviving spouse with no dependents. These amounts include the basic pension plus the A&A increase. Sources: ${VA_V}, ${VA_S}.`],
+    `VA sets a maximum annual pension rate (MAPR) for each household type, and your payment is that rate minus your countable income. For rates effective December 1, 2026, the MAPR with Aid & Attendance is ${usd(M.aidAttendance)} a year (up to ${mo(M.aidAttendance)} a month) for a veteran with no dependents, ${usd(M.aidAttendanceOneDependent)} (${mo(M.aidAttendanceOneDependent)} a month) for a veteran with one dependent, and ${usd(VA.survivorMapr.aidAttendance)} (${mo(VA.survivorMapr.aidAttendance)} a month) for a surviving spouse with no dependents. These amounts include the basic pension plus the A&A increase. Sources: ${VA_V}, ${VA_S}.`],
   ['Basic VA pension rates for 2026 are approximately $16,550 per year for a single veteran and $21,676 for a veteran with a dependent spouse. With Aid & Attendance, rates increase to approximately $27,610 for a single veteran and $32,738 with a dependent. Housebound veterans receive approximately $20,226 per year ($25,354 with dependent). Actual payments are reduced dollar-for-dollar by countable income.',
-    `For rates effective December 1, 2025, VA's maximum annual pension rate is ${usd(M.basicNoDependents)} for a veteran with no dependents and ${usd(M.basicOneDependent)} for a veteran with one dependent. With Aid & Attendance the rates are ${usd(M.aidAttendance)} and ${usd(M.aidAttendanceOneDependent)}; with Housebound benefits, ${usd(M.housebound)} and ${usd(M.houseboundOneDependent)}. Your payment is the rate minus your countable income. Source: ${VA_V}.`],
+    `For rates effective December 1, 2026, VA's maximum annual pension rate is ${usd(M.basicNoDependents)} for a veteran with no dependents and ${usd(M.basicOneDependent)} for a veteran with one dependent. With Aid & Attendance the rates are ${usd(M.aidAttendance)} and ${usd(M.aidAttendanceOneDependent)}; with Housebound benefits, ${usd(M.housebound)} and ${usd(M.houseboundOneDependent)}. Your payment is the rate minus your countable income. Source: ${VA_V}.`],
   ['The net worth limit is approximately $150,538 (adjusted annually).',
-    `From December 1, 2025, to November 30, 2026, the net worth limit is ${usd(VA.netWorthLimit)} (${VA_V}).`],
+    `From December 1, 2026, to November 30, 2027, the net worth limit is ${usd(VA.netWorthLimit)} (${VA_V}).`],
   ['The maximum annual pension rate for a single veteran in 2026 is approximately $16,550.',
-    `For rates effective December 1, 2025, the maximum annual pension rate for a veteran with no dependents is ${usd(M.basicNoDependents)} (${VA_V}).`],
+    `For rates effective December 1, 2026, the maximum annual pension rate for a veteran with no dependents is ${usd(M.basicNoDependents)} (${VA_V}).`],
 );
 
 // ---- 1c. Dead official URLs (medicaid.gov retired its index.html paths; checked
@@ -184,12 +184,12 @@ const INTROS = {
     `Part D is Medicare's prescription drug coverage. For 2026, plans can charge a deductible of up to ${usd(MED.partDDeductible2026)}, and out-of-pocket spending on covered drugs is capped at ${usd(MED.partDOutOfPocketCap2026)} a year (${L_PD}). For ${loc}, the sections below cover premiums, drug lists, pharmacy networks and the programs that lower costs.`,
   ],
   'VA Aid and Attendance': loc => [
-    `Aid and Attendance is an added amount on a VA pension for wartime veterans and surviving spouses who need help with daily activities. At rates effective December 1, 2025, a veteran with no dependents can receive up to ${mo(M.aidAttendance)} a month, minus countable income (${L_AA}). This page covers eligibility, amounts and how to apply from ${loc}.`,
-    `Veterans and surviving spouses in ${loc} who need help with bathing, dressing or other daily activities may qualify for Aid and Attendance, an increase to the VA pension. For rates effective December 1, 2025, the maximum for a veteran with no dependents is ${usd(M.aidAttendance)} a year (${mo(M.aidAttendance)} a month), reduced by countable income (${L_AA}).`,
+    `Aid and Attendance is an added amount on a VA pension for wartime veterans and surviving spouses who need help with daily activities. At rates effective December 1, 2026, a veteran with no dependents can receive up to ${mo(M.aidAttendance)} a month, minus countable income (${L_AA}). This page covers eligibility, amounts and how to apply from ${loc}.`,
+    `Veterans and surviving spouses in ${loc} who need help with bathing, dressing or other daily activities may qualify for Aid and Attendance, an increase to the VA pension. For rates effective December 1, 2026, the maximum for a veteran with no dependents is ${usd(M.aidAttendance)} a year (${mo(M.aidAttendance)} a month), reduced by countable income (${L_AA}).`,
   ],
   'VA Pension Benefits': loc => [
-    `VA pension is a monthly, needs-based payment for wartime veterans who are 65 or older or permanently disabled and have limited income and net worth. For rates effective December 1, 2025, the maximum is ${usd(M.basicNoDependents)} a year for a veteran with no dependents, minus countable income (${VA_V}). This page covers eligibility, limits and how to apply from ${loc}.`,
-    `Wartime veterans in ${loc} who are 65 or older, or permanently disabled, may qualify for a VA pension if their income and net worth are limited. At rates effective December 1, 2025, a veteran with no dependents can receive up to ${usd(M.basicNoDependents)} a year, less countable income, and the net worth limit is ${usd(VA.netWorthLimit)} (${VA_V}).`,
+    `VA pension is a monthly, needs-based payment for wartime veterans who are 65 or older or permanently disabled and have limited income and net worth. For rates effective December 1, 2026, the maximum is ${usd(M.basicNoDependents)} a year for a veteran with no dependents, minus countable income (${VA_V}). This page covers eligibility, limits and how to apply from ${loc}.`,
+    `Wartime veterans in ${loc} who are 65 or older, or permanently disabled, may qualify for a VA pension if their income and net worth are limited. At rates effective December 1, 2026, a veteran with no dependents can receive up to ${usd(M.basicNoDependents)} a year, less countable income, and the net worth limit is ${usd(VA.netWorthLimit)} (${VA_V}).`,
   ],
   'LIHEAP Energy Help': loc => [
     `The Low Income Home Energy Assistance Program (LIHEAP) is federally funded and run by each state; it helps pay heating and cooling bills and energy emergencies. This page explains who usually qualifies and how to apply in ${loc}. For other energy-bill programs, see ${L_EN}.`,
