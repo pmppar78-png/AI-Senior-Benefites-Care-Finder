@@ -1,0 +1,151 @@
+#!/usr/bin/env node
+/**
+ * expand-thin-hubs.cjs
+ * Injects bespoke 2026 E-E-A-T editorial guides (direct answer, 2026 table,
+ * unique analysis, FAQ + FAQPage JSON-LD, primary .gov sources) into all 38
+ * thin state-directory hub pages while preserving all 50 state links.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const part1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part1.json'), 'utf8'));
+const part2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part2.json'), 'utf8'));
+const allGuides = { ...part1, ...part2 };
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildGuideHtml(urlPath, g) {
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: g.faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  };
+
+  const rowsHtml = g.rows.map(r =>
+    '          <tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>'
+  ).join('\n');
+
+  const sectionsHtml = g.sections.map(sec =>
+    '      <section class="section hub-guide-section">\n' +
+    '        <h2>' + esc(sec.h2) + '</h2>\n' +
+    sec.p.map(p => '        <p>' + esc(p) + '</p>').join('\n') + '\n' +
+    '      </section>'
+  ).join('\n');
+
+  const faqsHtml = g.faqs.map(f =>
+    '        <div class="faq-item">\n' +
+    '          <button type="button" class="faq-question">' + esc(f.q) + '</button>\n' +
+    '          <div class="faq-answer"><p>' + esc(f.a) + '</p></div>\n' +
+    '        </div>'
+  ).join('\n');
+
+  const sourcesHtml = g.sources.map(s =>
+    '          <li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">' + esc(s.name) + '</a></li>'
+  ).join('\n');
+
+  return `<!-- WAVE1_HUB_GUIDE_START -->
+    <section class="section hub-direct-answer" style="background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:0.85rem;padding:1.15rem 1.25rem;margin:1rem 0 1.4rem;">
+      <p style="margin:0;font-size:0.98rem;line-height:1.65;"><strong>2026 Quick Answer:</strong> ${esc(g.answer)}</p>
+    </section>
+
+    <section class="section hub-table-section">
+      <h2>${esc(g.tableCaption)}</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr>${g.headers.map(h => '<th style="text-align:left;padding:0.65rem;border-bottom:1px solid #334155;color:var(--accent);">' + esc(h) + '</th>').join('')}</tr>
+          </thead>
+          <tbody>
+${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+${sectionsHtml}
+
+    <section class="section hub-faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+${faqsHtml}
+      </div>
+    </section>
+
+    <section class="section hub-sources-section">
+      <h2>Official Primary Sources</h2>
+      <ul style="line-height:1.7;">
+${sourcesHtml}
+      </ul>
+    </section>
+    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    <!-- WAVE1_HUB_GUIDE_END -->`;
+}
+
+let updated = 0;
+for (const [urlPath, guide] of Object.entries(allGuides)) {
+  const filePath = path.join(ROOT, urlPath.replace(/^\//, ''), 'index.html');
+  if (!fs.existsSync(filePath)) {
+    console.warn('Missing hub file:', filePath);
+    continue;
+  }
+  let html = fs.readFileSync(filePath, 'utf8');
+  // Remove prior injection if re-running
+  html = html.replace(/<!-- WAVE1_HUB_GUIDE_START -->[\s\S]*?<!-- WAVE1_HUB_GUIDE_END -->\s*/g, '');
+  const block = buildGuideHtml(urlPath, guide);
+
+  // Insert right before the state-directory <section class="section">
+  const anchor = '<section class="section">';
+  const idx = html.indexOf(anchor);
+  if (idx !== -1) {
+    html = html.slice(0, idx) + block + '\n\n    ' + html.slice(idx);
+  } else {
+    html = html.replace('</main>', block + '\n  </main>');
+  }
+  // Refresh stale byline date to match the 2026 expansion
+  html = html.replace(/(<p class="page-byline"[^>]*>[\s\S]*?Updated\s*<time\s+datetime=")[^"]*("[^>]*>)[^<]*(<\/time>)/g, '$12026-12-24$2December 24, 2026$3');
+  fs.writeFileSync(filePath, html, 'utf8');
+  updated++;
+}
+
+// Verify word counts & quote-normalized 9+ word repeated editorial <p> sentences
+const sentMap = new Map();
+let minWc = Infinity;
+for (const urlPath of Object.keys(allGuides)) {
+  const filePath = path.join(ROOT, urlPath.replace(/^\//, ''), 'index.html');
+  const html = fs.readFileSync(filePath, 'utf8');
+  const m = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const mainHtml = m ? m[1] : html;
+  const txt = mainHtml.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const wc = txt.split(' ').length;
+  if (wc < minWc) minWc = wc;
+
+  // Extract <p> editorial sentences
+  const pMatches = mainHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi);
+  for (const pm of pMatches) {
+    const pTxt = pm[1].replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/[\u2018\u2019\u201c\u201d"']/g, "'").replace(/\s+/g, ' ').trim();
+    if (/^Select your state to explore/i.test(pTxt)) continue;
+    const sents = pTxt.split(/(?<=[.!?])\s+/);
+    for (const s of sents) {
+      const words = s.toLowerCase().replace(/[^a-z0-9'$%\s-]/g, '').trim().split(/\s+/).filter(Boolean);
+      if (words.length >= 9) {
+        const key = words.join(' ');
+        if (!sentMap.has(key)) sentMap.set(key, new Set());
+        sentMap.get(key).add(urlPath);
+      }
+    }
+  }
+}
+
+const dups = [...sentMap.entries()].filter(([, pages]) => pages.size > 1);
+console.log(JSON.stringify({ updated, minWordCount: minWc, duplicateEditorialSentences: dups.length, sampleDups: dups.slice(0, 5).map(([s,p]) => ({ s, pages: [...p] })) }, null, 2));

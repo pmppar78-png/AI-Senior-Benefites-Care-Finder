@@ -64,6 +64,8 @@
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Household Benefits & Spend-Down Screener","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://seniorbenefitscarefinder.com/tools/benefits-screener/","description":"Zero-storage senior benefits screener evaluating FY2027 SNAP, 2026 Medicare Savings Programs (QMB/SLMB/QI), Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP across all 50 states and DC.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this benefits screener save my income or medical costs?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations happen locally in your browser with zero server storage. If you click Copy Shareable Link, your inputs are encoded only in the URL hash on your device so you can share the scenario with a caregiver or reopen it later."}},{"@type":"Question","name":"Why do monthly out-of-pocket medical costs matter for SNAP and Medicaid?","acceptedAnswer":{"@type":"Answer","text":"For adults age 60+ or disabled, SNAP deducts unreimbursed monthly medical costs over $35 (or grants a flat Standard Medical Deduction in 25 states), which lowers countable net income. High recurring medical costs can also qualify seniors for Medicaid Medically Needy / Spend-Down pathways in participating states."}},{"@type":"Question","name":"Are Alaska and Hawaii SNAP limits higher in this screener?","acceptedAnswer":{"@type":"Answer","text":"Yes. Selecting Alaska or Hawaii automatically switches the screener to USDA FNS FY2027 Alaska and Hawaii income thresholds, standard deductions ($371 AK / $306 HI), and higher island or Urban/Rural maximum allotments."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Household Benefits & Spend-Down Screener","url":"https://seniorbenefitscarefinder.com/tools/benefits-screener/","dateModified":"2026-12-23","author":{"@type":"Person","name":"Paul Paradis","url":"https://seniorbenefitscarefinder.com/author/paul-paradis/"}}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
 </head>
 <body class="site-body">
   <header class="site-header">
@@ -75,6 +77,8 @@
       </a>
     </div>
     <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income</a></nav>
+
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -124,6 +128,7 @@
 
     <article class="engine-content">
       <h1>Household Benefits &amp; Spend-Down Screener</h1>
+      <p class="page-byline" style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 1rem;">By <a href="/author/paul-paradis/">Paul Paradis</a> &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
       <p class="engine-intro">Enter five household numbers below to see screening signals for FY2027 SNAP (with Alaska/Hawaii tables and medical expense deductions), 2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP utility assistance. Calculations run privately in your browser.</p>
       <p class="reviewed-line"><em>Calibrated December 23, 2026 to USDA FNS FY2027 SNAP standards, 2026 HHS Federal Poverty Guidelines, and 2026 CMS Medicare Savings Program &amp; Extra Help limits.</em></p>
 
@@ -177,6 +182,7 @@
         <div id="resultCards" class="result-card-grid"></div>
 
         <div id="nextStepSlot" class="next-step-slot" data-slot="benefits-screener-next-step">
+          <p style="margin:0 0 0.5rem;font-size:0.88rem;color:var(--text-muted);">Ready to apply? Pair your screening results with our free <a href="/tools/caseworker-prep-sheet/" style="color:var(--accent);">Caseworker Prep Sheet</a> or the printable <a href="/senior-benefits-binder/" style="color:var(--accent);">2026 Senior Benefits Application Binder ($24)</a>.</p>
           <h3>Next Step Resources</h3>
           <p style="margin:0 0 0.45rem;font-size:0.9rem;">Use these official free portals and guides to confirm eligibility or prepare your application:</p>
           <ul id="nextStepList"></ul>

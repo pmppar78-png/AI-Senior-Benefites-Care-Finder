@@ -69,6 +69,8 @@
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Medicare Enrollment & Penalty Trap Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://seniorbenefitscarefinder.com/tools/medicare-penalty-calculator/","description":"Calculates exact 7-month Medicare Initial Enrollment Period dates, 8-month Special Enrollment Period rules, COBRA and <20-employee employer traps, and 2026 CMS Part B and Part D late enrollment penalties.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does COBRA or retiree health coverage protect me from the Medicare Part B late penalty?","acceptedAnswer":{"@type":"Answer","text":"No. Medicare only grants an 8-month Special Enrollment Period for active group health coverage based on current employment (yours or your spouse's) at an employer with 20 or more employees. COBRA and retiree health plans do NOT count as active employer coverage for Part B."}},{"@type":"Question","name":"How is the 2026 Medicare Part B late enrollment penalty calculated?","acceptedAnswer":{"@type":"Answer","text":"CMS adds 10% of the standard Part B premium ($202.90 in 2026) for every full 12-month period you were eligible for Part B without qualifying active employer coverage. Each 12-month delay adds $20.29 per month ($243.48 per year) for life."}},{"@type":"Question","name":"How is the 2026 Medicare Part D late enrollment penalty calculated?","acceptedAnswer":{"@type":"Answer","text":"CMS multiplies 1% of the 2026 national base beneficiary premium ($38.99) by the number of full uncovered months after going 63 or more consecutive days without creditable drug coverage, then rounds to the nearest $0.10. That monthly surcharge is added for life."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Medicare Enrollment & Penalty Trap Calculator","url":"https://seniorbenefitscarefinder.com/tools/medicare-penalty-calculator/","dateModified":"2026-12-23","author":{"@type":"Person","name":"Paul Paradis","url":"https://seniorbenefitscarefinder.com/author/paul-paradis/"}}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
 </head>
 <body class="site-body">
   <header class="site-header">
@@ -80,6 +82,8 @@
       </a>
     </div>
     <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income</a></nav>
+
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -129,6 +133,7 @@
 
     <article class="engine-content">
       <h1>Medicare Enrollment &amp; Penalty Trap Calculator</h1>
+      <p class="page-byline" style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 1rem;">By <a href="/author/paul-paradis/">Paul Paradis</a> &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
       <p class="engine-intro">Find your exact 7-month Medicare Initial Enrollment Period (IEP), check whether your current coverage triggers a COBRA or small-employer (&lt;20 employees) penalty trap, and calculate exact 2026 Part B and Part D late-enrollment penalties and lifetime costs. Everything runs privately in your browser.</p>
       <p class="reviewed-line"><em>Verified December 23, 2026 against 2026 CMS Part B standard premium ($202.90/mo) and 2026 CMS Part D national base beneficiary premium ($38.99/mo).</em></p>
 
@@ -154,8 +159,8 @@
             <div class="tool-field">
               <label for="empCov">3. Active Employer Group Coverage?</label>
               <select id="empCov">
-                <option value="yes_20plus">Yes — Active employer (20+ employees)</option>
-                <option value="yes_under20">Yes — Active employer (&lt;20 employees)</option>
+                <option value="yes_20plus">Yes — Employer plan (20+ staff)</option>
+                <option value="yes_under20">Yes — Employer plan (&lt;20 staff)</option>
                 <option value="cobra_retiree">COBRA or Retiree Coverage</option>
                 <option value="no">No employer group coverage</option>
               </select>
@@ -163,8 +168,8 @@
             <div class="tool-field">
               <label for="creditableD">4. Creditable Part D Drug Coverage?</label>
               <select id="creditableD">
-                <option value="yes">Yes — Creditable drug coverage</option>
-                <option value="no">No — Missing creditable drug coverage</option>
+                <option value="yes">Yes — Creditable drug plan</option>
+                <option value="no">No — No creditable drug plan</option>
               </select>
             </div>
             <div class="tool-field">
@@ -197,6 +202,8 @@
             <li><a href="https://www.cms.gov/medicare/cms-forms/cms-forms/cms-forms-items/cms009718" rel="noopener">CMS Form L564 — Request for Employment Information (for 8-Month Part B SEP)</a></li>
             <li><a href="https://www.shiphelp.org/" rel="noopener">SHIP National Network — Free Local Medicare Counseling</a></li>
             <li><a href="/tools/caseworker-prep-sheet/">Print our SHIP &amp; Caseworker Prep Sheet</a> before your counseling call</li>
+            <li><a href="/tools/caseworker-prep-sheet/">Caseworker Prep Sheet</a> &mdash; print your 1-page Medicare &amp; benefits appointment summary.</li>
+            <li><a href="/senior-benefits-binder/">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24)</a> &mdash; printable enrollment timelines, CMS-L564 employer-verification checklist, and appeal worksheets.</li>
           </ul>
         </div>
       </section>
