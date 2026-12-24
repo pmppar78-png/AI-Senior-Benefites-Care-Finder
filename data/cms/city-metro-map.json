@@ -1,0 +1,1556 @@
+{
+ "alabama/birmingham": {
+  "stateAbbr": "AL",
+  "metro": "Birmingham-Hoover",
+  "cbsaCode": "",
+  "nhInCity": 20,
+  "nhInMetro": 0
+ },
+ "alabama/huntsville": {
+  "stateAbbr": "AL",
+  "metro": "Huntsville",
+  "cbsaCode": "26660",
+  "nhInCity": 9,
+  "nhInMetro": 3
+ },
+ "alabama/mobile": {
+  "stateAbbr": "AL",
+  "metro": "Mobile",
+  "cbsaCode": "33660",
+  "nhInCity": 14,
+  "nhInMetro": 17
+ },
+ "alabama/montgomery": {
+  "stateAbbr": "AL",
+  "metro": "Montgomery",
+  "cbsaCode": "33860",
+  "nhInCity": 8,
+  "nhInMetro": 14
+ },
+ "alaska/anchorage": {
+  "stateAbbr": "AK",
+  "metro": "Anchorage",
+  "cbsaCode": "11260",
+  "nhInCity": 3,
+  "nhInMetro": 5
+ },
+ "arizona/chandler": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 5,
+  "nhInMetro": 80
+ },
+ "arizona/gilbert": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 2,
+  "nhInMetro": 80
+ },
+ "arizona/glendale": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 6,
+  "nhInMetro": 80
+ },
+ "arizona/mesa": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 11,
+  "nhInMetro": 80
+ },
+ "arizona/peoria": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 5,
+  "nhInMetro": 80
+ },
+ "arizona/phoenix": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 23,
+  "nhInMetro": 80
+ },
+ "arizona/scottsdale": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 11,
+  "nhInMetro": 80
+ },
+ "arizona/surprise": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 2,
+  "nhInMetro": 80
+ },
+ "arizona/tempe": {
+  "stateAbbr": "AZ",
+  "metro": "Phoenix-Mesa-Chandler",
+  "cbsaCode": "38060",
+  "nhInCity": 3,
+  "nhInMetro": 80
+ },
+ "arizona/tucson": {
+  "stateAbbr": "AZ",
+  "metro": "Tucson",
+  "cbsaCode": "46060",
+  "nhInCity": 21,
+  "nhInMetro": 24
+ },
+ "arkansas/little-rock": {
+  "stateAbbr": "AR",
+  "metro": "Little Rock-North Little Rock-Conway",
+  "cbsaCode": "30780",
+  "nhInCity": 15,
+  "nhInMetro": 44
+ },
+ "california/anaheim": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 14,
+  "nhInMetro": 441
+ },
+ "california/bakersfield": {
+  "stateAbbr": "CA",
+  "metro": "Bakersfield",
+  "cbsaCode": "",
+  "nhInCity": 10,
+  "nhInMetro": 0
+ },
+ "california/chula-vista": {
+  "stateAbbr": "CA",
+  "metro": "San Diego-Chula Vista-Carlsbad",
+  "cbsaCode": "41740",
+  "nhInCity": 3,
+  "nhInMetro": 83
+ },
+ "california/concord": {
+  "stateAbbr": "CA",
+  "metro": "San Francisco-Oakland-Berkeley",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "california/elk-grove": {
+  "stateAbbr": "CA",
+  "metro": "Sacramento-Roseville-Folsom",
+  "cbsaCode": "40900",
+  "nhInCity": 1,
+  "nhInMetro": 57
+ },
+ "california/escondido": {
+  "stateAbbr": "CA",
+  "metro": "San Diego-Chula Vista-Carlsbad",
+  "cbsaCode": "41740",
+  "nhInCity": 7,
+  "nhInMetro": 83
+ },
+ "california/fontana": {
+  "stateAbbr": "CA",
+  "metro": "Riverside-San Bernardino-Ontario",
+  "cbsaCode": "40140",
+  "nhInCity": 2,
+  "nhInMetro": 109
+ },
+ "california/fremont": {
+  "stateAbbr": "CA",
+  "metro": "San Francisco-Oakland-Berkeley",
+  "cbsaCode": "",
+  "nhInCity": 7,
+  "nhInMetro": 0
+ },
+ "california/fresno": {
+  "stateAbbr": "CA",
+  "metro": "Fresno",
+  "cbsaCode": "23420",
+  "nhInCity": 19,
+  "nhInMetro": 36
+ },
+ "california/garden-grove": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 6,
+  "nhInMetro": 441
+ },
+ "california/hayward": {
+  "stateAbbr": "CA",
+  "metro": "San Francisco-Oakland-Berkeley",
+  "cbsaCode": "",
+  "nhInCity": 16,
+  "nhInMetro": 0
+ },
+ "california/irvine": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 1,
+  "nhInMetro": 441
+ },
+ "california/lancaster": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 4,
+  "nhInMetro": 441
+ },
+ "california/long-beach": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 25,
+  "nhInMetro": 441
+ },
+ "california/los-angeles": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 78,
+  "nhInMetro": 441
+ },
+ "california/modesto": {
+  "stateAbbr": "CA",
+  "metro": "Modesto",
+  "cbsaCode": "33700",
+  "nhInCity": 9,
+  "nhInMetro": 17
+ },
+ "california/moreno-valley": {
+  "stateAbbr": "CA",
+  "metro": "Riverside-San Bernardino-Ontario",
+  "cbsaCode": "40140",
+  "nhInCity": 1,
+  "nhInMetro": 109
+ },
+ "california/oakland": {
+  "stateAbbr": "CA",
+  "metro": "San Francisco-Oakland-Berkeley",
+  "cbsaCode": "",
+  "nhInCity": 18,
+  "nhInMetro": 0
+ },
+ "california/oceanside": {
+  "stateAbbr": "CA",
+  "metro": "San Diego-Chula Vista-Carlsbad",
+  "cbsaCode": "41740",
+  "nhInCity": 2,
+  "nhInMetro": 83
+ },
+ "california/ontario": {
+  "stateAbbr": "CA",
+  "metro": "Riverside-San Bernardino-Ontario",
+  "cbsaCode": "40140",
+  "nhInCity": 4,
+  "nhInMetro": 109
+ },
+ "california/palmdale": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 0,
+  "nhInMetro": 441
+ },
+ "california/pomona": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 9,
+  "nhInMetro": 441
+ },
+ "california/rancho-cucamonga": {
+  "stateAbbr": "CA",
+  "metro": "Riverside-San Bernardino-Ontario",
+  "cbsaCode": "40140",
+  "nhInCity": 0,
+  "nhInMetro": 109
+ },
+ "california/riverside": {
+  "stateAbbr": "CA",
+  "metro": "Riverside-San Bernardino-Ontario",
+  "cbsaCode": "40140",
+  "nhInCity": 18,
+  "nhInMetro": 109
+ },
+ "california/roseville": {
+  "stateAbbr": "CA",
+  "metro": "Sacramento-Roseville-Folsom",
+  "cbsaCode": "40900",
+  "nhInCity": 4,
+  "nhInMetro": 57
+ },
+ "california/sacramento": {
+  "stateAbbr": "CA",
+  "metro": "Sacramento-Roseville-Folsom",
+  "cbsaCode": "40900",
+  "nhInCity": 23,
+  "nhInMetro": 57
+ },
+ "california/salinas": {
+  "stateAbbr": "CA",
+  "metro": "Salinas",
+  "cbsaCode": "41500",
+  "nhInCity": 5,
+  "nhInMetro": 14
+ },
+ "california/san-bernardino": {
+  "stateAbbr": "CA",
+  "metro": "Riverside-San Bernardino-Ontario",
+  "cbsaCode": "40140",
+  "nhInCity": 11,
+  "nhInMetro": 109
+ },
+ "california/san-diego": {
+  "stateAbbr": "CA",
+  "metro": "San Diego-Chula Vista-Carlsbad",
+  "cbsaCode": "41740",
+  "nhInCity": 21,
+  "nhInMetro": 83
+ },
+ "california/san-francisco": {
+  "stateAbbr": "CA",
+  "metro": "San Francisco-Oakland-Berkeley",
+  "cbsaCode": "",
+  "nhInCity": 18,
+  "nhInMetro": 0
+ },
+ "california/san-jose": {
+  "stateAbbr": "CA",
+  "metro": "San Jose-Sunnyvale-Santa Clara",
+  "cbsaCode": "41940",
+  "nhInCity": 19,
+  "nhInMetro": 51
+ },
+ "california/santa-ana": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 8,
+  "nhInMetro": 441
+ },
+ "california/santa-clarita": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 0,
+  "nhInMetro": 441
+ },
+ "california/santa-rosa": {
+  "stateAbbr": "CA",
+  "metro": "Santa Rosa-Petaluma",
+  "cbsaCode": "42220",
+  "nhInCity": 7,
+  "nhInMetro": 18
+ },
+ "california/stockton": {
+  "stateAbbr": "CA",
+  "metro": "Stockton",
+  "cbsaCode": "",
+  "nhInCity": 14,
+  "nhInMetro": 0
+ },
+ "california/sunnyvale": {
+  "stateAbbr": "CA",
+  "metro": "San Jose-Sunnyvale-Santa Clara",
+  "cbsaCode": "41940",
+  "nhInCity": 4,
+  "nhInMetro": 51
+ },
+ "california/torrance": {
+  "stateAbbr": "CA",
+  "metro": "Los Angeles-Long Beach-Anaheim",
+  "cbsaCode": "31080",
+  "nhInCity": 12,
+  "nhInMetro": 441
+ },
+ "colorado/aurora": {
+  "stateAbbr": "CO",
+  "metro": "Denver-Aurora-Lakewood",
+  "cbsaCode": "",
+  "nhInCity": 11,
+  "nhInMetro": 0
+ },
+ "colorado/colorado-springs": {
+  "stateAbbr": "CO",
+  "metro": "Colorado Springs",
+  "cbsaCode": "17820",
+  "nhInCity": 20,
+  "nhInMetro": 21
+ },
+ "colorado/denver": {
+  "stateAbbr": "CO",
+  "metro": "Denver-Aurora-Lakewood",
+  "cbsaCode": "",
+  "nhInCity": 23,
+  "nhInMetro": 0
+ },
+ "colorado/fort-collins": {
+  "stateAbbr": "CO",
+  "metro": "Fort Collins",
+  "cbsaCode": "",
+  "nhInCity": 8,
+  "nhInMetro": 0
+ },
+ "colorado/lakewood": {
+  "stateAbbr": "CO",
+  "metro": "Denver-Aurora-Lakewood",
+  "cbsaCode": "",
+  "nhInCity": 13,
+  "nhInMetro": 0
+ },
+ "connecticut/bridgeport": {
+  "stateAbbr": "CT",
+  "metro": "Bridgeport-Stamford-Norwalk",
+  "cbsaCode": "",
+  "nhInCity": 3,
+  "nhInMetro": 0
+ },
+ "connecticut/hartford": {
+  "stateAbbr": "CT",
+  "metro": "Hartford-East Hartford-Middletown",
+  "cbsaCode": "",
+  "nhInCity": 4,
+  "nhInMetro": 0
+ },
+ "connecticut/new-haven": {
+  "stateAbbr": "CT",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "connecticut/stamford": {
+  "stateAbbr": "CT",
+  "metro": "Bridgeport-Stamford-Norwalk",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "delaware/dover": {
+  "stateAbbr": "DE",
+  "metro": "Dover",
+  "cbsaCode": "20100",
+  "nhInCity": 5,
+  "nhInMetro": 7
+ },
+ "delaware/wilmington-de": {
+  "stateAbbr": "DE",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 14,
+  "nhInMetro": 0
+ },
+ "florida/cape-coral": {
+  "stateAbbr": "FL",
+  "metro": "Cape Coral-Fort Myers",
+  "cbsaCode": "15980",
+  "nhInCity": 3,
+  "nhInMetro": 20
+ },
+ "florida/clearwater": {
+  "stateAbbr": "FL",
+  "metro": "Tampa-St. Petersburg-Clearwater",
+  "cbsaCode": "45300",
+  "nhInCity": 13,
+  "nhInMetro": 119
+ },
+ "florida/coral-springs": {
+  "stateAbbr": "FL",
+  "metro": "Miami-Fort Lauderdale-Pompano Beach",
+  "cbsaCode": "33100",
+  "nhInCity": 0,
+  "nhInMetro": 141
+ },
+ "florida/daytona-beach": {
+  "stateAbbr": "FL",
+  "metro": "Deltona-Daytona Beach-Ormond Beach",
+  "cbsaCode": "19660",
+  "nhInCity": 10,
+  "nhInMetro": 31
+ },
+ "florida/fort-lauderdale": {
+  "stateAbbr": "FL",
+  "metro": "Miami-Fort Lauderdale-Pompano Beach",
+  "cbsaCode": "33100",
+  "nhInCity": 5,
+  "nhInMetro": 141
+ },
+ "florida/gainesville": {
+  "stateAbbr": "FL",
+  "metro": "Gainesville",
+  "cbsaCode": "23620",
+  "nhInCity": 9,
+  "nhInMetro": 4
+ },
+ "florida/jacksonville": {
+  "stateAbbr": "FL",
+  "metro": "Jacksonville",
+  "cbsaCode": "27380",
+  "nhInCity": 33,
+  "nhInMetro": 6
+ },
+ "florida/miami": {
+  "stateAbbr": "FL",
+  "metro": "Miami-Fort Lauderdale-Pompano Beach",
+  "cbsaCode": "33100",
+  "nhInCity": 25,
+  "nhInMetro": 141
+ },
+ "florida/miramar": {
+  "stateAbbr": "FL",
+  "metro": "Miami-Fort Lauderdale-Pompano Beach",
+  "cbsaCode": "33100",
+  "nhInCity": 0,
+  "nhInMetro": 141
+ },
+ "florida/orlando": {
+  "stateAbbr": "FL",
+  "metro": "Orlando-Kissimmee-Sanford",
+  "cbsaCode": "36740",
+  "nhInCity": 21,
+  "nhInMetro": 73
+ },
+ "florida/palm-bay": {
+  "stateAbbr": "FL",
+  "metro": "Palm Bay-Melbourne-Titusville",
+  "cbsaCode": "37340",
+  "nhInCity": 3,
+  "nhInMetro": 21
+ },
+ "florida/pembroke-pines": {
+  "stateAbbr": "FL",
+  "metro": "Miami-Fort Lauderdale-Pompano Beach",
+  "cbsaCode": "33100",
+  "nhInCity": 3,
+  "nhInMetro": 141
+ },
+ "florida/port-st-lucie": {
+  "stateAbbr": "FL",
+  "metro": "Port St. Lucie",
+  "cbsaCode": "38940",
+  "nhInCity": 6,
+  "nhInMetro": 15
+ },
+ "florida/st-petersburg": {
+  "stateAbbr": "FL",
+  "metro": "Tampa-St. Petersburg-Clearwater",
+  "cbsaCode": "45300",
+  "nhInCity": 23,
+  "nhInMetro": 119
+ },
+ "florida/tallahassee": {
+  "stateAbbr": "FL",
+  "metro": "Tallahassee",
+  "cbsaCode": "45220",
+  "nhInCity": 8,
+  "nhInMetro": 11
+ },
+ "florida/tampa": {
+  "stateAbbr": "FL",
+  "metro": "Tampa-St. Petersburg-Clearwater",
+  "cbsaCode": "45300",
+  "nhInCity": 18,
+  "nhInMetro": 119
+ },
+ "florida/west-palm-beach": {
+  "stateAbbr": "FL",
+  "metro": "Miami-Fort Lauderdale-Pompano Beach",
+  "cbsaCode": "33100",
+  "nhInCity": 11,
+  "nhInMetro": 141
+ },
+ "georgia/atlanta": {
+  "stateAbbr": "GA",
+  "metro": "Atlanta-Sandy Springs-Alpharetta",
+  "cbsaCode": "",
+  "nhInCity": 20,
+  "nhInMetro": 0
+ },
+ "georgia/augusta": {
+  "stateAbbr": "GA",
+  "metro": "Augusta-Richmond County",
+  "cbsaCode": "12260",
+  "nhInCity": 10,
+  "nhInMetro": 25
+ },
+ "georgia/macon": {
+  "stateAbbr": "GA",
+  "metro": "Macon-Bibb County",
+  "cbsaCode": "31420",
+  "nhInCity": 12,
+  "nhInMetro": 18
+ },
+ "georgia/savannah": {
+  "stateAbbr": "GA",
+  "metro": "Savannah",
+  "cbsaCode": "42340",
+  "nhInCity": 7,
+  "nhInMetro": 14
+ },
+ "hawaii/honolulu": {
+  "stateAbbr": "HI",
+  "metro": "Urban Honolulu",
+  "cbsaCode": "46520",
+  "nhInCity": 18,
+  "nhInMetro": 27
+ },
+ "idaho/boise": {
+  "stateAbbr": "ID",
+  "metro": "Boise City",
+  "cbsaCode": "14260",
+  "nhInCity": 10,
+  "nhInMetro": 24
+ },
+ "idaho/nampa": {
+  "stateAbbr": "ID",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 6,
+  "nhInMetro": 0
+ },
+ "illinois/aurora-il": {
+  "stateAbbr": "IL",
+  "metro": "Chicago-Naperville-Elgin",
+  "cbsaCode": "16980",
+  "nhInCity": 8,
+  "nhInMetro": 357
+ },
+ "illinois/chicago": {
+  "stateAbbr": "IL",
+  "metro": "Chicago-Naperville-Elgin",
+  "cbsaCode": "16980",
+  "nhInCity": 76,
+  "nhInMetro": 357
+ },
+ "illinois/joliet": {
+  "stateAbbr": "IL",
+  "metro": "Chicago-Naperville-Elgin",
+  "cbsaCode": "16980",
+  "nhInCity": 7,
+  "nhInMetro": 357
+ },
+ "illinois/naperville": {
+  "stateAbbr": "IL",
+  "metro": "Chicago-Naperville-Elgin",
+  "cbsaCode": "16980",
+  "nhInCity": 7,
+  "nhInMetro": 357
+ },
+ "illinois/rockford": {
+  "stateAbbr": "IL",
+  "metro": "Rockford",
+  "cbsaCode": "40420",
+  "nhInCity": 12,
+  "nhInMetro": 18
+ },
+ "illinois/springfield-il": {
+  "stateAbbr": "IL",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 6,
+  "nhInMetro": 0
+ },
+ "indiana/fort-wayne": {
+  "stateAbbr": "IN",
+  "metro": "Fort Wayne",
+  "cbsaCode": "23060",
+  "nhInCity": 26,
+  "nhInMetro": 35
+ },
+ "indiana/indianapolis": {
+  "stateAbbr": "IN",
+  "metro": "Indianapolis-Carmel-Anderson",
+  "cbsaCode": "",
+  "nhInCity": 44,
+  "nhInMetro": 0
+ },
+ "iowa/cedar-rapids": {
+  "stateAbbr": "IA",
+  "metro": "Cedar Rapids",
+  "cbsaCode": "16300",
+  "nhInCity": 10,
+  "nhInMetro": 24
+ },
+ "iowa/des-moines": {
+  "stateAbbr": "IA",
+  "metro": "Des Moines-West Des Moines",
+  "cbsaCode": "19780",
+  "nhInCity": 12,
+  "nhInMetro": 52
+ },
+ "kansas/kansas-city-ks": {
+  "stateAbbr": "KS",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "kansas/olathe": {
+  "stateAbbr": "KS",
+  "metro": "Kansas City",
+  "cbsaCode": "28140",
+  "nhInCity": 9,
+  "nhInMetro": 128
+ },
+ "kansas/overland-park": {
+  "stateAbbr": "KS",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 13,
+  "nhInMetro": 0
+ },
+ "kansas/topeka": {
+  "stateAbbr": "KS",
+  "metro": "Topeka",
+  "cbsaCode": "45820",
+  "nhInCity": 15,
+  "nhInMetro": 24
+ },
+ "kansas/wichita": {
+  "stateAbbr": "KS",
+  "metro": "Wichita",
+  "cbsaCode": "48620",
+  "nhInCity": 22,
+  "nhInMetro": 46
+ },
+ "kentucky/lexington": {
+  "stateAbbr": "KY",
+  "metro": "Lexington-Fayette",
+  "cbsaCode": "30460",
+  "nhInCity": 12,
+  "nhInMetro": 19
+ },
+ "kentucky/louisville": {
+  "stateAbbr": "KY",
+  "metro": "Louisville-Jefferson County",
+  "cbsaCode": "",
+  "nhInCity": 35,
+  "nhInMetro": 0
+ },
+ "louisiana/baton-rouge": {
+  "stateAbbr": "LA",
+  "metro": "Baton Rouge",
+  "cbsaCode": "12940",
+  "nhInCity": 21,
+  "nhInMetro": 40
+ },
+ "louisiana/new-orleans": {
+  "stateAbbr": "LA",
+  "metro": "New Orleans-Metairie",
+  "cbsaCode": "35380",
+  "nhInCity": 11,
+  "nhInMetro": 29
+ },
+ "louisiana/shreveport": {
+  "stateAbbr": "LA",
+  "metro": "Shreveport-Bossier City",
+  "cbsaCode": "43340",
+  "nhInCity": 21,
+  "nhInMetro": 33
+ },
+ "maine/portland-me": {
+  "stateAbbr": "ME",
+  "metro": "Portland-South Portland",
+  "cbsaCode": "38860",
+  "nhInCity": 4,
+  "nhInMetro": 27
+ },
+ "maryland/baltimore": {
+  "stateAbbr": "MD",
+  "metro": "Baltimore-Columbia-Towson",
+  "cbsaCode": "12580",
+  "nhInCity": 39,
+  "nhInMetro": 107
+ },
+ "maryland/rockville": {
+  "stateAbbr": "MD",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 7,
+  "nhInMetro": 0
+ },
+ "massachusetts/boston": {
+  "stateAbbr": "MA",
+  "metro": "Boston-Cambridge-Newton",
+  "cbsaCode": "14460",
+  "nhInCity": 11,
+  "nhInMetro": 217
+ },
+ "massachusetts/lowell": {
+  "stateAbbr": "MA",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 7,
+  "nhInMetro": 0
+ },
+ "massachusetts/springfield-ma": {
+  "stateAbbr": "MA",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 2,
+  "nhInMetro": 0
+ },
+ "massachusetts/worcester": {
+  "stateAbbr": "MA",
+  "metro": "Worcester",
+  "cbsaCode": "49340",
+  "nhInCity": 16,
+  "nhInMetro": 50
+ },
+ "michigan/detroit": {
+  "stateAbbr": "MI",
+  "metro": "Detroit-Warren-Dearborn",
+  "cbsaCode": "19820",
+  "nhInCity": 23,
+  "nhInMetro": 151
+ },
+ "michigan/grand-rapids": {
+  "stateAbbr": "MI",
+  "metro": "Grand Rapids-Kentwood",
+  "cbsaCode": "",
+  "nhInCity": 19,
+  "nhInMetro": 0
+ },
+ "michigan/lansing": {
+  "stateAbbr": "MI",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 4,
+  "nhInMetro": 0
+ },
+ "michigan/sterling-heights": {
+  "stateAbbr": "MI",
+  "metro": "Detroit-Warren-Dearborn",
+  "cbsaCode": "19820",
+  "nhInCity": 5,
+  "nhInMetro": 151
+ },
+ "michigan/warren": {
+  "stateAbbr": "MI",
+  "metro": "Detroit-Warren-Dearborn",
+  "cbsaCode": "19820",
+  "nhInCity": 6,
+  "nhInMetro": 151
+ },
+ "minnesota/minneapolis": {
+  "stateAbbr": "MN",
+  "metro": "Minneapolis-St. Paul-Bloomington",
+  "cbsaCode": "33460",
+  "nhInCity": 19,
+  "nhInMetro": 141
+ },
+ "minnesota/rochester-mn": {
+  "stateAbbr": "MN",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 7,
+  "nhInMetro": 0
+ },
+ "minnesota/st-paul": {
+  "stateAbbr": "MN",
+  "metro": "Minneapolis-St. Paul-Bloomington",
+  "cbsaCode": "33460",
+  "nhInCity": 17,
+  "nhInMetro": 141
+ },
+ "mississippi/jackson": {
+  "stateAbbr": "MS",
+  "metro": "Jackson",
+  "cbsaCode": "27220",
+  "nhInCity": 8,
+  "nhInMetro": 1
+ },
+ "missouri/columbia-mo": {
+  "stateAbbr": "MO",
+  "metro": "Columbia",
+  "cbsaCode": "17900",
+  "nhInCity": 8,
+  "nhInMetro": 27
+ },
+ "missouri/kansas-city": {
+  "stateAbbr": "MO",
+  "metro": "Kansas City",
+  "cbsaCode": "28140",
+  "nhInCity": 23,
+  "nhInMetro": 128
+ },
+ "missouri/springfield-mo": {
+  "stateAbbr": "MO",
+  "metro": "Springfield",
+  "cbsaCode": "44220",
+  "nhInCity": 17,
+  "nhInMetro": 13
+ },
+ "montana/billings": {
+  "stateAbbr": "MT",
+  "metro": "Billings",
+  "cbsaCode": "13740",
+  "nhInCity": 6,
+  "nhInMetro": 8
+ },
+ "nebraska/lincoln": {
+  "stateAbbr": "NE",
+  "metro": "Lincoln",
+  "cbsaCode": "30700",
+  "nhInCity": 13,
+  "nhInMetro": 16
+ },
+ "nebraska/omaha": {
+  "stateAbbr": "NE",
+  "metro": "Omaha-Council Bluffs",
+  "cbsaCode": "",
+  "nhInCity": 21,
+  "nhInMetro": 0
+ },
+ "nevada/henderson": {
+  "stateAbbr": "NV",
+  "metro": "Las Vegas-Henderson-Paradise",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "nevada/las-vegas": {
+  "stateAbbr": "NV",
+  "metro": "Las Vegas-Henderson-Paradise",
+  "cbsaCode": "",
+  "nhInCity": 30,
+  "nhInMetro": 0
+ },
+ "nevada/north-las-vegas": {
+  "stateAbbr": "NV",
+  "metro": "Las Vegas-Henderson-Paradise",
+  "cbsaCode": "",
+  "nhInCity": 3,
+  "nhInMetro": 0
+ },
+ "nevada/reno": {
+  "stateAbbr": "NV",
+  "metro": "Reno",
+  "cbsaCode": "39900",
+  "nhInCity": 6,
+  "nhInMetro": 10
+ },
+ "new-hampshire/manchester": {
+  "stateAbbr": "NH",
+  "metro": "Manchester-Nashua",
+  "cbsaCode": "31700",
+  "nhInCity": 9,
+  "nhInMetro": 21
+ },
+ "new-jersey/jersey-city": {
+  "stateAbbr": "NJ",
+  "metro": "New York-Newark-Jersey City",
+  "cbsaCode": "35620",
+  "nhInCity": 5,
+  "nhInMetro": 550
+ },
+ "new-jersey/newark": {
+  "stateAbbr": "NJ",
+  "metro": "New York-Newark-Jersey City",
+  "cbsaCode": "35620",
+  "nhInCity": 5,
+  "nhInMetro": 550
+ },
+ "new-jersey/paterson": {
+  "stateAbbr": "NJ",
+  "metro": "New York-Newark-Jersey City",
+  "cbsaCode": "35620",
+  "nhInCity": 3,
+  "nhInMetro": 550
+ },
+ "new-jersey/trenton": {
+  "stateAbbr": "NJ",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "new-mexico/albuquerque": {
+  "stateAbbr": "NM",
+  "metro": "Albuquerque",
+  "cbsaCode": "10740",
+  "nhInCity": 18,
+  "nhInMetro": 22
+ },
+ "new-mexico/las-cruces": {
+  "stateAbbr": "NM",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 6,
+  "nhInMetro": 0
+ },
+ "new-york/buffalo": {
+  "stateAbbr": "NY",
+  "metro": "Buffalo-Cheektowaga",
+  "cbsaCode": "15380",
+  "nhInCity": 8,
+  "nhInMetro": 43
+ },
+ "new-york/new-york": {
+  "stateAbbr": "NY",
+  "metro": "New York-Newark-Jersey City",
+  "cbsaCode": "35620",
+  "nhInCity": 14,
+  "nhInMetro": 550
+ },
+ "new-york/new-york-city": {
+  "stateAbbr": "NY",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 161,
+  "nhInMetro": 0
+ },
+ "new-york/rochester": {
+  "stateAbbr": "NY",
+  "metro": "Rochester",
+  "cbsaCode": "40380",
+  "nhInCity": 23,
+  "nhInMetro": 47
+ },
+ "new-york/syracuse": {
+  "stateAbbr": "NY",
+  "metro": "Syracuse",
+  "cbsaCode": "45060",
+  "nhInCity": 7,
+  "nhInMetro": 21
+ },
+ "new-york/yonkers": {
+  "stateAbbr": "NY",
+  "metro": "New York-Newark-Jersey City",
+  "cbsaCode": "35620",
+  "nhInCity": 5,
+  "nhInMetro": 550
+ },
+ "north-carolina/cary": {
+  "stateAbbr": "NC",
+  "metro": "Raleigh-Cary",
+  "cbsaCode": "39580",
+  "nhInCity": 2,
+  "nhInMetro": 28
+ },
+ "north-carolina/charlotte": {
+  "stateAbbr": "NC",
+  "metro": "Charlotte-Concord-Gastonia",
+  "cbsaCode": "16740",
+  "nhInCity": 20,
+  "nhInMetro": 83
+ },
+ "north-carolina/durham": {
+  "stateAbbr": "NC",
+  "metro": "Durham-Chapel Hill",
+  "cbsaCode": "20500",
+  "nhInCity": 11,
+  "nhInMetro": 21
+ },
+ "north-carolina/fayetteville": {
+  "stateAbbr": "NC",
+  "metro": "Fayetteville",
+  "cbsaCode": "22190",
+  "nhInCity": 8,
+  "nhInMetro": 2
+ },
+ "north-carolina/greensboro": {
+  "stateAbbr": "NC",
+  "metro": "Greensboro-High Point",
+  "cbsaCode": "24660",
+  "nhInCity": 11,
+  "nhInMetro": 31
+ },
+ "north-carolina/raleigh": {
+  "stateAbbr": "NC",
+  "metro": "Raleigh-Cary",
+  "cbsaCode": "39580",
+  "nhInCity": 12,
+  "nhInMetro": 28
+ },
+ "north-carolina/wilmington": {
+  "stateAbbr": "NC",
+  "metro": "Wilmington",
+  "cbsaCode": "48940",
+  "nhInCity": 10,
+  "nhInMetro": 4
+ },
+ "north-carolina/winston-salem": {
+  "stateAbbr": "NC",
+  "metro": "Winston-Salem",
+  "cbsaCode": "49180",
+  "nhInCity": 10,
+  "nhInMetro": 32
+ },
+ "north-dakota/fargo": {
+  "stateAbbr": "ND",
+  "metro": "Fargo",
+  "cbsaCode": "22020",
+  "nhInCity": 7,
+  "nhInMetro": 11
+ },
+ "ohio/akron": {
+  "stateAbbr": "OH",
+  "metro": "Akron",
+  "cbsaCode": "10420",
+  "nhInCity": 12,
+  "nhInMetro": 54
+ },
+ "ohio/cincinnati": {
+  "stateAbbr": "OH",
+  "metro": "Cincinnati",
+  "cbsaCode": "17140",
+  "nhInCity": 70,
+  "nhInMetro": 154
+ },
+ "ohio/cleveland": {
+  "stateAbbr": "OH",
+  "metro": "Cleveland-Elyria",
+  "cbsaCode": "",
+  "nhInCity": 19,
+  "nhInMetro": 0
+ },
+ "ohio/columbus": {
+  "stateAbbr": "OH",
+  "metro": "Columbus",
+  "cbsaCode": "18140",
+  "nhInCity": 31,
+  "nhInMetro": 101
+ },
+ "ohio/dayton": {
+  "stateAbbr": "OH",
+  "metro": "Dayton",
+  "cbsaCode": "",
+  "nhInCity": 19,
+  "nhInMetro": 0
+ },
+ "ohio/toledo": {
+  "stateAbbr": "OH",
+  "metro": "Toledo",
+  "cbsaCode": "45780",
+  "nhInCity": 15,
+  "nhInMetro": 51
+ },
+ "oklahoma/oklahoma-city": {
+  "stateAbbr": "OK",
+  "metro": "Oklahoma City",
+  "cbsaCode": "36420",
+  "nhInCity": 28,
+  "nhInMetro": 69
+ },
+ "oklahoma/tulsa": {
+  "stateAbbr": "OK",
+  "metro": "Tulsa",
+  "cbsaCode": "46140",
+  "nhInCity": 20,
+  "nhInMetro": 56
+ },
+ "oregon/eugene": {
+  "stateAbbr": "OR",
+  "metro": "Eugene-Springfield",
+  "cbsaCode": "21660",
+  "nhInCity": 8,
+  "nhInMetro": 13
+ },
+ "oregon/portland": {
+  "stateAbbr": "OR",
+  "metro": "Portland-Vancouver-Hillsboro",
+  "cbsaCode": "38900",
+  "nhInCity": 30,
+  "nhInMetro": 71
+ },
+ "oregon/salem": {
+  "stateAbbr": "OR",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 4,
+  "nhInMetro": 0
+ },
+ "pennsylvania/allentown": {
+  "stateAbbr": "PA",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 8,
+  "nhInMetro": 0
+ },
+ "pennsylvania/philadelphia": {
+  "stateAbbr": "PA",
+  "metro": "Philadelphia-Camden-Wilmington",
+  "cbsaCode": "37980",
+  "nhInCity": 47,
+  "nhInMetro": 260
+ },
+ "pennsylvania/pittsburgh": {
+  "stateAbbr": "PA",
+  "metro": "Pittsburgh",
+  "cbsaCode": "38300",
+  "nhInCity": 26,
+  "nhInMetro": 119
+ },
+ "pennsylvania/reading": {
+  "stateAbbr": "PA",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 3,
+  "nhInMetro": 0
+ },
+ "rhode-island/providence": {
+  "stateAbbr": "RI",
+  "metro": "Providence-Warwick",
+  "cbsaCode": "39300",
+  "nhInCity": 7,
+  "nhInMetro": 99
+ },
+ "south-carolina/charleston": {
+  "stateAbbr": "SC",
+  "metro": "Charleston-North Charleston",
+  "cbsaCode": "16700",
+  "nhInCity": 8,
+  "nhInMetro": 19
+ },
+ "south-carolina/columbia": {
+  "stateAbbr": "SC",
+  "metro": "Columbia",
+  "cbsaCode": "17900",
+  "nhInCity": 12,
+  "nhInMetro": 27
+ },
+ "south-carolina/north-charleston": {
+  "stateAbbr": "SC",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 1,
+  "nhInMetro": 0
+ },
+ "south-dakota/sioux-falls": {
+  "stateAbbr": "SD",
+  "metro": "Sioux Falls",
+  "cbsaCode": "43620",
+  "nhInCity": 7,
+  "nhInMetro": 19
+ },
+ "tennessee/chattanooga": {
+  "stateAbbr": "TN",
+  "metro": "Chattanooga",
+  "cbsaCode": "16860",
+  "nhInCity": 6,
+  "nhInMetro": 20
+ },
+ "tennessee/clarksville": {
+  "stateAbbr": "TN",
+  "metro": "Clarksville",
+  "cbsaCode": "17300",
+  "nhInCity": 5,
+  "nhInMetro": 11
+ },
+ "tennessee/knoxville": {
+  "stateAbbr": "TN",
+  "metro": "Knoxville",
+  "cbsaCode": "28940",
+  "nhInCity": 13,
+  "nhInMetro": 33
+ },
+ "tennessee/memphis": {
+  "stateAbbr": "TN",
+  "metro": "Memphis",
+  "cbsaCode": "32820",
+  "nhInCity": 15,
+  "nhInMetro": 40
+ },
+ "tennessee/murfreesboro": {
+  "stateAbbr": "TN",
+  "metro": "Nashville-Davidson-Murfreesboro",
+  "cbsaCode": "",
+  "nhInCity": 6,
+  "nhInMetro": 0
+ },
+ "tennessee/nashville": {
+  "stateAbbr": "TN",
+  "metro": "Nashville-Davidson-Murfreesboro",
+  "cbsaCode": "",
+  "nhInCity": 12,
+  "nhInMetro": 0
+ },
+ "texas/arlington": {
+  "stateAbbr": "TX",
+  "metro": "Dallas-Fort Worth-Arlington",
+  "cbsaCode": "19100",
+  "nhInCity": 9,
+  "nhInMetro": 245
+ },
+ "texas/austin": {
+  "stateAbbr": "TX",
+  "metro": "Austin-Round Rock-Georgetown",
+  "cbsaCode": "",
+  "nhInCity": 25,
+  "nhInMetro": 0
+ },
+ "texas/brownsville": {
+  "stateAbbr": "TX",
+  "metro": "Brownsville-Harlingen",
+  "cbsaCode": "15180",
+  "nhInCity": 7,
+  "nhInMetro": 14
+ },
+ "texas/corpus-christi": {
+  "stateAbbr": "TX",
+  "metro": "Corpus Christi",
+  "cbsaCode": "18580",
+  "nhInCity": 13,
+  "nhInMetro": 18
+ },
+ "texas/dallas": {
+  "stateAbbr": "TX",
+  "metro": "Dallas-Fort Worth-Arlington",
+  "cbsaCode": "19100",
+  "nhInCity": 33,
+  "nhInMetro": 245
+ },
+ "texas/denton": {
+  "stateAbbr": "TX",
+  "metro": "Dallas-Fort Worth-Arlington",
+  "cbsaCode": "19100",
+  "nhInCity": 6,
+  "nhInMetro": 245
+ },
+ "texas/el-paso": {
+  "stateAbbr": "TX",
+  "metro": "El Paso",
+  "cbsaCode": "21340",
+  "nhInCity": 21,
+  "nhInMetro": 22
+ },
+ "texas/fort-worth": {
+  "stateAbbr": "TX",
+  "metro": "Dallas-Fort Worth-Arlington",
+  "cbsaCode": "19100",
+  "nhInCity": 32,
+  "nhInMetro": 245
+ },
+ "texas/houston": {
+  "stateAbbr": "TX",
+  "metro": "Houston-The Woodlands-Sugar Land",
+  "cbsaCode": "",
+  "nhInCity": 60,
+  "nhInMetro": 0
+ },
+ "texas/irving": {
+  "stateAbbr": "TX",
+  "metro": "Dallas-Fort Worth-Arlington",
+  "cbsaCode": "19100",
+  "nhInCity": 6,
+  "nhInMetro": 245
+ },
+ "texas/killeen": {
+  "stateAbbr": "TX",
+  "metro": "Killeen-Temple",
+  "cbsaCode": "28660",
+  "nhInCity": 2,
+  "nhInMetro": 23
+ },
+ "texas/laredo": {
+  "stateAbbr": "TX",
+  "metro": "Laredo",
+  "cbsaCode": "29700",
+  "nhInCity": 6,
+  "nhInMetro": 6
+ },
+ "texas/lubbock": {
+  "stateAbbr": "TX",
+  "metro": "Lubbock",
+  "cbsaCode": "31180",
+  "nhInCity": 14,
+  "nhInMetro": 20
+ },
+ "texas/mckinney": {
+  "stateAbbr": "TX",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 5,
+  "nhInMetro": 0
+ },
+ "texas/midland": {
+  "stateAbbr": "TX",
+  "metro": "Midland",
+  "cbsaCode": "33260",
+  "nhInCity": 5,
+  "nhInMetro": 5
+ },
+ "texas/pasadena-tx": {
+  "stateAbbr": "TX",
+  "metro": "Houston-The Woodlands-Sugar Land",
+  "cbsaCode": "",
+  "nhInCity": 8,
+  "nhInMetro": 0
+ },
+ "texas/plano": {
+  "stateAbbr": "TX",
+  "metro": "Dallas-Fort Worth-Arlington",
+  "cbsaCode": "19100",
+  "nhInCity": 9,
+  "nhInMetro": 245
+ },
+ "texas/san-antonio": {
+  "stateAbbr": "TX",
+  "metro": "San Antonio-New Braunfels",
+  "cbsaCode": "41700",
+  "nhInCity": 58,
+  "nhInMetro": 96
+ },
+ "texas/waco": {
+  "stateAbbr": "TX",
+  "metro": "Waco",
+  "cbsaCode": "47380",
+  "nhInCity": 13,
+  "nhInMetro": 23
+ },
+ "utah/provo": {
+  "stateAbbr": "UT",
+  "metro": "Provo-Orem",
+  "cbsaCode": "",
+  "nhInCity": 1,
+  "nhInMetro": 0
+ },
+ "utah/salt-lake-city": {
+  "stateAbbr": "UT",
+  "metro": "Salt Lake City",
+  "cbsaCode": "",
+  "nhInCity": 16,
+  "nhInMetro": 0
+ },
+ "utah/west-valley-city": {
+  "stateAbbr": "UT",
+  "metro": "Salt Lake City",
+  "cbsaCode": "",
+  "nhInCity": 2,
+  "nhInMetro": 0
+ },
+ "vermont/burlington": {
+  "stateAbbr": "VT",
+  "metro": "Burlington-South Burlington",
+  "cbsaCode": "15540",
+  "nhInCity": 3,
+  "nhInMetro": 7
+ },
+ "virginia/chesapeake": {
+  "stateAbbr": "VA",
+  "metro": "Virginia Beach-Norfolk-Newport News",
+  "cbsaCode": "",
+  "nhInCity": 4,
+  "nhInMetro": 0
+ },
+ "virginia/newport-news": {
+  "stateAbbr": "VA",
+  "metro": "Virginia Beach-Norfolk-Newport News",
+  "cbsaCode": "",
+  "nhInCity": 6,
+  "nhInMetro": 0
+ },
+ "virginia/norfolk": {
+  "stateAbbr": "VA",
+  "metro": "Virginia Beach-Norfolk-Newport News",
+  "cbsaCode": "",
+  "nhInCity": 8,
+  "nhInMetro": 0
+ },
+ "virginia/richmond": {
+  "stateAbbr": "VA",
+  "metro": "Richmond",
+  "cbsaCode": "40060",
+  "nhInCity": 19,
+  "nhInMetro": 42
+ },
+ "virginia/virginia-beach": {
+  "stateAbbr": "VA",
+  "metro": "Virginia Beach-Norfolk-Newport News",
+  "cbsaCode": "",
+  "nhInCity": 14,
+  "nhInMetro": 0
+ },
+ "virginia/washington-dc": {
+  "stateAbbr": "VA",
+  "metro": "Washington-Arlington-Alexandria",
+  "cbsaCode": "47900",
+  "nhInCity": 16,
+  "nhInMetro": 129
+ },
+ "washington/bellevue": {
+  "stateAbbr": "WA",
+  "metro": "Seattle-Tacoma-Bellevue",
+  "cbsaCode": "42660",
+  "nhInCity": 1,
+  "nhInMetro": 85
+ },
+ "washington/seattle": {
+  "stateAbbr": "WA",
+  "metro": "Seattle-Tacoma-Bellevue",
+  "cbsaCode": "42660",
+  "nhInCity": 19,
+  "nhInMetro": 85
+ },
+ "washington/spokane": {
+  "stateAbbr": "WA",
+  "metro": "Spokane-Spokane Valley",
+  "cbsaCode": "44060",
+  "nhInCity": 13,
+  "nhInMetro": 18
+ },
+ "washington/tacoma": {
+  "stateAbbr": "WA",
+  "metro": "Seattle-Tacoma-Bellevue",
+  "cbsaCode": "42660",
+  "nhInCity": 11,
+  "nhInMetro": 85
+ },
+ "washington/vancouver": {
+  "stateAbbr": "WA",
+  "metro": "Portland-Vancouver-Hillsboro",
+  "cbsaCode": "38900",
+  "nhInCity": 6,
+  "nhInMetro": 71
+ },
+ "washington/vancouver-wa": {
+  "stateAbbr": "WA",
+  "metro": "",
+  "cbsaCode": "",
+  "nhInCity": 6,
+  "nhInMetro": 0
+ },
+ "west-virginia/charleston-wv": {
+  "stateAbbr": "WV",
+  "metro": "Charleston",
+  "cbsaCode": "16620",
+  "nhInCity": 5,
+  "nhInMetro": 13
+ },
+ "wisconsin/green-bay": {
+  "stateAbbr": "WI",
+  "metro": "Green Bay",
+  "cbsaCode": "24580",
+  "nhInCity": 6,
+  "nhInMetro": 13
+ },
+ "wisconsin/madison": {
+  "stateAbbr": "WI",
+  "metro": "Madison",
+  "cbsaCode": "31540",
+  "nhInCity": 7,
+  "nhInMetro": 25
+ },
+ "wisconsin/milwaukee": {
+  "stateAbbr": "WI",
+  "metro": "Milwaukee-Waukesha",
+  "cbsaCode": "33340",
+  "nhInCity": 17,
+  "nhInMetro": 57
+ },
+ "wyoming/cheyenne": {
+  "stateAbbr": "WY",
+  "metro": "Cheyenne",
+  "cbsaCode": "16940",
+  "nhInCity": 3,
+  "nhInMetro": 3
+ }
+}
