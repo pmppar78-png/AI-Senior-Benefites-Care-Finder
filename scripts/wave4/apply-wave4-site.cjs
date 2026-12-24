@@ -574,3 +574,33 @@ require('./apply-sitewide-polish.cjs');
   console.log('[sitewide-polish] grammar fixes applied to files: ' + fixed);
 })();
 
+
+
+// Hard build-time check: fail if template leaks appear inside <main> on any built HTML page.
+(function assertNoTemplateLeaks() {
+  const bad = [];
+  function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'engines' || e.name === 'scripts' || e.name === 'netlify') continue;
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) walk(fp);
+      else if (e.isFile() && e.name.endsWith('.html')) {
+        const h = fs.readFileSync(fp, 'utf8');
+        const m = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+        if (!m) continue;
+        const main = m[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+        const text = main.replace(/<[^>]+>/g, ' ');
+        if (/\bundefined\b/.test(text) || /\bNaN\b/.test(text) || text.includes('[object Object]')) {
+          bad.push(path.relative(REPO_ROOT, fp));
+        }
+      }
+    }
+  }
+  walk(REPO_ROOT);
+  if (bad.length) {
+    console.error('[build-check] undefined/NaN/[object Object] inside <main> on ' + bad.length + ' pages');
+    for (const f of bad.slice(0, 20)) console.error('  ' + f);
+    process.exit(1);
+  }
+  console.log('[build-check] 0 undefined/NaN/[object Object] inside <main>');
+})();

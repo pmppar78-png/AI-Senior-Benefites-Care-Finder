@@ -278,9 +278,18 @@ function getLocationContext(stateSlug, citySlug, top, sub) {
 }
 
 function getWaiverName(ctx) {
-  if (!ctx.waiver) return ctx.medicaidProgram + ' Home and Community-Based Services (HCBS) waiver';
-  const entry = ctx.waiver.hc || ctx.waiver.al || Object.values(ctx.waiver)[0];
-  return (entry && entry.name) ? entry.name : (ctx.medicaidProgram + ' Home and Community-Based Services (HCBS) waiver');
+  const fallback = 'Home and Community-Based Services (HCBS) waiver';
+  let name = fallback;
+  if (ctx.waiver) {
+    const entry = ctx.waiver.hc || ctx.waiver.al || Object.values(ctx.waiver)[0];
+    if (entry && entry.name) name = entry.name;
+  }
+  const prog = String(ctx.medicaidProgram || '').trim();
+  if (prog && name.toLowerCase().startsWith(prog.toLowerCase() + ' ')) {
+    const rest = name.slice(prog.length).trim();
+    if (rest) name = rest;
+  }
+  return name;
 }
 
 // Build 6 genuinely distinct, data-backed, topic-and-location-specific paragraphs.
@@ -530,7 +539,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       (nhAnnual
         ? ('At CareScout 2025 medians for ' + costArea + ', semi-private nursing home care totals ' + nhAnnual + '/year' + (alAnnual ? (' and assisted living totals ' + alAnnual + '/year') : '') + ' — ' + (aboveNat ? 'above' : 'below') + ' the $9,555/month national median, underscoring why ' + geoLabel + ' families plan ' + topicLabel + ' under ' + medicaidProgram + ' well before savings run out.')
         : ('Long-term care bills in ' + geoLabel + ' can deplete retirement savings rapidly, making early ' + topicLabel + ' planning under ' + medicaidProgram + ' essential before a hospital discharge.')) +
-      ' Confirm ' + stateName + '\'s current ' + topicLabel + ' income cap for ' + geoLabel + ' applicants (anchored to the 2026 federal 300% SSI benchmark of $2,982/month) and any Qualified Income Trust or medically needy spend-down pathway directly with ' + medicaidAgency + ' (' + medicaidPhone + ').'
+      ' Confirm ' + stateName + '\'s current ' + topicLabel + ' income cap for eligible ' + (cityName ? ((cityName.toLowerCase().indexOf(stateName.toLowerCase()) !== -1 ? 'local' : cityName) + ' ') : '') + 'applicants (anchored to the 2026 federal 300% SSI benchmark of $2,982/month) and any Qualified Income Trust or medically needy spend-down pathway directly with ' + medicaidAgency + ' (' + medicaidPhone + ').'
     );
     paras.push(
       'When one spouse needs nursing home or waiver care while the other stays home in ' + geoLabel + ', federal spousal impoverishment rules for ' + topicLabel + ' allow the community spouse to retain up to $162,660 in countable resources in 2026 under the Community Spouse Resource Allowance (CSRA), subject to ' + stateName + ' minimums. ' +
@@ -737,7 +746,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
     return [
       { q: 'How many Medicare Advantage plans are available in ' + geoLabel + ' for 2026?', a: (ma && ma.maPlans > 0 ? ('For ' + tag + ' in ' + geoLabel + ', CMS CY2026 landscape data lists ' + ma.maPlans + ' Medicare Advantage plan segments in ' + stateName + ' (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, including ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median MOOP') : '') + '.') : ('For ' + tag + ' in ' + geoLabel + ', CMS CY2026 landscape data shows no private Medicare Advantage HMO/PPO plans in ' + stateName + ', so residents typically pair Original Medicare with Medigap and standalone Part D.')) + ' Medicare Advantage is not means-tested.' },
       { q: 'Who provides free, unbiased Medicare counseling in ' + geoLabel + '?', a: shipName + ' (' + shipPhone + ') offers free, non-commissioned ' + tag + ' plan comparisons in ' + geoLabel + ', while ' + localOffice + ' screens eligible seniors for Medicare Savings Programs under ' + medicaidProgram + ' (' + medicaidPhone + ').' },
-      { q: 'What are the 2026 Medicare Part B and Part D costs in ' + geoLabel + '?', a: 'For ' + tag + ' enrollees in ' + geoLabel + ', standard 2026 Medicare Part B is $202.90/month ($283 deductible) and Part D out-of-pocket drug spending is capped at $2,100. ' + (sf && sf.spapName ? (stateName + ' also offers ' + sf.spapName + ' to lower eligible residents drug copays.') : ('Low-income ' + geoLabel + ' residents can apply for federal Extra Help (LIS) through SSA or ' + shipName + '.')) },
+      { q: 'What are the 2026 Medicare Part B and Part D costs in ' + geoLabel + '?', a: 'For ' + tag + ' enrollees in ' + geoLabel + ', standard 2026 Medicare Part B is $202.90/month ($283 deductible) and Part D out-of-pocket drug spending is capped at $2,100. ' + (sf && sf.spapName ? (stateName + ' also offers ' + sf.spapName + ' to lower eligible residents\' drug copays.') : ('Low-income ' + geoLabel + ' residents can apply for federal Extra Help (LIS) through SSA or ' + shipName + '.')) },
       { q: 'Can ' + geoLabel + ' residents get help paying Medicare premiums through Medicaid?', a: 'Yes — ' + medicaidAgency + ' (' + medicaidPhone + ') administers QMB and SLMB programs under ' + medicaidProgram + ' that cover Part B premiums and cost-sharing for qualifying ' + geoLabel + ' seniors comparing ' + tag + '.' },
     ];
   }
@@ -745,14 +754,14 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
     return [
       { q: 'What is the Medicaid long-term care program name and agency in ' + geoLabel + '?', a: 'For ' + tag + ' in ' + geoLabel + ', senior Medicaid operates under ' + medicaidProgram + ' through ' + medicaidAgency + ' (' + medicaidPhone + '), with home- and community-based services coordinated via ' + waiverName + '.' },
       { q: 'What are the 2026 income and asset limits for ' + medicaidProgram + ' in ' + geoLabel + '?', a: 'Most ' + tag + ' nursing-home and waiver pathways in ' + geoLabel + ' use the 2026 federal 300% SSI cap ($2,982/month individual), typical $2,000 countable asset limit, up to $162,660 CSRA, and 60-month look-back; confirm ' + stateName + ' specifics with ' + medicaidAgency + '.' },
-      { q: 'How does ' + medicaidProgram + ' compare to private-pay nursing home rates in ' + geoLabel + '?', a: (nhM ? ('For ' + tag + ' planning in ' + geoLabel + ', CareScout 2025 puts semi-private nursing home care in ' + costArea + ' at ' + nhM + '/month (' + fmtPctDiff(cc.nursingHomeSemiPrivate, NAT_COSTS.nursing_home_semi_private) + '), making ' + medicaidProgram + ' essential once private savings run low.') : ('Private-pay nursing home care in ' + geoLabel + ' quickly depletes retirement savings, making early ' + medicaidProgram + ' documentation vital for ' + tag + '.')) + (cms.nh ? (' CMS certifies ' + cms.nh.scopeCount + ' nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + ' for ' + tag + ' families to compare.') : '') },
+      { q: 'How does ' + medicaidProgram + ' compare to private-pay nursing home rates in ' + geoLabel + '?', a: (nhM ? ('For ' + tag + ' planning in ' + geoLabel + ', CareScout 2025 puts semi-private nursing home care in ' + costArea + ' at ' + nhM + '/month (' + fmtPctDiff(cc.nursingHomeSemiPrivate, NAT_COSTS.nursing_home_semi_private) + '), making ' + medicaidProgram + ' essential once private savings run low.') : ('Private-pay nursing home care in ' + geoLabel + ' quickly depletes retirement savings, making early ' + medicaidProgram + ' documentation vital for ' + tag + '.')) + (cms.nh ? (' CMS certifies ' + cms.nh.scopeCount.toLocaleString('en-US') + ' nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + ' for ' + tag + ' families to compare.') : '') },
       { q: 'Where can ' + geoLabel + ' families get free help applying for ' + medicaidProgram + '?', a: 'Start with ' + localOffice + ' for free ' + tag + ' intake help in ' + geoLabel + ', or call ' + ombName + ' (' + ombPhone + ') if a nursing home discharge or care dispute arises.' },
     ];
   }
   if (engineId === 'home-care') {
     return [
       { q: 'How much does ' + tag.toLowerCase() + ' cost in ' + geoLabel + ' in 2026?', a: (hcM && hcH ? ('For ' + tag + ' in ' + geoLabel + ', CareScout 2025 benchmarks for ' + costArea + ' place non-medical in-home care at ' + hcM + '/month (' + hcH + ' for 44 hours/week — ' + fmtPctDiff(cc.homeCareMonthly, NAT_COSTS.home_care_services) + ').') : ('Hourly rates for ' + tag + ' in ' + geoLabel + ' vary by care level and weekly minimums; request written quotes from three licensed agencies.')) },
-      { q: 'How many CMS-certified home health agencies serve ' + geoLabel + '?', a: (cms.hh ? ('For ' + tag + ' in ' + geoLabel + ', CMS Care Compare lists ' + cms.hh.scopeCount + ' certified home health agencies in ' + (cms.hh.isCityMatch ? cityName : stateName) + (cms.hh.ratedCount ? (', including ' + cms.hh.hi + ' rated 4+ stars (average ' + cms.hh.avg + '/5)') : '') + '.') : ('Use Medicare.gov Care Compare or call ' + localOffice + ' to verify licensed ' + tag + ' agencies serving ' + geoLabel + '.')) },
+      { q: 'How many CMS-certified home health agencies serve ' + geoLabel + '?', a: (cms.hh ? ('For ' + tag + ' in ' + geoLabel + ', CMS Care Compare lists ' + cms.hh.scopeCount.toLocaleString('en-US') + ' certified home health agencies in ' + (cms.hh.isCityMatch ? cityName : stateName) + (cms.hh.ratedCount ? (', including ' + cms.hh.hi + ' rated 4+ stars (average ' + cms.hh.avg + '/5)') : '') + '.') : ('Use Medicare.gov Care Compare or call ' + localOffice + ' to verify licensed ' + tag + ' agencies serving ' + geoLabel + '.')) },
       { q: 'Will ' + medicaidProgram + ' pay for ' + tag.toLowerCase() + ' in ' + geoLabel + '?', a: 'Eligible ' + geoLabel + ' seniors meeting nursing-facility-level care criteria and the 2026 $2,982/month income cap can apply for ' + tag + ' support through ' + waiverName + ' via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { q: 'Where can ' + geoLabel + ' families get free caregiver support and agency vetting?', a: 'Contact ' + localOffice + ' for free Title III-E caregiver respite grants and ' + tag + ' referrals in ' + geoLabel + ', and check ' + stateName + ' licensing records via ' + (alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health regulators')) + '.' },
     ];
@@ -775,11 +784,19 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
       : (/adult day/i.test(tag) ? 'adult day care centers'
       : (/rehab/i.test(tag) ? 'rehabilitation centers'
       : (/home health/i.test(tag) ? 'home health agencies' : 'long-term care facilities')))))));
+    if (isProvFaq && /assisted living/i.test(tag)) {
+      return [
+        { q: 'What monthly price should families budget when comparing assisted living facilities in ' + geoLabel + '?', a: (alM ? ('Use the CareScout 2025 assisted living median of ' + alM + '/month in ' + costArea + ' as a starting budget, then ask each assisted living facility in ' + geoLabel + ' for an itemized schedule of base rent, care-level fees, and medication charges.') : ('Ask each assisted living facility in ' + geoLabel + ' for an itemized written fee schedule before comparing communities.')) },
+        { q: 'Where can families check inspection records for assisted living facilities in ' + stateName + '?', a: (alr && alr.licensing_agency ? ('Look up survey and licensing records for assisted living facilities in ' + geoLabel + ' through ' + alr.licensing_agency + ', and contact ' + ombName + ' (' + ombPhone + ') if a resident complaint needs independent review.') : ('Check ' + stateName + ' licensing records for assisted living facilities in ' + geoLabel + ', and contact ' + ombName + ' (' + ombPhone + ') for free advocacy.')) },
+        { q: 'Can ' + medicaidProgram + ' help cover care inside assisted living facilities in ' + geoLabel + '?', a: 'Assisted living facilities in ' + geoLabel + ' usually bill room and board privately, while ' + medicaidProgram + ' may pay for personal-care services through ' + waiverName + ' when a resident meets the 2026 income cap of $2,982/month and the care-need rules; confirm with ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+        { q: 'How can families use CMS Care Compare while reviewing assisted living facilities near ' + geoLabel + '?', a: (cms.nh ? ('Assisted living itself is licensed by ' + stateName + ', but CMS Care Compare lists ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (' (' + cms.nh.hi + ' rated 4-5 stars, average ' + cms.nh.avg + '/5)') : '') + ', which helps ' + geoLabel + ' families compare nearby skilled nursing options if care needs increase. Call ' + localOffice + ' for free local referrals.') : ('Assisted living licensing is handled by ' + stateName + '. Call ' + localOffice + ' for free help comparing assisted living facilities near ' + geoLabel + '.')) },
+      ];
+    }
     return [
       { q: 'What is the median cost of ' + careNoun + ' in ' + geoLabel + '?', a: (alM && nhM ? ('CareScout 2025 data for ' + costArea + ' reports ' + alM + '/month for assisted living (' + fmtPctDiff(cc.assistedLiving, NAT_COSTS.assisted_living) + ') and ' + nhM + '/month for semi-private nursing home care when comparing ' + (isProvFaq ? careFacilityNoun : careNoun) + ' in ' + geoLabel + '.') : ('Monthly ' + careNoun + ' rates in ' + geoLabel + ' depend on room type and tiered personal-care add-ons; always request an itemized written fee schedule.')) },
       { q: 'Who licenses ' + careFacilityNoun + ' and investigates complaints in ' + stateName + '?', a: (alr && alr.licensing_agency ? (alr.licensing_agency + ' oversees ' + (isProvFaq ? 'provider ' : '') + 'licensing and inspection records for ' + careFacilityNoun + ' serving ' + geoLabel + ', while ' + ombName + ' (' + ombPhone + ') investigates resident complaints.') : (stateName + ' health regulators publish inspection reports for ' + careFacilityNoun + ' in ' + geoLabel + ', and ' + ombName + ' (' + ombPhone + ') provides free advocacy.')) },
       { q: 'Does ' + medicaidProgram + ' help pay for ' + careNoun + ' in ' + geoLabel + '?', a: 'In ' + geoLabel + ', ' + medicaidProgram + ' covers skilled nursing and funds home- or community-based services via ' + waiverName + ' for residents meeting 2026 income ($2,982/month cap) and asset rules; call ' + medicaidAgency + ' (' + medicaidPhone + ') to confirm coverage for ' + (isProvFaq ? careFacilityNoun : careNoun) + '.' },
-      { q: 'How many CMS-certified skilled nursing facilities operate near ' + geoLabel + '?', a: (cms.nh ? ('For ' + careNoun + ' comparisons in ' + geoLabel + ', CMS Care Compare lists ' + cms.nh.scopeCount + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (', with ' + cms.nh.hi + ' rated 4–5 stars (average ' + cms.nh.avg + '/5)') : '') + '; call ' + localOffice + ' for free guidance.') : ('Contact ' + localOffice + ' for free, commission-free ' + careNoun + ' comparison help in ' + geoLabel + '.')) },
+      { q: 'How many CMS-certified skilled nursing facilities operate near ' + geoLabel + '?', a: (cms.nh ? ('For ' + careNoun + ' comparisons in ' + geoLabel + ', CMS Care Compare lists ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (', with ' + cms.nh.hi + ' rated 4–5 stars (average ' + cms.nh.avg + '/5)') : '') + '; call ' + localOffice + ' for free guidance.') : ('Contact ' + localOffice + ' for free, commission-free ' + careNoun + ' comparison help in ' + geoLabel + '.')) },
     ];
   }
   if (engineId === 'veterans-benefits') {
@@ -1080,7 +1097,8 @@ function buildProviderQualityIntroHtml(providerType, stateSlug, citySlug) {
 
 function buildProviderQuestionsToAsk(providerType, stateSlug, citySlug) {
   const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
-  const { geoLabel, stateName, medicaidProgram, waiverName, alr } = ctx;
+  const { geoLabel, stateName, medicaidProgram, alr } = ctx;
+  const waiverName = getWaiverName(ctx);
   const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' licensing regulators');
   if (providerType === 'home-health-agencies') {
     return [
@@ -1154,7 +1172,8 @@ function buildProviderQuestionsToAsk(providerType, stateSlug, citySlug) {
 
 function buildProviderPaymentHtml(providerType, stateSlug, citySlug) {
   const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
-  const { geoLabel, stateName, cc, costArea, medicaidProgram, medicaidAgency, medicaidPhone, waiverName, vaDept } = ctx;
+  const { geoLabel, stateName, cc, costArea, medicaidProgram, medicaidAgency, medicaidPhone, vaDept } = ctx;
+  const waiverName = getWaiverName(ctx);
   const nhM = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate) : null;
   const alM = cc && cc.assistedLiving ? fmtUsd(cc.assistedLiving) : null;
   const hcM = cc && cc.homeCareMonthly ? fmtUsd(cc.homeCareMonthly) : null;
