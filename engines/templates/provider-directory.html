@@ -39,35 +39,13 @@
     <section class="content-section" id="overview">
       <h2>{{providerTypeLabel}} {{#if city}}in {{city}}, {{stateAbbr}}{{else}}in {{locationName}}{{/if}}</h2>
 
-      <p>Finding the right {{providerTypeLabel}} in {{locationName}} requires careful research. This guide explains the quality ratings, costs, and services you should evaluate — and points you to the authoritative first-party tools that list every licensed facility currently operating in your area. For accurate, current facility information (including names, addresses, star ratings, and inspection history), we recommend using Medicare.gov Care Compare directly <sup style="font-size:0.7em;"><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[Medicare.gov]</a></sup>.</p>
+      {{{overviewHtml}}}
     </section>
 
     <!-- Section: how to find licensed providers (official directories) -->
     <section class="content-section" id="find-real">
       <h2>How to Find {{providerTypeLabel}} in {{#if city}}{{city}}, {{stateAbbr}}{{else}}{{locationName}}{{/if}}</h2>
-      <p>Rather than listing facilities that may be inaccurate or outdated, we direct you to the official, continuously updated sources used by government regulators, case managers, and long-term care ombudsmen. These tools return the actual licensed providers currently serving {{#if city}}{{city}}{{else}}{{locationName}}{{/if}}:</p>
-      <ul class="resource-list">
-        <li>
-          <strong><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a></strong> &mdash;
-          The official CMS tool. Search by ZIP code or city for nursing homes, home health agencies, hospice providers, inpatient rehabilitation, and long-term care hospitals. Shows CMS star ratings, inspection reports, staffing data, and quality measures.
-        </li>
-        <li>
-          <strong><a href="https://www.medicare.gov/care-compare/?providerType=NursingHome" target="_blank" rel="noopener noreferrer">CMS Nursing Home Compare</a></strong> &mdash;
-          Deep facility-level data for every Medicare- and Medicaid-certified nursing home, including the latest health inspection results, staffing hours per resident per day, and quality measure scores.
-        </li>
-        <li>
-          <strong><a href="https://ltcombudsman.org/" target="_blank" rel="noopener noreferrer">{{state}} Long-Term Care Ombudsman Program</a></strong> &mdash;
-          Every state has a federally mandated ombudsman program that investigates complaints, advocates for residents, and can tell you about a facility&rsquo;s complaint history. Free and confidential.
-        </li>
-        <li>
-          <strong><a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">Eldercare Locator (ACL.gov)</a></strong> &mdash;
-          A public service of the U.S. Administration on Aging. Call 1-800-677-1116 or search by ZIP to find Area Agencies on Aging, which maintain current lists of local providers and can make referrals.
-        </li>
-        <li>
-          <strong>{{state}} State Licensing Board / Department of Health</strong> &mdash;
-          Your state&rsquo;s licensing agency publishes the official list of currently licensed facilities and any enforcement actions. Search &ldquo;{{state}} {{providerTypeLabel}} license lookup&rdquo; to locate your state&rsquo;s tool.
-        </li>
-      </ul>
+      {{{officialDirectoriesHtml}}}
       </section>
 
     <!-- Section: Quality Metrics -->
@@ -201,40 +179,14 @@
 
     <!-- Section: Payment -->
     <section class="content-section" id="payment">
-      <h2>Payment Options</h2>
-      {{#if paymentAccepted}}
-      <ul>
-        {{#each paymentAccepted}}
-        <li>{{_item}}</li>
-        {{/each}}
-      </ul>
-      {{else}}
-      <ul>
-        <li><strong>Medicare:</strong> Covers skilled nursing facility stays (up to 100 days) after a qualifying hospital stay <sup style="font-size:0.7em;"><a href="https://www.medicare.gov/coverage/skilled-nursing-facility-snf-care" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[Medicare.gov]</a></sup></li>
-        <li><strong>Medicaid:</strong> Covers nursing home care for eligible low-income seniors <sup style="font-size:0.7em;"><a href="https://www.medicaid.gov/medicaid/long-term-services-supports/institutional-long-term-care/nursing-facilities" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[Medicaid.gov]</a></sup></li>
-        <li><strong>Long-term care insurance:</strong> Policies may cover facility care after meeting benefit triggers</li>
-        <li><strong>VA benefits:</strong> Aid &amp; Attendance and VA nursing home care for eligible veterans <sup style="font-size:0.7em;"><a href="https://www.va.gov/pension/aid-attendance-housebound/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[VA.gov]</a></sup></li>
-        <li><strong>Private pay:</strong> Out-of-pocket using savings, retirement accounts, or family resources</li>
-      </ul>
-      {{/if}}
+      <h2>Payment Options for {{providerTypeLabel}} in {{locationName}}</h2>
+      {{{paymentHtml}}}
     </section>
 
     <!-- Section: Quality Indicators -->
     <section class="content-section" id="quality-guide">
-      <h2>Understanding Care Quality Indicators</h2>
-      <p>Evaluating care facility quality goes beyond star ratings and marketing materials. Knowing what to look for helps you make an informed decision about where you or your loved one will receive care.</p>
-      <h3>Key Quality Metrics</h3>
-      <ul>
-        <li><strong>Staff-to-resident ratio:</strong> Higher staffing levels generally correlate with better care. Ask about the ratio during different shifts, including nights and weekends</li>
-        <li><strong>Staff turnover rate:</strong> Facilities with high turnover may indicate management problems or poor working conditions, which affects care continuity</li>
-        <li><strong>Inspection reports:</strong> Every state conducts regular inspections of care facilities. Review recent inspection reports, available through Medicare.gov's Care Compare tool, for any deficiencies or citations</li>
-        <li><strong>Complaint history:</strong> Check with your state's long-term care ombudsman program for any complaints filed against the facility and how they were resolved</li>
-        <li><strong>Accreditation:</strong> Voluntary accreditation from organizations like CARF or The Joint Commission indicates a facility meets additional quality standards beyond state requirements</li>
-      </ul>
-      <h3>Questions to Ask During a Visit</h3>
-      <p>When touring a facility, ask about the admission assessment process, how care plans are developed and updated, emergency procedures, how medications are managed, activities and social programming, family involvement policies, discharge procedures, and how complaints are handled. Pay attention to the demeanor of current residents and staff &mdash; do residents appear engaged and well-cared-for? Are staff friendly and attentive?</p>
-      <h3>Using Medicare Care Compare</h3>
-      <p>Medicare's Care Compare tool at <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov</a> allows you to compare nursing homes, home health agencies, hospice providers, and other care facilities side by side. The tool shows quality ratings, inspection results, staffing data, and health deficiencies. While no rating system is perfect, this free tool provides a valuable starting point for evaluating facilities in your area.</p>
+      <h2>Understanding Care Quality in {{locationName}}</h2>
+      {{{qualityMetricsIntroHtml}}}
     </section>
 
 

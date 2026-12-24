@@ -240,7 +240,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
     return [
       'Verify countable resources stay within the 2026 SSI federal cap ($2,000 individual / $3,000 couple) excluding primary home and one vehicle.',
       'Compile medical records, current medications, and treating physician contacts supporting disability criteria for SSA (' + phone + ').',
-      'Check whether ' + stateName + ' pays an optional State SSI Supplement' + (sf && sf.ssiSupplement ? (' (' + sf.ssiSupplement + ')') : '') + '.',
+      (sf && sf.ssiSupplement ? localNarratives.ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', a rule that applies to SSI applicants in ' + geoLabel + '.' : ('Check whether ' + stateName + ' pays an optional state SSI supplement.')),
       'Ask ' + localOffice + ' in ' + geoLabel + ' to screen simultaneously for Medicaid, SNAP, and Medicare Savings Programs.',
     ];
   }
@@ -323,7 +323,7 @@ function buildDataDrivenGuide(urlPath, info) {
     programName = vaDept + ' & VA Pension / Aid & Attendance';
     agency = vaDept;
     phone = cleanPhone(ctx.so && ctx.so.veterans && ctx.so.veterans.phones, '1-800-827-1000');
-    federalBenchmark = 'Dec 1, 2026 VA MAPR Aid & Attendance max: $2,512/month single veteran, $2,976/month married, $1,614/month surviving spouse';
+    federalBenchmark = 'Dec 1, 2026 VA MAPR Aid & Attendance max: $2,512/month single veteran, $2,978/month married, $1,614/month surviving spouse';
   } else if (top === 'social-security' || top === 'disability-benefits') {
     programName = 'Social Security Administration (SSA) & ' + stateName + ' Disability / SSI';
     agency = 'Social Security Administration (SSA)';
@@ -372,7 +372,7 @@ function buildDataDrivenGuide(urlPath, info) {
   let stateNote = null;
   if (sf) {
     if (top === 'social-security' && sf.taxesSsNote) stateNote = sf.taxesSsNote;
-    else if (top === 'disability-benefits' && sf.ssiSupplement) stateNote = sf.ssiSupplement;
+    else if (top === 'disability-benefits' && sf.ssiSupplement) stateNote = localNarratives.ssiSupplementSentence(sf.ssiSupplement, stateName);
     else if (top === 'prescription-assistance' && sf.spapName) stateNote = stateName + ' offers a State Pharmaceutical Assistance Program: ' + sf.spapName + '.';
     else if (top === 'senior-legal' && sf.apsHotline) stateNote = stateName + ' Adult Protective Services hotline: ' + sf.apsHotline + '.';
     else if (top === 'long-term-care' && sf.insuranceCommissioner) stateNote = 'Long-term care insurance oversight: ' + sf.insuranceCommissioner + '.';
@@ -699,7 +699,7 @@ for (const fp of allFiles) {
     const mFinal = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
     if (mFinal) {
       const mi = mFinal[1];
-      const faqReAll = /<section\b[^>]*(?:id=["']faq["']|class=["'][^"']*faq[^"']*["'])[^>]*>[\s\S]*?<\/section>/gi;
+      const faqReAll = /<section\b[^>]*(?:id=["']faq["']|class=["'][^"']*faq[^"']*["'])[^>]*>[\s\S]*?<\/section>|<section\b[^>]*>\s*<h2[^>]*>[^<]*Frequently [Aa]sked [Qq]uestions[\s\S]*?<\/section>/gi;
       const matches = [...mi.matchAll(faqReAll)];
       if (matches.length > 0) {
         const lastFaq = matches[matches.length - 1];

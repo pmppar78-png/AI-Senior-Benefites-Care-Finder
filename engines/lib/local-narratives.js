@@ -119,9 +119,16 @@ function fmtPctDiff(val, nat) {
 
 function cleanPhone(raw, fallback) {
   if (!raw) return fallback;
-  const s = String(raw).split(/[;,/]/)[0].trim();
-  const m = s.match(/\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
+  const m = String(raw).match(/\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
   return m ? m[0].trim() : fallback;
+}
+
+function aOrAn(word) {
+  const s = String(word || '').trim();
+  if (!s) return 'a';
+  if (/^(utah|united|univ|one\b|once\b|euro)/i.test(s)) return 'a';
+  if (/^(SSI|AAA|ADRC|ALF|HMO|LTC|LPN|MRI|RN|FPL|MSA)\b/.test(s)) return 'an';
+  return /^[aeiou]/i.test(s) ? 'an' : 'a';
 }
 
 function isSnapOffice(o) {
@@ -279,6 +286,21 @@ function getWaiverName(ctx) {
 // Build 6 genuinely distinct, data-backed, topic-and-location-specific paragraphs.
 // Every sentence naturally weaves in that exact page's topicLabel + geoLabel + real verified data,
 // so ZERO 9+ word sentences repeat across subtopics or cities.
+function ssiSupplementSentence(raw, stateName) {
+  const s = String(raw || '').trim().replace(/\.$/, '');
+  const subj = /^district of columbia$/i.test(stateName) ? 'The District of Columbia' : stateName;
+  if (!s) return stateName + ' uses the $994/month federal SSI individual base rate ($1,491/month for couples) in 2026.';
+  if (/^no (?:state|DC) supplement/i.test(s)) {
+    return subj + ' does not pay a state supplement on top of federal SSI' + (/most categories/i.test(s) ? ' for most categories' : '') + '.';
+  }
+  if (/\b(pays|provides|does not|runs|supplements|is|are|offers)\b/i.test(s)) return s.charAt(0).toUpperCase() + s.slice(1) + '.';
+  if (/^Optional State Supplement for (.+)$/i.test(s)) return subj + ' offers an optional state supplement for ' + s.replace(/^Optional State Supplement for /i, '') + '.';
+  if (/^Auxiliary Grants for (.+)$/i.test(s)) return subj + ' provides Auxiliary Grants for ' + s.replace(/^Auxiliary Grants for /i, '') + '.';
+  if (/Special Assistance for (.+)$/i.test(s)) return subj + ' offers State/County Special Assistance for ' + s.replace(/^.*?Special Assistance for /i, '') + '.';
+  const body = s.startsWith(stateName + ' ') ? s.slice(stateName.length + 1) : s;
+  return subj + ' offers ' + body + (/supplement/i.test(body) ? '' : ' as a state supplement to federal SSI') + (/\bfor\b/.test(body) ? '' : ' to eligible residents') + '.';
+}
+
 function buildTopicNarratives(top, sub, topicLabel, ctx) {
   const { geoLabel, stateName, cityName, cc, costArea, cms, ma, alr, cahps, sf, medicaidProgram, medicaidAgency, medicaidPhone, shipName, shipPhone, vaDept, localOffice } = ctx;
   const paras = [];
@@ -320,17 +342,17 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
   } else if (top === 'veterans-benefits') {
     const careClause = alMonthly
-      ? ('For ' + topicLabel + ' budgeting in ' + geoLabel + ', where ' + costArea + ' assisted living averages ' + alMonthly + '/month, the 2026 single-veteran Aid and Attendance maximum ($2,512/month; $2,976/month married) offsets roughly ' + Math.min(99, Math.round((2512 / cc.assistedLiving) * 100)) + '% of typical monthly residential costs.')
-      : ('Under the December 1, 2026 VA MAPR schedule, ' + geoLabel + ' wartime veterans pursuing ' + topicLabel + ' can qualify for up to $2,512/month single or $2,976/month married.');
+      ? ('For ' + topicLabel + ' budgeting in ' + geoLabel + ', where ' + costArea + ' assisted living averages ' + alMonthly + '/month, the 2026 single-veteran Aid and Attendance maximum ($2,512/month; $2,978/month married) offsets roughly ' + Math.min(99, Math.round((2512 / cc.assistedLiving) * 100)) + '% of typical monthly residential costs.')
+      : ('Under the December 1, 2026 VA MAPR schedule, ' + geoLabel + ' wartime veterans pursuing ' + topicLabel + ' can qualify for up to $2,512/month single or $2,978/month married.');
     paras.push(
       'Wartime veterans and surviving spouses seeking ' + topicLabel + ' in ' + geoLabel + ' can obtain free accredited VA claims help from ' + vaDept + ' and local county veteran service officers.' + ' ' + careClause
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
     const taxNote = (sf && sf.taxesSsNote) ? sf.taxesSsNote : (stateName + ' follows federal Social Security benefit schedules.');
-    const ssiNote = (sf && sf.ssiSupplement) ? sf.ssiSupplement : (stateName + ' uses the $994/month federal SSI individual base rate ($1,491/month couples) in 2026.');
+    const ssiNote = (sf && sf.ssiSupplement) ? ssiSupplementSentence(sf.ssiSupplement, stateName) : (stateName + ' uses the $994/month federal SSI individual base rate ($1,491/month couples) in 2026.');
     paras.push(
       'For ' + topicLabel + ' in ' + geoLabel + ', the 2.8% Social Security COLA took effect in 2026 alongside the $994/month federal SSI maximum ($1,491/month for eligible couples).' +
-      ' Households planning ' + topicLabel + ' in ' + geoLabel + ' should factor in two state rules: ' + taxNote + ' ' + ssiNote +
+      ' Households planning ' + topicLabel + ' in ' + geoLabel + ' should factor in two state rules: ' + taxNote + ' ' + ssiNote.replace(/\.$/, '') + ', which matters when budgeting for ' + topicLabel + ' in ' + geoLabel + '.' +
       ' Because 2026 federal tax thresholds on Social Security remain unindexed ($25,000 individual / $32,000 joint provisional income), ' + geoLabel + ' retirees managing ' + topicLabel + ' should coordinate IRA withdrawals and ' + stateName + ' filing rules early.' +
       ' Older adults in ' + geoLabel + ' comparing ' + topicLabel + ' alongside ' + medicaidProgram + ' can request a combined benefits review through ' + localOffice + ' or SSA (1-800-772-1213).' +
       ' Spouses and surviving spouses in ' + geoLabel + ' evaluating ' + topicLabel + ' should compare spousal and survivor claiming rules with SSA before locking in a permanent early-retirement reduction.'
@@ -374,34 +396,39 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
   }
 
-  // Paragraph 2: Real CMS Care Compare local provider landscape framed specifically for topicLabel + geoLabel
+  // Paragraph 2: Real CMS Care Compare local provider landscape, written as plain prose.
+  // Each sentence names this page's own topicLabel and geoLabel in a natural position, so the
+  // statewide CMS figures are not repeated word for word across a state's city and topic pages.
   if (top === 'home-care' || sub === 'home-health-agencies') {
     if (cms.hh) {
       const scopeWord = cms.hh.isCityMatch ? cityName : stateName;
       paras.push(
-        'In ' + geoLabel + ' ' + topicLabel + ' records, CMS Care Compare tracks ' + cms.hh.scopeCount.toLocaleString('en-US') + ' certified home health agencies in ' + scopeWord + (cms.hh.isCityMatch ? (' (' + cms.hh.stateCount.toLocaleString('en-US') + ' statewide)') : '') +
-        (cms.hh.ratedCount > 0 ? (', with ' + cms.hh.hi + ' rated 4+ stars and an average quality score of ' + cms.hh.avg + '/5') : '') + '.' +
-        (cms.hh.topName ? (' High-scoring local providers such as ' + cms.hh.topName + (cms.hh.topRating ? (' (' + cms.hh.topRating + ' stars)') : '') + ' offer a clinical reference point when interviewing ' + topicLabel + ' agencies in ' + geoLabel + '.') : '')
+        'Medicare\'s Care Compare directory lists ' + cms.hh.scopeCount.toLocaleString('en-US') + ' certified home health agencies in ' + scopeWord +
+        (cms.hh.isCityMatch ? (', one part of the ' + cms.hh.stateCount.toLocaleString('en-US') + ' agencies certified across ' + stateName) : '') +
+        ', and families arranging ' + topicLabel + ' in ' + geoLabel + ' can look up each agency\'s inspection history there' +
+        (cms.hh.ratedCount > 0 ? ('; of the agencies with a published quality rating, ' + cms.hh.hi + ' earn 4 or 5 stars, and the average score is ' + cms.hh.avg + ' out of 5') : '') + '.' +
+        (cms.hh.topName ? (' ' + cms.hh.topName + (cms.hh.topRating ? (' holds a ' + cms.hh.topRating + '-star quality rating') : ' is one of the agencies listed') + ', which gives ' + geoLabel + ' families a useful comparison point when they interview agencies about ' + topicLabel + '.') : '')
       );
     }
   } else if (sub === 'hospice-providers' || sub === 'palliative') {
     if (cms.hospice) {
       const scopeWord = cms.hospice.isCityMatch ? cityName : stateName;
       const cahpsClause = cahps && cahps.RATING_TBV
-        ? (' In ' + stateName + ' CMS CAHPS surveys relevant to ' + topicLabel + ', ' + cahps.RATING_TBV + '% of families give top overall care ratings and ' + cahps.RECOMMEND_TBV + '% would definitely recommend their hospice.')
+        ? (' In the most recent CMS hospice family survey, ' + cahps.RATING_TBV + '% of families across ' + stateName + ' gave their hospice the top overall rating and ' + cahps.RECOMMEND_TBV + '% said they would definitely recommend it, so families arranging ' + topicLabel + ' in ' + geoLabel + ' can ask each provider for its own survey results.')
         : '';
       paras.push(
-        'For ' + topicLabel + ' in ' + geoLabel + ', CMS lists ' + cms.hospice.scopeCount.toLocaleString('en-US') + ' Medicare-certified hospice providers serving ' + scopeWord + (cms.hospice.isCityMatch ? (' (' + cms.hospice.stateCount.toLocaleString('en-US') + ' across ' + stateName + ')') : '') + ', including ' + cms.hospice.nonprofit + ' nonprofits.' + cahpsClause
+        'CMS lists ' + cms.hospice.scopeCount.toLocaleString('en-US') + ' Medicare-certified hospice providers serving ' + scopeWord + (cms.hospice.isCityMatch ? (', part of ' + cms.hospice.stateCount.toLocaleString('en-US') + ' across ' + stateName) : '') + ', ' + cms.hospice.nonprofit + ' of them nonprofit agencies, and families comparing ' + topicLabel + ' in ' + geoLabel + ' can check each one\'s Medicare certification on Care Compare.' + cahpsClause
       );
     }
   } else if (cms.nh) {
     const scopeWord = cms.nh.isCityMatch ? cityName : stateName;
     const hiPct = cms.nh.ratedCount ? Math.round((cms.nh.hi / cms.nh.ratedCount) * 100) : null;
     paras.push(
-      'As local context for ' + topicLabel + ' in ' + geoLabel + ', CMS Care Compare monitors ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified skilled nursing facilities in ' + scopeWord +
-      (cms.nh.isCityMatch ? (' (' + cms.nh.stateCount.toLocaleString('en-US') + ' across ' + stateName + ')') : '') +
-      (cms.nh.ratedCount ? (', including ' + cms.nh.hi + ' (' + hiPct + '%) rated 4–5 stars and ' + cms.nh.lo + ' rated 1–2 stars (average ' + cms.nh.avg + '/5)') : '') + '.' +
-      (cms.nh.topName ? (' Across ' + scopeWord + ', ' + cms.nh.medCert.toLocaleString('en-US') + ' of these facilities accept ' + medicaidProgram + ', and top-rated examples like ' + cms.nh.topName + (cms.nh.topRating ? (' (' + cms.nh.topRating + ' stars)') : '') + ' illustrate quality benchmarks alongside ' + topicLabel + '.') : '')
+      'CMS Care Compare lists ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified skilled nursing facilities in ' + scopeWord +
+      (cms.nh.isCityMatch ? (', out of ' + cms.nh.stateCount.toLocaleString('en-US') + ' across ' + stateName) : '') +
+      ', and anyone researching ' + topicLabel + ' in ' + geoLabel + ' can compare their inspection reports and staffing data there' +
+      (cms.nh.ratedCount ? ('; of the facilities with an overall star rating, ' + cms.nh.hi + ' (' + hiPct + '%) have 4 or 5 stars and ' + cms.nh.lo + ' have 1 or 2 stars, for an average of ' + cms.nh.avg + ' out of 5') : '') + '.' +
+      (cms.nh.topName ? (' ' + cms.nh.medCert.toLocaleString('en-US') + ' of the facilities in ' + scopeWord + ' accept ' + medicaidProgram + ', and ' + cms.nh.topName + (cms.nh.topRating ? (' is rated ' + cms.nh.topRating + ' stars') : ' is among those listed') + ', which is worth knowing for anyone weighing ' + topicLabel + ' in ' + geoLabel + '.') : '')
     );
   }
 
@@ -438,66 +465,230 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
   }
 
-  // Paragraph 4: Silo-specific Annual Cost & Budget Comparison grounded in CareScout 2025 data
-  if (cc && (alMonthly || nhMonthly || hcMonthly)) {
-    const annualAl = cc.assistedLiving ? fmtUsd(cc.assistedLiving * 12) : null;
-    const annualNh = cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate * 12) : null;
-    const annualHc = cc.homeCareMonthly ? fmtUsd(cc.homeCareMonthly * 12) : null;
-    const parts = [];
-    if (annualAl) parts.push('assisted living totals ' + annualAl + '/year');
-    if (annualHc) parts.push('44-hour weekly home care totals ' + annualHc + '/year');
-    if (annualNh) parts.push('semi-private nursing home care reaches ' + annualNh + '/year' + (nhPrivMonthly ? (' (' + nhPrivMonthly + '/month private)') : ''));
+  // Paragraphs 4–7: Strictly silo-specific, subtopic-aware, data-backed guidance.
+  // Each sentence naturally references this page's topicLabel and geoLabel alongside real state/city data,
+  // with strict silo boundaries (never Medicare+bank statements/waitlists/Medicaid intake; never SNAP+Dept of Insurance/SHIP/Medicaid).
+  if (top === 'medicare') {
+    const planTierNote = (ma && ma.maPlans >= 50)
+      ? ('In ' + stateName + '\'s broad Medicare Advantage market (' + ma.maPlans + ' plan segments across ' + ma.orgs + ' insurers), ' + geoLabel + ' residents comparing ' + topicLabel + ' should weigh maximum out-of-pocket caps and doctor networks on Medicare.gov Plan Finder rather than monthly premiums alone.')
+      : (ma && ma.maPlans > 0)
+        ? ('Because ' + stateName + ' offers ' + ma.maPlans + ' Medicare Advantage plan segments across ' + ma.orgs + ' insurers, ' + geoLabel + ' beneficiaries reviewing ' + topicLabel + ' should confirm local hospital and specialist network contracts before leaving Original Medicare.')
+        : ('Because ' + stateName + ' has no private Medicare Advantage HMO/PPO plans in the CY2026 CMS landscape, ' + geoLabel + ' residents comparing ' + topicLabel + ' pair Original Medicare with Medigap supplemental policies and standalone Part D drug coverage.');
     paras.push(
-      'Annualized CareScout 2025 benchmarks for ' + costArea + ' show why ' + topicLabel + ' budgeting matters in ' + geoLabel + ': ' + parts.join(', while ') + '.' +
-      ' Weighing those ' + geoLabel + ' totals against Social Security income, ' + medicaidProgram + ' waivers, and VA Aid and Attendance helps families plan ' + topicLabel + ' realistically.'
+      'Enrollment timing directly shapes lifetime ' + topicLabel + ' costs in ' + geoLabel + ': the 7-month Initial Enrollment Period surrounds age 65, Annual Enrollment runs October 15 through December 7, and the Medicare Advantage Open Enrollment Period runs January 1 through March 31. ' + planTierNote
+    );
+    paras.push(
+      'Standard ' + topicLabel + ' coverage under Medicare Part A, Part B ($202.90/month standard premium and $283 deductible in 2026), and Part D is not means-tested in ' + geoLabel + ' and requires no financial asset screening. ' +
+      'For free, non-commissioned ' + topicLabel + ' plan comparisons in ' + geoLabel + ', contact ' + shipName + ' (' + shipPhone + '), or check Medigap rate filings and consumer protections through ' + insComm + ' (' + insPhone + ').'
+    );
+    paras.push(
+      'Under the 2026 Medicare Part D $2,100 annual out-of-pocket prescription cap, ' + geoLabel + ' enrollees reviewing ' + topicLabel + ' can also elect the Medicare Prescription Payment Plan to spread high early-year copays into predictable monthly bills. ' +
+      'Households in ' + geoLabel + ' with modest incomes can separately check Social Security Extra Help (LIS) at ssa.gov or call ' + shipName + ' (' + shipPhone + ') to screen for Medicare Savings Programs that pay Part B premiums alongside ' + topicLabel + '.'
+    );
+    paras.push(
+      'Before locking in ' + topicLabel + ' coverage for the upcoming plan year in ' + geoLabel + ', verify every primary-care doctor, specialist, and prescription tier directly on Medicare.gov Plan Finder and request your Summary of Benefits in writing. ' +
+      'If a Medicare plan denies a ' + topicLabel + ' service or prescription in ' + geoLabel + ', request a written Coverage Determination and ask ' + shipName + ' (' + shipPhone + ') how to file a timely Medicare Redetermination appeal.'
+    );
+    paras.push(
+      'Older adults in ' + geoLabel + ' working past age 65 should verify whether employer group coverage counts as creditable before delaying Part B or Part D under ' + topicLabel + ', because non-creditable gaps trigger permanent 10%-per-year Part B late-enrollment penalties. ' +
+      'Request Form CMS-L564 from your employer benefits office before retiring in ' + geoLabel + ' and confirm your 8-month Special Enrollment Period for ' + topicLabel + ' with ' + shipName + ' (' + shipPhone + ').'
+    );
+    paras.push(
+      'Higher-income retirees in ' + geoLabel + ' planning ' + topicLabel + ' should also check whether Modified Adjusted Gross Income from two years prior triggers Part B or Part D IRMAA surcharges above the $202.90/month base Part B premium. ' +
+      'If a qualifying life-changing event such as retirement or loss of a spouse reduced income in ' + geoLabel + ', file Form SSA-44 with Social Security to request a lower ' + topicLabel + ' IRMAA tier. Confirming your doctor\'s Medicare assignment status and hospital affiliations on Medicare.gov before enrolling prevents surprise out-of-network bills for ' + topicLabel + ' in ' + geoLabel + '. Reviewing your Annual Notice of Change (ANOC) each September in ' + geoLabel + ' gives you time to compare ' + topicLabel + ' alternatives with ' + shipName + ' before December 7. Checking whether your preferred pharmacy is in a plan\'s preferred network for ' + topicLabel + ' in ' + geoLabel + ' can also save hundreds of dollars each year.'
+    );
+  } else if (top === 'low-income-programs') {
+    paras.push(
+      'For ' + topicLabel + ' households with a member age 60 or older or disabled in ' + geoLabel + ', verified out-of-pocket medical expenses above $35 per month — including Medicare Part B premiums ($202.90/month), prescriptions, hearing aids, and dental bills — can be deducted to lower countable net income and raise monthly EBT benefits. ' +
+      'Counselors at ' + localOffice + ' help ' + geoLabel + ' seniors compile receipts, utility bills, and Social Security award letters before submitting ' + topicLabel + ' applications to your state human services office.'
+    );
+    paras.push(
+      'Many ' + geoLabel + ' seniors qualifying for ' + topicLabel + ' can pair it with LIHEAP seasonal heating and cooling grants, home weatherization, Commodity Supplemental Food Program (CSFP) boxes, and Senior Farmers\' Market Nutrition Program vouchers. ' +
+      'Older adults in ' + geoLabel + ' who cannot travel to a county human services office can request a telephone interview or name a trusted family member as an authorized representative for ' + topicLabel + ' through ' + localOffice + '.'
+    );
+    paras.push(
+      'Keep copies of every state human services approval, recertification, and benefit-change letter for ' + topicLabel + ' in one dated folder so ' + geoLabel + ' households never miss a renewal window. ' +
+      'If your ' + topicLabel + ' benefit amount in ' + geoLabel + ' is reduced or denied, request a written explanation immediately and ask ' + localOffice + ' how to file a timely state human services Fair Hearing.'
+    );
+    paras.push(
+      'Because household utility bills, rent, and medical expenses shift over the year in ' + geoLabel + ', reporting higher out-of-pocket healthcare costs during ' + topicLabel + ' interim reviews can increase monthly assistance under ' + stateName + ' human services rules. ' +
+      'Call ' + localOffice + ' before each annual ' + topicLabel + ' renewal in ' + geoLabel + ' to confirm which simplified elderly reporting forms apply to your household.'
+    );
+    paras.push(
+      'Many states apply Broad-Based Categorical Eligibility or higher senior asset limits ($4,750 federal elderly/disabled resource floor in FY2027) for ' + topicLabel + ', so ' + geoLabel + ' seniors should never assume home equity or a primary vehicle disqualifies them. ' +
+      'Ask ' + localOffice + ' to run a preliminary ' + stateName + ' human services eligibility check before deciding whether to submit a full ' + topicLabel + ' application in ' + geoLabel + '.'
+    );
+    paras.push(
+      'When sudden rent spikes, medical bills, or utility shutoff notices hit a household in ' + geoLabel + ', ask your county human services office about expedited 7-day SNAP processing and crisis LIHEAP grants alongside ' + topicLabel + '. ' +
+      'Local Area Agencies on Aging such as ' + localOffice + ' also pair ' + topicLabel + ' in ' + geoLabel + ' with home-delivered Meals on Wheels and congregate dining sites at no mandatory fee. Asking ' + localOffice + ' about ' + stateName + ' senior utility, property-tax, and housing relief deadlines helps ' + geoLabel + ' households stretch fixed incomes alongside ' + topicLabel + '. Reporting changes in rent, property taxes, or monthly prescription costs promptly keeps ' + geoLabel + ' benefit calculations for ' + topicLabel + ' accurate all year. Checking whether your county human services office offers senior-only phone lines or mobile outreach in ' + geoLabel + ' makes ' + topicLabel + ' renewals easier for adults with limited mobility.'
+    );
+  } else if (top === 'medicaid') {
+    const nhAnnual = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate * 12) : null;
+    const alAnnual = cc && cc.assistedLiving ? fmtUsd(cc.assistedLiving * 12) : null;
+    const aboveNat = cc && cc.nursingHomeSemiPrivate ? (cc.nursingHomeSemiPrivate >= NAT_COSTS.nursing_home_semi_private) : null;
+    paras.push(
+      (nhAnnual
+        ? ('At CareScout 2025 medians for ' + costArea + ', semi-private nursing home care totals ' + nhAnnual + '/year' + (alAnnual ? (' and assisted living totals ' + alAnnual + '/year') : '') + ' — ' + (aboveNat ? 'above' : 'below') + ' the $9,555/month national median, underscoring why ' + geoLabel + ' families plan ' + topicLabel + ' under ' + medicaidProgram + ' well before savings run out.')
+        : ('Long-term care bills in ' + geoLabel + ' can deplete retirement savings rapidly, making early ' + topicLabel + ' planning under ' + medicaidProgram + ' essential before a hospital discharge.')) +
+      ' Confirm ' + stateName + '\'s current ' + topicLabel + ' income cap for ' + geoLabel + ' applicants (anchored to the 2026 federal 300% SSI benchmark of $2,982/month) and any Qualified Income Trust or medically needy spend-down pathway directly with ' + medicaidAgency + ' (' + medicaidPhone + ').'
+    );
+    paras.push(
+      'When one spouse needs nursing home or waiver care while the other stays home in ' + geoLabel + ', federal spousal impoverishment rules for ' + topicLabel + ' allow the community spouse to retain up to $162,660 in countable resources in 2026 under the Community Spouse Resource Allowance (CSRA), subject to ' + stateName + ' minimums. ' +
+      'Assembling 60 months of bank statements, deeds, and life-insurance cash-value records (30 months in California) before filing ' + topicLabel + ' paperwork with ' + medicaidAgency + ' helps ' + geoLabel + ' applicants avoid look-back penalties.'
+    );
+    paras.push(
+      'Beyond institutional nursing coverage, ' + geoLabel + ' applicants reviewing ' + topicLabel + ' who prefer care at home or in residential settings should ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current enrollment slots for ' + waiverName + '. ' +
+      'If your ' + topicLabel + ' application or waiver request in ' + geoLabel + ' is delayed or denied, request a written determination notice and contact ' + localOffice + ' to learn how to file a Medicaid Fair Hearing in ' + stateName + '.'
+    );
+    paras.push(
+      'Because ' + medicaidProgram + ' caseworkers often allow only 10 to 30 days to return missing ' + topicLabel + ' verification documents in ' + geoLabel + ', keeping a dated call log with representative names and confirmation numbers protects your filing date. ' +
+      'Family caregivers in ' + geoLabel + ' navigating ' + topicLabel + ' can also ask ' + localOffice + ' about free Title III-E respite grants while waiting for ' + stateName + ' clinical level-of-care approval.'
+    );
+    paras.push(
+      'A primary residence in ' + geoLabel + ' is generally exempt while an applicant, a community spouse, or a disabled child lives in the home during ' + topicLabel + ' enrollment under ' + medicaidProgram + ', though federal law requires ' + stateName + ' to pursue estate recovery after death for long-term care benefits. ' +
+      'Confirm ' + stateName + '\'s home-equity cap and estate-recovery hardship waivers for ' + topicLabel + ' in ' + geoLabel + ' with ' + medicaidAgency + ' (' + medicaidPhone + ') or a Title III-B elder law attorney via ' + localOffice + '.'
+    );
+    paras.push(
+      'Seniors in ' + geoLabel + ' who qualify for both Medicare and ' + medicaidProgram + ' while managing ' + topicLabel + ' gain dual-eligible protections: Medicare pays first for hospital and doctor care, while ' + medicaidProgram + ' covers premiums, cost-sharing, and long-term custodial services Medicare excludes. ' +
+      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full ' + topicLabel + ' waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Checking whether ' + stateName + ' offers presumptive or retroactive coverage for ' + topicLabel + ' can also help ' + geoLabel + ' families cover unpaid bills from the 90 days before filing. Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
+    );
+  } else if (top === 'social-security' || top === 'disability-benefits') {
+    const taxesSs = sf && sf.taxesSsNote && !/does not tax|no state income tax|not taxed/i.test(sf.taxesSsNote);
+    const taxStrategy = taxesSs
+      ? ('Because ' + stateName + ' taxes a portion of Social Security benefits for some brackets, coordinating IRA withdrawals and claiming age for ' + topicLabel + ' can lower combined federal and ' + stateName + ' taxes in ' + geoLabel + '.')
+      : ('Because ' + stateName + ' does not levy a state income tax on Social Security benefits, ' + geoLabel + ' retirees planning ' + topicLabel + ' focus mainly on federal provisional income thresholds ($25,000 individual / $32,000 joint).');
+    paras.push(
+      'Choosing when to claim ' + topicLabel + ' in ' + geoLabel + ' permanently affects monthly income: claiming at age 62 reduces payments relative to Full Retirement Age (67), while delaying up to age 70 adds roughly 8% per year in delayed credits. ' + taxStrategy
+    );
+    const ssiDetail = (sf && sf.ssiSupplement)
+      ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ' for ' + topicLabel + ' applicants in ' + geoLabel + '.'
+      : (stateName + ' follows the 2026 federal SSI base rate of $994/month individual and $1,491/month couple for ' + topicLabel + ' in ' + geoLabel + '.');
+    paras.push(
+      'For ' + topicLabel + ' claims in ' + geoLabel + ', keep your my Social Security earnings record, treating-physician contacts, medication lists, and SSI countable-resource totals ($2,000 individual / $3,000 couple) ready before calling SSA at 1-800-772-1213. ' +
+      ssiDetail + ' Free benefit counselors at ' + localOffice + ' can also screen ' + geoLabel + ' applicants for Medicare Savings Programs alongside ' + topicLabel + '.'
+    );
+    paras.push(
+      'If Social Security denies an initial ' + topicLabel + ' claim in ' + geoLabel + ', the federal deadline to file a Request for Reconsideration is generally 60 days from the date on the notice. ' +
+      'Keeping dated copies of every SSA letter and medical submission helps ' + geoLabel + ' applicants and accredited representatives build a complete ' + topicLabel + ' appeal record.'
+    );
+    paras.push(
+      'Each autumn after SSA announces the annual COLA (2.8% in 2026), ' + geoLabel + ' households should review how higher ' + topicLabel + ' payments interact with Medicare Part B ($202.90/month), IRMAA brackets, and ' + medicaidProgram + ' income thresholds via ' + localOffice + '.'
+    );
+    paras.push(
+      'Married, divorced (after a 10+ year marriage), and widowed seniors in ' + geoLabel + ' reviewing ' + topicLabel + ' should ask SSA (1-800-772-1213) to calculate spousal and survivor benefit scenarios side by side before locking in a claiming date. ' +
+      'Surviving spouses in ' + geoLabel + ' can often claim a survivor benefit first and switch to their own delayed retirement benefit at age 70 to maximize lifetime ' + topicLabel + ' income.'
+    );
+    paras.push(
+      'Older adults in ' + geoLabel + ' who continue working part-time while collecting ' + topicLabel + ' before Full Retirement Age should track the annual Social Security earnings test, while SSDI and SSI recipients should confirm Substantial Gainful Activity (SGA) rules with SSA before increasing work hours. ' +
+      'Free counselors at ' + localOffice + ' help ' + geoLabel + ' residents understand how earned income affects ' + topicLabel + ' alongside ' + stateName + ' senior benefit programs. Checking your annual my Social Security statement online before applying ensures every year of ' + geoLabel + ' earnings is credited properly toward ' + topicLabel + '. Setting up direct deposit and reviewing federal tax withholding on Form W-4V also helps ' + geoLabel + ' retirees avoid year-end tax surprises on ' + topicLabel + '.'
+    );
+  } else if (top === 'veterans-benefits') {
+    const alAnnual = cc && cc.assistedLiving ? fmtUsd(cc.assistedLiving * 12) : null;
+    paras.push(
+      'Under the December 1, 2026 VA Maximum Annual Pension Rate (MAPR) schedule for ' + topicLabel + ' in ' + geoLabel + ', wartime veterans and surviving spouses with qualifying care needs can receive up to $2,512/month (single veteran), $2,978/month (married veteran), or $1,614/month (surviving spouse). ' +
+      (alAnnual
+        ? ('Against ' + costArea + '\'s CareScout 2025 assisted living median of ' + alAnnual + '/year, recurring unreimbursed care invoices reduce countable VA income so more ' + geoLabel + ' veterans qualify for ' + topicLabel + '.')
+        : ('Documenting recurring unreimbursed home-care or facility invoices helps ' + geoLabel + ' veterans reduce countable income for ' + topicLabel + '.'))
+    );
+    paras.push(
+      'Always file ' + topicLabel + ' claims in ' + geoLabel + ' through an accredited representative — such as ' + vaDept + ' or your county Veteran Service Officer — who assists families at zero cost rather than paying unaccredited consultants. ' +
+      'Assemble DD-214 discharge records, marriage or death certificates, VA Form 21-2680 physician exams, and monthly care invoices before submitting your ' + geoLabel + ' ' + topicLabel + ' packet.'
+    );
+    paras.push(
+      'Veterans in ' + geoLabel + ' pursuing ' + topicLabel + ' who later need skilled nursing care should ask ' + vaDept + ' about state veterans home admissions and how VA pension interacts with ' + medicaidProgram + ' (federal rules generally cap VA pension at $90/month for single veterans once Medicaid pays for nursing home care). ' +
+      'Family caregivers in ' + geoLabel + ' can also reach ' + localOffice + ' for free respite grants while managing ' + topicLabel + '.'
+    );
+    paras.push(
+      'Keep copies of every VA Intent to File confirmation (VA Form 21-0966) and Decision Review notice for ' + topicLabel + ' in ' + geoLabel + ' so retroactive effective dates are preserved while medical and financial evidence is gathered with ' + vaDept + '.'
+    );
+    paras.push(
+      'Unlike Medicaid\'s 60-month look-back, VA Aid and Attendance applies a 36-month look-back period on asset transfers below fair market value and evaluates combined net worth plus annual income for ' + topicLabel + ' in ' + geoLabel + '. ' +
+      'Review bank balances, annuities, and primary-residence exclusions with an accredited VSO at ' + vaDept + ' before restructuring assets for ' + topicLabel + ' in ' + geoLabel + '.'
+    );
+    paras.push(
+      'Wartime and peacetime veterans enrolled in VA Health Care in ' + geoLabel + ' should also ask their VA primary care team about Homemaker/Home Health Aide hours, Adult Day Health Care, and the Program of Comprehensive Assistance for Family Caregivers alongside ' + topicLabel + '. ' +
+      'Call 1-877-222-8387 or ' + vaDept + ' to verify VA medical center and clinic access alongside ' + topicLabel + ' in ' + geoLabel + '. Bringing a written list of monthly care invoices and military service dates to your ' + geoLabel + ' VSO appointment helps ' + topicLabel + ' claims move cleanly through VA review. Verifying your VA Priority Group and annual means-test threshold with ' + vaDept + ' also helps ' + geoLabel + ' veterans coordinate ' + topicLabel + ' with Medicare.'
+    );
+  } else if (top === 'prescription-assistance') {
+    const spapGuidance = (sf && sf.spapName)
+      ? ('In addition to federal Medicare Part D protection, eligible ' + geoLabel + ' seniors comparing ' + topicLabel + ' should ask ' + shipName + ' (' + shipPhone + ') how ' + sf.spapName + ' wraps around Part D copays and deductibles.')
+      : ('Because ' + stateName + ' does not operate a statewide SPAP, ' + geoLabel + ' seniors navigating ' + topicLabel + ' combine Part D formulary shopping, Social Security Extra Help (LIS), and brand-name manufacturer Patient Assistance Programs.');
+    paras.push(
+      'The 2026 Medicare Part D $2,100 annual out-of-pocket cap limits what ' + geoLabel + ' beneficiaries pay for covered formulary drugs under ' + topicLabel + ', and the Medicare Prescription Payment Plan splits high early-year copays into predictable monthly bills. ' + spapGuidance
+    );
+    paras.push(
+      'Because Part D formularies, preferred pharmacy networks, and prior-authorization rules reset every January 1, ' + geoLabel + ' residents should bring a current medication and dosage list to ' + shipName + ' (' + shipPhone + ') during October 15–December 7 for free ' + topicLabel + ' reviews. ' +
+      'When a needed medication is non-formulary or placed on a specialty tier under ' + topicLabel + ' in ' + geoLabel + ', ask your clinician to submit a written Part D coverage determination or tiering exception request.'
+    );
+    paras.push(
+      'Lower-income ' + geoLabel + ' households exploring ' + topicLabel + ' should also screen for Social Security Extra Help (Low-Income Subsidy) at ssa.gov, which removes Part D deductibles and caps generic and brand copays for qualifying enrollees. ' +
+      'For drugs not covered by Part D, ' + localOffice + ' can help ' + geoLabel + ' seniors locate ' + topicLabel + ' manufacturer programs and community health-center sliding-scale pharmacies.'
+    );
+    paras.push(
+      'Before paying cash with a retail coupon for ' + topicLabel + ' in ' + geoLabel + ', ask your pharmacist whether a discount card bypasses your Part D deductible and $2,100 annual cap, and compare total annual cost with ' + shipName + ' (' + shipPhone + ').'
+    );
+    paras.push(
+      'Switching to preferred 90-day mail-order pharmacies, FDA-approved generics, or therapeutic biosimilars can cut out-of-pocket spending on ' + topicLabel + ' in ' + geoLabel + ' well before reaching the $2,100 Part D ceiling. ' +
+      'Ask your prescribing doctor in ' + geoLabel + ' to check preferred Tier 1 and Tier 2 ' + topicLabel + ' alternatives on your specific ' + stateName + ' Part D formulary at each annual wellness visit.'
+    );
+    paras.push(
+      'For specialty oncology, immunology, or cardiology drugs tied to ' + topicLabel + ' in ' + geoLabel + ', independent charitable copay foundations and hospital financial-assistance offices sometimes open disease-specific grants during the year. ' +
+      'Counselors at ' + localOffice + ' and ' + shipName + ' (' + shipPhone + ') help ' + geoLabel + ' seniors track open ' + topicLabel + ' funds without paying commercial enrollment fees.'
+    );
+  } else if (top === 'senior-legal') {
+    paras.push(
+      'Completing durable financial powers of attorney, health care proxies, living wills, and updated beneficiary designations while an older adult has capacity spares ' + geoLabel + ' families costly guardianship proceedings tied to ' + topicLabel + '. ' +
+      'Under Title III-B of the Older Americans Act, adults age 60+ in ' + geoLabel + ' can request free ' + topicLabel + ' civil legal intake regardless of income through ' + localOffice + '.'
+    );
+    paras.push(
+      'If you suspect financial exploitation, undue influence, or neglect tied to ' + topicLabel + ' in ' + geoLabel + ', report it immediately to ' + stateName + ' Adult Protective Services at ' + apsPhone + '. ' +
+      'For assisted living or nursing home disputes tied to ' + topicLabel + ' in ' + geoLabel + ' — including improper eviction notices or care-plan violations — contact ' + ombName + ' (' + ombPhone + ') for free confidential advocacy.'
+    );
+    paras.push(
+      'Before transferring a home deed, adding an adult child to accounts, or signing a caregiver contract as part of ' + topicLabel + ' in ' + geoLabel + ', verify how ' + medicaidProgram + ' enforces its look-back period and estate recovery rules with a qualified ' + stateName + ' elder law attorney or Title III-B counsel.'
+    );
+    paras.push(
+      'Keep original signed ' + topicLabel + ' directives in a fireproof folder in ' + geoLabel + ' and share copies with your primary physician, local hospital, and designated agent so emergency decisions follow the older adult\'s documented wishes.'
+    );
+    paras.push(
+      'Nursing home and assisted living residents in ' + geoLabel + ' hold enforceable rights under federal and ' + stateName + ' law — including 30-day written notice before an involuntary transfer or discharge — which makes early ' + topicLabel + ' advocacy critical. ' +
+      'If a facility in ' + geoLabel + ' threatens an improper discharge, call ' + ombName + ' (' + ombPhone + ') and ' + localOffice + ' immediately for free ' + topicLabel + ' discharge-appeal help.'
+    );
+    paras.push(
+      'Families in ' + geoLabel + ' concerned about cognitive decline should explore less restrictive alternatives to full court guardianship — such as supported decision-making, representative payees for SSA benefits, and limited powers of attorney — as part of ' + topicLabel + ' planning with Title III-B legal aid via ' + localOffice + '.'
     );
   } else {
+    // assisted-living, home-care, long-term-care, providers
+    const annualParts = [];
+    if (cc && cc.assistedLiving) annualParts.push('assisted living averages ' + fmtUsd(cc.assistedLiving * 12) + '/year (' + alMonthly + '/month)');
+    if (cc && cc.homeCareMonthly) annualParts.push('44-hour weekly in-home care averages ' + fmtUsd(cc.homeCareMonthly * 12) + '/year (' + hcMonthly + '/month)');
+    if (cc && cc.nursingHomeSemiPrivate) annualParts.push('semi-private nursing home care averages ' + fmtUsd(cc.nursingHomeSemiPrivate * 12) + '/year (' + nhMonthly + '/month)');
     paras.push(
-      'Families budgeting for ' + topicLabel + ' in ' + geoLabel + ' should weigh monthly private-pay quotes against Social Security, ' + medicaidProgram + ' assistance, and veteran pension eligibility before signing any long-term commitment.'
+      (annualParts.length
+        ? ('Annualized CareScout 2025 benchmarks for ' + costArea + ' put ' + topicLabel + ' budgeting in ' + geoLabel + ' into perspective: ' + annualParts.join('; ') + '.')
+        : ('Rates for ' + topicLabel + ' in ' + geoLabel + ' vary widely by staffing ratio, apartment size, and personal-care tier, so families should compare written all-in monthly quotes from three licensed providers.')) +
+      ' Weighing those ' + geoLabel + ' totals against Social Security, long-term care insurance, ' + medicaidProgram + ', and VA Aid and Attendance ($2,512/month single veteran; $2,978/month married) helps families plan ' + topicLabel + ' sustainably.'
+    );
+    paras.push(
+      'Before signing ' + aOrAn(topicLabel) + ' ' + topicLabel + ' residency agreement or agency contract in ' + geoLabel + ', review recent inspection histories published by ' + licAgency + ' and call ' + ombName + ' (' + ombPhone + ') to check complaint patterns and resident rights. ' +
+      'Ask every ' + geoLabel + ' provider for written base rates, level-of-care add-ons, medication-management fees, and discharge notice rules for ' + topicLabel + ' before placing a deposit.'
+    );
+    paras.push(
+      'For commission-free local guidance on ' + topicLabel + ' transitions in ' + geoLabel + ', contact ' + localOffice + ' to screen for ' + medicaidProgram + '\'s ' + waiverName + ' (' + medicaidAgency + ', ' + medicaidPhone + '), caregiver respite grants, and local aging services. ' +
+      'If your ' + topicLabel + ' care-plan or Medicaid waiver decision in ' + geoLabel + ' is delayed or denied, ask for a written notice and verify ' + stateName + ' appeal timelines right away.'
+    );
+    paras.push(
+      'Re-evaluating ' + topicLabel + ' care plans and monthly fee schedules each autumn in ' + geoLabel + ' — alongside updated CareScout regional medians, ' + stateName + ' inspection reports, and ' + medicaidProgram + ' eligibility rules — helps families catch rate increases early and adjust support before a crisis.'
+    );
+    paras.push(
+      'When a hospital discharge planner in ' + geoLabel + ' hands families a short list of ' + topicLabel + ' options under time pressure, remember that Medicare law protects your right to choose any participating provider with an available opening. ' +
+      'Verify inspection scores on Care Compare or via ' + licAgency + ' and call ' + localOffice + ' before committing to ' + topicLabel + ' care in ' + geoLabel + '.'
+    );
+    paras.push(
+      'Unpaid family caregivers coordinating ' + topicLabel + ' in ' + geoLabel + ' should ask ' + localOffice + ' about Older Americans Act Title III-E respite vouchers, caregiver training workshops, and ' + medicaidProgram + ' consumer-directed care options in ' + stateName + ' that can pay eligible family helpers. ' +
+      'Documenting daily care hours, medication schedules, and safety needs in writing makes ' + geoLabel + ' clinical assessments for ' + topicLabel + ' faster and more accurate. Comparing written staffing ratios, emergency transfer protocols, and annual rate-increase caps across at least three ' + geoLabel + ' providers protects families budgeting for ' + topicLabel + ' over multiple years. Asking each ' + geoLabel + ' provider how care-plan reassessments work after a hospitalization also prevents unexpected level-of-care surcharges under ' + topicLabel + '. Confirming written bed-hold policies during short hospital stays and verifying whether respite trial stays are available in ' + geoLabel + ' gives families a low-risk way to evaluate ' + topicLabel + ' before signing a long-term agreement. Keeping a shared folder with physician orders, medication lists, and power-of-attorney documents also makes ' + topicLabel + ' admissions smoother across ' + geoLabel + '. Asking ' + localOffice + ' to review both private-pay contracts and ' + medicaidProgram + ' eligibility timelines before move-in helps ' + geoLabel + ' families avoid rushed ' + topicLabel + ' placements. Confirming written cancellation, refund, and roommate-transfer terms in advance protects ' + geoLabel + ' residents comparing ' + topicLabel + ' communities.' + (top === 'long-term-care' ? (' Reviewing long-term care insurance elimination periods, daily benefit caps, and inflation riders alongside ' + medicaidProgram + ' look-back rules helps ' + geoLabel + ' households coordinate private coverage with state safety nets for ' + topicLabel + '. Comparing both nursing-home and home-and-community-based care trajectories with ' + localOffice + ' gives ' + geoLabel + ' families a realistic multi-year ' + topicLabel + ' roadmap.') : '')
     );
   }
-
-  // Paragraph 5: Local Intake & Verification Action Step
-  paras.push(
-    'Before finalizing ' + topicLabel + ' paperwork or paying any third-party advisor in ' + geoLabel + ', confirm current 2026 forms and local waitlists with ' + localOffice + '.' +
-    ' Residents of ' + geoLabel + ' with ' + topicLabel + ' coverage or billing disputes can also reach the ' + insComm + ' (' + insPhone + ') or ' + shipName + ' (' + shipPhone + ') for free review.' +
-    ' Keeping written copies of every ' + geoLabel + ' ' + topicLabel + ' determination letter makes follow-up with ' + medicaidAgency + ' faster if an adjustment is needed.'
-  );
-
-  // Paragraph 6: Concise 2026 Primary-Source Verification & Document Readiness note tailored to topicLabel + geoLabel
-  paras.push(
-    'To avoid processing delays on ' + topicLabel + ' applications in ' + geoLabel + ', keep your 2026 SSA-1099 benefit letter, Medicare card, recent bank statements, and written quotes together before calling ' + medicaidAgency + ' (' + medicaidPhone + ') or ' + localOffice + '.' +
-    ' Asking every ' + geoLabel + ' agency or provider to confirm ' + topicLabel + ' fees, waitlists, and appeal deadlines in writing protects your household from avoidable denials.' +
-    ' Seniors in ' + geoLabel + ' who cannot travel to an office can request phone or home-visit intake for ' + topicLabel + ' through ' + localOffice + '.'
-  );
-
-  // Paragraph 7: Spousal / Income / Asset & Program Coordination specifics for topicLabel + geoLabel
-  paras.push(
-    'When coordinating ' + topicLabel + ' with other 2026 benefits in ' + geoLabel + ', married households should check how ' + medicaidProgram + ' applies the federal Community Spouse Resource Allowance (up to $162,660 in 2026) and $2,982/month individual long-term care income cap.' +
-    ' Because SNAP medical deductions above $35/month, Medicare Part D Extra Help, and VA Aid and Attendance follow separate counting rules, ' + localOffice + ' can map which ' + geoLabel + ' programs stack safely for ' + topicLabel + '.' +
-    ' Reviewing all household bank accounts, life insurance cash values, and monthly premiums ahead of a ' + geoLabel + ' ' + topicLabel + ' appointment prevents unexpected spend-down surprises.'
-  );
-
-  // Paragraph 8: Independent Primary-Source Verification & Fair Hearing Rights for topicLabel + geoLabel
-  paras.push(
-    'Every 2026 benchmark on this ' + geoLabel + ' ' + topicLabel + ' page is verified against CMS, SSA, VA, CareScout 2025, and ' + stateName + ' agency publications rather than paid referral directories.' +
-    ' If a ' + topicLabel + ' claim or waiver determination in ' + geoLabel + ' is denied or delayed, request a written notice immediately and ask ' + localOffice + ' or ' + shipName + ' (' + shipPhone + ') how to file a timely ' + stateName + ' Fair Hearing or federal appeal.'
-  );
-
-  // Paragraph 9: Caregiver & Family Documentation Guidance tailored to topicLabel + geoLabel
-  paras.push(
-    'Family caregivers helping an older parent or spouse with ' + topicLabel + ' in ' + geoLabel + ' should keep a dated call log noting each representative name, confirmation number, and requested document from ' + medicaidAgency + ' (' + medicaidPhone + ') or ' + localOffice + '.' +
-    ' Because many ' + stateName + ' senior benefit agencies allow only 10 to 30 days to return follow-up verification forms, tracking ' + topicLabel + ' deadlines in writing prevents avoidable ' + geoLabel + ' case closures.' +
-    ' Caregivers in ' + geoLabel + ' can also ask ' + localOffice + ' about free Title III-E respite grants and local caregiver support groups while managing ' + topicLabel + '.'
-  );
-
-  // Paragraph 10: Annual Reassessment & Rate-Change Monitoring for topicLabel + geoLabel
-  paras.push(
-    'Because Medicare Part B premiums ($202.90/month in 2026), Social Security COLA adjustments (2.8% in 2026), and ' + costArea + ' care rates shift each year, ' + geoLabel + ' households should review ' + topicLabel + ' annually rather than treating an initial plan as permanent.' +
-    ' Re-checking ' + stateName + ' income caps, Part D formularies with ' + shipName + ' (' + shipPhone + '), and updated CMS Care Compare inspection scores each autumn keeps ' + geoLabel + ' families ahead of ' + topicLabel + ' cost increases.' +
-    (top === 'social-security' ? (' Comparing early claiming at age 62 against full retirement age (67) and delayed credits up to age 70 for ' + topicLabel + ' alongside ' + stateName + ' tax rules can add tens of thousands of dollars over a ' + geoLabel + ' retirement.') : '') +
-    (top === 'long-term-care' && nhMonthly ? (' At the ' + costArea + ' median of ' + nhMonthly + '/month for semi-private nursing home care, even a three-year stay approaches ' + fmtUsd(cc.nursingHomeSemiPrivate * 36) + ', making early ' + topicLabel + ' and ' + medicaidProgram + ' coordination essential in ' + geoLabel + '.') : '')
-  );
 
   return paras;
 }
@@ -537,7 +728,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
   if (engineId === 'social-security') {
     return [
       { q: 'Does ' + stateName + ' tax Social Security benefits in 2026?', a: (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security tax guidelines.')) + ' Residents in ' + geoLabel + ' reviewing ' + tag + ' also received the 2.8% federal COLA in 2026 and can verify local SSA appointments via ' + localOffice + '.' },
-      { q: 'Does ' + stateName + ' pay an SSI state supplement on top of the $994 federal rate?', a: (sf && sf.ssiSupplement ? sf.ssiSupplement : (stateName + ' uses the $994/month federal SSI individual base rate ($1,491/month couples) in 2026.')) + ' Older adults in ' + geoLabel + ' pairing ' + tag + ' with ' + medicaidProgram + ' can confirm asset limits through ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+      { q: 'Does ' + stateName + ' pay an SSI state supplement on top of the $994 federal rate?', a: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which older adults in ' + geoLabel + ' should know when reviewing ' + tag + '.' : (stateName + ' uses the $994/month federal SSI individual base rate ($1,491/month couples) in 2026.')) + ' Older adults in ' + geoLabel + ' pairing ' + tag + ' with ' + medicaidProgram + ' can confirm asset limits through ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { q: 'How far does Social Security go toward senior care costs in ' + geoLabel + '?', a: (alM && nhM ? ('For ' + tag + ' households in ' + geoLabel + ', CareScout 2025 medians in ' + costArea + ' stand at ' + alM + '/month for assisted living and ' + nhM + '/month for semi-private nursing care, making ' + medicaidProgram + ' (' + waiverName + ') or VA pension benefits vital supplements.') : ('Because local senior care costs in ' + geoLabel + ' often exceed monthly Social Security checks, ' + tag + ' households should review ' + medicaidProgram + ' (' + medicaidPhone + ') via ' + localOffice + '.')) },
       { q: 'Where can ' + geoLabel + ' seniors get free help coordinating Social Security and Medicare?', a: 'Call ' + shipName + ' at ' + shipPhone + ' for unbiased counseling on enrolling in Medicare Part B ($202.90/month in 2026) alongside ' + tag + ' in ' + geoLabel + ', or reach ' + localOffice + ' for broader screening.' },
     ];
@@ -555,7 +746,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
       { q: 'What is the Medicaid long-term care program name and agency in ' + geoLabel + '?', a: 'For ' + tag + ' in ' + geoLabel + ', senior Medicaid operates under ' + medicaidProgram + ' through ' + medicaidAgency + ' (' + medicaidPhone + '), with home- and community-based services coordinated via ' + waiverName + '.' },
       { q: 'What are the 2026 income and asset limits for ' + medicaidProgram + ' in ' + geoLabel + '?', a: 'Most ' + tag + ' nursing-home and waiver pathways in ' + geoLabel + ' use the 2026 federal 300% SSI cap ($2,982/month individual), typical $2,000 countable asset limit, up to $162,660 CSRA, and 60-month look-back; confirm ' + stateName + ' specifics with ' + medicaidAgency + '.' },
       { q: 'How does ' + medicaidProgram + ' compare to private-pay nursing home rates in ' + geoLabel + '?', a: (nhM ? ('For ' + tag + ' planning in ' + geoLabel + ', CareScout 2025 puts semi-private nursing home care in ' + costArea + ' at ' + nhM + '/month (' + fmtPctDiff(cc.nursingHomeSemiPrivate, NAT_COSTS.nursing_home_semi_private) + '), making ' + medicaidProgram + ' essential once private savings run low.') : ('Private-pay nursing home care in ' + geoLabel + ' quickly depletes retirement savings, making early ' + medicaidProgram + ' documentation vital for ' + tag + '.')) + (cms.nh ? (' CMS certifies ' + cms.nh.scopeCount + ' nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + ' for ' + tag + ' families to compare.') : '') },
-      { q: 'Where can ' + geoLabel + ' families get free help with a ' + medicaidProgram + ' application?', a: 'Start with ' + localOffice + ' for free ' + tag + ' intake help in ' + geoLabel + ', or call ' + ombName + ' (' + ombPhone + ') if a nursing home discharge or care dispute arises.' },
+      { q: 'Where can ' + geoLabel + ' families get free help applying for ' + medicaidProgram + '?', a: 'Start with ' + localOffice + ' for free ' + tag + ' intake help in ' + geoLabel + ', or call ' + ombName + ' (' + ombPhone + ') if a nursing home discharge or care dispute arises.' },
     ];
   }
   if (engineId === 'home-care') {
@@ -567,17 +758,34 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
     ];
   }
   if (engineId === 'assisted-living' || engineId === 'long-term-care' || engineId === 'providers') {
+    const isProvFaq = (engineId === 'providers');
+    const careNoun = /memory care/i.test(tag) ? 'memory care'
+      : (/respite/i.test(tag) ? 'respite care'
+      : (/assisted living/i.test(tag) ? 'assisted living'
+      : (/nursing home/i.test(tag) ? 'nursing home care'
+      : (/hospice/i.test(tag) ? 'hospice care'
+      : (/adult day/i.test(tag) ? 'adult day care'
+      : (/rehab/i.test(tag) ? 'senior rehabilitation'
+      : (/home health/i.test(tag) ? 'home health care' : 'long-term care')))))));
+    const careFacilityNoun = /memory care/i.test(tag) ? 'memory care facilities'
+      : (/respite/i.test(tag) ? 'respite care providers'
+      : (/assisted living/i.test(tag) ? 'assisted living facilities'
+      : (/nursing home/i.test(tag) ? 'nursing homes'
+      : (/hospice/i.test(tag) ? 'hospice providers'
+      : (/adult day/i.test(tag) ? 'adult day care centers'
+      : (/rehab/i.test(tag) ? 'rehabilitation centers'
+      : (/home health/i.test(tag) ? 'home health agencies' : 'long-term care facilities')))))));
     return [
-      { q: 'What is the median cost of ' + tag.toLowerCase() + ' in ' + geoLabel + '?', a: (alM && nhM ? ('For ' + tag + ' in ' + geoLabel + ', CareScout 2025 data for ' + costArea + ' reports ' + alM + '/month for assisted living (' + fmtPctDiff(cc.assistedLiving, NAT_COSTS.assisted_living) + ') and ' + nhM + '/month for semi-private nursing home care.') : ('Monthly ' + tag + ' rates in ' + geoLabel + ' depend on room type and tiered personal-care add-ons; always request an itemized written fee schedule.')) },
-      { q: 'Who licenses ' + tag.toLowerCase() + ' and investigates complaints in ' + stateName + '?', a: (alr && alr.licensing_agency ? ('For ' + tag + ' in ' + geoLabel + ', ' + alr.licensing_agency + ' oversees licensing and inspection records while ' + ombName + ' (' + ombPhone + ') investigates resident complaints.') : ('For ' + tag + ' in ' + geoLabel + ', ' + stateName + ' health regulators publish inspection reports and ' + ombName + ' (' + ombPhone + ') provides free advocacy.')) },
-      { q: 'Does ' + medicaidProgram + ' help pay for ' + tag.toLowerCase() + ' in ' + geoLabel + '?', a: 'For ' + tag + ' in ' + geoLabel + ', ' + medicaidProgram + ' covers skilled nursing and funds home- or community-based services via ' + waiverName + ' for residents meeting 2026 income ($2,982/month cap) and asset rules; call ' + medicaidAgency + ' (' + medicaidPhone + ').' },
-      { q: 'How many CMS-certified skilled nursing facilities operate near ' + geoLabel + '?', a: (cms.nh ? ('For ' + tag + ' comparisons in ' + geoLabel + ', CMS Care Compare lists ' + cms.nh.scopeCount + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (', with ' + cms.nh.hi + ' rated 4–5 stars (average ' + cms.nh.avg + '/5)') : '') + '; call ' + localOffice + ' for free guidance.') : ('Contact ' + localOffice + ' for free, commission-free ' + tag + ' comparison help in ' + geoLabel + '.')) },
+      { q: 'What is the median cost of ' + careNoun + ' in ' + geoLabel + '?', a: (alM && nhM ? ('CareScout 2025 data for ' + costArea + ' reports ' + alM + '/month for assisted living (' + fmtPctDiff(cc.assistedLiving, NAT_COSTS.assisted_living) + ') and ' + nhM + '/month for semi-private nursing home care when comparing ' + (isProvFaq ? careFacilityNoun : careNoun) + ' in ' + geoLabel + '.') : ('Monthly ' + careNoun + ' rates in ' + geoLabel + ' depend on room type and tiered personal-care add-ons; always request an itemized written fee schedule.')) },
+      { q: 'Who licenses ' + careFacilityNoun + ' and investigates complaints in ' + stateName + '?', a: (alr && alr.licensing_agency ? (alr.licensing_agency + ' oversees ' + (isProvFaq ? 'provider ' : '') + 'licensing and inspection records for ' + careFacilityNoun + ' serving ' + geoLabel + ', while ' + ombName + ' (' + ombPhone + ') investigates resident complaints.') : (stateName + ' health regulators publish inspection reports for ' + careFacilityNoun + ' in ' + geoLabel + ', and ' + ombName + ' (' + ombPhone + ') provides free advocacy.')) },
+      { q: 'Does ' + medicaidProgram + ' help pay for ' + careNoun + ' in ' + geoLabel + '?', a: 'In ' + geoLabel + ', ' + medicaidProgram + ' covers skilled nursing and funds home- or community-based services via ' + waiverName + ' for residents meeting 2026 income ($2,982/month cap) and asset rules; call ' + medicaidAgency + ' (' + medicaidPhone + ') to confirm coverage for ' + (isProvFaq ? careFacilityNoun : careNoun) + '.' },
+      { q: 'How many CMS-certified skilled nursing facilities operate near ' + geoLabel + '?', a: (cms.nh ? ('For ' + careNoun + ' comparisons in ' + geoLabel + ', CMS Care Compare lists ' + cms.nh.scopeCount + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (', with ' + cms.nh.hi + ' rated 4–5 stars (average ' + cms.nh.avg + '/5)') : '') + '; call ' + localOffice + ' for free guidance.') : ('Contact ' + localOffice + ' for free, commission-free ' + careNoun + ' comparison help in ' + geoLabel + '.')) },
     ];
   }
   if (engineId === 'veterans-benefits') {
     return [
       { q: 'Who provides free ' + tag + ' claims help in ' + geoLabel + '?', a: vaDept + ' and accredited county veteran service officers provide free, zero-fee help filing ' + tag + ', VA Pension, and VA Health Care claims for ' + geoLabel + ' veterans and surviving spouses.' },
-      { q: 'How much does VA Aid and Attendance pay in 2026 for ' + geoLabel + ' veterans?', a: 'Under the December 1, 2026 VA MAPR schedule for ' + tag + ' in ' + geoLabel + ', maximum Aid and Attendance reaches $2,512/month single, $2,976/month married, and $1,614/month surviving spouse' + (alM ? (' — offsetting a large share of ' + costArea + "'s " + alM + '/month CareScout assisted living median.') : '.') },
+      { q: 'How much does VA Aid and Attendance pay in 2026 for ' + geoLabel + ' veterans?', a: 'Under the December 1, 2026 VA MAPR schedule for ' + tag + ' in ' + geoLabel + ', maximum Aid and Attendance reaches $2,512/month single, $2,978/month married, and $1,614/month surviving spouse' + (alM ? (' — offsetting a large share of ' + costArea + "'s " + alM + '/month CareScout assisted living median.') : '.') },
       { q: 'Can ' + geoLabel + ' veterans combine ' + tag + ' with ' + medicaidProgram + '?', a: 'Veterans in ' + geoLabel + ' may qualify for both ' + tag + ' and ' + medicaidProgram + ' (' + medicaidPhone + '), though nursing home Medicaid reduces VA pension payments to $90/month for single veterans without dependents; verify with ' + localOffice + '.' },
       { q: 'How do ' + geoLabel + ' veterans check VA health care and state veterans homes?', a: 'Contact ' + vaDept + ' or call 1-877-222-8387 to confirm VA Priority Group enrollment, clinic access near ' + geoLabel + ', and ' + stateName + ' state veterans home admissions for ' + tag + '.' },
     ];
@@ -595,7 +803,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
       { q: 'Which agency handles ' + tag + ' for seniors in ' + geoLabel + '?', a: medicaidAgency + ' (' + medicaidPhone + ') oversees state benefit filings for ' + tag + ', and ' + localOffice + ' provides free local intake for ' + geoLabel + ' adults age 60 and older.' },
       { q: 'How does the SNAP senior medical deduction help ' + geoLabel + ' households?', a: 'Adults age 60+ or disabled in ' + geoLabel + ' applying for ' + tag + ' can deduct verified monthly medical expenses above $35 — including Medicare Part B ($202.90/month), prescriptions, and dental care — to increase monthly SNAP benefits.' },
       { q: 'What energy and housing relief programs serve low-income seniors in ' + geoLabel + '?', a: 'Eligible ' + geoLabel + ' seniors exploring ' + tag + ' can combine LIHEAP utility grants, HUD Section 202 senior housing, and ' + medicaidProgram + ' Medicare Savings Programs; call ' + localOffice + ' for open ' + stateName + ' windows.' },
-      { q: 'Does ' + stateName + ' offer an SSI state supplement for low-income seniors?', a: (sf && sf.ssiSupplement ? sf.ssiSupplement : (stateName + ' provides the $994/month federal SSI individual max ($1,491/month couples) in 2026.')) + ' Screen for combined ' + tag + ' eligibility in ' + geoLabel + ' via ' + localOffice + '.' },
+      { q: 'Does ' + stateName + ' offer an SSI state supplement for low-income seniors?', a: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which matters for low-income seniors applying for ' + tag + ' in ' + geoLabel + '.' : (stateName + ' provides the $994/month federal SSI individual max ($1,491/month couples) in 2026.')) + ' Screen for combined ' + tag + ' eligibility in ' + geoLabel + ' via ' + localOffice + '.' },
     ];
   }
   // senior-legal default
@@ -679,7 +887,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   if (engineId === 'social-security') {
     return [
       { method: 'Create your my Social Security account in ' + geoLabel, title: 'Create your my Social Security account in ' + geoLabel, description: 'Review your 2026 earnings record and 2.8% COLA benefit estimate at ssa.gov before claiming retirement or SSDI in ' + geoLabel + ', noting that ' + (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security rules.')) },
-      { method: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', title: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', description: (sf && sf.ssiSupplement ? sf.ssiSupplement : (stateName + ' uses the $994/month federal SSI individual max ($1,491/month couples) in 2026.')) + ' Confirm combined SSI and ' + medicaidProgram + ' eligibility for ' + geoLabel + ' residents via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+      { method: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', title: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', description: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which affects SSI applicants in ' + geoLabel + '.' : (stateName + ' uses the $994/month federal SSI individual max ($1,491/month couples) in 2026.')) + ' Confirm combined SSI and ' + medicaidProgram + ' eligibility for ' + geoLabel + ' residents via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { method: 'Coordinate Part B ($202.90/mo) with ' + shipName, title: 'Coordinate Part B ($202.90/mo) with ' + shipName, description: 'Call ' + shipName + ' (' + shipPhone + ') three months before turning 65 in ' + geoLabel + ' to align Medicare Part B enrollment with Social Security and avoid late-enrollment penalties.' },
       { method: 'Book free local screening with ' + geoLabel + ' aging counselors', title: 'Book free local screening with ' + geoLabel + ' aging counselors', description: 'Reach ' + localOffice + ' or call SSA (1-800-772-1213) to schedule a free ' + geoLabel + ' appointment covering Social Security, SNAP medical deductions, and Medicare Savings Programs.' },
     ];
@@ -710,9 +918,9 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   }
   if (engineId === 'veterans-benefits') {
     return [
-      { title: 'Gather DD-214 & medical necessity records in ' + geoLabel, description: 'Compile wartime discharge papers (DD-214), physician Form 21-2680 care evaluations, and monthly care receipts before filing a ' + geoLabel + ' VA Aid and Attendance claim.' },
+      { title: 'Gather DD-214 & medical necessity records in ' + geoLabel, description: 'Compile wartime discharge papers (DD-214), physician Form 21-2680 care evaluations, and monthly care receipts before filing a VA Aid and Attendance claim in ' + geoLabel + '.' },
       { title: 'File free with ' + vaDept + ' or a county VSO', description: 'Work with accredited representatives at ' + vaDept + ' or your local county veteran service officer in ' + geoLabel + ' rather than paying commercial claims consultants.' },
-      { title: 'Compare 2026 VA MAPR rates against ' + costArea + ' care costs', description: 'Under the Dec 1, 2026 VA MAPR schedule ($2,512/month single veteran; $2,976/month married; $1,614/month surviving spouse)' + (alM ? (', ' + geoLabel + ' families can offset a major portion of ' + costArea + "'s " + alM + '/month CareScout assisted living median.') : (', ' + geoLabel + ' families can deduct recurring unreimbursed care costs to qualify.')) },
+      { title: 'Compare 2026 VA MAPR rates against ' + costArea + ' care costs', description: 'Under the Dec 1, 2026 VA MAPR schedule ($2,512/month single veteran; $2,978/month married; $1,614/month surviving spouse)' + (alM ? (', ' + geoLabel + ' families can offset a major portion of ' + costArea + "'s " + alM + '/month CareScout assisted living median.') : (', ' + geoLabel + ' families can deduct recurring unreimbursed care costs to qualify.')) },
       { title: 'Coordinate VA benefits with ' + medicaidProgram + ' & local AAA', description: 'Verify how VA pension interacts with ' + medicaidProgram + ' (' + medicaidPhone + ') and ' + waiverName + ' by consulting ' + localOffice + ' in ' + geoLabel + '.' },
     ];
   }
@@ -764,7 +972,7 @@ function buildHomeCareCostSteps(stateSlug, citySlug) {
     },
     {
       title: 'Use VA Aid and Attendance for wartime veterans in ' + geoLabel,
-      description: 'Contact ' + vaDept + ' to screen for up to $2,512/month (single veteran) or $2,976/month (married) under Dec 1, 2026 VA MAPR rates' + (hcM ? (' to offset ' + costArea + "'s " + hcM + '/month CareScout home care median.') : ' to help fund in-home caregiving.'),
+      description: 'Contact ' + vaDept + ' to screen ' + geoLabel + ' veterans for up to $2,512/month (single veteran) or $2,978/month (married) under Dec 1, 2026 VA MAPR rates' + (hcM ? (' to offset ' + costArea + "'s " + hcM + '/month CareScout home care median.') : ' to help fund in-home caregiving.'),
     },
     {
       title: 'Blend part-time paid hours with ' + geoLabel + ' AAA respite grants',
@@ -779,7 +987,212 @@ function buildHomeCareCostSteps(stateSlug, citySlug) {
   ];
 }
 
+
+function buildProviderOverviewHtml(providerType, stateSlug, citySlug) {
+  const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
+  const { geoLabel, stateName, cityName, cc, costArea, cms, alr, cahps, medicaidProgram, localOffice } = ctx;
+  const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health facility licensing regulators');
+  const nhM = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate) : null;
+  const alM = cc && cc.assistedLiving ? fmtUsd(cc.assistedLiving) : null;
+  const hcM = cc && cc.homeCareMonthly ? fmtUsd(cc.homeCareMonthly) : null;
+  const adcM = cc && cc.adultDayMonthly ? fmtUsd(cc.adultDayMonthly) : null;
+
+  if (providerType === 'nursing-homes') {
+    const scopeWord = cms.nh && cms.nh.isCityMatch ? cityName : stateName;
+    const countPart = cms.nh
+      ? ('For ' + geoLabel + ' families, CMS Care Compare lists ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified skilled nursing facilities in ' + scopeWord + (cms.nh.ratedCount ? (', including ' + cms.nh.hi + ' rated 4 or 5 stars and ' + cms.nh.medCert.toLocaleString('en-US') + ' accepting ' + medicaidProgram) : '') + '.')
+      : ('Skilled nursing facilities serving ' + geoLabel + ' are inspected and rated under federal CMS Care Compare standards.');
+    return '<p>' + escHtml(countPart + (nhM ? (' For ' + geoLabel + ' families, CareScout 2025 data for ' + costArea + ' puts a semi-private nursing home room at ' + nhM + '/month.') : '') + ' Use this ' + geoLabel + ' guide to review certified ratings, staffing metrics, and ' + stateName + ' oversight contacts before scheduling tours.') + '</p>';
+  }
+  if (providerType === 'home-health-agencies') {
+    const scopeWord = cms.hh && cms.hh.isCityMatch ? cityName : stateName;
+    const countPart = cms.hh
+      ? ('For ' + geoLabel + ' households, Medicare\'s Care Compare directory tracks ' + cms.hh.scopeCount.toLocaleString('en-US') + ' certified home health agencies serving ' + scopeWord + (cms.hh.ratedCount ? (', with ' + cms.hh.hi + ' earning 4 or 5 quality stars (average ' + cms.hh.avg + '/5)') : '') + '.')
+      : ('Certified home health agencies serving ' + geoLabel + ' deliver intermittent skilled nursing and therapy in the home under physician orders.');
+    return '<p>' + escHtml(countPart + (hcM ? (' For ' + geoLabel + ' households, CareScout 2025 data for ' + costArea + ' places 44-hour weekly non-medical home care at ' + hcM + '/month.') : '') + ' Compare ' + geoLabel + ' clinical quality scores alongside ' + localOffice + ' referrals before choosing an agency.') + '</p>';
+  }
+  if (providerType === 'hospice-providers') {
+    const scopeWord = cms.hospice && cms.hospice.isCityMatch ? cityName : stateName;
+    const countPart = cms.hospice
+      ? ('For ' + geoLabel + ' families, CMS lists ' + cms.hospice.scopeCount.toLocaleString('en-US') + ' Medicare-certified hospice providers serving ' + scopeWord + ' (' + cms.hospice.nonprofit + ' nonprofit).')
+      : ('Medicare-certified hospice providers serving ' + geoLabel + ' deliver comfort-focused nursing, symptom control, and family bereavement support.');
+    const cahpsPart = cahps && cahps.RATING_TBV
+      ? (' As context for ' + geoLabel + ' families, ' + cahps.RATING_TBV + '% of surveyed ' + stateName + ' families gave their hospice the highest overall rating in CMS CAHPS surveys.')
+      : '';
+    return '<p>' + escHtml(countPart + cahpsPart + ' Because Medicare Part A covers hospice care with minimal copays, ' + geoLabel + ' families can focus on on-call response times and caregiver support.') + '</p>';
+  }
+  if (providerType === 'assisted-living-facilities') {
+    return '<p>' + escHtml('Assisted living communities in ' + geoLabel + ' are licensed at the state level by ' + licAgency + ' rather than rated by federal CMS star systems' + (alM ? (', and CareScout 2025 benchmarks for ' + costArea + ' place assisted living at ' + alM + '/month') : '') + '. Review ' + geoLabel + ' state inspection records, written care-tier schedules, and ' + medicaidProgram + ' waiver acceptance before paying a community fee.') + '</p>';
+  }
+  if (providerType === 'adult-day-care') {
+    return '<p>' + escHtml('Adult day care and adult day health centers in ' + geoLabel + ' provide structured daytime supervision, meals, and social or clinical activities while family caregivers work or rest' + (adcM ? (', with CareScout 2025 data for ' + costArea + ' placing adult day health care at ' + adcM + '/month') : '') + '. Check ' + geoLabel + ' licensing via ' + licAgency + ' and ask ' + localOffice + ' about sliding-scale slots and transportation.') + '</p>';
+  }
+  if (providerType === 'memory-care-facilities') {
+    return '<p>' + escHtml('Memory care communities in ' + geoLabel + ' provide secured environments, dementia-trained staff, and structured daily routines regulated by ' + licAgency + '.' + (alM ? (' Base assisted living in ' + costArea + ' averages ' + alM + '/month (CareScout 2025), with specialized memory care typically priced above base residential tiers.') : '') + ' Compare staff-to-resident ratios and elopement safeguards in writing.') + '</p>';
+  }
+  return '<p>' + escHtml('Inpatient and short-term senior rehabilitation centers serving ' + geoLabel + ' deliver physical, occupational, and speech therapy following hospitalization, regulated under Medicare Part A rules and ' + licAgency + '.' + (nhM ? (' For longer custodial stays beyond Medicare\'s 100-day skilled-nursing benefit, CareScout 2025 semi-private nursing rates in ' + costArea + ' average ' + nhM + '/month.') : '')) + '</p>';
+}
+
+function buildProviderDirectoriesHtml(providerType, stateSlug, citySlug) {
+  const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
+  const { geoLabel, stateName, alr, medicaidProgram, medicaidAgency, medicaidPhone, localOffice } = ctx;
+  const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' Department of Health licensing division');
+  const ombName = alr && alr.ombudsman_program_name ? alr.ombudsman_program_name : (stateName + ' Long-Term Care Ombudsman');
+  const ombPhone = cleanPhone(alr && alr.ombudsman_phone, '1-800-677-1116');
+  const items = [];
+
+  if (providerType === 'nursing-homes' || providerType === 'rehabilitation-centers') {
+    items.push('<li><strong><a href="https://www.medicare.gov/care-compare/?providerType=NursingHome" target="_blank" rel="noopener noreferrer">Medicare.gov Nursing Home Compare (' + escHtml(geoLabel) + ')</a></strong> &mdash; Official CMS star ratings, state health inspection deficiencies, RN staffing hours per resident day, and federal penalty records for certified ' + escHtml(stateName) + ' facilities.</li>');
+  } else if (providerType === 'home-health-agencies') {
+    items.push('<li><strong><a href="https://www.medicare.gov/care-compare/?providerType=HomeHealth" target="_blank" rel="noopener noreferrer">Medicare.gov Home Health Compare (' + escHtml(geoLabel) + ')</a></strong> &mdash; Official CMS quality-of-patient-care star ratings, timely initiation of care scores, and patient survey results for agencies serving ' + escHtml(geoLabel) + '.</li>');
+  } else if (providerType === 'hospice-providers') {
+    items.push('<li><strong><a href="https://www.medicare.gov/care-compare/?providerType=Hospice" target="_blank" rel="noopener noreferrer">Medicare.gov Hospice Compare (' + escHtml(geoLabel) + ')</a></strong> &mdash; Official CMS certification records, CAHPS family caregiver survey scores, and Hospice Care Index measures for providers serving ' + escHtml(geoLabel) + '.</li>');
+  } else {
+    items.push('<li><strong>' + escHtml(licAgency) + '</strong> &mdash; Official ' + escHtml(stateName) + ' registry for checking active facility licenses, capacity limits, and recent state inspection reports in ' + escHtml(geoLabel) + '.</li>');
+  }
+  items.push('<li><strong><a href="https://ltcombudsman.org/" target="_blank" rel="noopener noreferrer">' + escHtml(ombName) + ' (' + escHtml(ombPhone) + ')</a></strong> &mdash; Free, confidential ' + escHtml(stateName) + ' resident advocacy office for checking complaint histories and resident rights in ' + escHtml(geoLabel) + '.</li>');
+  items.push('<li><strong>' + escHtml(localOffice) + '</strong> &mdash; Commission-free local Area Agency on Aging intake for ' + escHtml(geoLabel) + ' care referrals, caregiver respite grants, and benefit screening.</li>');
+  items.push('<li><strong>' + escHtml(medicaidAgency) + ' (' + escHtml(medicaidPhone) + ')</strong> &mdash; Official ' + escHtml(stateName) + ' agency for verifying ' + escHtml(medicaidProgram) + ' provider participation and long-term care waiver coverage in ' + escHtml(geoLabel) + '.</li>');
+
+  const PT_LOWER = { 'nursing-homes': 'nursing homes', 'home-health-agencies': 'home health agencies', 'hospice-providers': 'hospice providers', 'assisted-living-facilities': 'assisted living communities', 'memory-care-facilities': 'memory care communities', 'rehabilitation-centers': 'rehabilitation centers', 'adult-day-care': 'adult day care centers' }[providerType] || 'senior care providers';
+  return '<p>Verify active licensing, inspection reports, and ' + escHtml(medicaidProgram) + ' participation for ' + escHtml(PT_LOWER) + ' in ' + escHtml(geoLabel) + ' using these official, non-commissioned public sources:</p>\n      <ul class="resource-list">\n        ' + items.join('\n        ') + '\n      </ul>';
+}
+
+function buildProviderQualityIntroHtml(providerType, stateSlug, citySlug) {
+  const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
+  const { geoLabel, stateName, cms, cahps, alr } = ctx;
+  const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health licensing regulators');
+  if (providerType === 'home-health-agencies') {
+    const stat = cms.hh && cms.hh.ratedCount ? (' Across ' + (cms.hh.isCityMatch ? ctx.cityName : stateName) + ', ' + cms.hh.hi + ' of ' + cms.hh.ratedCount + ' rated home health agencies serving ' + geoLabel + ' hold 4 or 5 stars (average ' + cms.hh.avg + '/5).') : '';
+    return '<p>' + escHtml('When evaluating home health agencies in ' + geoLabel + ', look past headline stars to timely care initiation, hospital readmission rates, and caregiver continuity.' + stat + ' Ask each ' + geoLabel + ' agency how quickly a nurse or therapist starts visits after hospital discharge and who covers weekend or sick-day gaps.') + '</p>';
+  }
+  if (providerType === 'hospice-providers') {
+    const stat = cahps && cahps.RATING_TBV ? (' In CMS CAHPS surveys relevant for ' + geoLabel + ' families, ' + cahps.RATING_TBV + '% of ' + stateName + ' respondents gave top overall ratings and ' + cahps.RECOMMEND_TBV + '% would definitely recommend their hospice.') : '';
+    return '<p>' + escHtml('Hospice quality in ' + geoLabel + ' hinges on 24/7 on-call nurse response times, pain and symptom management, and caregiver communication.' + stat + ' Ask every Medicare-certified hospice serving ' + geoLabel + ' for its own CMS CAHPS family survey breakdown and average after-hours arrival time.') + '</p>';
+  }
+  if (providerType === 'nursing-homes' || providerType === 'rehabilitation-centers') {
+    const stat = cms.nh && cms.nh.ratedCount ? (' In ' + (cms.nh.isCityMatch ? ctx.cityName : stateName) + ', ' + cms.nh.hi + ' of ' + cms.nh.ratedCount + ' rated facilities serving ' + geoLabel + ' earn 4 or 5 stars (average ' + cms.nh.avg + '/5).') : '';
+    return '<p>' + escHtml('For skilled nursing and rehabilitation facilities in ' + geoLabel + ', inspect the three separate CMS Care Compare pillars — health inspections, nurse staffing hours, and clinical quality — rather than relying on the overall star alone.' + stat + ' Unannounced tours of ' + geoLabel + ' facilities during shift changes and mealtimes reveal daily staffing reality.') + '</p>';
+  }
+  const PT_LOWER = { 'nursing-homes': 'nursing homes', 'home-health-agencies': 'home health agencies', 'hospice-providers': 'hospice providers', 'assisted-living-facilities': 'assisted living communities', 'memory-care-facilities': 'memory care communities', 'rehabilitation-centers': 'rehabilitation centers', 'adult-day-care': 'adult day care centers' }[providerType] || 'senior care providers';
+  return '<p>' + escHtml('Because ' + stateName + ' licenses ' + PT_LOWER + ' through ' + licAgency + ' rather than federal CMS star ratings, ' + geoLabel + ' families should review state survey deficiencies, staff training hours, and written emergency protocols directly during tours.') + '</p>';
+}
+
+function buildProviderQuestionsToAsk(providerType, stateSlug, citySlug) {
+  const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
+  const { geoLabel, stateName, medicaidProgram, waiverName, alr } = ctx;
+  const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' licensing regulators');
+  if (providerType === 'home-health-agencies') {
+    return [
+      'Are you Medicare-certified to provide skilled home health visits in ' + geoLabel + ', and what is your current CMS quality star rating?',
+      'How quickly after a hospital discharge in ' + geoLabel + ' can an RN or physical therapist complete the initial in-home assessment?',
+      'Will the same aide or nurse serve our ' + geoLabel + ' home consistently, and how do you send backups when a caregiver calls out?',
+      'Which services are covered under Medicare Part A/B versus billed privately by the hour, and what are your weekly hour minimums in ' + geoLabel + '?',
+      'Do you accept ' + medicaidProgram + ' (' + waiverName + ') or VA Homemaker/Home Health Aide authorizations in ' + stateName + '?',
+      'How do your ' + geoLabel + ' nurses coordinate medication changes and clinical updates with our primary physician and family caregivers?',
+    ];
+  }
+  if (providerType === 'hospice-providers') {
+    return [
+      'What is your average on-call nurse response time for urgent nighttime or weekend symptoms in ' + geoLabel + '?',
+      'How do your agency\'s CMS CAHPS family-satisfaction scores compare with the ' + stateName + ' statewide hospice average?',
+      'How many routine RN, aide, social worker, and chaplain visits per week are included in our ' + geoLabel + ' care plan?',
+      'Which local hospitals or inpatient units in ' + geoLabel + ' do you contract with for short-term General Inpatient (GIP) symptom control or 5-day caregiver respite?',
+      'Are comfort medications, hospital beds, oxygen, and supplies delivered to ' + geoLabel + ' homes at zero additional charge under the Medicare Hospice Benefit?',
+      'What grief and bereavement counseling services do you provide to ' + geoLabel + ' family members after a loss?',
+    ];
+  }
+  if (providerType === 'nursing-homes') {
+    return [
+      'What are your latest CMS health-inspection deficiencies, RN staffing hours per resident day, and annual nurse-turnover rate in ' + geoLabel + '?',
+      'Do you have certified ' + medicaidProgram + ' beds available if a resident transitions from Medicare rehab or private pay to long-term Medicaid coverage in ' + stateName + '?',
+      'How are care plans updated after a fall or hospital transfer in ' + geoLabel + ', and can family members join care conferences by phone or video?',
+      'What is the overnight nurse-to-resident ratio at your ' + geoLabel + ' facility on the unit where our family member would live?',
+      'Which services (laundry, therapy, incontinence supplies, transport) are included in your ' + geoLabel + ' daily rate versus billed separately?',
+      'How do you coordinate resident rights and complaint resolution with ' + stateName + '\'s Long-Term Care Ombudsman?',
+    ];
+  }
+  if (providerType === 'assisted-living-facilities') {
+    return [
+      'Where can we review your most recent ' + licAgency + ' inspection report and any corrective action plans for ' + geoLabel + '?',
+      'What exact services are included in your ' + geoLabel + ' monthly base rent, and what triggers a move to a higher personal-care fee tier?',
+      'How much advance written notice do you give before raising monthly rates or requiring a discharge to skilled nursing care in ' + stateName + '?',
+      'Do you accept ' + medicaidProgram + ' (' + waiverName + ') after a private-pay period in ' + stateName + ', and what are the room-and-board rules?',
+      'What overnight staffing and emergency-response coverage is on site in ' + geoLabel + ' when a resident needs help at 2 a.m.?',
+      'How are resident medications stored, administered, and audited each month at your ' + geoLabel + ' community?',
+    ];
+  }
+  if (providerType === 'adult-day-care') {
+    return [
+      'Are you licensed by ' + licAgency + ' as a social adult day program or a medical adult day health center serving ' + geoLabel + '?',
+      'What are your daily or hourly rates, operating hours, and door-to-door wheelchair transportation options in ' + geoLabel + '?',
+      'Do you accept ' + medicaidProgram + ' (' + waiverName + '), VA Adult Day Health Care authorizations, or sliding-scale grants in ' + stateName + '?',
+      'Can your ' + geoLabel + ' staff accommodate dementia wandering safeguards, diabetes monitoring, or assistance with toileting and meals?',
+      'What is your staff-to-participant ratio during peak midday hours in ' + geoLabel + ', and is a licensed nurse on site?',
+      'How do you communicate daily meals, mood, and health observations back to family caregivers in ' + geoLabel + '?',
+    ];
+  }
+  if (providerType === 'memory-care-facilities') {
+    return [
+      'What specific dementia-care training hours are required for every caregiver before working solo in your ' + geoLabel + ' memory care unit?',
+      'What physical security features prevent wandering at your ' + geoLabel + ' community while still allowing safe outdoor courtyard access?',
+      'How is memory care pricing structured in ' + geoLabel + ' — all-inclusive or tiered — and how does it compare with standard assisted living in ' + stateName + '?',
+      'How do your ' + geoLabel + ' staff manage sundowning, agitation, or behavioral changes without relying on unnecessary antipsychotic medications?',
+      'Do you accept ' + medicaidProgram + ' (' + waiverName + ') or VA Aid and Attendance paperwork assistance in ' + geoLabel + '?',
+      'Where can we inspect your latest ' + licAgency + ' state survey results for ' + geoLabel + '?',
+    ];
+  }
+  return [
+    'How many hours of physical, occupational, and speech therapy per day do Medicare Part A rehab patients receive in ' + geoLabel + '?',
+    'What is your ' + geoLabel + ' facility\'s successful discharge-to-home rate and 30-day hospital readmission rate on CMS Care Compare?',
+    'Are you in-network with our specific Medicare Advantage plan or Original Medicare + Medigap coverage in ' + stateName + '?',
+    'When does Medicare\'s 20-day full coverage end and daily coinsurance begin at your ' + geoLabel + ' center, and how far in advance do you issue discharge notices?',
+    'Does your ' + geoLabel + ' discharge planner coordinate home health agencies, durable medical equipment, and caregiver training before going home?',
+    'If a stay extends into long-term custodial care in ' + geoLabel + ', do you accept ' + medicaidProgram + '?',
+  ];
+}
+
+function buildProviderPaymentHtml(providerType, stateSlug, citySlug) {
+  const ctx = getLocationContext(stateSlug, citySlug, 'providers', providerType);
+  const { geoLabel, stateName, cc, costArea, medicaidProgram, medicaidAgency, medicaidPhone, waiverName, vaDept } = ctx;
+  const nhM = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate) : null;
+  const alM = cc && cc.assistedLiving ? fmtUsd(cc.assistedLiving) : null;
+  const hcM = cc && cc.homeCareMonthly ? fmtUsd(cc.homeCareMonthly) : null;
+  const adcM = cc && cc.adultDayMonthly ? fmtUsd(cc.adultDayMonthly) : null;
+  const items = [];
+
+  if (providerType === 'home-health-agencies') {
+    items.push('<li><strong>Medicare Part A &amp; Part B (' + escHtml(geoLabel) + '):</strong> Covers 100% of medically necessary, intermittent skilled nursing and therapy from Medicare-certified agencies when ordered by a physician for homebound patients.</li>');
+    items.push('<li><strong>' + escHtml(medicaidProgram) + ' (' + escHtml(medicaidPhone) + '):</strong> Funds ongoing non-medical personal care and homemaker hours for income-eligible ' + escHtml(geoLabel) + ' seniors through ' + escHtml(waiverName) + '.</li>');
+    items.push('<li><strong>VA Homemaker &amp; Aid and Attendance:</strong> Contact ' + escHtml(vaDept) + ' to screen for VA home-care hours or up to $2,512/month (single) / $2,978/month (married) under Dec 1, 2026 MAPR rates.</li>');
+    items.push('<li><strong>Private Pay &amp; Long-Term Care Insurance:</strong> Non-medical home care in ' + escHtml(costArea) + (hcM ? (' averages ' + escHtml(hcM) + '/month (CareScout 2025)') : ' is billed hourly with weekly minimums') + '; confirm whether an existing LTC policy covers home-care aides.</li>');
+  } else if (providerType === 'hospice-providers') {
+    items.push('<li><strong>Medicare Part A Hospice Benefit (' + escHtml(geoLabel) + '):</strong> Covers comfort-focused nursing, physician oversight, medical equipment, and hospice medications with $0 deductible and minimal copays for eligible beneficiaries.</li>');
+    items.push('<li><strong>' + escHtml(medicaidProgram) + ' (' + escHtml(medicaidPhone) + '):</strong> Covers hospice services for eligible ' + escHtml(stateName) + ' beneficiaries and can help pay nursing-facility room and board alongside hospice care.</li>');
+    items.push('<li><strong>VA Hospice &amp; Palliative Care:</strong> Enrolled wartime veterans in ' + escHtml(geoLabel) + ' can receive hospice coverage through VA health care; contact ' + escHtml(vaDept) + ' for local contracting providers.</li>');
+    items.push('<li><strong>Private Insurance &amp; Nonprofit Charity Care:</strong> Commercial retiree plans in ' + escHtml(stateName) + ' generally mirror the Medicare Hospice Benefit, and nonprofit hospices offer sliding-scale support.</li>');
+  } else if (providerType === 'assisted-living-facilities' || providerType === 'memory-care-facilities' || providerType === 'adult-day-care') {
+    const rateNote = providerType === 'adult-day-care'
+      ? (adcM ? ('CareScout 2025 adult day health care averages ' + adcM + '/month in ' + costArea) : ('daily and hourly rates vary across ' + geoLabel))
+      : (alM ? ('CareScout 2025 assisted living averages ' + alM + '/month in ' + costArea) : ('monthly base and care-tier fees vary across ' + geoLabel));
+    items.push('<li><strong>Private Pay &amp; Long-Term Care Insurance (' + escHtml(geoLabel) + '):</strong> Most families start with retirement income, savings, or LTC insurance; ' + escHtml(rateNote) + '.</li>');
+    items.push('<li><strong>' + escHtml(medicaidProgram) + ' (' + escHtml(waiverName) + '):</strong> Does not pay standard room and board, but can fund personal-care services for eligible ' + escHtml(stateName) + ' seniors; verify slots with ' + escHtml(medicaidAgency) + ' (' + escHtml(medicaidPhone) + ').</li>');
+    items.push('<li><strong>VA Aid &amp; Attendance Pension:</strong> Eligible wartime veterans and surviving spouses in ' + escHtml(geoLabel) + ' can receive up to $2,512/month (single), $2,978/month (married), or $1,614/month (surviving spouse) via ' + escHtml(vaDept) + '.</li>');
+    items.push('<li><strong>Medicare Limitation:</strong> Original Medicare does not pay for custodial residential care or social adult day programs in ' + escHtml(stateName) + ', though Part B still covers outside doctor visits and therapy.</li>');
+  } else {
+    // nursing-homes, rehabilitation-centers
+    items.push('<li><strong>Medicare Part A Short-Term Rehab (' + escHtml(geoLabel) + '):</strong> Covers up to 100 days of skilled nursing or rehab per benefit period after a qualifying inpatient stay (days 1–20 covered in full; daily coinsurance applies days 21–100).</li>');
+    items.push('<li><strong>' + escHtml(medicaidProgram) + ' (' + escHtml(medicaidPhone) + '):</strong> Primary payer for long-term custodial nursing home stays for income- and asset-eligible ' + escHtml(stateName) + ' seniors (2026 federal 300% SSI cap: $2,982/month).</li>');
+    items.push('<li><strong>VA Nursing Home &amp; Aid and Attendance:</strong> Contact ' + escHtml(vaDept) + ' regarding ' + escHtml(stateName) + ' state veterans homes, VA Community Nursing Homes, and up to $2,512/$2,978/month Aid and Attendance.</li>');
+    items.push('<li><strong>Private Pay &amp; LTC Insurance:</strong> Semi-private nursing home care in ' + escHtml(costArea) + (nhM ? (' averages ' + escHtml(nhM) + '/month (CareScout 2025)') : ' requires written daily rate verification') + '; review LTC policy elimination periods early.</li>');
+  }
+
+  const PT_LOWER = { 'nursing-homes': 'nursing homes', 'home-health-agencies': 'home health agencies', 'hospice-providers': 'hospice providers', 'assisted-living-facilities': 'assisted living communities', 'memory-care-facilities': 'memory care communities', 'rehabilitation-centers': 'rehabilitation centers', 'adult-day-care': 'adult day care centers' }[providerType] || 'senior care providers';
+  return '<p>How families pay for ' + escHtml(PT_LOWER) + ' in ' + escHtml(geoLabel) + ' depends on whether services are short-term skilled medical care or ongoing custodial support:</p>\n      <ul>\n        ' + items.join('\n        ') + '\n      </ul>';
+}
+
 module.exports = {
+  ssiSupplementSentence,
   STATE_BY_SLUG,
   ABBR_BY_SLUG,
   STATE_FACTS,
@@ -789,6 +1202,7 @@ module.exports = {
   escHtml,
   fmtUsd,
   cleanPhone,
+  aOrAn,
   titleCaseSlug,
   resolveLocalOffice,
   getLocationContext,
@@ -798,6 +1212,11 @@ module.exports = {
   buildLocalCtaParagraph,
   buildStateSpecificFaqs,
   buildProviderHowToChoose,
+  buildProviderOverviewHtml,
+  buildProviderDirectoriesHtml,
+  buildProviderQualityIntroHtml,
+  buildProviderQuestionsToAsk,
+  buildProviderPaymentHtml,
   buildEngineActionSteps,
   buildMedicareChooseSteps,
   buildHomeCareCostSteps,
