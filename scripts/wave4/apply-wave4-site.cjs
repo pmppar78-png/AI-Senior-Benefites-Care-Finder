@@ -416,15 +416,17 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
     if (!SPECIAL[urlPath] && cur.length > 70) next = shorten(cur);
     if (next === cur) {
       // keep social titles in sync when <title> itself is fine
-      const ogM = h.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i);
-      const twM = h.match(/<meta\s+name=["']twitter:title["']\s+content=["']([^"']*)["']/i);
+      const ogM = h.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i) || h.match(/<meta\s+property='og:title'\s+content='([^']*)'/i);
+      const twM = h.match(/<meta\s+name="twitter:title"\s+content="([^"]*)"/i) || h.match(/<meta\s+name='twitter:title'\s+content='([^']*)'/i);
       const off = [ogM, twM].some((x) => x && decode(x[1].trim()) !== cur);
       if (!off) continue;
     }
     const enc = encode(next);
     h = h.replace(/<title>[\s\S]*?<\/title>/i, () => '<title>' + enc + '</title>');
-    h = h.replace(/(<meta\s+property=["']og:title["']\s+content=["'])[^"']*(["'])/i, (_, a, b) => a + enc + b);
-    h = h.replace(/(<meta\s+name=["']twitter:title["']\s+content=["'])[^"']*(["'])/i, (_, a, b) => a + enc + b);
+    h = h.replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/i, (_, a, b) => a + enc + b);
+    h = h.replace(/(<meta\s+property='og:title'\s+content=')[^']*(')/i, (_, a, b) => a + enc + b);
+    h = h.replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/i, (_, a, b) => a + enc + b);
+    h = h.replace(/(<meta\s+name='twitter:title'\s+content=')[^']*(')/i, (_, a, b) => a + enc + b);
     fs.writeFileSync(fp, h);
     changed++;
   }
@@ -510,6 +512,41 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
     if (x !== h) { fs.writeFileSync(fp, x); n++; }
   }
   console.log('[sitewide-polish] stale dates refreshed sitewide: ' + n);
+})();
+
+
+// ===== Protect GSC-protected VA redirect targets (/veterans-benefits/health-care/*) =====
+(function protectVaRedirectTargets() {
+  const targets = [
+    '/veterans-benefits/health-care/florida/miami/',
+    '/veterans-benefits/health-care/maryland/baltimore/',
+    '/veterans-benefits/health-care/tennessee/chattanooga/',
+  ];
+  let restored = 0;
+  let smAdded = 0;
+  const smPath = path.join(REPO_ROOT, 'sitemap-veterans.xml');
+  let sm = fs.existsSync(smPath) ? fs.readFileSync(smPath, 'utf8') : null;
+  for (const urlPath of targets) {
+    const fp = path.join(REPO_ROOT, urlPath.replace(/^\//, ''), 'index.html');
+    if (!fs.existsSync(fp)) continue;
+    let h = fs.readFileSync(fp, 'utf8');
+    if (/<meta\s+name=["']robots["'][^>]*noindex/i.test(h)) {
+      h = h.replace(/<meta\s+name=["']robots["'][^>]*>/i, () => '<meta name="robots" content="index, follow" />');
+      fs.writeFileSync(fp, h);
+      restored++;
+    } else if (!/<meta\s+name=["']robots["']/i.test(h)) {
+      h = h.replace(/<\/head>/i, () => '  <meta name="robots" content="index, follow" />\n</head>');
+      fs.writeFileSync(fp, h);
+      restored++;
+    }
+    const fullUrl = 'https://seniorbenefitscarefinder.com' + urlPath;
+    if (sm && !sm.includes('<loc>' + fullUrl + '</loc>')) {
+      sm = sm.replace('</urlset>', () => '  <url><loc>' + fullUrl + '</loc><lastmod>2026-12-24</lastmod></url>\n</urlset>');
+      smAdded++;
+    }
+  }
+  if (sm && smAdded > 0) fs.writeFileSync(smPath, sm);
+  console.log('[sitewide-polish] VA redirect targets kept indexable: ' + restored + '; added to sitemap-veterans.xml: ' + smAdded);
 })();
 
 require('./apply-sitewide-polish.cjs');
