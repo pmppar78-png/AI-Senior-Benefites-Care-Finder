@@ -137,6 +137,17 @@ function titleCase(str) {
     .trim();
 }
 
+
+function sanitizeOfficeUrl(u) {
+  if (typeof u !== 'string') return u;
+  if (u.includes('validate.perfdrive.com')) {
+    try { const ssc = new URL(u).searchParams.get('ssc'); if (ssc && ssc.startsWith('http')) return ssc; } catch {}
+    return 'https://mn.gov/dhs/';
+  }
+  if (u.includes('docs.google.com/document/d/12-lvMvb2Tn230-FN-bC9Tt0N5RjgcaqkvSSaNc0tw84')) return 'https://dfs.wyo.gov/about/contact-us/';
+  return u;
+}
+
 function intOrNull(v) {
   if (v === '' || v === '-' || v === undefined || v === null) return null;
   const n = parseInt(v, 10);
@@ -175,8 +186,8 @@ function main() {
       required.push(path.join(CMS_OUT, `hh-${slug}.json`));
       required.push(path.join(CMS_OUT, `hospice-${slug}.json`));
     }
-    required.push(path.join(CMS_OUT, 'city-metro-map.json'));
-    for (const f of ['state-offices.json', 'local-offices.json', 'assisted-living-registries.json']) {
+    required.push(path.join(CMS_OUT, 'city-metro-map.json'), path.join(CMS_OUT, 'hospice-cahps.json'));
+    for (const f of ['state-offices.json', 'local-offices.json', 'assisted-living-registries.json', 'medicaid-local-offices.json']) {
       required.push(path.join(OFFICES_OUT, f));
     }
     const missing = required.filter((f) => !fs.existsSync(f) || fs.statSync(f).size < 2);
@@ -372,7 +383,7 @@ function main() {
       nhInMetro: intOrNull(r.nursing_homes_in_metro) || 0,
     };
   }
-  fs.writeFileSync(path.join(CMS_OUT, 'city-metro-map.json'), JSON.stringify(cityMetroMap, null, 1));
+  fs.writeFileSync(path.join(CMS_OUT, 'city-metro-map.json', 'hospice-cahps.json'), JSON.stringify(cityMetroMap, null, 1));
 
   // 5. State Offices JSON (/data/offices/state-offices.json)
   const snapRows = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR, 'offices', 'snap_state_contacts.json'), 'utf8'));

@@ -153,3 +153,21 @@ if (chatForm && userInput) {
     }
   });
 }
+
+// Accessible FAQ accordion toggle (updates aria-expanded + .open)
+(function(){
+  function bindFaq(){
+    document.querySelectorAll('.faq-question').forEach(function(btn){
+      if (btn.dataset.sbcfFaqBound) return;
+      btn.dataset.sbcfFaqBound = '1';
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.faq-item');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        if (item) item.classList.toggle('open', !expanded);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFaq);
+  else bindFaq();
+})();

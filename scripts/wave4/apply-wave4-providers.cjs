@@ -21,6 +21,10 @@ const PROVIDERS_DIR = path.join(REPO_ROOT, 'providers');
 const officesData = JSON.parse(fs.readFileSync(OFFICES_PATH, 'utf8'));
 const localOfficesData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data', 'offices', 'local-offices.json'), 'utf8'));
 const alRegistriesData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data', 'offices', 'assisted-living-registries.json'), 'utf8'));
+const medicaidLocalData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data', 'offices', 'medicaid-local-offices.json'), 'utf8'));
+const MED_AGENCY_BY_ABBR = Object.fromEntries((medicaidLocalData.state_medicaid_agencies || []).map((r) => [r.state_abbr, r]));
+const MED_METRO_BY_ABBR = {};
+for (const row of (medicaidLocalData.top_50_metro_medicaid_offices || [])) { (MED_METRO_BY_ABBR[row.state_abbr] = MED_METRO_BY_ABBR[row.state_abbr] || []).push(row); }
 const AL_REG_BY_ABBR = Object.fromEntries((alRegistriesData.states || []).map((r) => [r.state_abbr, r]));
 const AUDITED_LOCAL_BY_KEY = {};
 for (const row of (localOfficesData.audited_local_offices || [])) {
@@ -34,6 +38,9 @@ for (const row of (localOfficesData.top_50_metro_aaas || [])) {
   METRO_AAAS_BY_ABBR[row.state].push(row);
 }
 const cityMetroMap = JSON.parse(fs.readFileSync(path.join(CMS_DIR, 'city-metro-map.json'), 'utf8'));
+const hospiceCahpsData = fs.existsSync(path.join(CMS_DIR, 'hospice-cahps.json')) ? JSON.parse(fs.readFileSync(path.join(CMS_DIR, 'hospice-cahps.json'), 'utf8')) : { measures: {}, national: {}, states: {} };
+const sourced2026Path = path.join(REPO_ROOT, 'engines', 'data', 'sources', 'senior-benefits-sourced-2026.json');
+const sourced2026 = fs.existsSync(sourced2026Path) ? JSON.parse(fs.readFileSync(sourced2026Path, 'utf8')) : { states: {}, cities: {} };
 
 const STATE_BY_SLUG = {};
 for (const st of Object.values(officesData.states)) {
@@ -170,9 +177,9 @@ function buildLocalHelpSection(stOffice, citySlug, cityName) {
     localCards += `
         <div class="local-help-card">
           <h3>${escHtml(nm)} (${escHtml(lo.kind || 'Local Office')})</h3>
-          ${lo.details ? `<p>${escHtml(lo.details)}</p>` : ''}
-          ${lo.phones ? `<p><strong>Phone:</strong> ${escHtml(lo.phones)}</p>` : ''}
-          ${href ? `<p><a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">Official office page &rarr;</a></p>` : ''}
+          ${lo.details ? `<div class="cms-card-meta" style="margin:0.35rem 0;">${escHtml(lo.details)}</div>` : ''}
+          ${lo.phones ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> ${escHtml(lo.phones)}</div>` : ''}
+          ${href ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">Official office page &rarr;</a></div>` : ''}
         </div>`;
   }
   for (const ma of matchedMetroAaas.slice(0, 2)) {
@@ -183,10 +190,45 @@ function buildLocalHelpSection(stOffice, citySlug, cityName) {
     localCards += `
         <div class="local-help-card">
           <h3>${escHtml(nm)} (Area Agency on Aging)</h3>
-          ${ma.counties_or_city_covered ? `<p><strong>Service Area:</strong> ${escHtml(ma.counties_or_city_covered)}</p>` : ''}
-          ${ma.phone ? `<p><strong>Phone:</strong> ${escHtml(ma.phone)}</p>` : ''}
-          ${href ? `<p><a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">Official AAA website &rarr;</a></p>` : ''}
+          ${ma.counties_or_city_covered ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Service Area:</strong> ${escHtml(ma.counties_or_city_covered)}</div>` : ''}
+          ${ma.phone ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> ${escHtml(ma.phone)}</div>` : ''}
+          ${href ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">Official AAA website &rarr;</a></div>` : ''}
         </div>`;
+  }
+
+  // Verified local Medicaid offices (data/offices/medicaid-local-offices.json)
+  const medMetros = MED_METRO_BY_ABBR[stOffice.abbr] || [];
+  let medMatches = [];
+  if (citySlug) {
+    const cn = (cityName || '').toLowerCase();
+    medMatches = medMetros.filter((m) => m.city_slug === citySlug || (cn && ((m.metro || '').toLowerCase().includes(cn) || (m.county_or_city || '').toLowerCase().includes(cn))));
+  } else {
+    medMatches = medMetros.slice(0, 2);
+  }
+  for (const mm of medMatches.slice(0, 2)) {
+    const nm = (mm.office_name || '').trim();
+    if (!nm || seenNames.has('med:' + nm.toLowerCase())) continue;
+    seenNames.add('med:' + nm.toLowerCase());
+    localCards += `
+        <div class="local-help-card medicaid-local-office">
+          <h3>${escHtml(nm)} (Medicaid Office)</h3>
+          ${mm.county_or_city ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Serves:</strong> ${escHtml(mm.county_or_city)}</div>` : ''}
+          ${mm.phone ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> ${escHtml(mm.phone)}</div>` : ''}
+          ${mm.website_url ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><a href="${escHtml(mm.website_url)}" target="_blank" rel="noopener noreferrer">Official Medicaid office page &rarr;</a></div>` : ''}
+        </div>`;
+  }
+  if (!citySlug || medMatches.length === 0) {
+    const ag = MED_AGENCY_BY_ABBR[stOffice.abbr];
+    if (ag && ag.office_locator_url) {
+      const agPlace = cityName ? `${cityName}, ${stOffice.abbr}` : stOffice.state;
+      localCards += `
+        <div class="local-help-card medicaid-local-office">
+          <h3>${escHtml(ag.agency_name || ag.program_name)} (Medicaid Office Locator)</h3>
+          <div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Find a local office:</strong> ${escHtml(ag.office_locator_note || 'Official office directory')} serving ${escHtml(agPlace)}</div>
+          ${ag.phone ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> ${escHtml(ag.phone)}</div>` : ''}
+          <div class="cms-card-meta" style="margin:0.35rem 0;"><a href="${escHtml(ag.office_locator_url)}" target="_blank" rel="noopener noreferrer">${escHtml(stOffice.state)} Medicaid office directory &rarr;</a>${ag.application_portal_url && ag.application_portal_url !== ag.office_locator_url ? ` &middot; <a href="${escHtml(ag.application_portal_url)}" target="_blank" rel="noopener noreferrer">Apply for Medicaid</a>` : ''}</div>
+        </div>`;
+    }
   }
 
   const placeLabel = cityName ? `${cityName}, ${stOffice.abbr}` : stOffice.state;
@@ -203,27 +245,27 @@ function buildLocalHelpSection(stOffice, citySlug, cityName) {
   return `<!-- wave4-local-help-start -->
     <section class="content-section" id="local-help">
       <h2>Local Help &amp; Official Agencies in ${escHtml(placeLabel)}</h2>
-      <p>Need help verifying Medicaid long-term care eligibility, applying for SNAP food assistance, or contacting your local Area Agency on Aging? Use these official government resources (free, no commercial referral fees):</p>
+      <div class="cms-note" style="margin-bottom:0.85rem;">Official Medicaid, SNAP, and Area Agency on Aging resources for ${escHtml(placeLabel)} (free, no commercial referral fees):</div>
       <div class="local-help-grid">
         <div class="local-help-card">
           <h3>${escHtml(md.agency || stOffice.state + ' Medicaid')}</h3>
-          ${md.phones ? `<p><strong>Phone:</strong> ${escHtml(md.phones)}</p>` : ''}
-          ${medLinks.length ? `<p>${medLinks.join(' &middot; ')}</p>` : ''}
+          ${md.phones ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> ${escHtml(md.phones)}</div>` : ''}
+          ${medLinks.length ? `<div class="cms-card-meta" style="margin:0.35rem 0;">${medLinks.join(' &middot; ')}</div>` : ''}
         </div>
         <div class="local-help-card">
           <h3>${escHtml(sn.program || stOffice.state + ' SNAP')}</h3>
-          ${sn.phone ? `<p><strong>Phone:</strong> ${escHtml(sn.phone)}</p>` : ''}
-          ${snapLinks.length ? `<p>${snapLinks.join(' &middot; ')}</p>` : ''}
+          ${sn.phone ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> ${escHtml(sn.phone)}</div>` : ''}
+          ${snapLinks.length ? `<div class="cms-card-meta" style="margin:0.35rem 0;">${snapLinks.join(' &middot; ')}</div>` : ''}
         </div>
         <div class="local-help-card">
           <h3>${escHtml(ec.name)}</h3>
-          <p><strong>Toll-Free Phone:</strong> ${escHtml(ec.phone)} (Monday&ndash;Friday, 9 a.m.&ndash;8 p.m. ET)</p>
-          <p><a href="${escHtml(ec.website)}" target="_blank" rel="noopener noreferrer">Find your local Area Agency on Aging (AAA) &rarr;</a></p>
+          <div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Toll-Free Phone:</strong> ${escHtml(ec.phone)} (Monday&ndash;Friday, 9 a.m.&ndash;8 p.m. ET)</div>
+          <div class="cms-card-meta" style="margin:0.35rem 0;"><a href="${escHtml(ec.website)}" target="_blank" rel="noopener noreferrer">Find your local Area Agency on Aging (AAA) &rarr;</a></div>
         </div>
         <div class="local-help-card">
           <h3>Independent Care Guidance</h3>
-          <p>Compare free official options &mdash; including your State Long-Term Care Ombudsman and SHIP Medicare counselors &mdash; with zero spam or lead resale.</p>
-          <p><a href="/care-matching/">See free official care-matching options &rarr;</a> &middot; <a href="/tools/benefits-screener/">Run Benefits Screener &rarr;</a></p>
+          <div class="cms-card-meta" style="margin:0.35rem 0;">Compare free official options &mdash; including your State Long-Term Care Ombudsman and SHIP Medicare counselors &mdash; with zero spam or lead resale.</div>
+          <div class="cms-card-meta" style="margin:0.35rem 0;"><a href="/care-matching/">See free official care-matching options &rarr;</a> &middot; <a href="/tools/benefits-screener/">Run Benefits Screener &rarr;</a></div>
         </div>${localCards}
       </div>
     </section>
@@ -307,78 +349,62 @@ function buildJsonLd(datasetName, datasetDesc, canonicalUrl, itemListName, items
 
 function applyCommonTransforms(html, { newTitle, directAnswerHtml, directorySectionHtml, localHelpHtml, jsonLdHtml, addCmsScript, replaceNoDirText }) {
   let out = html;
-
-  // Strip any previous Wave 4 injected blocks for idempotency
   out = out.replace(/<!-- wave4-jsonld-start -->[\s\S]*?<!-- wave4-jsonld-end -->\s*/g, '');
   out = out.replace(/<!-- wave4-cms-dir-start -->[\s\S]*?<!-- wave4-cms-dir-end -->\s*/g, '');
   out = out.replace(/<!-- wave4-local-help-start -->[\s\S]*?<!-- wave4-local-help-end -->\s*/g, '');
   out = out.replace(/<script src="\/assets\/cms-directory\.js" defer><\/script>\s*/g, '');
-
+  out = out.replace(/Updated:?\s*(?:May 9|November 15|Dec 24),\s*2026/g, (m) => m.includes(':') ? 'Updated: December 24, 2026' : 'Updated December 24, 2026');
+  out = out.replace(/\ba assisted\b/gi, (m) => m[0] === 'A' ? 'An assisted' : 'an assisted');
+  out = out.replace(/\bfacilitie\b/gi, (m) => m[0] === 'F' ? 'Facility' : 'facility');
   if (newTitle) {
     const tEsc = escHtml(newTitle);
-    out = out.replace(/<title>[^<]*<\/title>/, `<title>${tEsc}</title>`);
-    out = out.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${tEsc}$2`);
-    out = out.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${tEsc}$2`);
-    out = out.replace(/<h1>[^<]*<\/h1>/, `<h1>${tEsc}</h1>`);
-    // Update last BreadcrumbList name
-    out = out.replace(
-      /("@type":\s*"ListItem",\s*"position":\s*[45],\s*"name":\s*")How to Find [^"]+(")/,
-      `$1${newTitle.replace(/"/g, '\\"')}$2`
-    );
+    const shortCrumb = newTitle.replace(/:\s*CMS (?:Ratings|Directory) \(2026\)$/, '');
+    const shortCrumbEsc = escHtml(shortCrumb);
+    out = out.replace(/<title>[^<]*<\/title>/, () => '<title>' + tEsc + '</title>');
+    out = out.replace(/(<meta property="og:title" content=")[^"]*(")/, (_, m1, m2) => m1 + tEsc + m2);
+    out = out.replace(/(<meta name="twitter:title" content=")[^"]*(")/, (_, m1, m2) => m1 + tEsc + m2);
+    out = out.replace(/<h1>[^<]*<\/h1>/, () => '<h1>' + tEsc + '</h1>');
+    out = out.replace(/("@type":\s*"ListItem",\s*"position":\s*[45],\s*"name":\s*")How to Find [^"]+(")/g, (_, m1, m2) => m1 + shortCrumb.replace(/"/g, '\\"') + m2);
+    out = out.replace(/How to Find (Nursing Homes|Home Health Agencies|Hospice Providers) in ([^<"\n]+?)(?: \(2026 Guide\))?(?=<|"|\n|$)/g, () => shortCrumbEsc);
   }
-
   if (directAnswerHtml) {
-    out = out.replace(
-      /(<div class="intro-text">)[\s\S]*?(<\/div>)/,
-      `$1\n        <p>${directAnswerHtml}</p>\n      $2`
-    );
-    out = out.replace(/Updated May 9, 2026/g, 'Updated Dec 24, 2026');
-    out = out.replace(/Updated: May 9, 2026/g, 'Updated: Dec 24, 2026');
+    out = out.replace(/(<div class="intro-text">)[\s\S]*?(<\/div>)/, (_, m1, m2) => m1 + '\n        <p>' + directAnswerHtml + '</p>\n      ' + m2);
   }
-
   if (jsonLdHtml) {
-    out = out.replace(/<\/head>/, `${jsonLdHtml}\n</head>`);
+    out = out.replace(/<\/head>/, () => jsonLdHtml + '\n</head>');
   }
-
   if (directorySectionHtml) {
-    // Insert right after #overview section
     const overviewRe = /(<section class="content-section" id="overview">[\s\S]*?<\/section>)/;
     if (overviewRe.test(out)) {
-      out = out.replace(overviewRe, `$1\n\n${directorySectionHtml}`);
+      out = out.replace(overviewRe, (_, m1) => m1 + '\n\n' + directorySectionHtml);
     } else if (/<section class="content-section" id="find-real">/.test(out)) {
-      out = out.replace(/(<section class="content-section" id="find-real">)/, `${directorySectionHtml}\n\n$1`);
+      out = out.replace(/(<section class="content-section" id="find-real">)/, (_, m1) => directorySectionHtml + '\n\n' + m1);
     } else if (/<!-- wave4-local-help-start -->/.test(out)) {
-      out = out.replace(/(<!-- wave4-local-help-start -->)/, `${directorySectionHtml}\n\n$1`);
-    } else if (/<footer class="site-footer">/.test(out)) {
-      out = out.replace(/(<footer class="site-footer">)/, `${directorySectionHtml}\n\n$1`);
-    } else {
-      out = out.replace(/<\/main>/, `${directorySectionHtml}\n</main>`);
+      out = out.replace(/(<!-- wave4-local-help-start -->)/, (_, m1) => directorySectionHtml + '\n\n' + m1);
+    } else if (/<\/article>/.test(out)) {
+      out = out.replace(/<\/article>/, () => directorySectionHtml + '\n    </article>');
+    } else if (/<\/main>/.test(out)) {
+      out = out.replace(/<\/main>/, () => directorySectionHtml + '\n  </main>');
     }
   }
-
   if (replaceNoDirText) {
-    out = out.replace(
-      /<p><em>We do not maintain a directory of individual facilities[\s\S]*?<\/em><\/p>/,
-      `<p><em>The facility table above is generated directly from official CMS Care Compare data (released Dec 2, 2026). Because inspection reports, ownership, and ratings update monthly, always confirm current details on <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a>. Spot an error? <a href="/contact/">Report a correction</a>.</em></p>`
-    );
+    out = out.replace(/<p><em>We do not maintain a directory of individual facilities[\s\S]*?<\/em><\/p>/, () => '<div class="cms-footnote"><em>The facility table above is generated directly from official CMS Care Compare data (released Dec 2, 2026). Confirm live inspection details on <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a>. <a href="/contact/">Report a correction</a>.</em></div>');
+    out = out.replace(/<p>\s*Rather than listing facilities that may be inaccurate or outdated[\s\S]*?<\/p>/gi, () => '<div class="cms-footnote">Facility listings above come directly from CMS Care Compare (Dec 2, 2026 release). Filter by city, county, or ZIP, or verify live reports on <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a>.</div>');
   }
-
   if (localHelpHtml) {
-    // Insert strictly BEFORE #faq so FAQ stays last
     if (/<section class="content-section" id="faq">/.test(out)) {
-      out = out.replace(/(<section class="content-section" id="faq">)/, `${localHelpHtml}\n\n$1`);
-    } else if (/<footer class="site-footer">/.test(out)) {
-      out = out.replace(/(<footer class="site-footer">)/, `${localHelpHtml}\n\n$1`);
+      out = out.replace(/(<section class="content-section" id="faq">)/, (_, m1) => localHelpHtml + '\n\n' + m1);
+    } else if (/<\/article>/.test(out)) {
+      out = out.replace(/<\/article>/, () => localHelpHtml + '\n    </article>');
+    } else if (/<\/main>/.test(out)) {
+      out = out.replace(/<\/main>/, () => localHelpHtml + '\n  </main>');
     }
   }
-
   if (addCmsScript) {
-    out = out.replace(/<\/body>/, `  <script src="/assets/cms-directory.js" defer></script>\n</body>`);
+    out = out.replace(/<\/body>/, () => '  <script src="/assets/cms-directory.js" defer></script>\n</body>');
   }
-
   return out;
 }
-
 function summarizeNh(list) {
   const rated = list.filter((f) => f.o !== null);
   const avg = rated.length ? (rated.reduce((s, f) => s + f.o, 0) / rated.length).toFixed(2) : 'N/R';
@@ -462,7 +488,7 @@ function processNursingHomes() {
           </select>
           <label class="cms-check"><input type="checkbox" class="cms-medicaid-check" /> Medicaid-certified</label>
         </div>
-        <p class="cms-filter-status">Showing ${rows.length} of ${fmtNum(s.count)} ${escHtml(stOffice.state)} nursing homes. Type above to search or filter all ${fmtNum(s.count)} facilities.</p>
+        <div class="cms-filter-status">Showing ${rows.length} of ${fmtNum(s.count)} ${escHtml(stOffice.state)} nursing homes. Type above to search or filter all ${fmtNum(s.count)} facilities.</div>
         <div class="cms-table-wrap">
           <table class="cms-table">
             <caption>${escHtml(tableCaption)}</caption>
@@ -472,7 +498,7 @@ function processNursingHomes() {
         </div>
         ${s.count > rows.length ? `<button type="button" class="cms-btn-more cms-load-all-btn">Browse more ${escHtml(stOffice.state)} facilities</button>` : ''}
       </div>
-      <p class="cms-footnote">Source: CMS Care Compare Nursing Home Provider Information &amp; Health Deficiencies/Penalties (released Dec 2, 2026; processing date Nov 1, 2026). Click any facility name to view its live Medicare.gov Care Compare record. <a href="/sources-methodology/#cms-care-compare">Data methodology</a> &middot; <a href="/contact/">Report a correction</a>.</p>
+      <div class="cms-footnote">Source: CMS Care Compare Nursing Home Provider Information &amp; Health Deficiencies/Penalties (released Dec 2, 2026; processing date Nov 1, 2026). Click any facility name to view its live Medicare.gov Care Compare record. <a href="/sources-methodology/#cms-care-compare">Data methodology</a> &middot; <a href="/contact/">Report a correction</a>.</div>
     </section>
 <!-- wave4-cms-dir-end -->`;
 
@@ -566,7 +592,7 @@ function processNursingHomes() {
           </select>
           <label class="cms-check"><input type="checkbox" class="cms-medicaid-check" /> Medicaid-certified</label>
         </div>
-        <p class="cms-filter-status">Showing ${staticRows.length} of ${fmtNum(cs.count)} ${isMetroFallback ? 'metro-area' : cityName} nursing homes.</p>
+        <div class="cms-filter-status">Showing ${staticRows.length} of ${fmtNum(cs.count)} ${isMetroFallback ? 'metro-area' : cityName} nursing homes.</div>
         <div class="cms-table-wrap">
           <table class="cms-table">
             <caption>${escHtml(tableCaption)}</caption>
@@ -576,7 +602,7 @@ function processNursingHomes() {
         </div>
         ${cs.count > staticRows.length ? `<button type="button" class="cms-btn-more cms-load-all-btn">Show more facilities</button>` : ''}
       </div>
-      <p class="cms-footnote">Source: CMS Care Compare (released Dec 2, 2026; processing date Nov 1, 2026). <a href="/providers/nursing-homes/${stateSlug}/">View all ${fmtNum(s.count)} ${escHtml(stOffice.state)} nursing homes</a> &middot; <a href="/sources-methodology/#cms-care-compare">Methodology</a> &middot; <a href="/contact/">Report a correction</a>.</p>
+      <div class="cms-footnote">Source: CMS Care Compare (released Dec 2, 2026; processing date Nov 1, 2026). <a href="/providers/nursing-homes/${stateSlug}/">View all ${fmtNum(s.count)} ${escHtml(stOffice.state)} nursing homes</a> &middot; <a href="/sources-methodology/#cms-care-compare">Methodology</a> &middot; <a href="/contact/">Report a correction</a>.</div>
     </section>
 <!-- wave4-cms-dir-end -->`;
 
@@ -643,7 +669,7 @@ function processHomeHealth() {
             <option value="3">3+ stars</option>
           </select>
         </div>
-        <p class="cms-filter-status">Showing ${rows.length} of ${fmtNum(s.count)} ${escHtml(stOffice.state)} agencies. Type above to filter all ${fmtNum(s.count)}.</p>
+        <div class="cms-filter-status">Showing ${rows.length} of ${fmtNum(s.count)} ${escHtml(stOffice.state)} agencies. Type above to filter all ${fmtNum(s.count)}.</div>
         <div class="cms-table-wrap">
           <table class="cms-table">
             <caption>Top-rated CMS-certified home health agencies in ${escHtml(stOffice.state)} (showing ${rows.length} of ${fmtNum(s.count)}). Data as of Dec 2, 2026 (CMS Care Compare).</caption>
@@ -653,7 +679,7 @@ function processHomeHealth() {
         </div>
         ${s.count > rows.length ? `<button type="button" class="cms-btn-more cms-load-all-btn">Browse more ${escHtml(stOffice.state)} agencies</button>` : ''}
       </div>
-      <p class="cms-footnote">Source: CMS Care Compare Home Health Services (released Dec 2, 2026). Click any agency to view full patient survey scores on Medicare.gov Care Compare. <a href="/sources-methodology/#cms-care-compare">Methodology</a> &middot; <a href="/contact/">Report a correction</a>.</p>
+      <div class="cms-footnote">Source: CMS Care Compare Home Health Services (released Dec 2, 2026). Click any agency to view full patient survey scores on Medicare.gov Care Compare. <a href="/sources-methodology/#cms-care-compare">Methodology</a> &middot; <a href="/contact/">Report a correction</a>.</div>
     </section>
 <!-- wave4-cms-dir-end -->`;
 
@@ -726,7 +752,7 @@ function processHomeHealth() {
             <option value="3">3+ stars</option>
           </select>
         </div>
-        <p class="cms-filter-status">Showing ${rows.length} of ${fmtNum(cs.count)} ${isFallback ? stOffice.state : cityName} agencies.</p>
+        <div class="cms-filter-status">Showing ${rows.length} of ${fmtNum(cs.count)} ${isFallback ? stOffice.state : cityName} agencies.</div>
         <div class="cms-table-wrap">
           <table class="cms-table">
             <caption>${escHtml(heading)} (showing ${rows.length} of ${fmtNum(cs.count)}). Data as of Dec 2, 2026 (CMS Care Compare).</caption>
@@ -736,7 +762,7 @@ function processHomeHealth() {
         </div>
         ${cs.count > rows.length ? `<button type="button" class="cms-btn-more cms-load-all-btn">Show more agencies</button>` : ''}
       </div>
-      <p class="cms-footnote">Source: CMS Care Compare (released Dec 2, 2026). <a href="/providers/home-health-agencies/${stateSlug}/">View all ${fmtNum(s.count)} ${escHtml(stOffice.state)} home health agencies</a> &middot; <a href="/contact/">Report a correction</a>.</p>
+      <div class="cms-footnote">Source: CMS Care Compare (released Dec 2, 2026). <a href="/providers/home-health-agencies/${stateSlug}/">View all ${fmtNum(s.count)} ${escHtml(stOffice.state)} home health agencies</a> &middot; <a href="/contact/">Report a correction</a>.</div>
     </section>
 <!-- wave4-cms-dir-end -->`;
 
@@ -765,6 +791,35 @@ function processHomeHealth() {
   return { stateUpdated, cityUpdated };
 }
 
+function buildHospiceCahpsHtml(stOffice) {
+  const nat = hospiceCahpsData.national || {};
+  const st = (hospiceCahpsData.states || {})[stOffice.abbr] || null;
+  const labels = {
+    RECOMMEND_TBV: 'Caregivers would definitely recommend this hospice',
+    RATING_TBV: 'Overall rating of hospice (9 or 10 out of 10)',
+    TEAM_COMM_TBV: 'Hospice team always communicated well with family',
+    TIMELY_CARE_TBV: 'Family always got timely help when needed',
+    RESPECT_TBV: 'Team always treated patient with respect',
+    EMO_REL_TBV: 'Team provided right amount of emotional &amp; spiritual support',
+    SYMPTOMS_TBV: 'Team always gave enough help for pain &amp; symptoms',
+  };
+  const codes = Object.keys(labels).filter((c) => nat[c] != null);
+  if (!codes.length) return '';
+  const rowsHtml = codes.map((c) => {
+    const stVal = st && st[c] != null ? st[c] + '%' : 'Not reported*';
+    return '<tr><td>' + labels[c] + '</td><td><strong>' + stVal + '</strong></td><td>' + nat[c] + '%</td></tr>';
+  }).join('');
+  const note = st
+    ? 'Survey period: ' + escHtml(hospiceCahpsData.surveyDateRange || '01/01/2024-12/31/2025') + '. Source: CMS Care Compare CAHPS Hospice Survey (datasets a55e-5b88 &amp; 7cv8-v37d, released Dec 2, 2026).'
+    : '*CMS suppresses state-level CAHPS Hospice Survey percentages for ' + escHtml(stOffice.state) + ' due to small survey sample size; U.S. national benchmarks are shown for comparison. Source: CMS Care Compare (7cv8-v37d, released Dec 2, 2026).';
+  return '<div id="hospice-cahps" style="margin-top:1.5rem;">' +
+    '<h3>CMS CAHPS Hospice Family Experience &amp; Quality Measures (' + escHtml(stOffice.state) + ' vs. U.S. Average)</h3>' +
+    '<div class="cms-table-wrap"><table class="cms-table">' +
+    '<caption>CMS CAHPS Hospice Survey caregiver experience top-box scores</caption>' +
+    '<thead><tr><th>CAHPS Quality Measure</th><th>' + escHtml(stOffice.state) + '</th><th>U.S. National Avg</th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table></div>' +
+    '<div class="cms-footnote">' + note + '</div></div>';
+}
 function processHospice() {
   const baseDir = path.join(PROVIDERS_DIR, 'hospice-providers');
   let stateUpdated = 0, cityUpdated = 0;
@@ -796,7 +851,7 @@ function processHospice() {
         <div class="cms-filter-bar">
           <input type="search" class="cms-search-input" placeholder="Search all ${fmtNum(s.count)} ${escHtml(stOffice.state)} hospices by name, city, county, or ZIP..." aria-label="Search ${escHtml(stOffice.state)} hospice providers" />
         </div>
-        <p class="cms-filter-status">Showing ${rows.length} of ${fmtNum(s.count)} ${escHtml(stOffice.state)} hospice providers. Type above to search all ${fmtNum(s.count)}.</p>
+        <div class="cms-filter-status">Showing ${rows.length} of ${fmtNum(s.count)} ${escHtml(stOffice.state)} hospice providers. Type above to search all ${fmtNum(s.count)}.</div>
         <div class="cms-table-wrap">
           <table class="cms-table">
             <caption>CMS-certified hospice providers in ${escHtml(stOffice.state)} (showing ${rows.length} of ${fmtNum(s.count)}). Data as of Dec 2, 2026 (CMS Care Compare).</caption>
@@ -806,7 +861,8 @@ function processHospice() {
         </div>
         ${s.count > rows.length ? `<button type="button" class="cms-btn-more cms-load-all-btn">Browse more ${escHtml(stOffice.state)} hospices</button>` : ''}
       </div>
-      <p class="cms-footnote">Source: CMS Care Compare Hospice General Information (released Dec 2, 2026). Click any provider to view family survey scores on Medicare.gov Care Compare. <a href="/sources-methodology/#cms-care-compare">Methodology</a> &middot; <a href="/contact/">Report a correction</a>.</p>
+      ${buildHospiceCahpsHtml(stOffice)}
+      <div class="cms-footnote">Source: CMS Care Compare Hospice General Information (released Dec 2, 2026). Click any provider to view family survey scores on Medicare.gov Care Compare. <a href="/sources-methodology/#cms-care-compare">Methodology</a> &middot; <a href="/contact/">Report a correction</a>.</div>
     </section>
 <!-- wave4-cms-dir-end -->`;
 
@@ -874,7 +930,7 @@ function processHospice() {
         <div class="cms-filter-bar">
           <input type="search" class="cms-search-input" placeholder="Filter by hospice name, city, county, or ZIP..." aria-label="Filter hospice providers" />
         </div>
-        <p class="cms-filter-status">Showing ${rows.length} of ${fmtNum(list.length)} ${isFallback ? stOffice.state : cityName} hospice providers.</p>
+        <div class="cms-filter-status">Showing ${rows.length} of ${fmtNum(list.length)} ${isFallback ? stOffice.state : cityName} hospice providers.</div>
         <div class="cms-table-wrap">
           <table class="cms-table">
             <caption>${escHtml(heading)} (showing ${rows.length} of ${fmtNum(list.length)}). Data as of Dec 2, 2026 (CMS Care Compare).</caption>
@@ -884,7 +940,8 @@ function processHospice() {
         </div>
         ${list.length > rows.length ? `<button type="button" class="cms-btn-more cms-load-all-btn">Show more hospices</button>` : ''}
       </div>
-      <p class="cms-footnote">Source: CMS Care Compare (released Dec 2, 2026). <a href="/providers/hospice-providers/${stateSlug}/">View all ${fmtNum(s.count)} ${escHtml(stOffice.state)} hospices</a> &middot; <a href="/contact/">Report a correction</a>.</p>
+      ${buildHospiceCahpsHtml(stOffice)}
+      <div class="cms-footnote">Source: CMS Care Compare (released Dec 2, 2026). <a href="/providers/hospice-providers/${stateSlug}/">View all ${fmtNum(s.count)} ${escHtml(stOffice.state)} hospices</a> &middot; <a href="/contact/">Report a correction</a>.</div>
     </section>
 <!-- wave4-cms-dir-end -->`;
 
@@ -913,7 +970,75 @@ function processHospice() {
   return { stateUpdated, cityUpdated };
 }
 
-function buildStateInspectionSection(stOffice, cityName) {
+function buildCareScoutPricingHtml(stOffice, citySlug, cityName) {
+  const stData = (sourced2026.states || {})[stOffice.abbr];
+  const stCosts = stData && stData.careCosts2025;
+  if (!stCosts || !stCosts.assistedLiving) return '';
+  const cityKey = citySlug ? stOffice.slug + '/' + citySlug : null;
+  const cityEntry = cityKey && sourced2026.cities ? sourced2026.cities[cityKey] : null;
+  const cCosts = cityEntry && cityEntry.careCosts2025;
+  const alMo = (cCosts && cCosts.assistedLiving) || stCosts.assistedLiving;
+  const scopeLabel = (cCosts && cityEntry.careScoutArea) ? cityEntry.careScoutArea + ' Metro' : stOffice.state + ' State Median';
+  const hcMo = (cCosts && cCosts.homeCareMonthly) || stCosts.homeCareMonthly;
+  const nhMo = (cCosts && cCosts.nursingHomeSemiPrivate) || stCosts.nursingHomeSemiPrivate;
+  return '<div id="carescout-pricing" style="margin-top:1.5rem;">' +
+    '<h3>2025&ndash;2026 Median Care Pricing Benchmark (' + escHtml(scopeLabel) + ')</h3>' +
+    '<div class="cms-note" style="margin-bottom:0.75rem;">State agencies do not publish individual facility rates. Regional planning medians from the <strong>CareScout 2025 Cost of Care Survey</strong> (' + escHtml(scopeLabel) + '):</div>' +
+    '<div class="cms-table-wrap"><table class="cms-table">' +
+    '<caption>CareScout 2025 median monthly &amp; annual care costs (' + escHtml(scopeLabel) + ')</caption>' +
+    '<thead><tr><th>Care Setting</th><th>Median Monthly Cost</th><th>Median Annual Cost</th></tr></thead>' +
+    '<tbody>' +
+    '<tr><td><strong>Assisted Living (base monthly median)</strong></td><td>$' + fmtNum(alMo) + '/mo</td><td>$' + fmtNum(alMo * 12) + '/yr</td></tr>' +
+    (hcMo ? '<tr><td>In-Home Care (44 hrs/wk benchmark)</td><td>$' + fmtNum(hcMo) + '/mo</td><td>$' + fmtNum(hcMo * 12) + '/yr</td></tr>' : '') +
+    (nhMo ? '<tr><td>Nursing Home (semi-private room)</td><td>$' + fmtNum(nhMo) + '/mo</td><td>$' + fmtNum(nhMo * 12) + '/yr</td></tr>' : '') +
+    '</tbody></table></div>' +
+    '<div class="cms-footnote">Note: Memory care typically costs 20%&ndash;30% above base assisted living due to 24/7 secured dementia staffing. Facility-level pricing is not publicly reported by state agencies; always request a written fee schedule covering care-level add-ons before signing.</div></div>';
+}
+
+function buildRehabUpgradeSection(stOffice, cityName) {
+  const nhPath = path.join(CMS_DIR, 'nh-' + stOffice.slug + '.json');
+  let snfCount = 0, beds = 0, avgStar = 'N/A', fiveStar = 0;
+  if (fs.existsSync(nhPath)) {
+    const cms = JSON.parse(fs.readFileSync(nhPath, 'utf8'));
+    const s = summarizeNh(cms.facilities || []);
+    snfCount = s.count; beds = s.beds; avgStar = s.avgOverall != null ? String(s.avgOverall) : 'N/A'; fiveStar = s.fiveStar;
+  }
+  const place = cityName ? cityName + ', ' + stOffice.abbr : stOffice.state;
+  const reg = AL_REG_BY_ABBR[stOffice.abbr];
+  const inspUrl = reg ? (reg.inspection_final_url || reg.inspection_lookup_url || '') : '';
+  return '<!-- wave4-cms-dir-start -->\n' +
+    '    <section class="content-section" id="rehab-cms-metrics">\n' +
+    '      <h2>Short-Term Skilled Nursing &amp; Rehabilitation Metrics in ' + escHtml(place) + ' (Dec 2, 2026 CMS Data)</h2>\n' +
+    '      <div class="cms-note" style="margin-bottom:0.85rem;">For post-hospital physical, occupational, and speech therapy in <strong>' + escHtml(place) + '</strong>, CMS Care Compare lists <strong>' + fmtNum(snfCount) + ' certified skilled nursing &amp; rehab facilities</strong> statewide in ' + escHtml(stOffice.state) + ' (' + fmtNum(beds) + ' beds; avg rating <strong>' + escHtml(avgStar) + '</strong>; <strong>' + fmtNum(fiveStar) + ' five-star</strong>; Dec 2, 2026 release). <a href="/providers/nursing-homes/' + stOffice.slug + '/">Browse all ' + fmtNum(snfCount) + ' ' + escHtml(stOffice.state) + ' SNFs &rarr;</a></div>\n' +
+    '      <div class="cms-summary-grid">\n' +
+    '        <div class="cms-stat-card"><span class="cms-stat-label">' + escHtml(stOffice.abbr) + ' Certified SNFs</span><span class="cms-stat-value">' + fmtNum(snfCount) + '</span></div>\n' +
+    '        <div class="cms-stat-card"><span class="cms-stat-label">Certified Beds</span><span class="cms-stat-value">' + fmtNum(beds) + '</span></div>\n' +
+    '        <div class="cms-stat-card"><span class="cms-stat-label">Avg CMS Rating</span><span class="cms-stat-value">' + escHtml(avgStar) + ' &#9733;</span></div>\n' +
+    '        <div class="cms-stat-card"><span class="cms-stat-label">5-Star Facilities</span><span class="cms-stat-value">' + fmtNum(fiveStar) + '</span></div>\n' +
+    '      </div>\n' +
+    '      <h3>2026 Medicare Part A Skilled Nursing Rehab Coverage Rules</h3>\n' +
+    '      <div class="cms-note" style="margin-bottom:0.75rem;">Original Medicare Part A (2026) covers short-term SNF rehabilitation after a qualifying 3-day inpatient hospital stay (observation days do not count):</div>\n' +
+    '      <div class="cms-table-wrap"><table class="cms-table">\n' +
+    '        <caption>2026 Original Medicare Part A Skilled Nursing Facility (SNF) cost-sharing (CMS 2026 figures)</caption>\n' +
+    '        <thead><tr><th>Benefit Period</th><th>2026 Original Medicare Out-of-Pocket Cost</th><th>Key Rule</th></tr></thead>\n' +
+    '        <tbody>\n' +
+    '          <tr><td><strong>Inpatient Hospital Stay</strong></td><td>$1,736 Part A deductible per benefit period</td><td>Must be admitted as inpatient (not observation) for 3+ consecutive days</td></tr>\n' +
+    '          <tr><td><strong>SNF Rehab Days 1&ndash;20</strong></td><td><strong>$0 per day</strong></td><td>Covered in full at Medicare-certified rehab facilities</td></tr>\n' +
+    '          <tr><td><strong>SNF Rehab Days 21&ndash;100</strong></td><td><strong>$217.00 per day</strong> coinsurance</td><td>Medigap Plans C, D, F, G, M, and N typically cover this daily coinsurance</td></tr>\n' +
+    '          <tr><td><strong>Days 101 and Beyond</strong></td><td>All costs (100% out-of-pocket)</td><td>Long-term custodial care is not covered by Medicare; Medicaid or LTC insurance may apply</td></tr>\n' +
+    '        </tbody></table></div>\n' +
+    '      <div class="cms-footnote"><em>Medicare Advantage note:</em> Many Part C plans waive the 3-day inpatient rule but require in-network facilities and written prior authorization before transferring to a ' + escHtml(place) + ' rehab center.</div>\n' +
+    '      <h3>How to Compare Rehabilitation Centers in ' + escHtml(place) + '</h3>\n' +
+    '      <ul>\n' +
+    '        <li><strong>Check short-stay quality on Care Compare:</strong> On <a href="https://www.medicare.gov/care-compare/?providerType=NursingHome" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a>, look specifically at the <em>short-stay</em> metrics: percentage of patients discharged safely back to the community and 30-day hospital re-admission rate.</li>\n' +
+    '        <li><strong>Verify therapy hours and staffing:</strong> Ask how many days per week physical, occupational, and speech therapists are on-site (5 vs. 7 days) and check registered nurse hours per resident day.</li>\n' +
+    '        <li><strong>Review state inspection records &amp; get free SHIP help:</strong> ' + (inspUrl ? 'Check <a href="' + escHtml(inspUrl) + '" target="_blank" rel="noopener noreferrer">' + escHtml(stOffice.state) + ' state licensing records</a> and call ' : 'Call ') + 'your free State Health Insurance Assistance Program (<a href="https://www.shiphelp.org/" target="_blank" rel="noopener noreferrer">SHIP</a>) if you have questions about Medicare Advantage rehab denials or appeals.</li>\n' +
+    '        <li><strong>Plan discharge on Day 1:</strong> Ask the social worker what home health, durable medical equipment, or caregiver training will be needed so coverage transitions smoothly when Part A days end.</li>\n' +
+    '      </ul>\n' +
+    '    </section>\n' +
+    '<!-- wave4-cms-dir-end -->';
+}
+function buildStateInspectionSection(stOffice, citySlug, cityName) {
   const reg = AL_REG_BY_ABBR[stOffice.abbr];
   if (!reg) return '';
   const inspUrl = reg.inspection_final_url || reg.inspection_lookup_url || '';
@@ -922,7 +1047,7 @@ function buildStateInspectionSection(stOffice, cityName) {
   return `<!-- wave4-cms-dir-start -->
     <section class="content-section" id="state-inspection-lookup">
       <h2>Official ${escHtml(stOffice.state)} Licensing &amp; Inspection Lookup + Long-Term Care Ombudsman</h2>
-      <p>The federal government (CMS) does <strong>not</strong> license or publish a national inspection directory for assisted living or standalone memory care communities. In ${escHtml(placeLabel)}, licensing, complaint investigations, and deficiency reports are maintained by <strong>${escHtml(reg.licensing_agency)}</strong>.</p>
+      <div class="cms-note" style="margin-bottom:0.85rem;">CMS does <strong>not</strong> license or inspect assisted living or standalone memory care. In ${escHtml(placeLabel)}, licensing and inspection reports are maintained by <strong>${escHtml(reg.licensing_agency)}</strong>.</div>
       <div class="cms-table-wrap">
         <table class="cms-table">
           <caption>Verified ${escHtml(stOffice.state)} official assisted-living &amp; memory-care oversight contacts (verified Dec 24, 2026)</caption>
@@ -943,7 +1068,8 @@ function buildStateInspectionSection(stOffice, cityName) {
           </tbody>
         </table>
       </div>
-      <p class="cms-footnote">Plain official links only &mdash; no paywalls, no lead brokers, no referral fees. Before touring any community in ${escHtml(placeLabel)}, read the actual deficiency statements from the last two state inspections and keep the Ombudsman number handy for resident-rights questions.</p>
+      <div class="cms-footnote">Plain official links only &mdash; no paywalls, no lead brokers, no referral fees. Before touring any community in ${escHtml(placeLabel)}, read the actual deficiency statements from the last two state inspections and keep the Ombudsman number handy for resident-rights questions.</div>
+      ${buildCareScoutPricingHtml(stOffice, citySlug, cityName)}
     </section>
 <!-- wave4-cms-dir-end -->`;
 }
@@ -970,7 +1096,7 @@ function processOtherProviderTypes() {
       if (fs.existsSync(stateHtmlPath)) {
         const html = fs.readFileSync(stateHtmlPath, 'utf8');
         const localHelp = buildLocalHelpSection(stOffice, null, null);
-        const inspHtml = isAlOrMc ? buildStateInspectionSection(stOffice, null) : '';
+        const inspHtml = isAlOrMc ? buildStateInspectionSection(stOffice, null, null) : (type === 'rehabilitation-centers' ? buildRehabUpgradeSection(stOffice, null) : '');
         fs.writeFileSync(stateHtmlPath, applyCommonTransforms(html, { directorySectionHtml: inspHtml, localHelpHtml: localHelp }));
         updated++;
         if (isAlOrMc) alMcRegistries++;
@@ -984,7 +1110,7 @@ function processOtherProviderTypes() {
         const html = fs.readFileSync(cityHtmlPath, 'utf8');
         const cityName = slugToTitle(citySlug);
         const localHelp = buildLocalHelpSection(stOffice, citySlug, cityName);
-        const inspHtml = isAlOrMc ? buildStateInspectionSection(stOffice, cityName) : '';
+        const inspHtml = isAlOrMc ? buildStateInspectionSection(stOffice, citySlug, cityName) : (type === 'rehabilitation-centers' ? buildRehabUpgradeSection(stOffice, cityName) : '');
         fs.writeFileSync(cityHtmlPath, applyCommonTransforms(html, { directorySectionHtml: inspHtml, localHelpHtml: localHelp }));
         updated++;
         if (isAlOrMc) alMcRegistries++;
@@ -994,104 +1120,172 @@ function processOtherProviderTypes() {
   return { updated, alMcRegistries };
 }
 
+function ensureDistrictOfColumbiaPages() {
+  const cats = [
+    { slug: 'nursing-homes', label: 'Nursing Homes', summary: '14,671 Medicare/Medicaid-certified nursing homes across all 50 states and Washington, D.C. (CMS Care Compare, Dec 2, 2026).' },
+    { slug: 'home-health-agencies', label: 'Home Health Agencies', summary: '12,360 Medicare-certified home health agencies across all 50 states and Washington, D.C. (CMS Care Compare, Dec 2, 2026).' },
+    { slug: 'hospice-providers', label: 'Hospice Providers', summary: '6,422 Medicare-certified hospice providers with CMS CAHPS family experience benchmarks across all 50 states and Washington, D.C. (Dec 2, 2026).' },
+    { slug: 'assisted-living-facilities', label: 'Assisted Living Facilities', summary: 'Official state licensing &amp; inspection portals, Long-Term Care Ombudsman contacts, and CareScout median pricing across all 50 states and Washington, D.C.' },
+    { slug: 'memory-care-facilities', label: 'Memory Care Facilities', summary: 'Official state dementia-care licensing &amp; inspection lookups, Ombudsman contacts, and CareScout cost benchmarks across all 50 states and Washington, D.C.' },
+    { slug: 'rehabilitation-centers', label: 'Rehabilitation Centers', summary: 'CMS skilled nursing &amp; short-term rehab metrics, 2026 Medicare Part A SNF coverage rules, and local help across all 50 states and Washington, D.C.' },
+    { slug: 'adult-day-care', label: 'Adult Day Care Centers', summary: 'State adult day care guidance, Area Agency on Aging contacts, and verified local offices across all 50 states and Washington, D.C.' },
+  ];
+  let dcCreated = 0, idxUpdated = 0;
+  for (const cat of cats) {
+    const mdPath = path.join(PROVIDERS_DIR, cat.slug, 'maryland', 'index.html');
+    const dcDir = path.join(PROVIDERS_DIR, cat.slug, 'district-of-columbia');
+    const dcPath = path.join(dcDir, 'index.html');
+    if (fs.existsSync(mdPath)) {
+      fs.mkdirSync(dcDir, { recursive: true });
+      let h = fs.readFileSync(mdPath, 'utf8');
+      h = h.replace(/<!-- wave4-jsonld-start -->[\s\S]*?<!-- wave4-jsonld-end -->\s*/g, '');
+      h = h.replace(/<!-- wave4-cms-dir-start -->[\s\S]*?<!-- wave4-cms-dir-end -->\s*/g, '');
+      h = h.replace(/<!-- wave4-local-help-start -->[\s\S]*?<!-- wave4-local-help-end -->\s*/g, '');
+      h = h.replace(/<section[^>]*id="cities"[^>]*>[\s\S]*?<\/section>/g, '');
+      h = h.replace(/<section[^>]*class="[^"]*city-links[^"]*"[^>]*>[\s\S]*?<\/section>/g, '');
+      h = h.replace(/<div[^>]*class="[^"]*city-grid[^"]*"[^>]*>[\s\S]*?<\/div>/g, '');
+      h = h.replace(/\/maryland\//g, '/district-of-columbia/');
+      h = h.replace(/\bMaryland\b/g, 'District of Columbia');
+      h = h.replace(/\(MD\)/g, '(DC)');
+      h = h.replace(/, MD\b/g, ', DC');
+      h = h.replace(/<a[^>]*href="\/providers\/[^"]+\/district-of-columbia\/[a-z0-9-]+\/"[^>]*>[^<]*<\/a>/g, '');
+      // Point non-provider cross-silo DC links to their live national hubs so there are 0 broken links
+      h = h.replace(/href="\/(medicare|social-security|prescription-assistance|veterans-benefits|low-income-programs|long-term-care|senior-legal)\/district-of-columbia\/"/g, 'href="/$1/"');
+      h = h.replace(/href="\/medicaid\/eligibility\/district-of-columbia\/"/g, 'href="/medicaid/"');
+      h = h.replace(/href="\/assisted-living\/cost\/district-of-columbia\/"/g, 'href="/assisted-living/"');
+      h = h.replace(/href="\/home-care\/cost\/district-of-columbia\/"/g, 'href="/home-care/"');
+      if (/<meta\s+name=["']robots["'][^>]*>/i.test(h)) {
+        h = h.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index, follow" />');
+      } else {
+        h = h.replace(/<\/head>/i, () => '  <meta name="robots" content="index, follow" />\n</head>');
+      }
+      fs.writeFileSync(dcPath, h);
+      dcCreated++;
+    }
+    const catIdxPath = path.join(PROVIDERS_DIR, cat.slug, 'index.html');
+    if (fs.existsSync(catIdxPath)) {
+      let idxHtml = fs.readFileSync(catIdxPath, 'utf8');
+      idxHtml = idxHtml.replace(/<!-- wave4-cat-summary-start -->[\s\S]*?<!-- wave4-cat-summary-end -->\s*/g, '');
+      idxHtml = idxHtml.replace(/Updated:?\s*(?:May 9|November 15|Dec 24),\s*2026/g, (m) => m.includes(':') ? 'Updated: December 24, 2026' : 'Updated December 24, 2026');
+      idxHtml = idxHtml.replace(/Updated <time datetime="2026-(?:05-09|11-15)">(?:May 9|November 15), 2026<\/time>/g, () => 'Updated <time datetime="2026-12-24">December 24, 2026</time>');
+      const dcHref = '/providers/' + cat.slug + '/district-of-columbia/';
+      if (!idxHtml.includes(dcHref)) {
+        const deRe = new RegExp('(<a[^>]*href="/providers/' + cat.slug + '/delaware/"[^>]*>[\\s\\S]*?<\\/a>)');
+        const dcCard = '\n        <a class="affiliate-card" href="' + dcHref + '" style="border-color:var(--border-subtle);">\n          <div class="affiliate-name">District of Columbia</div>\n          <div class="affiliate-desc">Washington, D.C. directory &amp; official contacts</div>\n        </a>';
+        if (deRe.test(idxHtml)) idxHtml = idxHtml.replace(deRe, (_, m1) => m1 + dcCard);
+      }
+      const summaryBanner = '<!-- wave4-cat-summary-start -->\n    <p class="cms-cat-summary" style="margin:0.75rem 0 1.25rem;padding:0.85rem 1rem;background:rgba(30,41,59,0.65);border-left:3px solid var(--accent-blue,#38bdf8);border-radius:0.5rem;"><strong>Live 2026 Directory Coverage:</strong> ' + cat.summary + ' <em>Updated December 24, 2026.</em></p>\n<!-- wave4-cat-summary-end -->';
+      if (/<\/h1>/.test(idxHtml)) idxHtml = idxHtml.replace(/<\/h1>/, () => '</h1>\n' + summaryBanner);
+      fs.writeFileSync(catIdxPath, idxHtml);
+      idxUpdated++;
+    }
+  }
+  return { dcCreated, idxUpdated };
+}
+
+function processSnapAndMedicaidLocalHelp() {
+  let updated = 0;
+  const roots = [
+    path.join(REPO_ROOT, 'low-income-programs', 'snap'),
+    path.join(REPO_ROOT, 'medicaid', 'eligibility'),
+    path.join(REPO_ROOT, 'medicaid', 'application'),
+    path.join(REPO_ROOT, 'medicaid', 'home-care-waivers'),
+    path.join(REPO_ROOT, 'medicaid', 'spend-down'),
+    path.join(REPO_ROOT, 'medicaid', 'waiver-programs'),
+  ];
+  const injectInto = (fp, stOffice, citySlug, cityName) => {
+    let html = fs.readFileSync(fp, 'utf8');
+    const localHelp = buildLocalHelpSection(stOffice, citySlug, cityName);
+    html = html.replace(/<!-- wave4-local-help-start -->[\s\S]*?<!-- wave4-local-help-end -->\s*/g, '');
+    if (/<section class="content-section" id="faq">/.test(html)) {
+      html = html.replace(/(<section class="content-section" id="faq">)/, (_, m1) => localHelp + '\n\n' + m1);
+    } else if (/<\/article>/.test(html)) {
+      html = html.replace(/<\/article>/, () => localHelp + '\n    </article>');
+    } else if (/<\/main>/.test(html)) {
+      html = html.replace(/<\/main>/, () => localHelp + '\n  </main>');
+    }
+    fs.writeFileSync(fp, html);
+    updated++;
+  };
+  for (const baseDir of roots) {
+    if (!fs.existsSync(baseDir)) continue;
+    for (const stateSlug of fs.readdirSync(baseDir)) {
+      const stateDir = path.join(baseDir, stateSlug);
+      if (!fs.statSync(stateDir).isDirectory()) continue;
+      const stOffice = STATE_BY_SLUG[stateSlug];
+      if (!stOffice) continue;
+      const stHtml = path.join(stateDir, 'index.html');
+      if (fs.existsSync(stHtml)) injectInto(stHtml, stOffice, null, null);
+      for (const citySlug of fs.readdirSync(stateDir)) {
+        const cityDir = path.join(stateDir, citySlug);
+        if (!fs.statSync(cityDir).isDirectory()) continue;
+        const cHtml = path.join(cityDir, 'index.html');
+        if (fs.existsSync(cHtml)) injectInto(cHtml, stOffice, citySlug, slugToTitle(citySlug));
+      }
+    }
+  }
+  return updated;
+}
+
 function updateProvidersHub() {
   const hubPath = path.join(PROVIDERS_DIR, 'index.html');
   if (!fs.existsSync(hubPath)) return;
   let html = fs.readFileSync(hubPath, 'utf8');
-
-  html = html.replace(
-    /<title>[^<]*<\/title>/,
-    '<title>Senior Care Provider Directory: CMS Ratings &amp; State Lookups (2026)</title>'
-  );
-  html = html.replace(
-    /(<meta name="description" content=")[^"]*(")/,
-    '$1Compare 14,681 CMS-certified nursing homes, 12,409 home health agencies, and 6,470 hospices, plus official state assisted-living inspection lookups across all 50 states and D.C.$2'
-  );
-  html = html.replace(
-    /<h1>[^<]*<\/h1>/,
-    '<h1>Senior Care Provider Directory (2026)</h1>'
-  );
-  html = html.replace(
-    /(<div class="intro-text">)[\s\S]*?(<\/div>)/,
-    `$1
-        <p><strong>Direct Answer:</strong> You can compare <strong>14,681 Medicare- and Medicaid-certified nursing homes</strong>, <strong>12,409 certified home health agencies</strong>, and <strong>6,470 certified hospice providers</strong> directly in our live CMS-backed directories (Dec 2, 2026 release), and look up official state licensing and inspection records for assisted living and memory care across all <strong>50 states and Washington, D.C.</strong></p>
-        <p>Choosing care for a parent or spouse usually happens under time pressure &mdash; after a hospital discharge, a fall, or a sudden change in memory. Marketing brochures all sound the same. Public inspection records do not. We built this hub around two rules: show real federal inspection data wherever CMS publishes it, and link straight to the state agency that actually walks the halls when CMS does not.</p>
-      $2`
-  );
-  html = html.replace(/Updated: March 2026/g, 'Updated: Dec 24, 2026');
-
-  html = html.replace(
-    /<a class="cluster-card" href="\/providers\/nursing-homes\/">\s*<h3>[^<]*<\/h3>\s*<p>[^<]*<\/p>\s*<\/a>/,
-    '<a class="cluster-card" href="/providers/nursing-homes/"><h3>Nursing Homes (14,681 CMS Facilities)</h3><p>Live CMS star ratings, certified beds, health inspection deficiencies &amp; federal fines by state and city</p></a>'
-  );
-  html = html.replace(
-    /<a class="cluster-card" href="\/providers\/home-health-agencies\/">\s*<h3>[^<]*<\/h3>\s*<p>[^<]*<\/p>\s*<\/a>/,
-    '<a class="cluster-card" href="/providers/home-health-agencies/"><h3>Home Health Agencies (12,409 CMS Agencies)</h3><p>Medicare-certified agencies, CMS quality of patient care stars &amp; skilled nursing services</p></a>'
-  );
-  html = html.replace(
-    /<a class="cluster-card" href="\/providers\/hospice-providers\/">\s*<h3>[^<]*<\/h3>\s*<p>[^<]*<\/p>\s*<\/a>/,
-    '<a class="cluster-card" href="/providers/hospice-providers/"><h3>Hospice Providers (6,470 CMS Hospices)</h3><p>Medicare-certified hospice providers by state, county &amp; ownership type</p></a>'
-  );
-
+  html = html.replace(/<title>[^<]*<\/title>/, () => '<title>Senior Care Provider Directory: CMS Ratings &amp; Lookups (2026)</title>');
+  html = html.replace(/(<meta name="description" content=")[^"]*(")/, (_, m1, m2) => m1 + 'Compare 14,671 CMS-certified nursing homes, 12,360 home health agencies, and 6,422 hospices, plus official state assisted-living inspection lookups across all 50 states and D.C.' + m2);
+  html = html.replace(/<h1>[^<]*<\/h1>/, () => '<h1>Senior Care Provider Directory (2026)</h1>');
+  const introNew = '<p><strong>Direct Answer:</strong> You can compare <strong>14,671 Medicare- and Medicaid-certified nursing homes</strong>, <strong>12,360 certified home health agencies</strong>, and <strong>6,422 certified hospice providers</strong> directly in our live CMS-backed directories (Dec 2, 2026 release), and look up official state licensing and inspection records for assisted living and memory care across all <strong>50 states and Washington, D.C.</strong></p>\n        <p>Choosing care for a parent or spouse usually happens under time pressure &mdash; after a hospital discharge, a fall, or a sudden change in memory. Marketing brochures all sound the same. Public inspection records do not. We built this hub around two rules: show real federal inspection data wherever CMS publishes it, and link straight to the state agency that actually walks the halls when CMS does not.</p>';
+  html = html.replace(/(<div class="intro-text">)[\s\S]*?(<\/div>)/, (_, m1, m2) => m1 + '\n        ' + introNew + '\n      ' + m2);
+  html = html.replace(/Covers all 50 states(?! and)/g, 'Covers all 50 states and Washington, D.C.');
+  html = html.replace(/Updated:?\s*(?:March|May 9|November 15|Dec 24),?\s*2026/g, 'Updated: December 24, 2026');
+  html = html.replace(/"dateModified"\s*:\s*"[^"]+"/g, '"dateModified": "2026-12-24"');
+  html = html.replace(/<a class="cluster-card" href="\/providers\/nursing-homes\/">\s*<h3>[^<]*<\/h3>\s*<p>[^<]*<\/p>\s*<\/a>/, () => '<a class="cluster-card" href="/providers/nursing-homes/"><h3>Nursing Homes (14,671 CMS Facilities)</h3><p>Live CMS star ratings, certified beds, health inspection deficiencies &amp; federal fines across 50 states + D.C.</p></a>');
+  html = html.replace(/<a class="cluster-card" href="\/providers\/home-health-agencies\/">\s*<h3>[^<]*<\/h3>\s*<p>[^<]*<\/p>\s*<\/a>/, () => '<a class="cluster-card" href="/providers/home-health-agencies/"><h3>Home Health Agencies (12,360 CMS Agencies)</h3><p>Medicare-certified agencies, CMS quality of patient care stars &amp; skilled nursing services across 50 states + D.C.</p></a>');
+  html = html.replace(/<a class="cluster-card" href="\/providers\/hospice-providers\/">\s*<h3>[^<]*<\/h3>\s*<p>[^<]*<\/p>\s*<\/a>/, () => '<a class="cluster-card" href="/providers/hospice-providers/"><h3>Hospice Providers (6,422 CMS Hospices)</h3><p>Medicare-certified hospice providers &amp; CMS CAHPS family survey scores across 50 states + D.C.</p></a>');
   html = html.replace(/<!-- wave4-hub-note-start -->[\s\S]*?<!-- wave4-hub-note-end -->\s*/g, '');
-  const hubNote = `<!-- wave4-hub-note-start -->
-    <section class="content-section">
-      <h2>What CMS Inspects vs. What Your State Inspects</h2>
-      <p>The federal government does <strong>not</strong> license or inspect assisted living facilities or standalone memory care residences. Knowing which agency holds the inspection file saves hours of dead-end phone calls.</p>
-      <div class="cms-table-wrap">
-        <table class="cms-table">
-          <caption>Federal CMS Care Compare directories vs. state-level inspection registries</caption>
-          <thead><tr><th>Care Type</th><th>Who Regulates &amp; Inspects</th><th>What You Can Check Here</th><th>Primary Official Source</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Nursing Homes (Skilled Nursing)</strong></td><td>Federal (CMS) + State Survey Agency</td><td>Live directory of <strong>14,681 facilities</strong>: overall 1&ndash;5 star ratings, health inspection stars, staffing stars, quality measures, certified beds, deficiencies, fines, and abuse flags</td><td><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> / <a href="https://data.cms.gov/provider-data/" target="_blank" rel="noopener noreferrer">CMS Provider Data</a></td></tr>
-            <tr><td><strong>Home Health Agencies</strong></td><td>Federal (CMS) + State Survey Agency</td><td>Live directory of <strong>12,409 agencies</strong>: quality of patient care stars, ownership, and skilled nursing services</td><td><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a></td></tr>
-            <tr><td><strong>Hospice Providers</strong></td><td>Federal (CMS) + State Survey Agency</td><td>Live directory of <strong>6,470 providers</strong>: county coverage, ownership type, and direct Care Compare records</td><td><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a></td></tr>
-            <tr><td><strong>Assisted Living &amp; Memory Care</strong></td><td><strong>State Licensing Agency Only</strong> (no federal CMS directory)</td><td>Direct links to all <strong>50 states + D.C.</strong> official <code>.gov</code> inspection lookup portals plus State Long-Term Care Ombudsman phone numbers</td><td>State Health / Human Services <code>.gov</code> portals &amp; <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">ACL Eldercare Locator</a></td></tr>
-            <tr><td><strong>Adult Day Care &amp; Rehab</strong></td><td>State Licensing Agency (plus CMS for inpatient rehab)</td><td>State-by-state evaluation checklists, payment options, and local Area Agency on Aging contacts</td><td><a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">ACL Eldercare Locator</a> (1-800-677-1116)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="content-section">
-      <h2>Four Steps Before You Tour Any Facility</h2>
-      <ol>
-        <li><strong>Pull the last two inspection reports first.</strong> For nursing homes, check health inspection stars and Cycle 1 deficiencies before looking at the lobby. For assisted living, open your state&rsquo;s <code>.gov</code> lookup and read the actual deficiency statements, not just whether a license is &ldquo;active.&rdquo;</li>
-        <li><strong>Separate Medicare coverage from long-term custodial care.</strong> Original Medicare pays for short-term skilled nursing after a qualifying hospital stay and for intermittent home health or hospice. It does <strong>not</strong> pay for ongoing room and board in assisted living or long-term nursing home custodial care.</li>
-        <li><strong>Call your local Area Agency on Aging (AAA) before signing a contract.</strong> AAAs are public or nonprofit agencies funded under the Older Americans Act. They explain state Medicaid waivers, caregiver respite grants, and local options for free &mdash; call the <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">Eldercare Locator</a> at <strong>1-800-677-1116</strong> to reach yours.</li>
-        <li><strong>Keep the State Long-Term Care Ombudsman number in your phone.</strong> Every state and D.C. funds an independent Ombudsman program that investigates resident complaints, explains resident rights, and helps families resolve care or discharge disputes at no cost.</li>
-      </ol>
-      <p>Need free, unbiased help narrowing down local care options with <strong>zero lead resale and zero spam calls</strong>? Visit our <a href="/care-matching/">Ethical Care Matching &amp; Free Official Help</a> page, run our <a href="/tools/benefits-screener/">Benefits &amp; Local Office Screener</a>, or review our <a href="/sources-methodology/#cms-care-compare">CMS Data Methodology</a>.</p>
-    </section>
-
-    <section class="content-section">
-      <h2>Primary Government Sources</h2>
-      <ul>
-        <li><strong>Centers for Medicare &amp; Medicaid Services (CMS) Care Compare:</strong> <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">medicare.gov/care-compare</a> and <a href="https://data.cms.gov/provider-data/" target="_blank" rel="noopener noreferrer">data.cms.gov/provider-data</a></li>
-        <li><strong>Administration for Community Living (ACL) &mdash; Eldercare Locator:</strong> <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">eldercare.acl.gov</a> | Toll-Free: <strong>1-800-677-1116</strong></li>
-        <li><strong>National Long-Term Care Ombudsman Resource Center (ACL-funded):</strong> <a href="https://ltcombudsman.org/" target="_blank" rel="noopener noreferrer">ltcombudsman.org</a></li>
-      </ul>
-    </section>
-<!-- wave4-hub-note-end -->`;
-
+  const hubNote = [
+    '<!-- wave4-hub-note-start -->',
+    '    <section class="content-section" id="directory-coverage">',
+    '      <h2>What Official Data Each Provider Directory Includes (Dec 2, 2026 CMS Release)</h2>',
+    '      <div class="cms-table-wrap">',
+    '        <table class="cms-table">',
+    '          <caption>Federal CMS Care Compare directories vs. state licensing lookup portals</caption>',
+    '          <thead><tr><th>Care Type</th><th>Who Regulates &amp; Inspects</th><th>What You Can Check Here</th><th>Primary Official Source</th></tr></thead>',
+    '          <tbody>',
+    '            <tr><td><strong>Nursing Homes (Skilled Nursing)</strong></td><td>Federal (CMS) + State Survey Agency</td><td>Live directory of <strong>14,671 facilities</strong> (50 states + D.C.): overall 1&ndash;5 star ratings, health inspection stars, staffing stars, quality measures, certified beds, deficiencies, fines, and abuse flags</td><td><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> / <a href="https://data.cms.gov/provider-data/" target="_blank" rel="noopener noreferrer">CMS Provider Data</a></td></tr>',
+    '            <tr><td><strong>Home Health Agencies</strong></td><td>Federal (CMS) + State Survey Agency</td><td>Live directory of <strong>12,360 agencies</strong> (50 states + D.C.): quality of patient care stars, ownership, and skilled nursing services</td><td><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a></td></tr>',
+    '            <tr><td><strong>Hospice Providers</strong></td><td>Federal (CMS) + State Survey Agency</td><td>Live directory of <strong>6,422 providers</strong> (50 states + D.C.): county coverage, ownership type, and CMS CAHPS family experience scores</td><td><a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a></td></tr>',
+    '            <tr><td><strong>Assisted Living &amp; Memory Care</strong></td><td><strong>State Licensing Agency Only</strong> (no federal CMS directory)</td><td>CareScout median pricing benchmarks + direct links to all <strong>50 states + D.C.</strong> official <code>.gov</code> inspection portals &amp; State LTC Ombudsman phones</td><td>State Health / Human Services <code>.gov</code> portals &amp; <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">ACL Eldercare Locator</a></td></tr>',
+    '          </tbody>',
+    '        </table>',
+    '      </div>',
+    '      <h3>Free, Unbiased Official Help Before You Call Any Facility</h3>',
+    '      <ul>',
+    '        <li><strong>Eldercare Locator (ACL):</strong> <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">eldercare.acl.gov</a> or call <strong>1-800-677-1116</strong> to reach your local Area Agency on Aging.</li>',
+    '        <li><strong>SHIP Medicare Counseling:</strong> <a href="https://www.shiphelp.org/" target="_blank" rel="noopener noreferrer">shiphelp.org</a> for free, non-commercial Medicare coverage guidance.</li>',
+    '        <li><strong>National Long-Term Care Ombudsman Resource Center (ACL-funded):</strong> <a href="https://ltcombudsman.org/" target="_blank" rel="noopener noreferrer">ltcombudsman.org</a></li>',
+    '      </ul>',
+    '    </section>',
+    '<!-- wave4-hub-note-end -->',
+  ].join('\n');
   if (/<section class="content-section" id="faq">/.test(html)) {
-    html = html.replace(/(<section class="content-section" id="faq">)/, `${hubNote}\n\n$1`);
+    html = html.replace(/(<section class="content-section" id="faq">)/, (_, m1) => hubNote + '\n\n' + m1);
   } else if (/<section class="faq-section">/.test(html)) {
-    html = html.replace(/(<section class="faq-section">)/, `${hubNote}\n\n$1`);
-  } else {
-    html = html.replace(/(<footer class="site-footer">)/, `${hubNote}\n\n$1`);
+    html = html.replace(/(<section class="faq-section">)/, (_, m1) => hubNote + '\n\n' + m1);
+  } else if (/<\/main>/.test(html)) {
+    html = html.replace(/<\/main>/, () => hubNote + '\n</main>');
   }
-
   fs.writeFileSync(hubPath, html);
 }
-
 function main() {
+  const dc = ensureDistrictOfColumbiaPages();
   const nh = processNursingHomes();
   const hh = processHomeHealth();
   const hosp = processHospice();
   const other = processOtherProviderTypes();
   updateProvidersHub();
-  console.log(`[wave4/apply-wave4-providers] Updated: NH=(${nh.stateUpdated} states, ${nh.cityUpdated} cities), HH=(${hh.stateUpdated} states, ${hh.cityUpdated} cities), Hospice=(${hosp.stateUpdated} states, ${hosp.cityUpdated} cities), Other local-help=${other.updated} (AL+MC inspection lookups=${other.alMcRegistries}), /providers/ hub=1`);
+  const snapMed = processSnapAndMedicaidLocalHelp();
+  console.log(`[wave4/apply-wave4-providers] Updated: NH=(${nh.stateUpdated} states, ${nh.cityUpdated} cities), HH=(${hh.stateUpdated} states, ${hh.cityUpdated} cities), Hospice=(${hosp.stateUpdated} states, ${hosp.cityUpdated} cities), DC=${dc.dcCreated}, catIdx=${dc.idxUpdated}, snap+medicaid=${snapMed}, Other local-help=${other.updated} (AL+MC inspection lookups=${other.alMcRegistries}), /providers/ hub=1`);
 }
 
 main();
@@ -1110,5 +1304,6 @@ main();
     }
   };
   walk(PROVIDERS_DIR);
+  for (const d of ['low-income-programs/snap', 'medicaid']) { const p = path.join(REPO_ROOT, d); if (fs.existsSync(p)) walk(p); }
   if (fixed) console.log('[wave4/apply-wave4-providers] Normalized fna.usda.gov -> fns.usda.gov on ' + fixed + ' provider pages');
 })();

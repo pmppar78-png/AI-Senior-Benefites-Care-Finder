@@ -1543,11 +1543,11 @@ write('senior-legal.json', slEntries);
 
 // ---- ENGINE 13: Provider Directory (state + city, multiple types) ----
 const providerTypes = [
-  { type: 'nursing-homes', label: 'Nursing Homes' },
-  { type: 'assisted-living-facilities', label: 'Assisted Living Facilities' },
-  { type: 'home-health-agencies', label: 'Home Health Agencies' },
-  { type: 'hospice-providers', label: 'Hospice Providers' },
-  { type: 'adult-day-care', label: 'Adult Day Care Centers' },
+  { type: 'nursing-homes', label: 'Nursing Homes', singular: 'a nursing home' },
+  { type: 'assisted-living-facilities', label: 'Assisted Living Facilities', singular: 'an assisted living facility' },
+  { type: 'home-health-agencies', label: 'Home Health Agencies', singular: 'a home health agency' },
+  { type: 'hospice-providers', label: 'Hospice Providers', singular: 'a hospice provider' },
+  { type: 'adult-day-care', label: 'Adult Day Care Centers', singular: 'an adult day care center' },
 ];
 const pdEntries = [];
 providerTypes.forEach(pt => {
@@ -1572,7 +1572,7 @@ providerTypes.forEach(pt => {
       ],
       faqs: [
         { question: `Where can I find a list of licensed ${pt.label.toLowerCase()} in ${s.name}?`, answer: `The official list of Medicare- and Medicaid-certified facilities is maintained on Medicare.gov Care Compare. ${s.name}'s state licensing agency also publishes its own list of currently licensed facilities.` },
-        { question: `How do I choose a ${pt.label.slice(0, -1).toLowerCase() || pt.label.toLowerCase()} in ${s.name}?`, answer: `Start with CMS star ratings on Medicare.gov Care Compare, visit facilities in person, review the most recent state inspection report, ask about staff ratios and turnover, and contact the ${s.name} long-term care ombudsman for complaint history.` },
+        { question: `How do I choose ${pt.singular} in ${s.name}?`, answer: `Start with CMS star ratings on Medicare.gov Care Compare, visit facilities in person, review the most recent state inspection report, ask about staff ratios and turnover, and contact the ${s.name} long-term care ombudsman for complaint history.` },
       ],
       sources: [
         { title: 'Medicare.gov Care Compare (CMS)', url: 'https://www.medicare.gov/care-compare/' },
