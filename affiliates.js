@@ -1,643 +1,309 @@
 /**
  * affiliates.js
- * Client-side affiliate recommendation engine for Senior Benefits Care Finder.
+ * Client-side resource & affiliate recommendation engine for Senior Benefits Care Finder.
  *
- * - Detects the current page category from the URL path
- * - Dynamically injects contextual affiliate recommendation cards
- * - Places affiliate blocks after the first .content-section and before .cta-section
- * - Uses the site's existing CSS classes (.affiliate-card, .affiliate-grid, etc.)
+ * Standards enforced:
+ * - Renders at most ONE contextual recommendation block per page (never duplicates).
+ * - Official .gov links and unapproved commercial links stay plain ordinary links
+ *   (rel="noopener noreferrer", NO rel="sponsored", NO fake tracking parameters).
+ * - Only verified approved affiliate links (currently Everyday Life via Impact)
+ *   carry tracked URLs, rel="sponsored noopener noreferrer", FTC disclosure,
+ *   and GA4 affiliate_click event tracking.
+ * - Flipping any pending commercial partner to tracked is a 1-line update in
+ *   APPROVED_AFFILIATE_URLS once its program approves.
  */
 (function () {
   'use strict';
 
-  /* ===================================================================
-     Affiliate Partner Database – organised by page category
-     =================================================================== */
+  // Verified approved affiliate URLs ONLY (1-line update as new programs approve)
+  var APPROVED_AFFILIATE_URLS = {
+    'everyday-life': 'https://everyday-life.sjv.io/QYogJx'
+    // Pending approval (keep plain until approved):
+    // 'medical-guardian': '',
+    // 'bay-alarm-medical': '',
+    // 'a-place-for-mom': '',
+    // 'caring-com': '',
+    // 'care-com': '',
+    // 'goodrx': '',
+    // 'ehealth': ''
+  };
+
+  function isGovOrNonprofit(url) {
+    try {
+      var host = new URL(url).hostname.toLowerCase();
+      return (
+        host.endsWith('.gov') ||
+        host.endsWith('.mil') ||
+        host === 'www.shiphelp.org' || host === 'shiphelp.org' ||
+        host === 'www.naela.org' || host === 'naela.org' ||
+        host === 'www.dav.org' || host === 'dav.org' ||
+        host === 'www.rxassist.org' || host === 'rxassist.org' ||
+        host === 'www.needymeds.org' || host === 'needymeds.org' ||
+        host === 'www.benefitscheckup.org' || host === 'benefitscheckup.org' ||
+        host === 'www.211.org' || host === '211.org'
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function trackClick(partnerName, placement, isSponsored) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', isSponsored ? 'affiliate_click' : 'resource_click', {
+        partner_name: partnerName,
+        page_path: window.location.pathname,
+        placement: placement || 'contextual_card'
+      });
+    }
+  }
+  window.__SBCF_TRACK_AFFILIATE = trackClick;
+
   var affiliateDB = {
     medicare: {
-      heading: 'Medicare Plan Comparison Tools',
-      subtitle: 'Well-known platforms people use to compare Medicare plans. Always review details carefully and speak with licensed agents before making decisions.',
+      heading: 'Official Medicare Plan & Counseling Resources',
+      subtitle: 'Start with official government plan comparison tools and free local SHIP counseling before choosing or changing Medicare coverage.',
       partners: [
-        {
-          name: 'Medicare.gov',
-          url: 'https://www.medicare.gov/',
-          tagline: 'Official Medicare benefits, coverage, and enrollment information'
-        },
-        {
-          name: 'Medicare.gov Plan Finder',
-          url: 'https://www.medicare.gov/plan-compare/',
-          tagline: 'Official government Medicare plan comparison tool'
-        },
-        {
-          name: 'Get started with Medicare',
-          url: 'https://www.medicare.gov/basics/get-started-with-medicare',
-          tagline: 'Official overview of how and when to enroll in Medicare'
-        },
-        {
-          name: 'SHIP Help',
-          url: 'https://www.shiphelp.org/',
-          tagline: 'Free local Medicare counseling from the State Health Insurance Assistance Program'
-        },
-        {
-          name: 'Medicare Medigap',
-          url: 'https://www.medicare.gov/health-drug-plans/medigap',
-          tagline: 'Official Medigap (Medicare Supplement) information'
-        }
+        { key: 'medicare-gov', name: 'Medicare.gov', url: 'https://www.medicare.gov/', tagline: 'Official Medicare benefits, coverage, and 2026 cost information' },
+        { key: 'medicare-plan-finder', name: 'Medicare.gov Plan Finder', url: 'https://www.medicare.gov/plan-compare/', tagline: 'Compare Medicare Advantage, Part D, and Medigap plans directly' },
+        { key: 'ship-help', name: 'SHIP Help', url: 'https://www.shiphelp.org/', tagline: 'Free, unbiased local Medicare counseling in all 50 states' },
+        { key: 'medicare-medigap', name: 'Medicare Medigap Guide', url: 'https://www.medicare.gov/health-drug-plans/medigap', tagline: 'Official Medigap (Medicare Supplement) enrollment and rights' }
       ]
     },
-
     medicaid: {
       heading: 'Medicaid Eligibility & Enrollment Resources',
-      subtitle: 'Helpful tools for checking Medicaid eligibility and understanding your options. Verify all details with your state Medicaid office.',
+      subtitle: 'Verify income caps, spend-down pathways, and home care waiver waitlists with official state and federal Medicaid agencies.',
       partners: [
-        {
-          name: 'USA.gov Medicaid and CHIP',
-          url: 'https://www.usa.gov/medicaid-chip-insurance',
-          tagline: 'Official guide to Medicaid and CHIP eligibility and how to apply'
-        },
-        {
-          name: 'Medicaid.gov',
-          url: 'https://www.medicaid.gov',
-          tagline: 'Official Medicaid information and resources'
-        },
-        {
-          name: 'eHealth',
-          url: 'https://www.ehealthinsurance.com/medicaid',
-          tagline: 'Explore Medicaid and health insurance options'
-        }
+        { key: 'medicaid-gov', name: 'Medicaid.gov', url: 'https://www.medicaid.gov/', tagline: 'Official federal Medicaid and HCBS waiver program guidance' },
+        { key: 'usa-medicaid', name: 'USA.gov Medicaid & CHIP', url: 'https://www.usa.gov/medicaid-chip-insurance', tagline: 'Step-by-step federal directory to locate your state Medicaid office' },
+        { key: 'eldercare', name: 'Eldercare Locator', url: 'https://eldercare.acl.gov/', tagline: 'Connect with your local Area Agency on Aging for waiver intake' },
+        { key: 'everyday-life', name: 'Everyday Life Insurance', url: 'https://everyday-life.sjv.io/QYogJx', tagline: 'Compare senior life and final expense coverage options online' }
       ]
     },
-
     'assisted-living': {
-      heading: 'Assisted Living Resources',
-      subtitle: 'Trusted platforms for researching senior living communities. Always tour facilities in person and verify costs directly.',
+      heading: 'Assisted Living Research Resources',
+      subtitle: 'Research senior living communities, inspect state licensing records, and compare local care options before touring.',
       partners: [
-        {
-          name: 'A Place for Mom',
-          url: 'https://www.aplaceformom.com',
-          tagline: 'Free assisted living referral service with local advisors'
-        },
-        {
-          name: 'Caring.com',
-          url: 'https://www.caring.com',
-          tagline: 'Compare assisted living communities and read reviews'
-        },
-        {
-          name: 'SeniorLiving.org',
-          url: 'https://www.seniorliving.org',
-          tagline: 'Research senior living options and costs'
-        },
-        {
-          name: 'AgingCare',
-          url: 'https://www.agingcare.com',
-          tagline: 'Caregiver support and senior care resources'
-        }
+        { key: 'eldercare', name: 'Eldercare Locator', url: 'https://eldercare.acl.gov/', tagline: 'Free federal referral to local Area Agencies on Aging and ombudsmen' },
+        { key: 'a-place-for-mom', name: 'A Place for Mom', url: 'https://www.aplaceformom.com/', tagline: 'Senior living directory and local advisor referrals' },
+        { key: 'caring-com', name: 'Caring.com', url: 'https://www.caring.com/', tagline: 'Browse assisted living communities and family reviews' },
+        { key: 'medicare-care-compare', name: 'Medicare Care Compare', url: 'https://www.medicare.gov/care-compare/', tagline: 'Official CMS quality ratings for nearby nursing and rehab facilities' }
       ]
     },
-
     'home-care': {
-      heading: 'Home Care Resources',
-      subtitle: 'Platforms to help you find and compare in-home care services. Always check references and verify caregiver credentials.',
+      heading: 'In-Home Senior Care Resources',
+      subtitle: 'Compare licensed home care agencies, verify caregiver background checks, and check Medicaid home care waiver coverage.',
       partners: [
-        {
-          name: 'Care.com',
-          url: 'https://www.care.com/senior-care',
-          tagline: 'Find vetted in-home caregivers near you'
-        },
-        {
-          name: 'Home Instead',
-          url: 'https://www.homeinstead.com',
-          tagline: 'Professional in-home senior care services'
-        },
-        {
-          name: 'Visiting Angels',
-          url: 'https://www.visitingangels.com',
-          tagline: 'Personalized home care for seniors'
-        },
-        {
-          name: 'Caring.com',
-          url: 'https://www.caring.com/senior-care/in-home-care',
-          tagline: 'Compare home care agencies and read reviews'
-        }
+        { key: 'medicare-home-health', name: 'Medicare Home Health Compare', url: 'https://www.medicare.gov/care-compare/?providerType=HomeHealth', tagline: 'Official CMS quality scores for Medicare-certified home health agencies' },
+        { key: 'care-com', name: 'Care.com Senior Care', url: 'https://www.care.com/senior-care', tagline: 'Search local in-home caregivers and companion care providers' },
+        { key: 'caring-com', name: 'Caring.com Home Care', url: 'https://www.caring.com/senior-care/in-home-care', tagline: 'Compare home care agencies and read verified reviews' },
+        { key: 'medical-guardian', name: 'Medical Guardian', url: 'https://www.medicalguardian.com/', tagline: 'In-home and mobile medical alert systems for aging in place' }
       ]
     },
-
     'social-security': {
-      heading: 'Social Security Resources & Tools',
-      subtitle: 'Useful tools for understanding and managing your Social Security benefits. Always verify information at ssa.gov.',
+      heading: 'Official Social Security & Retirement Tools',
+      subtitle: 'Check your personal earnings record, 2026 COLA benefit estimate, and SSI eligibility directly through SSA.gov.',
       partners: [
-        {
-          name: 'SSA.gov',
-          url: 'https://www.ssa.gov/myaccount',
-          tagline: 'Create your my Social Security account to manage benefits'
-        },
-        {
-          name: 'AARP Social Security Calculator',
-          url: 'https://www.aarp.org/social-security/benefits-calculator/',
-          tagline: 'Estimate your Social Security retirement benefits'
-        },
-        {
-          name: 'National Council on Aging',
-          url: 'https://www.ncoa.org/',
-          tagline: 'National Council on Aging resources for older adults'
-        }
+        { key: 'ssa-myaccount', name: 'SSA.gov my Social Security', url: 'https://www.ssa.gov/myaccount/', tagline: 'View your official benefit statement and manage payments online' },
+        { key: 'ssa-ssi', name: 'SSA.gov SSI Program', url: 'https://www.ssa.gov/ssi/', tagline: 'Official 2026 Supplemental Security Income rules and application' },
+        { key: 'ssa-extra-help', name: 'Medicare Part D Extra Help', url: 'https://www.ssa.gov/medicare/part-d-extra-help', tagline: 'Apply online for Low-Income Subsidy prescription cost savings' }
       ]
     },
-
     'veterans-benefits': {
-      heading: 'Veterans Benefits Resources',
-      subtitle: 'Trusted resources for veteran seniors and their families. Always confirm eligibility with VA.gov or a Veterans Service Organization.',
+      heading: 'Veterans Benefits & Aid and Attendance Resources',
+      subtitle: 'Use official VA portals and accredited Veterans Service Organizations for free claims assistance.',
       partners: [
-        {
-          name: 'VA.gov',
-          url: 'https://www.va.gov/claim-or-appeal-status',
-          tagline: 'Check your VA claim status and apply for benefits'
-        },
-        {
-          name: 'VA Aid & Attendance',
-          url: 'https://www.va.gov/pension/aid-attendance-housebound/',
-          tagline: 'Official VA page for Aid and Attendance and Housebound benefits'
-        },
-        {
-          name: 'DAV',
-          url: 'https://www.dav.org',
-          tagline: 'Free assistance with VA benefits claims'
-        },
-        {
-          name: 'AARP Veterans Benefits',
-          url: 'https://www.aarp.org/veterans/',
-          tagline: 'Resources and advocacy for veteran seniors'
-        }
+        { key: 'va-aid', name: 'VA Aid & Attendance', url: 'https://www.va.gov/pension/aid-attendance-housebound/', tagline: 'Official VA eligibility rules and forms for Aid and Attendance' },
+        { key: 'va-status', name: 'VA.gov Claim Status', url: 'https://www.va.gov/claim-or-appeal-status/', tagline: 'Track VA pension, health care, and disability claims online' },
+        { key: 'dav', name: 'DAV (Disabled American Veterans)', url: 'https://www.dav.org/', tagline: 'Free accredited representation for veterans and surviving spouses' }
       ]
     },
-
     'prescription-assistance': {
-      heading: 'Prescription Assistance Tools',
-      subtitle: 'Resources that may help lower prescription drug costs. Always confirm pricing and program eligibility before making changes to your medications.',
+      heading: 'Prescription Cost-Saving Resources',
+      subtitle: 'Check federal Extra Help first, then compare pharmacy cash discount prices and manufacturer patient assistance programs.',
       partners: [
-        {
-          name: 'GoodRx',
-          url: 'https://www.goodrx.com',
-          tagline: 'Compare prescription drug prices and get discount coupons'
-        },
-        {
-          name: 'RxAssist',
-          url: 'https://www.rxassist.org',
-          tagline: 'Find patient assistance programs for your medications'
-        },
-        {
-          name: 'NeedyMeds',
-          url: 'https://www.needymeds.org',
-          tagline: 'Search for prescription drug assistance programs'
-        },
-        {
-          name: 'Medicare Extra Help',
-          url: 'https://www.ssa.gov/medicare/part-d-extra-help',
-          tagline: 'Apply for Medicare Part D Extra Help to lower drug costs'
-        }
+        { key: 'ssa-extra-help', name: 'Medicare Part D Extra Help', url: 'https://www.ssa.gov/medicare/part-d-extra-help', tagline: 'Official federal subsidy that lowers Part D premiums and copays' },
+        { key: 'goodrx', name: 'GoodRx', url: 'https://www.goodrx.com/', tagline: 'Compare local pharmacy prescription prices and discount coupons' },
+        { key: 'rxassist', name: 'RxAssist', url: 'https://www.rxassist.org/', tagline: 'Search pharmaceutical manufacturer patient assistance programs' },
+        { key: 'needymeds', name: 'NeedyMeds', url: 'https://www.needymeds.org/', tagline: 'Nonprofit database of medication and clinic assistance programs' }
       ]
     },
-
     'long-term-care': {
-      heading: 'Long-Term Care Planning Resources',
-      subtitle: 'Tools and guides for understanding long-term care costs and planning options. Speak with a financial advisor for personalized guidance.',
+      heading: 'Long-Term Care & Financial Protection Resources',
+      subtitle: 'Compare official long-term care planning guides alongside life and final expense protection options.',
       partners: [
-        {
-          name: 'Genworth Cost of Care',
-          url: 'https://www.genworth.com/aging-and-you/finances/cost-of-care.html',
-          tagline: 'Research long-term care costs in your area'
-        },
-        {
-          name: 'ACL Long-Term Care',
-          url: 'https://acl.gov/ltc',
-          tagline: 'Federal resource for long-term care planning'
-        },
-        {
-          name: 'AARP Long-Term Care Calculator',
-          url: 'https://www.aarp.org/caregiving/long-term-care/',
-          tagline: 'AARP guide to long-term care costs and planning'
-        },
-        {
-          name: 'American Association for Long-Term Care Insurance',
-          url: 'https://www.aaltci.org',
-          tagline: 'Compare long-term care insurance quotes'
-        }
+        { key: 'acl-ltc', name: 'ACL LongTermCare.gov', url: 'https://acl.gov/ltc', tagline: 'Official federal guide to long-term care costs and planning' },
+        { key: 'medicaid-gov', name: 'Medicaid.gov Long-Term Services', url: 'https://www.medicaid.gov/medicaid/long-term-services-supports/index.html', tagline: 'Federal overview of Medicaid nursing home and HCBS coverage' },
+        { key: 'everyday-life', name: 'Everyday Life Insurance', url: 'https://everyday-life.sjv.io/QYogJx', tagline: 'Compare senior life and final expense insurance options online' },
+        { key: 'naela', name: 'NAELA Elder Law Directory', url: 'https://www.naela.org/findlawyer', tagline: 'Locate a qualified elder law attorney for Medicaid planning' }
       ]
     },
-
     'senior-legal': {
       heading: 'Senior Legal & Estate Planning Resources',
-      subtitle: 'Helpful starting points for estate planning and elder law questions. Always consult a qualified attorney for legal advice.',
+      subtitle: 'Consult a licensed elder law attorney for Medicaid asset protection, powers of attorney, and state-specific estate documents.',
       partners: [
-        {
-          name: 'LegalZoom',
-          url: 'https://www.legalzoom.com/personal/estate-planning/estate-planning-bundle.html',
-          tagline: 'Create wills, trusts, and power of attorney documents online'
-        },
-        {
-          name: 'AARP Legal Services',
-          url: 'https://www.aarp.org/money/estate-planning',
-          tagline: 'Estate planning resources for seniors'
-        },
-        {
-          name: 'National Academy of Elder Law Attorneys',
-          url: 'https://www.naela.org/findlawyer',
-          tagline: 'Find a qualified elder law attorney near you'
-        },
-        {
-          name: 'Nolo',
-          url: 'https://www.nolo.com/legal-encyclopedia/elder-law',
-          tagline: 'Free legal guides for seniors and caregivers'
-        }
+        { key: 'naela', name: 'National Academy of Elder Law Attorneys', url: 'https://www.naela.org/findlawyer', tagline: 'Find an accredited elder law attorney in your state' },
+        { key: 'eldercare', name: 'Eldercare Locator Legal Help', url: 'https://eldercare.acl.gov/', tagline: 'Locate free Older Americans Act legal assistance programs' },
+        { key: 'everyday-life', name: 'Everyday Life Insurance', url: 'https://everyday-life.sjv.io/QYogJx', tagline: 'Review affordable life insurance options for family protection' }
       ]
     },
-
     'low-income-programs': {
-      heading: 'Low-Income Assistance Resources',
-      subtitle: 'Tools to help discover government benefit programs you may qualify for. Eligibility varies, so verify details with the issuing agency.',
+      heading: 'Low-Income Benefits & Utility Assistance Resources',
+      subtitle: 'Apply directly through official federal and state portals for SNAP, LIHEAP energy aid, and subsidized senior housing.',
       partners: [
-        {
-          name: 'USA.gov Benefit Finder',
-          url: 'https://www.usa.gov/benefit-finder',
-          tagline: 'Check eligibility for 1,000+ government benefit programs'
-        },
-        {
-          name: 'BenefitsCheckUp',
-          url: 'https://www.benefitscheckup.org',
-          tagline: 'NCOA tool to find benefits you may qualify for'
-        },
-        {
-          name: 'LIHEAP',
-          url: 'https://www.acf.hhs.gov/ocs/low-income-home-energy-assistance-program-liheap',
-          tagline: 'Apply for energy assistance to lower utility bills'
-        },
-        {
-          name: '211.org',
-          url: 'https://www.211.org',
-          tagline: 'Connect with local assistance for food, housing, and bills'
-        }
+        { key: 'fns-snap', name: 'USDA FNS SNAP Directory', url: 'https://www.fns.usda.gov/snap/state-directory', tagline: 'Official state SNAP food assistance portals and hotlines' },
+        { key: 'acf-liheap', name: 'LIHEAP Energy Assistance', url: 'https://www.acf.hhs.gov/ocs/programs/liheap', tagline: 'Official federal heating and cooling bill assistance guide' },
+        { key: 'hud-senior', name: 'HUD Senior Housing Resources', url: 'https://www.hud.gov/topics/information_for_senior_citizens', tagline: 'Section 202 senior housing and local PHA contacts' },
+        { key: 'benefitscheckup', name: 'BenefitsCheckUp (NCOA)', url: 'https://www.benefitscheckup.org/', tagline: 'Nonprofit screening tool for federal, state, and local programs' }
       ]
     },
-
     'disability-benefits': {
-      heading: 'Disability Benefits Resources',
-      subtitle: 'Resources for understanding and applying for disability benefits. Always confirm eligibility with official program offices.',
+      heading: 'SSI & Disability Benefit Resources',
+      subtitle: 'Verify 2026 SSI federal benefit rates ($994/mo individual, $1,491/mo couple) and SSDI rules directly at SSA.gov.',
       partners: [
-        {
-          name: 'SSA Disability',
-          url: 'https://www.ssa.gov/disability',
-          tagline: 'Apply for SSDI and SSI disability benefits'
-        },
-        {
-          name: 'Disability Benefits Center',
-          url: 'https://www.disabilitybenefitscenter.org',
-          tagline: 'Free evaluation for disability benefit eligibility'
-        },
-        {
-          name: 'National Disability Rights Network',
-          url: 'https://www.ndrn.org',
-          tagline: 'Legal advocacy for people with disabilities'
-        }
+        { key: 'ssa-ssi', name: 'SSA.gov SSI & Disability', url: 'https://www.ssa.gov/benefits/disability/', tagline: 'Official Social Security disability and SSI application portal' },
+        { key: 'medicaid-gov', name: 'Medicaid.gov Eligibility', url: 'https://www.medicaid.gov/', tagline: 'Check automatic or state-linked Medicaid coverage with SSI' },
+        { key: 'benefitscheckup', name: 'BenefitsCheckUp (NCOA)', url: 'https://www.benefitscheckup.org/', tagline: 'Screen for state SSI supplements, SNAP, and utility discounts' }
       ]
     },
-
+    'senior-life-insurance': {
+      heading: 'Senior Life & Final Expense Resources',
+      subtitle: 'Compare coverage types carefully and review waiting periods, guaranteed-issue terms, and beneficiary designations.',
+      partners: [
+        { key: 'everyday-life', name: 'Everyday Life Insurance', url: 'https://everyday-life.sjv.io/QYogJx', tagline: 'Compare senior life and final expense policies online' },
+        { key: 'ssa-survivors', name: 'SSA.gov Survivors Benefits', url: 'https://www.ssa.gov/benefits/survivors/', tagline: 'Official Social Security survivor benefits and $255 death payment' },
+        { key: 'va-burial', name: 'VA Burial & Memorial Benefits', url: 'https://www.va.gov/burials-memorials/', tagline: 'Official VA burial allowances and national cemetery eligibility' }
+      ]
+    },
+    'medical-alert-systems': {
+      heading: 'Medical Alert & Aging-in-Place Resources',
+      subtitle: 'Compare fall-detection features, battery life, and cellular monitoring before signing a monitoring agreement.',
+      partners: [
+        { key: 'medical-guardian', name: 'Medical Guardian', url: 'https://www.medicalguardian.com/', tagline: 'At-home and mobile GPS medical alert devices with fall detection' },
+        { key: 'bay-alarm-medical', name: 'Bay Alarm Medical', url: 'https://www.bayalarmmedical.com/', tagline: 'In-home landline, cellular, and on-the-go alert monitoring' },
+        { key: 'eldercare', name: 'Eldercare Locator', url: 'https://eldercare.acl.gov/', tagline: 'Check whether local Medicaid waivers cover PERS alert devices' }
+      ]
+    },
     'dental-vision-hearing': {
       heading: 'Dental, Vision & Hearing Resources',
-      subtitle: 'Tools and platforms to compare dental plans, vision insurance, and hearing aid options for seniors. Always verify pricing and coverage details.',
+      subtitle: 'Review what Original Medicare covers, check Medicare Advantage supplemental benefits, and explore community clinics.',
       partners: [
-        {
-          name: 'eHealth Dental Plans',
-          url: 'https://www.ehealthinsurance.com/dental-insurance',
-          tagline: 'Compare dental insurance plans and get quotes'
-        },
-        {
-          name: 'VSP Vision',
-          url: 'https://www.vsp.com',
-          tagline: 'Find vision insurance plans and eye care providers'
-        },
-        {
-          name: 'Hearing Tracker',
-          url: 'https://www.hearingtracker.com',
-          tagline: 'Compare hearing aids, prices, and find audiologists'
-        },
-        {
-          name: 'DentalPlans.com',
-          url: 'https://www.dentalplans.com',
-          tagline: 'Save 10-60% on dental care with discount plans'
-        }
-      ]
-    },
-
-    'caregiver-resources': {
-      heading: 'Caregiver Support Resources',
-      subtitle: 'Trusted platforms for finding caregiver support, respite care, and professional home care services. Always check credentials and references.',
-      partners: [
-        {
-          name: 'Care.com',
-          url: 'https://www.care.com/senior-care',
-          tagline: 'Find vetted in-home caregivers near you'
-        },
-        {
-          name: 'Home Instead',
-          url: 'https://www.homeinstead.com',
-          tagline: 'Professional in-home senior care services'
-        },
-        {
-          name: 'AARP Caregiving',
-          url: 'https://www.aarp.org/caregiving',
-          tagline: 'Resources, tools, and support for family caregivers'
-        },
-        {
-          name: 'Caregiver Action Network',
-          url: 'https://www.caregiveraction.org',
-          tagline: 'Free support and resources for family caregivers'
-        }
-      ]
-    },
-
-    'senior-discounts': {
-      heading: 'Senior Savings & Discount Resources',
-      subtitle: 'Platforms and memberships that help seniors save on everyday expenses. Always verify current discounts and eligibility directly.',
-      partners: [
-        {
-          name: 'AARP Membership',
-          url: 'https://www.aarp.org/membership',
-          tagline: 'Join AARP for exclusive discounts on travel, dining, and more'
-        },
-        {
-          name: 'GoodRx',
-          url: 'https://www.goodrx.com',
-          tagline: 'Compare prescription drug prices and get discount coupons'
-        },
-        {
-          name: 'BenefitsCheckUp',
-          url: 'https://www.benefitscheckup.org',
-          tagline: 'Find benefits and savings programs you may qualify for'
-        },
-        {
-          name: 'USA.gov Benefit Finder',
-          url: 'https://www.usa.gov/benefit-finder',
-          tagline: 'Discover government benefit programs in your area'
-        }
-      ]
-    },
-
-    'dual-eligible': {
-      heading: 'Dual Eligible & Medicare-Medicaid Resources',
-      subtitle: 'Tools for understanding and enrolling in programs for those eligible for both Medicare and Medicaid. Always verify eligibility with official agencies.',
-      partners: [
-        {
-          name: 'Medicare.gov Plan Finder',
-          url: 'https://www.medicare.gov/plan-compare',
-          tagline: 'Find D-SNP plans available in your area'
-        },
-        {
-          name: 'Medicare Savings Programs',
-          url: 'https://www.medicare.gov/basics/costs/help/medicare-savings-programs',
-          tagline: 'Official help with Medicare costs for people who also qualify for Medicaid'
-        },
-        {
-          name: 'BenefitsCheckUp',
-          url: 'https://www.benefitscheckup.org',
-          tagline: 'Check eligibility for Medicare Savings Programs and Extra Help'
-        },
-        {
-          name: 'USA.gov Benefit Finder',
-          url: 'https://www.usa.gov/benefit-finder',
-          tagline: 'Find government programs for low-income seniors'
-        }
-      ]
-    },
-
-    'medical-alert-systems': {
-      heading: 'Medical Alert System Resources',
-      subtitle: 'Trusted platforms for researching and comparing medical alert systems. Always read terms carefully and check for trial periods before committing.',
-      partners: [
-        {
-          name: 'Medical Guardian',
-          url: 'https://www.medicalguardian.com',
-          tagline: 'Top-rated medical alert systems with GPS and fall detection'
-        },
-        {
-          name: 'Bay Alarm Medical',
-          url: 'https://www.bayalarmmedical.com',
-          tagline: 'Affordable medical alert systems starting at $19.95/month'
-        },
-        {
-          name: 'Medical Alert',
-          url: 'https://www.medicalalert.com',
-          tagline: 'Medical alert systems with 24/7 monitoring since 1956'
-        },
-        {
-          name: 'Consumer Affairs – Medical Alerts',
-          url: 'https://www.consumeraffairs.com/medical-alert-systems',
-          tagline: 'Compare medical alert system reviews and ratings'
-        }
-      ]
-    },
-
-    'senior-financial-assistance': {
-      heading: 'Financial Assistance Resources',
-      subtitle: 'Tools to help seniors find and apply for financial assistance programs. Always verify eligibility with the administering agency.',
-      partners: [
-        {
-          name: 'BenefitsCheckUp',
-          url: 'https://www.benefitscheckup.org',
-          tagline: 'NCOA tool to find benefits you may qualify for'
-        },
-        {
-          name: 'USA.gov Benefit Finder',
-          url: 'https://www.usa.gov/benefit-finder',
-          tagline: 'Check eligibility for 1,000+ government benefit programs'
-        },
-        {
-          name: '211.org',
-          url: 'https://www.211.org',
-          tagline: 'Connect with local assistance for food, housing, and bills'
-        },
-        {
-          name: 'GoodRx',
-          url: 'https://www.goodrx.com',
-          tagline: 'Save on prescriptions with free discount coupons'
-        }
-      ]
-    },
-
-    'senior-life-insurance': {
-      heading: 'Senior Life Insurance Resources',
-      subtitle: 'Platforms for comparing life insurance options for seniors. Always speak with a licensed agent and review policy terms carefully.',
-      partners: [
-        {
-          name: 'SelectQuote Life',
-          url: 'https://www.selectquote.com/life-insurance',
-          tagline: 'Compare life insurance quotes from multiple carriers'
-        },
-        {
-          name: 'Mutual of Omaha',
-          url: 'https://www.mutualofomaha.com/life-insurance',
-          tagline: 'Trusted whole life and term life insurance for seniors'
-        },
-        {
-          name: 'AARP Life Insurance',
-          url: 'https://www.aarp.org/membership/benefits/insurance',
-          tagline: 'Life insurance options available through AARP membership'
-        },
-        {
-          name: 'Policygenius',
-          url: 'https://www.policygenius.com/life-insurance',
-          tagline: 'Compare life insurance policies and get free quotes'
-        }
-      ]
-    },
-
-    compare: {
-      heading: 'Helpful Resources & Tools',
-      subtitle: 'Popular platforms for comparing senior benefits and care options. Review each resource carefully and speak with licensed professionals.',
-      partners: [
-        {
-          name: 'Medicare.gov',
-          url: 'https://www.medicare.gov/',
-          tagline: 'Official Medicare benefits and coverage information'
-        },
-        {
-          name: 'A Place for Mom',
-          url: 'https://www.aplaceformom.com',
-          tagline: 'Find the right senior care options'
-        },
-        {
-          name: 'GoodRx',
-          url: 'https://www.goodrx.com',
-          tagline: 'Lower your prescription drug costs'
-        },
-        {
-          name: 'USA.gov Benefit Finder',
-          url: 'https://www.usa.gov/benefit-finder',
-          tagline: 'Discover government benefits you qualify for'
-        }
+        { key: 'medicare-dental', name: 'Medicare.gov Dental Services', url: 'https://www.medicare.gov/coverage/dental-services', tagline: 'Official Medicare dental coverage rules and exceptions' },
+        { key: 'medicare-hearing', name: 'Medicare.gov Hearing Aids', url: 'https://www.medicare.gov/coverage/hearing-aids', tagline: 'Official guidance on Medicare hearing exams and coverage' },
+        { key: 'hrsa-clinics', name: 'HRSA Find a Health Center', url: 'https://findahealthcenter.hrsa.gov/', tagline: 'Locate sliding-scale community dental and vision clinics' }
       ]
     }
   };
 
-  /* ===================================================================
-     Detect the current page category from the URL path
-     =================================================================== */
   function detectCategory() {
-    var path = window.location.pathname.replace(/^\/+/, '').replace(/\/+$/, '');
-
-    // Homepage or empty path -> compare / general
-    if (!path || path === 'index.html') {
-      return 'compare';
+    var p = (window.location.pathname || '/').toLowerCase();
+    var keys = Object.keys(affiliateDB);
+    for (var i = 0; i < keys.length; i++) {
+      if (p.indexOf('/' + keys[i]) === 0) return keys[i];
     }
-
-    // First segment of the path is the category
-    var firstSegment = path.split('/')[0];
-
-    // Direct match
-    if (affiliateDB[firstSegment]) {
-      return firstSegment;
-    }
-
-    // Fallback to compare / general
-    return 'compare';
+    if (p.indexOf('/providers/') === 0) return 'assisted-living';
+    if (p.indexOf('/compare/') === 0) return 'medicare';
+    if (p.indexOf('/senior-financial-assistance') === 0 || p.indexOf('/senior-care-planning') === 0) return 'long-term-care';
+    return null;
   }
 
-  /* ===================================================================
-     Build a single affiliate recommendation block
-     =================================================================== */
-  var MAX_CARDS = 4;
-
-  function buildAffiliateBlock(categoryData) {
+  function buildBlock(catKey, data) {
     var section = document.createElement('section');
-    section.className = 'affiliate-reco content-section';
+    section.className = 'section affiliate-section';
+    section.setAttribute('data-affiliate-category', catKey);
 
-    // Heading
-    var heading = document.createElement('h2');
-    heading.textContent = categoryData.heading;
-    section.appendChild(heading);
+    var h2 = document.createElement('h2');
+    h2.textContent = data.heading;
+    section.appendChild(h2);
 
-    // Subtitle
-    var subtitle = document.createElement('p');
-    subtitle.style.fontSize = '0.9rem';
-    subtitle.style.color = 'var(--text-muted)';
-    subtitle.style.marginBottom = '0.6rem';
-    subtitle.textContent = categoryData.subtitle;
-    section.appendChild(subtitle);
+    var sub = document.createElement('p');
+    sub.className = 'section-intro';
+    sub.textContent = data.subtitle;
+    section.appendChild(sub);
 
-    // Grid of affiliate cards
     var grid = document.createElement('div');
     grid.className = 'affiliate-grid';
 
-    var partners = categoryData.partners.slice(0, MAX_CARDS);
-    for (var i = 0; i < partners.length; i++) {
-      var p = partners[i];
-      var card = document.createElement('a');
-      card.className = 'affiliate-card';
-      card.href = p.url;
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer sponsored';
+    var hasSponsored = false;
+    data.partners.forEach(function (partner) {
+      var trackedUrl = APPROVED_AFFILIATE_URLS[partner.key];
+      var isSponsored = Boolean(trackedUrl) && !isGovOrNonprofit(trackedUrl);
+      var href = isSponsored ? trackedUrl : partner.url;
+      if (isSponsored) hasSponsored = true;
 
-      var nameSpan = document.createElement('span');
-      nameSpan.className = 'affiliate-name';
-      nameSpan.textContent = p.name;
-      card.appendChild(nameSpan);
+      var a = document.createElement('a');
+      a.className = 'affiliate-card';
+      a.href = href;
+      a.target = '_blank';
+      a.rel = isSponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+      a.addEventListener('click', function () {
+        trackClick(partner.name, 'contextual_' + catKey, isSponsored);
+      });
 
-      var tagSpan = document.createElement('span');
-      tagSpan.className = 'affiliate-tagline';
-      tagSpan.textContent = p.tagline;
-      card.appendChild(tagSpan);
+      var nameEl = document.createElement('span');
+      nameEl.className = 'affiliate-name';
+      nameEl.textContent = partner.name + (isSponsored ? ' (Partner)' : '');
 
-      grid.appendChild(card);
-    }
+      var tagEl = document.createElement('span');
+      tagEl.className = 'affiliate-tagline';
+      tagEl.textContent = partner.tagline;
+
+      a.appendChild(nameEl);
+      a.appendChild(tagEl);
+      grid.appendChild(a);
+    });
 
     section.appendChild(grid);
 
-    // Disclosure note
     var note = document.createElement('p');
     note.className = 'affiliate-note small';
-    note.textContent =
-      'Affiliate disclosure: Some links on this page may be affiliate or sponsored links. ' +
-      'This site may receive compensation if you click through and take action. ' +
-      'This does not influence our editorial content. We only feature resources we believe are genuinely useful for seniors and caregivers. ' +
-      'Always verify details with official sources and licensed professionals before making decisions.';
+    note.textContent = hasSponsored
+      ? 'Disclosure: Links marked (Partner) are affiliate links—we may earn a commission at no extra cost to you if you request information or enroll. Official government (.gov) and nonprofit links are independent resources and are never paid placements.'
+      : 'Editorial note: These are independent official and consumer research links. Official government (.gov) and nonprofit links are never paid placements.';
     section.appendChild(note);
 
     return section;
   }
 
-  /* ===================================================================
-     Inject affiliate blocks into the page
-     =================================================================== */
-  function injectAffiliateBlocks() {
-    var category = detectCategory();
-    var data = affiliateDB[category];
-
-    if (!data || !data.partners || data.partners.length === 0) {
+  function init() {
+    // Hard guard: never inject a second affiliate block on any page
+    if (document.querySelector('.affiliate-section, .affiliate-grid[data-static-affiliates="true"]')) {
+      return;
+    }
+    var p = (window.location.pathname || '/').toLowerCase();
+    // Skip home, chat, tools, legal, binder, sponsors pages
+    if (
+      p === '/' || p === '/index.html' ||
+      p.indexOf('/chat') === 0 ||
+      p.indexOf('/tools') === 0 ||
+      p.indexOf('/senior-benefits-binder') === 0 ||
+      p.indexOf('/ethical-local-sponsors') === 0 ||
+      p.indexOf('/disclaimer') === 0 ||
+      p.indexOf('/privacy-policy') === 0 ||
+      p.indexOf('/terms-of-use') === 0 ||
+      p.indexOf('/about') === 0 ||
+      p.indexOf('/contact') === 0
+    ) {
       return;
     }
 
-    // Placement A: After the first .content-section
-    var contentSections = document.querySelectorAll('.content-section');
-    if (contentSections.length > 0) {
-      var firstSection = contentSections[0];
-      var blockA = buildAffiliateBlock(data);
-      firstSection.parentNode.insertBefore(blockA, firstSection.nextSibling);
-    }
+    var cat = detectCategory();
+    if (!cat || !affiliateDB[cat]) return;
 
-    // Placement B: Before the .cta-section
-    var ctaSection = document.querySelector('.cta-section');
-    if (ctaSection) {
-      var blockB = buildAffiliateBlock(data);
-      ctaSection.parentNode.insertBefore(blockB, ctaSection);
+    var main = document.querySelector('main');
+    if (!main) return;
+
+    var block = buildBlock(cat, affiliateDB[cat]);
+    var cta = main.querySelector('.cta-section');
+    if (cta && cta.parentNode) {
+      cta.parentNode.insertBefore(block, cta);
+    } else {
+      main.appendChild(block);
     }
   }
 
-  /* ===================================================================
-     Run on DOMContentLoaded
-     =================================================================== */
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectAffiliateBlocks);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    // DOM is already ready
-    injectAffiliateBlocks();
+    init();
   }
 })();

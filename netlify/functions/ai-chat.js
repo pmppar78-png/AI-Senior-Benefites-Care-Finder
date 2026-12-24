@@ -1,35 +1,108 @@
 const https = require("https");
 const { buildModelMessages, enforceApprovedLinks, linkLabels } = require("./lib/chat-config");
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+const ALLOWED_ORIGINS = new Set([
+  "https://seniorbenefitscarefinder.com",
+  "https://www.seniorbenefitscarefinder.com",
+]);
+const NETLIFY_PREVIEW_ORIGIN = /^https:\/\/[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/i;
+
+function isAllowedOrigin(origin) {
+  return ALLOWED_ORIGINS.has(origin) || NETLIFY_PREVIEW_ORIGIN.test(origin);
+}
+
+function getCorsHeaders(origin) {
+  const allowOrigin = origin && isAllowedOrigin(origin) ? origin : "https://seniorbenefitscarefinder.com";
+  return {
+    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
+  };
+}
+const MODEL = "gpt-6-luna";
+const OPENAI_TIMEOUT_MS = 18000;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 20;
+
+// Per-instance sliding-window rate limiter by client IP
+const ipBuckets = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const key = ip || "unknown";
+  const stamps = ipBuckets.get(key) || [];
+  const recent = stamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    ipBuckets.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  ipBuckets.set(key, recent);
+  if (ipBuckets.size > 2000) {
+    for (const [k, arr] of ipBuckets.entries()) {
+      if (!arr.length || now - arr[arr.length - 1] >= RATE_LIMIT_WINDOW_MS) {
+        ipBuckets.delete(k);
+      }
+    }
+  }
+  return false;
+}
+
+
+function getClientIp(event) {
+  const h = event.headers || {};
+  const netlifyIp = h["x-nf-client-connection-ip"] || h["X-Nf-Client-Connection-Ip"];
+  if (netlifyIp) return String(netlifyIp).trim();
+  const fwd = h["x-forwarded-for"] || h["X-Forwarded-For"];
+  if (fwd) return String(fwd).split(",")[0].trim();
+  return "unknown";
+}
 
 exports.handler = async (event) => {
+  const reqOrigin = (event.headers && (event.headers.origin || event.headers.Origin)) || "";
+  const corsHeaders = getCorsHeaders(reqOrigin);
   // Handle CORS preflight
   if (event.httpMethod === "OPTIONS") {
+    if (reqOrigin && !isAllowedOrigin(reqOrigin)) {
+      return { statusCode: 403, headers: corsHeaders, body: "" };
+    }
+    return { statusCode: 204, headers: corsHeaders, body: "" };
+  }
+
+  if (reqOrigin && !isAllowedOrigin(reqOrigin)) {
     return {
-      statusCode: 204,
-      headers: CORS_HEADERS,
-      body: "",
+      statusCode: 403,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Origin not allowed." }),
     };
   }
 
   if (event.httpMethod !== "POST") {
     return {
       statusCode: 405,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({ error: "Method not allowed" }),
+    };
+  }
+
+  const clientIp = getClientIp(event);
+  if (isRateLimited(clientIp)) {
+    return {
+      statusCode: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "60" },
+      body: JSON.stringify({
+        error: "Too many requests. Please wait a minute before asking another question.",
+      }),
     };
   }
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
+    console.error("ai-chat: OPENAI_API_KEY missing");
     return {
       statusCode: 200,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({
         reply: "Our AI assistant is temporarily unavailable. Please try again later or browse our guides for help with senior benefits.",
       }),
@@ -42,7 +115,7 @@ exports.handler = async (event) => {
   } catch (err) {
     return {
       statusCode: 400,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({ error: "Invalid JSON body." }),
     };
   }
@@ -53,7 +126,7 @@ exports.handler = async (event) => {
   if (built.error) {
     return {
       statusCode: 400,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({ error: built.error }),
     };
   }
@@ -61,10 +134,10 @@ exports.handler = async (event) => {
   let apiResponse;
   try {
     const postData = JSON.stringify({
-      model: "gpt-4.1-mini",
+      model: MODEL,
       messages: built.messages,
-      temperature: 0.25,
-      max_tokens: 1000,
+      temperature: 1,
+      max_completion_tokens: 1600,
     });
 
     const options = {
@@ -76,7 +149,7 @@ exports.handler = async (event) => {
         Authorization: `Bearer ${apiKey}`,
         "Content-Length": Buffer.byteLength(postData),
       },
-      timeout: 8000,
+      timeout: OPENAI_TIMEOUT_MS,
     };
 
     apiResponse = await new Promise((resolve, reject) => {
@@ -96,21 +169,21 @@ exports.handler = async (event) => {
       req.end();
     });
   } catch (error) {
-    // Network error or timeout — return safe 200 fallback, never 5xx
+    console.error("ai-chat: request failed:", error && error.message ? error.message : error);
     return {
       statusCode: 200,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({
         reply: "Our AI assistant is temporarily unavailable. Please try again in a moment, or explore our state-by-state guides for information on senior benefits.",
       }),
     };
   }
 
-  // If OpenAI returned an error, return a safe 200 with fallback message
   if (apiResponse.status < 200 || apiResponse.status >= 300) {
+    console.error("ai-chat: upstream non-2xx:", apiResponse.status, String(apiResponse.data || "").slice(0, 300));
     return {
       statusCode: 200,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({
         reply: "Our AI assistant is temporarily unavailable. Please try again in a moment, or explore our state-by-state guides for information on senior benefits.",
       }),
@@ -121,9 +194,10 @@ exports.handler = async (event) => {
   try {
     parsed = JSON.parse(apiResponse.data);
   } catch (err) {
+    console.error("ai-chat: invalid JSON from upstream");
     return {
       statusCode: 200,
-      headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
       body: JSON.stringify({
         reply: "Our AI assistant encountered an issue processing your request. Please try again or browse our guides for help.",
       }),
@@ -143,7 +217,10 @@ exports.handler = async (event) => {
 
   return {
     statusCode: 200,
-    headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
     body: JSON.stringify({ reply, links: linkLabels(reply) }),
   };
 };
+
+exports.isAllowedOrigin = isAllowedOrigin;
+exports.getCorsHeaders = getCorsHeaders;

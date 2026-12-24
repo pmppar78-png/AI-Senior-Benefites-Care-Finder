@@ -261,6 +261,7 @@
       }
     }
   </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
 </head>
 <body class="site-body">
   <header class="site-header">
@@ -272,6 +273,8 @@
       </a>
     </div>
     <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income</a></nav>
+
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -431,6 +434,18 @@
         <strong>Reminder:</strong> This tool provides general informational estimates about senior care costs and commonly available programs. It does not determine eligibility for any government program. Always consult with official program offices, licensed insurance agents, and qualified professionals for personalized guidance.
       </div>
     </div>
+  
+      <div class="results-section next-step-slot" data-slot="care-cost-next-step">
+        <h3>Recommended Next Steps After Comparing Care Costs</h3>
+        <p style="margin:0 0 0.55rem;font-size:0.92rem;">Use these free tools and official agencies to turn state median care figures into a concrete funding plan:</p>
+        <ul style="margin:0;padding-left:1.2rem;line-height:1.65;">
+          <li><a href="/tools/benefits-screener/" style="color:var(--accent);">Household Benefits &amp; Spend-Down Screener</a> &mdash; check whether Medicaid HCBS waivers, SNAP, or Medicare Savings Programs can offset monthly care costs.</li>
+          <li><a href="/medicaid/home-care-waivers/" style="color:var(--accent);">State Medicaid Home Care Waivers Guide</a> &mdash; compare 2026 waiver income caps ($2,982/mo) and waitlist rules.</li>
+          <li><a href="/senior-benefits-binder/" style="color:var(--accent);">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24)</a> &mdash; printable asset-inventory and 5-year look-back worksheets for families planning long-term care.</li>
+          <li><a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Eldercare Locator (ACL.gov)</a> &mdash; official federal referral to your local Area Agency on Aging and Medicaid options counselor.</li>
+          <li><a href="https://everyday-life.sjv.io/QYogJx" target="_blank" rel="sponsored noopener noreferrer" style="color:var(--accent);" onclick="if(window.__SBCF_TRACK_AFFILIATE)window.__SBCF_TRACK_AFFILIATE('Everyday Life Insurance','care_cost_next_step',true)">Everyday Life Insurance (Partner)</a> &mdash; compare senior life and final expense options online. <span style="font-size:0.8rem;color:var(--text-muted);">(Affiliate link)</span></li>
+        </ul>
+      </div>
   </main>
 
   <footer class="site-footer">
@@ -472,6 +487,7 @@
         <a href="/fact-checking/" style="color:var(--text-muted);text-decoration:none;">Fact-Checking</a>
         <a href="/privacy-policy/" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
         <a href="/terms-of-use/" style="color:var(--text-muted);text-decoration:none;">Terms of Use</a>
+        <a href="/disclaimer/" style="color:var(--text-muted);text-decoration:none;">Disclaimer</a>
         <a href="/contact/" style="color:var(--text-muted);text-decoration:none;">Contact</a>
       </div>
       <p class="footer-text small" style="margin-top:0.6rem;">
@@ -589,7 +605,7 @@
 
       programs.push({
         name: 'SNAP and Senior Nutrition Programs',
-        desc: 'The Supplemental Nutrition Assistance Program (SNAP) helps individuals and families purchase food. Many states also offer senior-specific nutrition programs including congregate meals and home-delivered meals (often called Meals on Wheels). In ' + state + ', seniors can apply for SNAP through the state SNAP agency (see the USDA state directory at fna.usda.gov).'
+        desc: 'The Supplemental Nutrition Assistance Program (SNAP) helps individuals and families purchase food. Many states also offer senior-specific nutrition programs including congregate meals and home-delivered meals (often called Meals on Wheels). In ' + state + ', seniors can apply for SNAP through the state SNAP agency (see the USDA state directory at fns.usda.gov).'
       });
 
       programs.push({

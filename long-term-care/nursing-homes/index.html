@@ -19,13 +19,14 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
+    "@type": "CollectionPage", "dateModified": "2026-05-09",
     "name": "Nursing Homes by State (2026)",
     "description": "Nursing home costs by state for 2026. Average monthly prices, Medicare and Medicaid coverage, VA benefits, and financial help options for long-term care.",
     "url": "https://seniorbenefitscarefinder.com/long-term-care/nursing-homes/",
     "publisher": { "@type": "Organization", "name": "Senior Benefits Care Finder" }
   }
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
 </head>
 <body class="site-body">
   <header class="site-header">
@@ -37,6 +38,8 @@
       </a>
     </div>
     <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income</a></nav>
+
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -82,7 +85,64 @@
     </nav>
 
     <h1>Nursing Homes by State</h1>
+    <p class="page-byline" style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 1rem;">By <a href="/author/paul-paradis/">Paul Paradis</a> &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
     <p>Select your state to explore nursing homes options, costs, and resources available in your area.</p>
+
+    <!-- WAVE1_HUB_GUIDE_START -->
+    <section class="section hub-direct-answer" style="background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:0.85rem;padding:1.15rem 1.25rem;margin:1rem 0 1.4rem;">
+      <p style="margin:0;font-size:0.98rem;line-height:1.65;"><strong>2026 Quick Answer:</strong> Skilled nursing facilities (nursing homes) deliver 24-hour licensed nursing care, post-hospital rehabilitation, and custodial long-term stays, with national median private-pay rates exceeding $9,500 per month for a semi-private room and $10,800+ for a private room in 2026. Medicare Part A only pays for short-term skilled rehab (up to 100 days following a qualifying 3-day inpatient hospital stay), making Medicaid the primary public payer for long-term custodial nursing home care.</p>
+    </section>
+
+    <section class="section hub-table-section">
+      <h2>2026 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr><th style="text-align:left;padding:0.65rem;border-bottom:1px solid #334155;color:var(--accent);">Stay Type / Days</th><th style="text-align:left;padding:0.65rem;border-bottom:1px solid #334155;color:var(--accent);">Medicare Part A SNF Benefit (2026)</th><th style="text-align:left;padding:0.65rem;border-bottom:1px solid #334155;color:var(--accent);">Medicaid Long-Term Nursing Care</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Days 1 – 20 (Skilled Rehab)</td><td>$0 coinsurance (after qualifying 3-day hospital stay)</td><td>Covers ongoing custodial stay once eligible</td></tr>
+          <tr><td>Days 21 – 100 (Skilled Rehab)</td><td>$217 / day coinsurance (Medigap Plan G/N covers)</td><td>Patient contributes monthly income minus PNA</td></tr>
+          <tr><td>Day 101+ (Long-Term Custodial)</td><td>$0 Medicare coverage</td><td>Full room, board &amp; nursing care covered</td></tr>
+          <tr><td>Financial Asset Test</td><td>None (medical necessity only)</td><td>Typically $2,000 applicant + spousal CSRA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+      <section class="section hub-guide-section">
+        <h2>Why Hospital 'Observation Status' Can Block Medicare Rehab Coverage</h2>
+        <p>To unlock Original Medicare Part A coverage for a skilled nursing stay, a patient must be formally admitted as an inpatient for at least three consecutive midnights—not held under outpatient 'observation status' in a hospital bed. Always ask the hospital case manager on Day 1 whether your loved one is officially admitted as an inpatient so you are not blindsided by an uncovered $10,000 rehab bill.</p>
+        <p>Enrollees in Medicare Advantage plans frequently have the three-day inpatient rule waived, though their plan must still issue prior authorization for the specific network facility.</p>
+      </section>
+      <section class="section hub-guide-section">
+        <h2>Inspecting CMS Star Ratings and Staffing Before Admission</h2>
+        <p>Before accepting a discharge placement, look up every candidate facility on Medicare.gov Care Compare to inspect its 1-to-5 star ratings across health inspections, registered nurse staffing hours per resident day, and quality measures such as pressure ulcers and falls. Federal law also guarantees residents the right to a written care plan, freedom from unnecessary chemical restraints, and access to the state Long-Term Care Ombudsman.</p>
+      </section>
+
+    <section class="section hub-faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question">Can a nursing home evict a resident when their private savings run out?</button>
+          <div class="faq-answer"><p>A Medicaid-certified nursing facility cannot lawfully discharge a resident solely because their payment source converts from private pay to Medicaid while an application is pending.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">How much monthly income can a Medicaid nursing home resident keep?</button>
+          <div class="faq-answer"><p>Residents keep a state-set Personal Needs Allowance (typically $50 to $130 per month) for personal items while the remainder of their income goes toward their share of cost.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hub-sources-section">
+      <h2>Official Primary Sources</h2>
+      <ul style="line-height:1.7;">
+          <li><a href="https://www.medicare.gov/coverage/skilled-nursing-facility-care" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Medicare.gov — Skilled Nursing Facility (SNF) Care</a></li>
+          <li><a href="https://www.medicare.gov/care-compare/?providerType=NursingHome" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Medicare.gov — Care Compare Nursing Homes</a></li>
+      </ul>
+    </section>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a nursing home evict a resident when their private savings run out?","acceptedAnswer":{"@type":"Answer","text":"A Medicaid-certified nursing facility cannot lawfully discharge a resident solely because their payment source converts from private pay to Medicaid while an application is pending."}},{"@type":"Question","name":"How much monthly income can a Medicaid nursing home resident keep?","acceptedAnswer":{"@type":"Answer","text":"Residents keep a state-set Personal Needs Allowance (typically $50 to $130 per month) for personal items while the remainder of their income goes toward their share of cost."}}]}</script>
+    <!-- WAVE1_HUB_GUIDE_END -->
 
     <section class="section">
       <div class="affiliate-grid">
@@ -250,6 +310,7 @@
         <a href="/editorial-policy/" style="color:var(--text-muted);text-decoration:none;">Editorial Standards</a>
         <a href="/privacy-policy/" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
         <a href="/terms-of-use/" style="color:var(--text-muted);text-decoration:none;">Terms of Use</a>
+        <a href="/disclaimer/" style="color:var(--text-muted);text-decoration:none;">Disclaimer</a>
         <a href="/contact/" style="color:var(--text-muted);text-decoration:none;">Contact</a>
       </div>
       <p class="footer-text small" style="margin-top:0.6rem;">
