@@ -167,6 +167,11 @@
               <input id="scMed" name="med" type="number" min="0" max="20000" step="5" value="210" required />
               <span class="tool-hint">Part B/D premiums, Medigap, Rx copays, dental, vision, mileage</span>
             </div>
+            <div class="tool-field">
+              <label for="scLoc">6. County or ZIP (optional)</label>
+              <input id="scLoc" name="loc" type="text" maxlength="60" placeholder="e.g., Allegheny or 15213" />
+              <span class="tool-hint">Used locally in your browser to highlight matching verified local offices</span>
+            </div>
           </div>
           <div class="tool-actions">
             <button type="submit" class="btn-primary-tool">Check Benefits Signals</button>
@@ -180,6 +185,8 @@
         <h2 style="margin-top:0;">Your Screening Summary</h2>
         <p id="summaryLead" class="tool-hint" style="font-size:0.94rem;color:var(--text-main);"></p>
         <div id="resultCards" class="result-card-grid"></div>
+
+        <div id="whereToApplyWrap" style="margin-top:1.15rem;"></div>
 
         <div id="nextStepSlot" class="next-step-slot" data-slot="benefits-screener-next-step">
           <p style="margin:0 0 0.5rem;font-size:0.88rem;color:var(--text-muted);">Ready to apply? Pair your screening results with our free <a href="/tools/caseworker-prep-sheet/" style="color:var(--accent);">Caseworker Prep Sheet</a> or the printable <a href="/senior-benefits-binder/" style="color:var(--accent);">2026 Senior Benefits Application Binder ($24)</a>.</p>
@@ -420,10 +427,100 @@
         '<li><a href="https://www.ssa.gov/medicare/part-d-extra-help" rel="noopener">Apply for Part D Extra Help (LIS) on SSA.gov</a></li>' +
         '<li><a href="https://eldercare.acl.gov/" rel="noopener">Find your local Area Agency on Aging &amp; SHIP counselor (Eldercare.acl.gov)</a></li>';
 
-      var hash = "#state=" + encodeURIComponent(stateCode) + "&age=" + encodeURIComponent(age) + "&hh=" + encodeURIComponent(hh) + "&inc=" + encodeURIComponent(inc) + "&med=" + encodeURIComponent(med);
+      var locVal = (document.getElementById('scLoc') && document.getElementById('scLoc').value) || "";
+      renderWhereToApply(stateCode, res.st[1], locVal);
+
+      var hash = "#state=" + encodeURIComponent(stateCode) + "&age=" + encodeURIComponent(age) + "&hh=" + encodeURIComponent(hh) + "&inc=" + encodeURIComponent(inc) + "&med=" + encodeURIComponent(med) + (locVal ? "&loc=" + encodeURIComponent(locVal) : "");
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", hash);
       }
+    }
+
+    
+    var OFFICES_CACHE = null;
+    var LOCAL_OFFICES_CACHE = null;
+    function escO(s) {
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function renderWhereToApply(stateCode, stateName, locQuery) {
+      var wrap = document.getElementById('whereToApplyWrap');
+      if (!wrap) return;
+      function paint(data, localData) {
+        var st = data && data.states && data.states[stateCode];
+        if (!st) { wrap.innerHTML = ''; return; }
+        var sn = st.snap || {};
+        var md = st.medicaid || {};
+        var ec = st.eldercare || { name: 'Eldercare Locator', phone: '1-800-677-1116', website: 'https://eldercare.acl.gov/' };
+        var q = (locQuery || '').trim().toLowerCase();
+
+        var audited = (localData && localData.audited_local_offices || []).filter(function(o) { return o.state_slug === st.slug; });
+        var metroAaas = (localData && localData.top_50_metro_aaas || []).filter(function(m) { return m.state === stateCode; });
+        var localMatches = [];
+        var metroMatches = [];
+
+        if (q) {
+          localMatches = audited.filter(function(o) {
+            var hay = ((o.city_slug || '') + ' ' + (o.name || '') + ' ' + (o.details || '')).toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+          metroMatches = metroAaas.filter(function(m) {
+            var hay = ((m.metro || '') + ' ' + (m.counties_or_city_covered || '') + ' ' + (m.aaa_name || '')).toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+        } else {
+          metroMatches = metroAaas.slice(0, 2);
+        }
+
+        var snapLinks = [];
+        if (sn.website) snapLinks.push('<a href="' + escO(sn.website) + '" target="_blank" rel="noopener noreferrer">Official SNAP Site</a>');
+        if (sn.applyOnline && sn.applyOnline !== sn.website) snapLinks.push('<a href="' + escO(sn.applyOnline) + '" target="_blank" rel="noopener noreferrer">Apply Online</a>');
+        if (sn.localOfficeDirectory && sn.localOfficeDirectory !== sn.website) snapLinks.push('<a href="' + escO(sn.localOfficeDirectory) + '" target="_blank" rel="noopener noreferrer">Local Office Directory</a>');
+
+        var medLinks = [];
+        if (md.website) medLinks.push('<a href="' + escO(md.website) + '" target="_blank" rel="noopener noreferrer">Official Medicaid Site</a>');
+        if (md.contactsPage && md.contactsPage !== md.website) medLinks.push('<a href="' + escO(md.contactsPage) + '" target="_blank" rel="noopener noreferrer">State Contacts</a>');
+        if (md.enrollmentPage && md.enrollmentPage !== md.website && md.enrollmentPage !== md.contactsPage) medLinks.push('<a href="' + escO(md.enrollmentPage) + '" target="_blank" rel="noopener noreferrer">Apply / Enroll</a>');
+
+        var rows =
+          '<tr><td><strong>' + escO(sn.program || (stateName + ' SNAP')) + '</strong></td><td>' + escO(sn.phone || 'See directory') + '</td><td>' + (snapLinks.join(' &middot; ') || '&mdash;') + '</td></tr>' +
+          '<tr><td><strong>' + escO(md.agency || (stateName + ' Medicaid')) + '</strong></td><td>' + escO(md.phones || 'See contacts') + '</td><td>' + (medLinks.join(' &middot; ') || '&mdash;') + '</td></tr>' +
+          '<tr><td><strong>' + escO(ec.name) + ' (Local AAA &amp; SHIP)</strong></td><td>' + escO(ec.phone) + '</td><td><a href="' + escO(ec.website) + '" target="_blank" rel="noopener noreferrer">Eldercare.acl.gov</a></td></tr>';
+
+        var seen = {};
+        localMatches.slice(0, 4).forEach(function(o) {
+          var key = (o.name || '').toLowerCase();
+          if (seen[key]) return; seen[key] = true;
+          var href = o.final_url || o.website_url || '';
+          rows += '<tr><td><strong>' + escO(o.name) + '</strong> (' + escO(o.kind || 'Local Office') + ')<br><span style="font-size:0.78rem;color:var(--text-muted);">' + escO(o.details || '') + '</span></td><td>' + escO(o.phones || '&mdash;') + '</td><td>' + (href ? '<a href="' + escO(href) + '" target="_blank" rel="noopener noreferrer">Official Office Page</a>' : '&mdash;') + '</td></tr>';
+        });
+        metroMatches.slice(0, 3).forEach(function(m) {
+          var key = (m.aaa_name || '').toLowerCase();
+          if (seen[key]) return; seen[key] = true;
+          var href = m.final_url || m.website_url || '';
+          rows += '<tr><td><strong>' + escO(m.aaa_name) + '</strong> (Metro AAA &mdash; ' + escO(m.metro) + ')<br><span style="font-size:0.78rem;color:var(--text-muted);">' + escO(m.counties_or_city_covered || '') + '</span></td><td>' + escO(m.phone || '&mdash;') + '</td><td>' + (href ? '<a href="' + escO(href) + '" target="_blank" rel="noopener noreferrer">Official AAA Website</a>' : '&mdash;') + '</td></tr>';
+        });
+
+        var localNote = '';
+        if (q && !localMatches.length && !metroMatches.length) {
+          localNote = '<p class="tool-hint" style="margin-top:0.45rem;">No city/county row matched &ldquo;' + escO(locQuery) + '&rdquo; in our verified local office inventory yet. Use ' +
+            (sn.localOfficeDirectory ? '<a href="' + escO(sn.localOfficeDirectory) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">' + escO(stateName) + '&rsquo;s official local office directory</a>' : 'the state SNAP/Medicaid links above') +
+            ' or call the Eldercare Locator at <strong>1-800-677-1116</strong> for your county office.</p>';
+        }
+
+        wrap.innerHTML =
+          '<h3 style="margin:0 0 0.45rem;color:var(--accent);font-size:1.05rem;">Where to Apply in ' + escO(stateName) + ' (Official Contacts)</h3>' +
+          '<div class="cms-table-wrap"><table class="cms-table"><caption>Official free government offices for ' + escO(stateName) + ' &mdash; plain links, zero referral fees, zero server storage</caption>' +
+          '<thead><tr><th>Program / Agency</th><th>Phone</th><th>Official Links</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + localNote;
+      }
+      if (OFFICES_CACHE && LOCAL_OFFICES_CACHE) { paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE); return; }
+      Promise.all([
+        OFFICES_CACHE ? Promise.resolve(OFFICES_CACHE) : fetch('/data/offices/state-offices.json').then(function(r){ return r.ok ? r.json() : null; }),
+        LOCAL_OFFICES_CACHE ? Promise.resolve(LOCAL_OFFICES_CACHE) : fetch('/data/offices/local-offices.json').then(function(r){ return r.ok ? r.json() : null; })
+      ]).then(function(res) {
+        if (res[0]) OFFICES_CACHE = res[0];
+        if (res[1]) LOCAL_OFFICES_CACHE = res[1];
+        if (OFFICES_CACHE) paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE);
+      }).catch(function() {});
     }
 
     function loadFromHash() {
@@ -445,13 +542,16 @@
       if (params.get("med") !== null && !isNaN(Number(params.get("med")))) {
         document.getElementById('scMed').value = Math.max(0, Number(params.get("med")));
       }
+      if (params.get("loc") && document.getElementById('scLoc')) {
+        document.getElementById('scLoc').value = params.get("loc").slice(0, 60);
+      }
     }
 
     document.getElementById('screenerForm').addEventListener('submit', function(e) {
       e.preventDefault();
       render();
     });
-    ['scState','scAge','scHh','scInc','scMed'].forEach(function(id) {
+    ['scState','scAge','scHh','scInc','scMed','scLoc'].forEach(function(id) {
       document.getElementById(id).addEventListener('change', render);
     });
     document.getElementById('copyLinkBtn').addEventListener('click', function() {
