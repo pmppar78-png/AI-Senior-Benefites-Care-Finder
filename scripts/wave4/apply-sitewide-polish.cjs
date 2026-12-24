@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const localNarratives = require(path.join(REPO_ROOT, 'engines/lib/local-narratives.js'));
 
 const CTA_COPY = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/content/monetization-cta-copy.json'), 'utf8')).entries;
 const STATE_OFFICES = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/offices/state-offices.json'), 'utf8')).states || {};
@@ -68,18 +69,7 @@ function fmtMoney(n) {
 }
 
 function titleCaseSlug(slug) {
-  return String(slug || '')
-    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
-    .split('-')
-    .filter(Boolean)
-    .map((w) => {
-      const up = w.toUpperCase();
-      if (['SSI', 'SSDI', 'VA', 'SNAP', 'LIHEAP', 'LTC', 'HMO', 'PPO', 'CCRC', 'HELOC', 'COPD', 'SHIP', 'CMS'].includes(up)) return up;
-      if (['vs', 'and', 'or', 'of', 'for', 'in', 'to'].includes(w.toLowerCase())) return w.toLowerCase();
-      return w.charAt(0).toUpperCase() + w.slice(1);
-    })
-    .join(' ')
-    .replace(/^[a-z]/, (c) => c.toUpperCase());
+  return localNarratives.titleCaseSlug(slug);
 }
 
 function cleanPhone(raw, fallback) {
@@ -174,6 +164,9 @@ function parseGeoAndTopic(urlPath) {
     'providers/rehabilitation-centers': 'Rehabilitation Centers',
     'providers/adult-day-care': 'Adult Day Care Centers',
     'providers/assisted-living-facilities': 'Assisted Living Facilities',
+    'providers/nursing-homes': 'Nursing Homes',
+    'providers/home-health-agencies': 'Home Health Agencies',
+    'providers/hospice-providers': 'Hospice Providers',
   };
 
   const topicLabel = sub && TOPIC_MAP[top + '/' + sub]
@@ -254,7 +247,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
   if (top === 'social-security') {
     return [
       'Review your official earnings history and 2026 Full Retirement Age estimate at ssa.gov/myaccount before filing in ' + geoLabel + '.',
-      'Compare claiming at 62, Full Retirement Age, or 70 alongside ' + (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' state income tax rules.')) ,
+      (sf && sf.taxesSsNote ? ('Compare claiming at 62, Full Retirement Age, or 70 — note that ' + sf.taxesSsNote) : ('Compare claiming at 62, Full Retirement Age, or 70 alongside ' + stateName + ' state income tax rules.')),
       'For survivor or spousal claims, gather certified marriage, divorce, or death certificates prior to calling SSA (' + phone + ').',
       'Coordinate your Social Security start date with Medicare Part B enrollment ($202.90/month standard in 2026) via ' + localOffice + '.',
     ];
@@ -303,101 +296,77 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
 // ONLY called for state/city pages with stateSlug != null and <600 <main> words!
 function buildDataDrivenGuide(urlPath, info) {
   const { top, sub, stateSlug, citySlug, topicLabel } = info;
-  const so = STATE_BY_SLUG[stateSlug];
-  const sf = STATE_FACTS[stateSlug];
-  const sbState = SOURCED.states ? SOURCED.states[stateSlug] : null;
-  const sbCity = (citySlug && SOURCED.cities) ? SOURCED.cities[stateSlug + '/' + citySlug] : null;
-
-  const stateName = so ? so.state : titleCaseSlug(stateSlug);
-  const cityName = citySlug ? (sbCity && sbCity.city ? sbCity.city : titleCaseSlug(citySlug)) : null;
-  const geoLabel = cityName ? (cityName + ', ' + stateName) : stateName;
+  const ctx = localNarratives.getLocationContext(stateSlug, citySlug, top, sub);
+  const { stateName, cityName, geoLabel, cc, costArea, cms, sf, medicaidProgram, medicaidAgency, medicaidPhone, shipName, shipPhone, vaDept, localOffice } = ctx;
 
   let programName = topicLabel;
-  let agency = stateName + ' Department of Aging & Human Services';
-  let phone = cleanPhone(so && so.medicaid && so.medicaid.phones, '1-800-677-1116');
+  let agency = medicaidAgency;
+  let phone = medicaidPhone;
   let federalBenchmark = '$2,982/month 2026 Medicaid LTC income cap (300% SSI); $2,000 typical individual countable asset limit';
 
   if (top === 'medicaid' || (top === 'long-term-care' && sub === 'medicaid-planning')) {
-    programName = (sf && sf.medicaidProgram) || (so && so.medicaid && so.medicaid.agency) || (stateName + ' Medicaid');
-    agency = (so && so.medicaid && so.medicaid.agency) || (stateName + ' Medicaid Agency');
-    phone = cleanPhone(so && so.medicaid && so.medicaid.phones, '1-800-677-1116');
+    programName = medicaidProgram;
+    agency = medicaidAgency;
+    phone = medicaidPhone;
     federalBenchmark = '$2,982/month LTC income cap (300% SSI), $2,000 typical individual countable asset limit, up to $162,660 CSRA, 60-month look-back';
   } else if (top === 'medicare') {
-    programName = (sf && sf.shipName) || (stateName + ' Medicare & SHIP Counseling');
-    agency = (sf && sf.shipName) || 'State Health Insurance Assistance Program (SHIP)';
-    phone = cleanPhone(sf && sf.shipPhone, '1-877-839-2675');
+    programName = shipName;
+    agency = shipName;
+    phone = shipPhone;
     federalBenchmark = '$202.90/month standard 2026 Part B premium, $283 Part B deductible, $2,100 Part D out-of-pocket cap (Medicare Advantage is not means-tested)';
   } else if (top === 'prescription-assistance') {
-    programName = (sf && sf.spapName) ? (sf.spapName + ' & Medicare Extra Help (LIS)') : 'Medicare Part D Extra Help (LIS)';
-    agency = (sf && sf.shipName) || 'Medicare & SHIP Prescription Counseling';
-    phone = cleanPhone(sf && sf.shipPhone, '1-877-839-2675');
-    federalBenchmark = '$23,940/year single ($32,460/year couple) income limit and $18,090/$36,100 resource limit for 2026 Extra Help (LIS)';
+    programName = (sf && sf.spapName) ? (sf.spapName + ' & Medicare Part D Extra Help') : 'Medicare Part D Extra Help (LIS) & Patient Assistance';
+    agency = shipName;
+    phone = shipPhone;
+    federalBenchmark = '$2,100 annual 2026 Part D out-of-pocket cap; Full Extra Help eliminates Part D premiums on benchmark plans';
   } else if (top === 'veterans-benefits') {
-    programName = (sf && sf.vaDept) ? (sf.vaDept + ' & VA Pension') : 'VA Pension & Aid and Attendance';
-    agency = (sf && sf.vaDept) || 'U.S. Department of Veterans Affairs';
-    phone = '1-800-827-1000';
-    federalBenchmark = 'Up to $2,512/month single veteran, $2,978/month with dependent, and $1,614/month surviving spouse (effective Dec 1, 2026)';
+    programName = vaDept + ' & VA Pension / Aid & Attendance';
+    agency = vaDept;
+    phone = cleanPhone(ctx.so && ctx.so.veterans && ctx.so.veterans.phones, '1-800-827-1000');
+    federalBenchmark = 'Dec 1, 2026 VA MAPR Aid & Attendance max: $2,512/month single veteran, $2,976/month married, $1,614/month surviving spouse';
   } else if (top === 'social-security' || top === 'disability-benefits') {
-    programName = top === 'disability-benefits' ? 'SSI, SSDI & Medicare/Medicaid Disability Support' : 'Social Security Retirement, SSDI & Survivor Benefits';
+    programName = 'Social Security Administration (SSA) & ' + stateName + ' Disability / SSI';
     agency = 'Social Security Administration (SSA)';
     phone = '1-800-772-1213';
-    federalBenchmark = '2.8% 2026 COLA; $994/month individual ($1,491/month couple) federal SSI max; $4,152/month max FRA retirement benefit';
+    federalBenchmark = '2.8% 2026 COLA; $994/month federal SSI individual max ($1,491/month couples)';
   } else if (top === 'low-income-programs') {
-    if (sub === 'snap') {
-      programName = (so && so.snap && so.snap.program) || (stateName + ' SNAP');
-      agency = stateName + ' SNAP / Human Services Office';
-      phone = cleanPhone(so && so.snap && so.snap.phone, '1-800-677-1116');
-      federalBenchmark = 'Seniors 60+ can deduct out-of-pocket medical expenses above $35/month to increase monthly SNAP benefits';
-    } else {
-      programName = stateName + ' ' + topicLabel;
-      agency = stateName + ' Department of Human Services / Community Action';
-      phone = cleanPhone(so && so.medicaid && so.medicaid.phones, '1-800-677-1116');
-      federalBenchmark = 'LIHEAP generally covers households up to 150% FPL or 60% State Median Income; HUD Section 202 caps rent near 30% of adjusted income';
-    }
+    programName = stateName + ' SNAP, LIHEAP & Senior Housing Assistance';
+    agency = medicaidAgency;
+    phone = medicaidPhone;
+    federalBenchmark = 'SNAP senior medical deduction applies to verified monthly medical expenses above $35/month (age 60+ or disabled)';
   } else if (top === 'senior-legal') {
-    programName = stateName + ' Adult Protective Services & Senior Legal Aid';
+    programName = stateName + ' Adult Protective Services & Title III-B Legal Aid';
     agency = stateName + ' Adult Protective Services (APS)';
     phone = cleanPhone(sf && sf.apsHotline, '1-800-677-1116');
-    federalBenchmark = 'Free civil legal counseling is funded under Title III-B of the Older Americans Act for adults age 60+ regardless of income';
+    federalBenchmark = 'Free civil legal counseling funded under Title III-B of the Older Americans Act for adults age 60+ regardless of income';
   } else {
-    const medProg = (sf && sf.medicaidProgram) || (stateName + ' Medicaid');
-    programName = medProg.toLowerCase().includes('waiver') ? medProg : (medProg + ' & Long-Term Care Support');
-    agency = (so && so.medicaid && so.medicaid.agency) || (stateName + ' Department of Aging & Licensing');
-    phone = cleanPhone(so && so.medicaid && so.medicaid.phones, '1-800-677-1116');
+    programName = medicaidProgram.toLowerCase().includes('waiver') ? medicaidProgram : (medicaidProgram + ' & Long-Term Care Support');
+    agency = medicaidAgency;
+    phone = medicaidPhone;
     federalBenchmark = '$2,982/month 2026 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance';
   }
-
-  const localOffice = resolveLocalOffice(top, sub, stateSlug, citySlug, stateName, cityName, phone);
-
-  const ccCity = sbCity && sbCity.careCosts2025 ? sbCity.careCosts2025 : null;
-  const ccState = sbState && sbState.careCosts2025 ? sbState.careCosts2025 : null;
-  const cc = ccCity || ccState;
-  const costScope = (ccCity && cityName) ? (cityName + ' metro') : stateName;
 
   let careCostRow = null;
   if (cc) {
     if (top === 'home-care' && cc.homeCareMonthly) {
       const natM = NAT_COSTS.home_care_services ? fmtMoney(NAT_COSTS.home_care_services) + '/mo' : null;
-      careCostRow = fmtMoney(cc.homeCareMonthly) + '/mo' + (cc.homeCareHourly ? ' ($' + cc.homeCareHourly + '/hr)' : '') + ' in ' + costScope + (natM ? ' compared with the ' + natM + ' national median' : '');
+      careCostRow = fmtMoney(cc.homeCareMonthly) + '/mo' + (cc.homeCareHourly ? ' ($' + cc.homeCareHourly + '/hr)' : '') + ' in ' + costArea + (natM ? ' vs ' + natM + ' national median' : '');
     } else if (sub === 'adult-day-care' && cc.adultDayMonthly) {
       const natM = NAT_COSTS.adult_day_care ? fmtMoney(NAT_COSTS.adult_day_care) + '/mo' : null;
-      careCostRow = fmtMoney(cc.adultDayMonthly) + '/mo for adult day health care in ' + costScope + (natM ? ' compared with the ' + natM + ' national median' : '');
+      careCostRow = fmtMoney(cc.adultDayMonthly) + '/mo for adult day health care in ' + costArea + (natM ? ' vs ' + natM + ' national median' : '');
     } else if ((top === 'assisted-living' || sub === 'memory-care-facilities' || sub === 'assisted-living-facilities') && cc.assistedLiving) {
       const natM = NAT_COSTS.assisted_living ? fmtMoney(NAT_COSTS.assisted_living) + '/mo' : null;
-      careCostRow = fmtMoney(cc.assistedLiving) + '/mo for assisted living in ' + costScope + (natM ? ' compared with the ' + natM + ' national median' : '');
+      careCostRow = fmtMoney(cc.assistedLiving) + '/mo for assisted living in ' + costArea + (natM ? ' vs ' + natM + ' national median' : '');
     } else if (cc.assistedLiving && cc.nursingHomeSemiPrivate) {
-      careCostRow = fmtMoney(cc.assistedLiving) + '/mo assisted living and ' + fmtMoney(cc.nursingHomeSemiPrivate) + '/mo semi-private nursing home in ' + costScope;
+      careCostRow = fmtMoney(cc.assistedLiving) + '/mo assisted living; ' + fmtMoney(cc.nursingHomeSemiPrivate) + '/mo semi-private nursing home in ' + costArea;
     }
   }
 
-  const cm = CMS_COUNTS[stateSlug] || null;
   let cmsRow = null;
-  if (cm) {
-    if (top === 'home-care' && cm.hh) {
-      cmsRow = cm.hh.toLocaleString('en-US') + ' CMS-certified home health agencies in ' + stateName;
-    } else if ((top === 'long-term-care' || top === 'medicaid' || sub === 'rehabilitation-centers') && cm.nh) {
-      cmsRow = cm.nh.toLocaleString('en-US') + ' CMS-certified skilled nursing facilities in ' + stateName;
-    }
+  if (top === 'home-care' && cms.hh) {
+    cmsRow = cms.hh.scopeCount.toLocaleString('en-US') + ' CMS-certified home health agencies in ' + (cms.hh.isCityMatch ? cityName : stateName);
+  } else if (cms.nh && (top === 'long-term-care' || top === 'medicaid' || sub === 'rehabilitation-centers' || top === 'providers')) {
+    cmsRow = cms.nh.scopeCount.toLocaleString('en-US') + ' CMS-certified skilled nursing facilities in ' + (cms.nh.isCityMatch ? cityName : stateName);
   }
 
   let stateNote = null;
@@ -409,8 +378,8 @@ function buildDataDrivenGuide(urlPath, info) {
     else if (top === 'long-term-care' && sf.insuranceCommissioner) stateNote = 'Long-term care insurance oversight: ' + sf.insuranceCommissioner + '.';
   }
 
-  const heading = '2026 ' + topicLabel + ' Reference & Local Contacts for ' + geoLabel;
-  const tableTitle = '2026 ' + topicLabel + ' Data Summary — ' + geoLabel;
+  const heading = '2026 ' + topicLabel + ' Data & Local Contacts for ' + geoLabel;
+  const tableTitle = '2026 ' + topicLabel + ' Summary — ' + geoLabel;
 
   const rows = [
     ['Primary Program', programName],
@@ -418,37 +387,18 @@ function buildDataDrivenGuide(urlPath, info) {
     ['Free Local Counseling / Intake', localOffice],
     ['2026 Federal Figures', federalBenchmark],
   ];
-  if (careCostRow) rows.push(['CareScout Cost Reference', careCostRow]);
+  if (careCostRow) rows.push(['CareScout 2025 Cost Benchmark', careCostRow]);
   if (cmsRow) rows.push(['CMS Certified Providers', cmsRow]);
   if (stateNote) rows.push([stateName + ' Policy Note', stateNote]);
 
-  const subjectLabel = topicLabel + ' in ' + geoLabel;
-  const stateArticle = aOrAn(stateName) + ' ' + stateName;
-
-  // Natural, plain-English, topic-accurate paragraphs with 0 repeated 9+ word sentences across pages
-  let p1;
-  if (top === 'medicare') {
-    p1 = 'Older adults comparing ' + subjectLabel + ' can verify 2026 plan networks, drug formularies, and Part B rules (' + federalBenchmark + ') at no cost through ' + agency + ' (' + phone + ').' +
-         ' Local counselors serving ' + geoLabel + ' through ' + localOffice + ' help review ' + topicLabel + ' options without sales pressure.';
-  } else if (top === 'assisted-living' || top === 'home-care' || top === 'long-term-care' || top === 'providers') {
-    p1 = 'Families budgeting for ' + subjectLabel + ' can check local CareScout cost references' + (careCostRow ? (' (' + careCostRow + ')') : '') + ' alongside state care programs administered by ' + agency + ' (' + phone + ').' +
-         ' For ' + subjectLabel + ', ' + localOffice + ' offers free, commission-free options counseling for ' + subjectLabel + ' before you tour facilities or sign a care contract.';
-  } else {
-    p1 = 'Residents researching ' + subjectLabel + ' can confirm 2026 rules and official forms directly with ' + agency + ' (' + phone + ') under ' + programName + ' (' + federalBenchmark + ').' +
-         (careCostRow ? (' Weighing ' + subjectLabel + ' benefits against local CareScout costs (' + careCostRow + ') clarifies how much monthly care expense public support can offset.') : (' For ' + subjectLabel + ', free application guidance is available through ' + localOffice + '.'));
-  }
-
-  const p2 = 'When organizing ' + aOrAn(topicLabel) + ' ' + topicLabel + ' checklist as ' + stateArticle + ' resident in ' + geoLabel + ', start with ' + localOffice + ' for independent help verifying ' + subjectLabel + ' documents and 2026 deadlines.' +
-             (cmsRow ? (' Families comparing ' + subjectLabel + ' quality can also check federal inspection scores across ' + cmsRow + '.') : '') +
-             (stateNote ? (' For ' + subjectLabel + ', keep this state rule in mind: ' + stateNote) : '');
-
+  const narratives = localNarratives.buildTopicNarratives(top, sub, topicLabel, ctx);
   const checklist = buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, localOffice, careCostRow, sf);
 
   const out = [
     '<!-- sitewide-local-guide-start -->',
     '    <section class="content-section sitewide-local-guide" aria-label="' + escHtml(heading) + '">',
     '      <h2>' + escHtml(heading) + '</h2>',
-    '      <p>' + escHtml(p1) + '</p>',
+    '      <p>' + escHtml(narratives[0]) + '</p>',
     '      <div class="cms-table-title">' + escHtml(tableTitle) + '</div>',
     '      <div class="cms-table-wrap">',
     '        <table class="cms-table">',
@@ -458,18 +408,18 @@ function buildDataDrivenGuide(urlPath, info) {
     '          </tbody>',
     '        </table>',
     '      </div>',
-    '      <p>' + escHtml(p2) + '</p>',
+    ...narratives.slice(1).map(p => '      <p>' + escHtml(p) + '</p>'),
     '      <h3>2026 Action Checklist for ' + escHtml(geoLabel) + '</h3>',
     '      <ul class="sitewide-checklist">',
     ...checklist.map((item) => '        <li>' + escHtml(item) + '</li>'),
     '      </ul>',
     '    </section>',
     '<!-- sitewide-local-guide-end -->',
-  ];
-  return out.join('\n') + '\n';
+  ].join('\n') + '\n';
+
+  return out;
 }
 
-// Topic-matched editorial context ONLY for the 7 standalone utility pages that were originally <500 words (NOT a local-office guide!)
 const UTILITY_EXPANSIONS = {
   '/chat.html': {
     heading: 'How to Get the Most Accurate 2026 Senior Benefits Answers',
@@ -657,7 +607,8 @@ for (const fp of allFiles) {
   const info = parseGeoAndTopic(urlPath);
   if (!isNoindex && /<\/main>/i.test(h)) {
     const words = countMainWords(h);
-    if (words < 600) {
+    const hasEngineAnalysis = h.includes('state-local-analysis');
+    if (words < 600 || (!hasEngineAnalysis && info.stateSlug && words < 950)) {
       if (UTILITY_EXPANSIONS[urlPath]) {
         const spec = UTILITY_EXPANSIONS[urlPath];
         const block = [
@@ -678,12 +629,30 @@ for (const fp of allFiles) {
       } else if (!urlPath.startsWith('/compare/') && urlPath !== '/editorial-policy/' && urlPath !== '/transparency/' && words < 500) {
         // Concise, topic-matched 2026 national overview ONLY for thin (<500w) topic hubs & condition pages (no local-office table)
         const topic = info.topicLabel;
+        const mainMUtil = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+        const mainInnerUtil = mainMUtil ? mainMUtil[1] : '';
+        const faqMUtil = mainInnerUtil.match(FAQ_SECTION_RE);
+        const insertPosUtil = (faqMUtil && typeof faqMUtil.index === 'number') ? faqMUtil.index : mainInnerUtil.length;
+        const alabamaIdx = mainInnerUtil.search(/href=["'][^"']*\/alabama\//i);
+        const hasStateList = alabamaIdx !== -1;
+        const isConditionPage = (info.top === 'disability-benefits' && info.sub && info.sub !== 'ssi');
+        let utilH2 = 'How to Use Our 2026 ' + topic + ' Guide';
+        let utilP1;
+        if (isConditionPage || !hasStateList) {
+          utilH2 = '2026 Federal ' + topic + ' Standards & Free Counseling';
+          utilP1 = 'Every 2026 federal figure referenced on this ' + topic + ' page—including the 2.8% Social Security COLA, $994/month federal SSI individual maximum ($1,491/month for couples), $202.90/month standard Medicare Part B premium, $2,982/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is verified against primary SSA, CMS, and VA publications.';
+        } else {
+          const dirWord = alabamaIdx < insertPosUtil ? 'above' : 'below';
+          utilH2 = 'How to Use Our 2026 ' + topic + ' State & City Guides';
+          utilP1 = 'Because ' + topic + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2026 federal figure referenced across our ' + topic + ' pages—including the 2.8% Social Security COLA, $994/month SSI federal maximum, $202.90/month Medicare Part B premium, $2,982/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
+        }
+        const utilP2 = 'Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.';
         const block = [
           '<!-- sitewide-utility-context-start -->',
           '    <section class="content-section sitewide-utility-context">',
-          '      <h2>How to Use Our 2026 ' + escHtml(topic) + ' State &amp; City Guides</h2>',
-          '      <p>Because ' + escHtml(topic) + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state above to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers for ' + escHtml(topic) + '. Every 2026 federal figure referenced across our ' + escHtml(topic) + ' pages—including the 2.8% Social Security COLA, $994/month SSI federal maximum, $202.90/month Medicare Part B premium, $2,982/month Medicaid long-term care income cap, and December 1, 2026 VA Aid &amp; Attendance rates—is checked against primary government sources.</p>',
-          '      <p>Before paying any commercial placement service or private application preparer for ' + escHtml(topic) + ' help, contact your county Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased ' + escHtml(topic) + ' guidance.</p>',
+          '      <h2>' + escHtml(utilH2) + '</h2>',
+          '      <p>' + escHtml(utilP1) + '</p>',
+          '      <p>' + escHtml(utilP2) + '</p>',
           '    </section>',
           '<!-- sitewide-utility-context-end -->',
         ].join('\n') + '\n';
@@ -716,90 +685,55 @@ for (const fp of allFiles) {
     h = insertBeforeFaqOrEnd(h, renderCareCta(entry));
   }
 
+  // Replace generic static AI CTA boilerplate <p> with location-specific local office CTA on indexable state/city pages
+  if (!isNoindex && info.stateSlug && /Finding the right benefits and care options can be complex\./i.test(h)) {
+    const localCtaP = localNarratives.buildLocalCtaParagraph(info.top, info.sub, info.topicLabel, info.stateSlug, info.citySlug);
+    h = h.replace(
+      /<p>Finding the right benefits and care options can be complex\.[\s\S]*?<\/p>/i,
+      '<p>' + escHtml(localCtaP) + '</p>'
+    );
+  }
+
+  // Move ANY remaining visible body blocks sitting AFTER the final FAQ <section> inside <main> strictly BEFORE the FAQ <section>
+  if (!isNoindex && /<\/main>/i.test(h)) {
+    const mFinal = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    if (mFinal) {
+      const mi = mFinal[1];
+      const faqReAll = /<section\b[^>]*(?:id=["']faq["']|class=["'][^"']*faq[^"']*["'])[^>]*>[\s\S]*?<\/section>/gi;
+      const matches = [...mi.matchAll(faqReAll)];
+      if (matches.length > 0) {
+        const lastFaq = matches[matches.length - 1];
+        const faqStart = lastFaq.index;
+        const faqEnd = lastFaq.index + lastFaq[0].length;
+        const tail = mi.slice(faqEnd);
+        const tailClean = tail.replace(/<!--[\s\S]*?-->/g, '').trim();
+        // Only move if tail has real visible blocks (not just closing wrapper divs)
+        if (tailClean.length > 30 && /<(?:section|div|aside)\b/i.test(tailClean)) {
+          // Check balanced divs: if tail ends with unmatched </div> that closes an outer wrapper opened before faqStart, keep those trailing </div> after FAQ
+          let movable = tail;
+          let trailingWrappers = '';
+          const openDivs = (movable.match(/<div\b/gi) || []).length;
+          const closeDivs = (movable.match(/<\/div>/gi) || []).length;
+          if (closeDivs > openDivs) {
+            let excess = closeDivs - openDivs;
+            while (excess > 0) {
+              const lastClose = movable.lastIndexOf('</div>');
+              if (lastClose === -1) break;
+              trailingWrappers = movable.slice(lastClose) + trailingWrappers;
+              movable = movable.slice(0, lastClose);
+              excess--;
+            }
+          }
+          if (movable.trim().length > 20) {
+            const newMi = mi.slice(0, faqStart) + movable.trim() + '\n\n    ' + lastFaq[0] + trailingWrappers;
+            h = h.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, (whole) => whole.replace(mi, () => newMi));
+          }
+        }
+      }
+    }
+  }
+
   if (h !== orig) fs.writeFileSync(fp, h);
 }
 
-// Pass 2: Honest in-place localization of repeated generic template <p> paragraphs on state/city pages
-// Preserves 100% of original substantive facts, keeps semantic <p> tags, ZERO filler tails, ZERO deleted paragraphs!
-const pCounts = new Map();
-const htmlCache = new Map();
-for (const item of indexableStateCityFiles) {
-  const h = fs.readFileSync(item.fp, 'utf8');
-  htmlCache.set(item.fp, h);
-  const mm = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-  if (!mm) continue;
-  const ps = mm[1].match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
-  for (const p of ps) {
-    const t = stripTagsText(p);
-    if (t.split(' ').length < 5) continue;
-    pCounts.set(t, (pCounts.get(t) || 0) + 1);
-  }
-}
-
-let localizedPages = 0;
-let localizedParas = 0;
-for (const item of indexableStateCityFiles) {
-  const { fp, info } = item;
-  const h = htmlCache.get(fp);
-  const mm = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-  if (!mm) continue;
-  const mainInner = mm[1];
-  const so = STATE_BY_SLUG[info.stateSlug];
-  const stateName = so ? so.state : titleCaseSlug(info.stateSlug);
-  const sbCity = (info.citySlug && SOURCED.cities) ? SOURCED.cities[info.stateSlug + '/' + info.citySlug] : null;
-  const cityName = info.citySlug ? (sbCity && sbCity.city ? sbCity.city : titleCaseSlug(info.citySlug)) : null;
-  const geoLabel = cityName ? (cityName + ', ' + stateName) : stateName;
-  const geoLower = geoLabel.toLowerCase();
-  const stateLower = stateName.toLowerCase();
-  const cityLower = cityName ? cityName.toLowerCase() : null;
-
-  // Count repeated <p> on this page; only localize pages where >=45% of <p> are identical across pages
-  const ps = mainInner.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || [];
-  const validPs = ps.filter((p) => stripTagsText(p).split(' ').length >= 5);
-  if (!validPs.length) continue;
-  const repCount = validPs.filter((p) => (pCounts.get(stripTagsText(p)) || 0) >= 2).length;
-  if (repCount / validPs.length < 0.42) continue;
-
-  // Localize generic national template <p> paragraphs in-place by replacing generic scope phrases with real geoLabel
-  let idx = 0;
-  let changed = false;
-  const newMainInner = mainInner.replace(/<p(\b[^>]*)>([\s\S]*?)<\/p>/gi, (full, attrs, inner) => {
-    // Never touch byline, CTA copy, or our already-unique local-guide paragraphs
-    if (/page-byline|binder-copy/i.test(attrs)) return full;
-    const t = stripTagsText(full);
-    const wc = t.split(' ').length;
-    if (wc < 8 || (pCounts.get(t) || 0) < 2) return full;
-    // Skip if already mentions city (on city pages) or state (on state pages)
-    const tl = t.toLowerCase();
-    if (cityLower && tl.includes(cityLower)) return full;
-    if (!cityLower && tl.includes(stateLower)) return full;
-    // Skip if inner starts with an HTML tag (e.g. <strong> or <a>)
-    const trimmed = inner.trim();
-    if (trimmed.startsWith('<')) return full;
-
-    // Clean, grammatically natural in-place localization: replace generic 'your state' -> stateName,
-    // and frame the opening sentence cleanly for geoLabel (e.g. 'In Columbus, Ohio, Medicare Advantage plans...')
-    let loc = trimmed.replace(/\byour state's\b/gi, stateName + "'s").replace(/\byour state\b/gi, stateName);
-    if (!loc.toLowerCase().includes(geoLower)) {
-      const firstChar = loc.charAt(0);
-      const isAcronym = /^(Medicare|Medicaid|SSI|SSDI|SNAP|LIHEAP|VA|CMS|HUD|SHIP|HMO|PPO|Part [A-D]|Original Medicare|Supplemental Security Income|Social Security|Federal|State|American|Veterans)/.test(loc);
-      const lowered = isAcronym ? loc : (firstChar.toLowerCase() + loc.slice(1));
-      const lead = (idx % 2 === 0)
-        ? ('In ' + geoLabel + ', ' + lowered)
-        : ('For ' + geoLabel + ' seniors, ' + lowered);
-      loc = lead;
-    }
-    idx++;
-    localizedParas++;
-    changed = true;
-    return '<p' + attrs + '>' + loc + '</p>';
-  });
-
-  if (changed) {
-    const newH = h.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, (whole) => whole.replace(mainInner, () => newMainInner));
-    fs.writeFileSync(fp, newH);
-    localizedPages++;
-  }
-}
-
-console.log('[sitewide-polish-v4-honest] state/city guides (<600w): ' + guidesInjected + '; utility context: ' + utilityExpanded + '; CTAs placed before FAQ: ' + ctasPlacedBeforeFaq + '; generic template <p> localized in-place: ' + localizedParas + ' across ' + localizedPages + ' pages');
+console.log('[sitewide-polish-v5-root] state/city guides (<600w): ' + guidesInjected + '; utility context: ' + utilityExpanded + '; CTAs placed before FAQ: ' + ctasPlacedBeforeFaq);
