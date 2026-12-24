@@ -279,7 +279,7 @@ function enrichStateCityEntries(filename, data) {
     ].join('\n');
     // Replace generic repeated FAQ answers with genuinely data-backed state/city FAQs
     const faqEngine = engineId === 'providers'
-      ? (entry.providerType === 'home-health-agencies' ? 'home-care' : 'long-term-care')
+      ? (entry.providerType === 'home-health-agencies' ? 'home-care' : (entry.providerType === 'assisted-living-facilities' ? 'providers' : 'long-term-care'))
       : engineId;
     const stateFaqs = localNarratives.buildStateSpecificFaqs(faqEngine, entry.stateSlug, entry.citySlug || null, topicLabel);
     if (stateFaqs && stateFaqs.length > 0) {

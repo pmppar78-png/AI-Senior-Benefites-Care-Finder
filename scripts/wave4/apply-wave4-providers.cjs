@@ -113,7 +113,8 @@ function slugToTitle(slug) {
     'scottsdale': 'Scottsdale',
   };
   if (overrides[slug]) return overrides[slug];
-  return slug
+  const cleaned = String(slug || '').replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '');
+  return cleaned
     .split('-')
     .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : ''))
     .join(' ');
@@ -730,7 +731,7 @@ function processHomeHealth() {
         : `CMS-Certified Home Health Agencies in ${cityName}, ${stOffice.abbr} (Dec 2, 2026 Data)`;
 
       const banner = isFallback
-        ? `<div class="cms-metro-banner"><strong>Service-Area Note:</strong> Home health agencies travel to patients&rsquo; homes across county lines. CMS lists 0 agencies with a ${escHtml(cityName)} street address, so top-rated ${escHtml(stOffice.state)} agencies are shown below; confirm ZIP coverage on Medicare.gov Care Compare.</div>`
+        ? `<div class="cms-metro-banner"><strong>Service-Area Note:</strong> Home health agencies travel to patients&rsquo; homes across county lines. CMS lists 0 agencies with ${localNarratives.aOrAn(cityName)} ${escHtml(cityName)} street address, so top-rated ${escHtml(stOffice.state)} agencies are shown below; confirm ZIP coverage on Medicare.gov Care Compare.</div>`
         : '';
 
       const dirSection = `<!-- wave4-cms-dir-start -->
@@ -914,7 +915,7 @@ function processHospice() {
         : `CMS-Certified Hospice Providers in ${cityName}, ${stOffice.abbr} (Dec 2, 2026 Data)`;
 
       const banner = isFallback
-        ? `<div class="cms-metro-banner"><strong>Service-Area Note:</strong> Hospice teams deliver care at home and in local facilities across multi-county regions. CMS lists 0 hospice offices with a ${escHtml(cityName)} street address, so ${escHtml(stOffice.state)} hospices are shown below; confirm county service area on Medicare.gov Care Compare.</div>`
+        ? `<div class="cms-metro-banner"><strong>Service-Area Note:</strong> Hospice teams deliver care at home and in local facilities across multi-county regions. CMS lists 0 hospice offices with ${localNarratives.aOrAn(cityName)} ${escHtml(cityName)} street address, so ${escHtml(stOffice.state)} hospices are shown below; confirm county service area on Medicare.gov Care Compare.</div>`
         : '';
 
       const dirSection = `<!-- wave4-cms-dir-start -->
@@ -1112,7 +1113,12 @@ function processOtherProviderTypes() {
         const cityName = slugToTitle(citySlug);
         const localHelp = buildLocalHelpSection(stOffice, citySlug, cityName);
         const inspHtml = isAlOrMc ? buildStateInspectionSection(stOffice, citySlug, cityName) : (type === 'rehabilitation-centers' ? buildRehabUpgradeSection(stOffice, cityName) : '');
-        fs.writeFileSync(cityHtmlPath, applyCommonTransforms(html, { directorySectionHtml: inspHtml, localHelpHtml: localHelp }));
+        let cityOut = applyCommonTransforms(html, { directorySectionHtml: inspHtml, localHelpHtml: localHelp });
+        const rawCityLabel = String(citySlug || '').split('-').map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : '')).join(' ');
+        if (rawCityLabel && rawCityLabel !== cityName) {
+          cityOut = cityOut.split('"name": "' + rawCityLabel + '"').join('"name": "' + cityName + '"');
+        }
+        fs.writeFileSync(cityHtmlPath, cityOut);
         updated++;
         if (isAlOrMc) alMcRegistries++;
       }
@@ -1342,7 +1348,7 @@ function main() {
           const qsHtml = '<ul>\n' + qs.map(q => '        <li>' + localNarratives.escHtml(q) + '</li>').join('\n') + '\n      </ul>';
           html = html.replace(/(<section class="content-section" id="questions-to-ask">[\s\S]*?)<ul>[\s\S]*?<\/ul>/i, (_, pre) => pre + qsHtml);
         }
-        const faqEngine = pt === 'home-health-agencies' ? 'home-care' : 'long-term-care';
+        const faqEngine = pt === 'home-health-agencies' ? 'home-care' : (pt === 'assisted-living-facilities' ? 'providers' : 'long-term-care');
         const ptLbl = ({ 'nursing-homes': 'Nursing Homes', 'home-health-agencies': 'Home Health Agencies', 'hospice-providers': 'Hospice Providers', 'assisted-living-facilities': 'Assisted Living Facilities', 'memory-care-facilities': 'Memory Care Facilities', 'rehabilitation-centers': 'Rehabilitation Centers', 'adult-day-care': 'Adult Day Care Centers' })[pt] || pt;
         const cityFaqs = localNarratives.buildStateSpecificFaqs(faqEngine, st, t.city, ptLbl);
         if (cityFaqs && cityFaqs.length > 0 && /<div class="faq-list">/.test(html)) {
