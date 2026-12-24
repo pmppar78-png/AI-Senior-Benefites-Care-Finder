@@ -1,0 +1,3020 @@
+{
+ "updated": "2026-12-24",
+ "sources": {
+  "snap": "https://www.fns.usda.gov/snap/state-directory",
+  "medicaid": "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip",
+  "eldercare": "https://eldercare.acl.gov/"
+ },
+ "states": {
+  "AL": {
+   "state": "Alabama",
+   "abbr": "AL",
+   "slug": "alabama",
+   "snap": {
+    "program": "Alabama EBT Card",
+    "phone": "334-242-1700",
+    "website": "https://dhr.alabama.gov/food-assistance/",
+    "localOfficeDirectory": "https://dhr.alabama.gov/county-office-contact/",
+    "applyOnline": "https://mydhr.alabama.gov/"
+   },
+   "medicaid": {
+    "agency": "Alabama Medicaid",
+    "phones": "General Questions: 334-242-5000",
+    "website": "https://medicaid.alabama.gov/",
+    "contactsPage": "https://medicaid.alabama.gov/",
+    "eligibilityPage": "https://medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying.aspx",
+    "enrollmentPage": "https://medicaid.alabama.gov/content/3.0_Apply/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "birmingham",
+     "city": "Birmingham",
+     "kind": "AAA",
+     "name": "UWCA Area Agency on Aging & Meals on Wheels",
+     "details": "3600 8th Ave S, Birmingham, AL 35222; ADRC counseling and home-delivered meals",
+     "phone": "205-251-5131",
+     "url": ""
+    },
+    {
+     "citySlug": "huntsville",
+     "city": "Huntsville",
+     "kind": "AAA",
+     "name": "TARCOG Area Agency on Aging",
+     "details": "Top of Alabama regional ADRC, senior nutrition, and home-delivered meal referrals",
+     "phone": "256-830-0818",
+     "url": "https://tarcog.us/aging/"
+    },
+    {
+     "citySlug": "mobile",
+     "city": "Mobile",
+     "kind": "SNAP/benefits office",
+     "name": "Mobile County DHR (SNAP Office)",
+     "details": "2970 Cottage Hill Rd, Suite 150, Mobile, AL 36606; weekdays 8:00 a.m.-4:30 p.m.",
+     "phone": "251-450-6955",
+     "url": "https://dhr.alabama.gov/county-office-contact/"
+    },
+    {
+     "citySlug": "mobile",
+     "city": "Mobile",
+     "kind": "AAA",
+     "name": "SARPC AgeSouth Area Agency on Aging",
+     "details": "Mobile, Baldwin, and Escambia ADRC, senior dining, and home-delivered meals",
+     "phone": "251-706-4680",
+     "url": "https://www.sarpc.org/area-agency-on-aging"
+    },
+    {
+     "citySlug": "montgomery",
+     "city": "Montgomery",
+     "kind": "AAA",
+     "name": "Central Alabama Aging Consortium",
+     "details": "River Region Area Agency on Aging, senior center dining, and ADRC counseling",
+     "phone": "334-240-4680",
+     "url": ""
+    },
+    {
+     "citySlug": "montgomery",
+     "city": "Montgomery",
+     "kind": "other senior resource",
+     "name": "MACOA (Meals on Wheels)",
+     "details": "Montgomery Area Council on Aging home-delivered senior meals",
+     "phone": "334-263-0532",
+     "url": "https://mowmama.org/"
+    }
+   ]
+  },
+  "AK": {
+   "state": "Alaska",
+   "abbr": "AK",
+   "slug": "alaska",
+   "snap": {
+    "program": "Alaska Quest Card",
+    "phone": "907-465-3347",
+    "website": "https://health.alaska.gov/en/division-of-public-assistance/",
+    "localOfficeDirectory": "https://health.alaska.gov/en/division-of-public-assistance/",
+    "applyOnline": "https://alaskaconnect.ilinx.com/engage/dpa"
+   },
+   "medicaid": {
+    "agency": "Alaska Medicaid",
+    "phones": "Medicaid coverage or billing: 800-780-9972 | Medicaid eligibility: 800-478-7778 | TDD: Relay Alaska, 711",
+    "website": "http://dhss.alaska.gov/Pages/default.aspx",
+    "contactsPage": "https://health.alaska.gov/en/resources/department-contacts/",
+    "eligibilityPage": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/",
+    "enrollmentPage": "http://dhss.alaska.gov/dpa/Pages/medicaid/default.aspx"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": []
+  },
+  "AZ": {
+   "state": "Arizona",
+   "abbr": "AZ",
+   "slug": "arizona",
+   "snap": {
+    "program": "Arizona Quest Card",
+    "phone": "855-777-8590",
+    "website": "https://des.az.gov/na",
+    "localOfficeDirectory": "https://des.az.gov/find-your-local-office",
+    "applyOnline": "https://www.healthearizonaplus.gov/Login/Default"
+   },
+   "medicaid": {
+    "agency": "Arizona Health Care Cost Containment System (AHCCCS)",
+    "phones": "In-State Toll Free: 602-417-4000 (Inside Maricopa County) | In-State Toll Free: 800-654-8713 (Outside Maricopa County) | Out-of-State Toll Free: 800-523-0231",
+    "website": "https://azahcccs.gov/",
+    "contactsPage": "https://azahcccs.gov/shared/AHCCCScontacts.html",
+    "eligibilityPage": "https://azahcccs.gov/Resources/guidesmanualspolicies/eligibilitypolicy/eligibilitypolicymanual/index.html#t=Introduction%2FHome.htm",
+    "enrollmentPage": "https://azahcccs.gov/Members/GetCovered/apply.html"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "chandler",
+     "city": "Chandler",
+     "kind": "other senior resource",
+     "name": "Maricopa Senior HELP LINE",
+     "details": "Round-the-clock regional intake for home meals, caregiver aid, and benefits referrals",
+     "phone": "602-264-4357",
+     "url": "https://www.aaaphx.org/program-services/24-hour-senior-help-line/"
+    },
+    {
+     "citySlug": "mesa",
+     "city": "Mesa",
+     "kind": "other senior resource",
+     "name": "Aster Aging Outreach",
+     "details": "Mesa Meals on Wheels home delivery with wellness checks and hot senior center lunches",
+     "phone": "480-962-5612",
+     "url": "https://www.asteraz.org/services/meals.html"
+    },
+    {
+     "citySlug": "phoenix",
+     "city": "Phoenix",
+     "kind": "other senior resource",
+     "name": "City of Phoenix Senior Centers",
+     "details": "Daily weekday congregate lunches, recreation, and membership across Phoenix",
+     "phone": "602-262-7379",
+     "url": ""
+    },
+    {
+     "citySlug": "phoenix",
+     "city": "Phoenix",
+     "kind": "other senior resource",
+     "name": "Maricopa 24-Hour Senior HELP LINE",
+     "details": "Central round-the-clock intake for home-delivered meals and aging services",
+     "phone": "602-264-4357; 888-783-7500",
+     "url": "https://www.aaaphx.org/program-services/24-hour-senior-help-line/"
+    },
+    {
+     "citySlug": "scottsdale",
+     "city": "Scottsdale",
+     "kind": "other senior resource",
+     "name": "Maricopa Aging Helpline",
+     "details": "24-hour screening for Scottsdale home-delivered senior meals and caregiver help",
+     "phone": "602-264-4357",
+     "url": ""
+    },
+    {
+     "citySlug": "tucson",
+     "city": "Tucson",
+     "kind": "other senior resource",
+     "name": "Pima Council on Aging (PCOA)",
+     "details": "Congregate lunch locations, home-delivered meal screening ($3 suggested donation), aging referrals",
+     "phone": "520-790-7262",
+     "url": "https://www.pcoa.org/ways-we-help/meals-nutrition/"
+    }
+   ]
+  },
+  "AR": {
+   "state": "Arkansas",
+   "abbr": "AR",
+   "slug": "arkansas",
+   "snap": {
+    "program": "Arkansas EBT Card",
+    "phone": "1-855-372-1084",
+    "website": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/supplemental-nutrition-assistance-snap/",
+    "localOfficeDirectory": "",
+    "applyOnline": "https://access.arkansas.gov/Learn/Home"
+   },
+   "medicaid": {
+    "agency": "Arkansas Medicaid",
+    "phones": "Coverage, Bills, Denial letters, Other services: 800-482-5431 | Lost/non-receipt of Medicaid cards, Eligibility: Toll-Free: 800-482-8988 , Local: 501-682-8233",
+    "website": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/",
+    "contactsPage": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/contact-dco/",
+    "eligibilityPage": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/medicaid-quick-reference-chart/",
+    "enrollmentPage": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/health-care-programs/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "little-rock",
+     "city": "Little Rock",
+     "kind": "SNAP/benefits office",
+     "name": "Arkansas DHS — Pulaski South",
+     "details": "1105 MLK Jr. Dr, Little Rock, AR 72203; weekdays 8:00 a.m.-5:00 p.m.",
+     "phone": "501-682-9200",
+     "url": ""
+    },
+    {
+     "citySlug": "little-rock",
+     "city": "Little Rock",
+     "kind": "SNAP/benefits office",
+     "name": "Arkansas DHS Customer Assistance",
+     "details": "Statewide SNAP case status and Access Arkansas support",
+     "phone": "800-482-8988",
+     "url": ""
+    }
+   ]
+  },
+  "CA": {
+   "state": "California",
+   "abbr": "CA",
+   "slug": "california",
+   "snap": {
+    "program": "Golden State Advantage EBT Card",
+    "phone": "877-847-3663",
+    "website": "https://cdss.ca.gov/inforesources/calfresh",
+    "localOfficeDirectory": "https://www.cdss.ca.gov/county-offices",
+    "applyOnline": "https://benefitscal.com/"
+   },
+   "medicaid": {
+    "agency": "Department of Health Care Services",
+    "phones": "Call the Medi-Cal Helpline: 800-541-5555 , or 916-636-1980",
+    "website": "https://www.dhcs.ca.gov/",
+    "contactsPage": "https://www.dhcs.ca.gov/department-of-health-care-services-contacts/",
+    "eligibilityPage": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Medi-Cal%20Eligibility%20Division.aspx",
+    "enrollmentPage": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Programs.aspx"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "anaheim",
+     "city": "Anaheim",
+     "kind": "other senior resource",
+     "name": "OC Office on Aging (Anaheim)",
+     "details": "1300 S. Grand Ave., Bldg. B, Santa Ana; Anaheim senior meal and caregiver referrals",
+     "phone": "800-510-2020",
+     "url": "https://ssa.ocgov.com/about-us/office-locations/office-location-list"
+    },
+    {
+     "citySlug": "bakersfield",
+     "city": "Bakersfield",
+     "kind": "SNAP/benefits office",
+     "name": "Kern County DHS CalFresh Line (Bakersfield)",
+     "details": "Request mailed CalFresh forms, verify drop-box locations, or check Bakersfield case status",
+     "phone": "661-631-6062",
+     "url": ""
+    },
+    {
+     "citySlug": "bakersfield",
+     "city": "Bakersfield",
+     "kind": "other senior resource",
+     "name": "Kern Aging & Adult Services (Bakersfield)",
+     "details": "5357 Truxtun Ave., Bakersfield, CA 93309; senior nutrition and caregiver navigation",
+     "phone": "661-868-1000",
+     "url": ""
+    },
+    {
+     "citySlug": "bakersfield",
+     "city": "Bakersfield",
+     "kind": "AAA",
+     "name": "California Senior Info Line (Kern) (Bakersfield)",
+     "details": "Bakersfield: Toll-free connection to Kern County Area Agency on Aging specialists",
+     "phone": "800-510-2020",
+     "url": ""
+    },
+    {
+     "citySlug": "chula-vista",
+     "city": "Chula Vista",
+     "kind": "AAA",
+     "name": "Aging & Independence Services (AIS) (Chula Vista)",
+     "details": "Chula Vista: San Diego County Area Agency on Aging: senior meals, IHSS info, and nutrition referrals",
+     "phone": "800-339-4661",
+     "url": "https://www.sandiegocounty.gov/content/sdc/hhsa/facilities/south/south_region_family_resource_center_chula_vista.html"
+    },
+    {
+     "citySlug": "elk-grove",
+     "city": "Elk Grove",
+     "kind": "AAA",
+     "name": "Agency on Aging Area 4 (Elk Grove)",
+     "details": "Sacramento County AAA: Elk Grove senior nutrition, HICAP, and home-meal referrals",
+     "phone": "916-486-1876; 800-211-4545",
+     "url": "https://ha.saccounty.gov/content/ha/us/en/contact-us.html"
+    },
+    {
+     "citySlug": "escondido",
+     "city": "Escondido",
+     "kind": "other senior resource",
+     "name": "Aging & Independence Services (Escondido)",
+     "details": "Escondido: North Inland senior nutrition sites, home-delivered meals, and caregiver support",
+     "phone": "800-339-4661",
+     "url": "https://aging.ca.gov/Find_Services_in_My_County/"
+    },
+    {
+     "citySlug": "fontana",
+     "city": "Fontana",
+     "kind": "AAA",
+     "name": "Department of Aging & Adult Services (Fontana)",
+     "details": "San Bernardino County AAA: Fontana senior meal sites and home-delivery referrals",
+     "phone": "800-510-2020",
+     "url": "https://daas.sbcounty.gov/"
+    },
+    {
+     "citySlug": "fremont",
+     "city": "Fremont",
+     "kind": "AAA",
+     "name": "Alameda County Area Agency on Aging (Fremont)",
+     "details": "Senior information & assistance, Fremont meal programs, and caregiver support",
+     "phone": "800-510-2020",
+     "url": "https://benefitscal.com/"
+    },
+    {
+     "citySlug": "fresno",
+     "city": "Fresno",
+     "kind": "AAA",
+     "name": "Fresno-Madera Area Agency on Aging",
+     "details": "Fresno: Senior nutrition sites, home-delivered meal referrals, and caregiver navigation",
+     "phone": "559-214-0299; 800-510-2020",
+     "url": "https://www.fmaaa.org/information-assistance"
+    },
+    {
+     "citySlug": "garden-grove",
+     "city": "Garden Grove",
+     "kind": "other senior resource",
+     "name": "OC Office on Aging (Garden Grove)",
+     "details": "Garden Grove: Senior nutrition sites, Vietnamese/Korean/Spanish referrals, and home meals",
+     "phone": "800-510-2020",
+     "url": "https://ssa.ocgov.com/about-us/office-locations/office-location-list"
+    },
+    {
+     "citySlug": "moreno-valley",
+     "city": "Moreno Valley",
+     "kind": "other senior resource",
+     "name": "Riverside County Office on Aging (Moreno Valley)",
+     "details": "Moreno Valley: Call center Mon-Fri 8:00 a.m.-5:00 p.m.; office visits by appointment",
+     "phone": "877-932-4100",
+     "url": ""
+    },
+    {
+     "citySlug": "moreno-valley",
+     "city": "Moreno Valley",
+     "kind": "other senior resource",
+     "name": "California Senior Info Line (Riverside) (Moreno Valley)",
+     "details": "Toll-free connection to Moreno Valley congregate and home-delivered meals",
+     "phone": "800-510-2020",
+     "url": "https://benefitscal.com/"
+    },
+    {
+     "citySlug": "oakland",
+     "city": "Oakland",
+     "kind": "AAA",
+     "name": "Alameda County Area Agency on Aging (Oakland)",
+     "details": "Oakland senior meal sites, home-delivered meal referrals, and caregiver support",
+     "phone": "800-510-2020",
+     "url": "https://benefitscal.com/"
+    },
+    {
+     "citySlug": "oceanside",
+     "city": "Oceanside",
+     "kind": "other senior resource",
+     "name": "Aging & Independence Services (Oceanside)",
+     "details": "Oceanside: North Coastal senior nutrition sites, home-delivered meals, and options counseling",
+     "phone": "800-339-4661",
+     "url": "https://aging.ca.gov/Find_Services_in_My_County/"
+    },
+    {
+     "citySlug": "riverside",
+     "city": "Riverside",
+     "kind": "other senior resource",
+     "name": "DPSS La Sierra Office (Riverside)",
+     "details": "11060 Magnolia Ave., Riverside, CA 92505; CalFresh & Medi-Cal walk-in lobby",
+     "phone": "877-410-8827",
+     "url": ""
+    },
+    {
+     "citySlug": "riverside",
+     "city": "Riverside",
+     "kind": "other senior resource",
+     "name": "DPSS Jurupa Office (Riverside)",
+     "details": "5961 Mission Blvd., Riverside, CA 92509; CalFresh intake and document drop-off",
+     "phone": "877-410-8827",
+     "url": ""
+    },
+    {
+     "citySlug": "riverside",
+     "city": "Riverside",
+     "kind": "other senior resource",
+     "name": "Riverside County Office on Aging",
+     "details": "Riverside: Call center Mon-Fri 8:00 a.m.-5:00 p.m.; senior meal and caregiver referrals",
+     "phone": "877-932-4100; 800-510-2020",
+     "url": ""
+    },
+    {
+     "citySlug": "sacramento",
+     "city": "Sacramento",
+     "kind": "other senior resource",
+     "name": "Agency on Aging Area 4 (Sacramento)",
+     "details": "Sacramento senior congregate meals, Meals on Wheels referrals, and HICAP",
+     "phone": "916-486-1876; 800-211-4545",
+     "url": "https://ha.saccounty.gov/content/ha/us/en/contact-us.html"
+    },
+    {
+     "citySlug": "san-francisco",
+     "city": "San Francisco",
+     "kind": "other senior resource",
+     "name": "Disability & Aging Services (DAS) (San Francisco)",
+     "details": "San Francisco community dining locator, home-delivered meals, and senior support",
+     "phone": "415-355-6700",
+     "url": "https://www.sfhsa.org/services/disability-aging/groceries-meals"
+    },
+    {
+     "citySlug": "santa-ana",
+     "city": "Santa Ana",
+     "kind": "other senior resource",
+     "name": "Orange County Office on Aging (Santa Ana)",
+     "details": "1300 S. Grand Ave., Bldg. B, Santa Ana, CA 92705; senior nutrition & referrals",
+     "phone": "800-510-2020",
+     "url": "https://ssa.ocgov.com/location/santa-ana-regional-center-sarc"
+    },
+    {
+     "citySlug": "stockton",
+     "city": "Stockton",
+     "kind": "other senior resource",
+     "name": "Aging & Community Services (Stockton)",
+     "details": "Stockton Older Adult Lunch Program, Meals on Wheels, and caregiver info",
+     "phone": "209-468-1104",
+     "url": "https://www.sjchsa.org/Benefits-and-Assistance/Food-and-Nutrition-Assistance"
+    }
+   ]
+  },
+  "CO": {
+   "state": "Colorado",
+   "abbr": "CO",
+   "slug": "colorado",
+   "snap": {
+    "program": "Colorado Quest Card",
+    "phone": "800-536-5298",
+    "website": "https://cdhs.colorado.gov/snap",
+    "localOfficeDirectory": "https://cdhs.colorado.gov/contact-your-county",
+    "applyOnline": "https://peak.my.site.com/peak/s/benefit-information/benefit-detail?language=en_US&%3Bcategory=food-assistance-programs"
+   },
+   "medicaid": {
+    "agency": "Health First Colorado",
+    "phones": "Health First Colorado Member Contact Center: 800-221-3943",
+    "website": "https://www.healthfirstcolorado.com/",
+    "contactsPage": "https://www.colorado.gov/hcpf/contact-hcpf",
+    "eligibilityPage": "https://www.colorado.gov/hcpf/program-snapshots",
+    "enrollmentPage": "https://www.healthfirstcolorado.com/apply-now/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "aurora",
+     "city": "Aurora",
+     "kind": "SNAP/benefits office",
+     "name": "Arapahoe County DHS (CentrePoint Plaza)",
+     "details": "14980 E. Alameda Dr., Aurora, CO 80012; M–F 8:00 a.m.–4:30 p.m., EBT 8:15 a.m.–4:15 p.m.",
+     "phone": "303-636-1130",
+     "url": ""
+    },
+    {
+     "citySlug": "aurora",
+     "city": "Aurora",
+     "kind": "SNAP/benefits office",
+     "name": "CDHS Statewide SNAP Line (Aurora)",
+     "details": "Statewide real-time case status & general SNAP updates",
+     "phone": "800-816-4451",
+     "url": ""
+    },
+    {
+     "citySlug": "aurora",
+     "city": "Aurora",
+     "kind": "AAA",
+     "name": "DRCOG Area Agency on Aging (Aurora)",
+     "details": "Aurora/metro ADRC, senior meal referrals & options counseling",
+     "phone": "303-480-6700",
+     "url": ""
+    },
+    {
+     "citySlug": "colorado-springs",
+     "city": "Colorado Springs",
+     "kind": "SNAP/benefits office",
+     "name": "El Paso County DHS (Citizens Service Center)",
+     "details": "1675 Garden of the Gods Rd., Colorado Springs, CO 80907; M–F 7:30 a.m.–4:30 p.m.",
+     "phone": "719-636-0000",
+     "url": "https://humanservices.elpasoco.com/dhs-locations-hours/"
+    },
+    {
+     "citySlug": "colorado-springs",
+     "city": "Colorado Springs",
+     "kind": "AAA",
+     "name": "Pikes Peak Area Agency on Aging (PPACG)",
+     "details": "14 S. Chestnut St., Colorado Springs, CO 80905; M–F 9:00 a.m.–4:00 p.m.",
+     "phone": "719-471-2096",
+     "url": ""
+    },
+    {
+     "citySlug": "colorado-springs",
+     "city": "Colorado Springs",
+     "kind": "SNAP/benefits office",
+     "name": "CDHS Statewide SNAP Line",
+     "details": "Real-time Colorado SNAP benefit status & updates",
+     "phone": "800-816-4451",
+     "url": "https://co.colorado.gov/colorado-peak"
+    },
+    {
+     "citySlug": "denver",
+     "city": "Denver",
+     "kind": "SNAP/benefits office",
+     "name": "Denver Human Services (Castro Center)",
+     "details": "1200 Federal Blvd., Denver, CO 80204; 1st-floor lobby, EBT appointments, call center M–F 8 a.m.–4 p.m.",
+     "phone": "720-944-4347",
+     "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-Human-Services/Contact/Castro-Human-Services-Center"
+    },
+    {
+     "citySlug": "denver",
+     "city": "Denver",
+     "kind": "AAA",
+     "name": "DRCOG Area Agency on Aging (Denver)",
+     "details": "Denver metro ADRC, senior meal programs & Medicare SHIP referrals",
+     "phone": "303-480-6700",
+     "url": ""
+    },
+    {
+     "citySlug": "denver",
+     "city": "Denver",
+     "kind": "SNAP/benefits office",
+     "name": "CDHS Statewide SNAP Line (Denver)",
+     "details": "Statewide SNAP case status & general program updates",
+     "phone": "800-816-4451",
+     "url": ""
+    },
+    {
+     "citySlug": "fort-collins",
+     "city": "Fort Collins",
+     "kind": "SNAP/benefits office",
+     "name": "Larimer County DHS (Fort Collins)",
+     "details": "1501 Blue Spruce Dr., Fort Collins, CO 80524; M–W & F 8 a.m.–4:30 p.m., Thu 10 a.m.–4:30 p.m.",
+     "phone": "970-498-6300",
+     "url": ""
+    },
+    {
+     "citySlug": "fort-collins",
+     "city": "Fort Collins",
+     "kind": "AAA",
+     "name": "Larimer County Office on Aging",
+     "details": "Larimer County Area Agency on Aging: senior meals & care navigation (aging@larimer.gov)",
+     "phone": "970-498-7750",
+     "url": ""
+    },
+    {
+     "citySlug": "fort-collins",
+     "city": "Fort Collins",
+     "kind": "SNAP/benefits office",
+     "name": "CDHS Statewide SNAP Line (Larimer)",
+     "details": "Statewide SNAP case status & general program support",
+     "phone": "800-816-4451",
+     "url": "https://co.colorado.gov/colorado-peak"
+    },
+    {
+     "citySlug": "lakewood",
+     "city": "Lakewood",
+     "kind": "SNAP/benefits office",
+     "name": "Jefferson County Human Services",
+     "details": "900 Jefferson County Pkwy., Golden, CO 80401; Mon–Thu 7:30 a.m.–5:30 p.m. (Closed Fri)",
+     "phone": "303-271-1388",
+     "url": "https://www.jeffco.us/directory.aspx?did=93"
+    },
+    {
+     "citySlug": "lakewood",
+     "city": "Lakewood",
+     "kind": "other senior resource",
+     "name": "Jeffco Aging & Adult Services",
+     "details": "900 Jefferson County Pkwy., Suite 180, Golden, CO 80401; Mon–Thu 7:30 a.m.–5:30 p.m.",
+     "phone": "303-271-1388",
+     "url": ""
+    },
+    {
+     "citySlug": "lakewood",
+     "city": "Lakewood",
+     "kind": "AAA",
+     "name": "DRCOG Area Agency on Aging (Jeffco)",
+     "details": "Lakewood/Jeffco ADRC, senior meals & options counseling",
+     "phone": "303-480-6700",
+     "url": ""
+    }
+   ]
+  },
+  "CT": {
+   "state": "Connecticut",
+   "abbr": "CT",
+   "slug": "connecticut",
+   "snap": {
+    "program": "Connecticut EBT Card",
+    "phone": "855-626-6632",
+    "website": "http://portal.ct.gov/DSS/SNAP/Supplemental-Nutrition-Assistance-Program---SNAP",
+    "localOfficeDirectory": "https://portal.ct.gov/DSS/About-the-Department-of-Social-Services/Contact?language=en_US",
+    "applyOnline": "https://www.connect.ct.gov/access/jsp/access/Home.jsp"
+   },
+   "medicaid": {
+    "agency": "Connecticut Medicaid",
+    "phones": "HUSKY A, B, and D: 855-805-4325 | HUSKY C and Medicare Savings Program: 855-626-6632",
+    "website": "https://health.ct.gov/",
+    "contactsPage": "https://www.huskyhealthct.org/members/contact_us.html",
+    "eligibilityPage": "https://portal.ct.gov/HUSKY/How-to-Qualify",
+    "enrollmentPage": "https://portal.ct.gov/DSS/Common-Elements/How-to-Apply-for-Services/How-to-Apply-for-Services"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "bridgeport",
+     "city": "Bridgeport",
+     "kind": "AAA",
+     "name": "Southwestern CT Agency on Aging (SWCAA)",
+     "details": "Bridgeport & Fairfield County AAA",
+     "phone": "203-333-9288",
+     "url": "https://swcaa.org/about-swcaa/"
+    },
+    {
+     "citySlug": "hartford",
+     "city": "Hartford",
+     "kind": "AAA",
+     "name": "North Central Area Agency on Aging (NCAAA)",
+     "details": "151 New Park Ave., Hartford, CT 06106",
+     "phone": "860-724-6443; 800-994-9422",
+     "url": "https://ncaaact.org/contact-us/"
+    },
+    {
+     "citySlug": "new-haven",
+     "city": "New Haven",
+     "kind": "other senior resource",
+     "name": "Agency on Aging of South Central CT (AOASCC)",
+     "details": "117 Washington Ave., Suite 17, North Haven, CT 06473",
+     "phone": "203-785-8533; 800-994-9422",
+     "url": "https://wcaaa.org/resources/community-services/additional-resources/useful-contacts"
+    },
+    {
+     "citySlug": "stamford",
+     "city": "Stamford",
+     "kind": "other senior resource",
+     "name": "Southwestern CT Agency on Aging (SWCAA)",
+     "details": "Serves Stamford, Greenwich, Norwalk & Fairfield County",
+     "phone": "203-333-9288",
+     "url": "https://swcaa.org/about-swcaa/"
+    }
+   ]
+  },
+  "DE": {
+   "state": "Delaware",
+   "abbr": "DE",
+   "slug": "delaware",
+   "snap": {
+    "program": "Delaware Food First",
+    "phone": "800-372-2022",
+    "website": "https://dhss.delaware.gov/dss/division-of-social-services/snap/",
+    "localOfficeDirectory": "https://dhss.delaware.gov/dss/division-of-social-services/state-service-centers/",
+    "applyOnline": "https://assist.dhss.delaware.gov/"
+   },
+   "medicaid": {
+    "agency": "Delaware Medicaid & Medical Assistance",
+    "phones": "Customer Relations: 866-843-7212 | Provider Relations: 800-999-3371 | Health Benefits Manager: 800-996-9969 | Change Report Center: (302) 571-4900 , Option 2 | TTY users: Call 1-855-889-4325 . Español, Kreyòl ayisyen, العربية, Tiếng Việt, or other languages: 1-866-843-7212",
+    "website": "https://dhss.delaware.gov/dmma/",
+    "contactsPage": "https://dhss.delaware.gov/office-of-the-secretary/contact/",
+    "eligibilityPage": "https://dhss.delaware.gov/dmma/home/medicaid/delaware-medicaid-eligibility/",
+    "enrollmentPage": "https://assist.dhss.delaware.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "wilmington-de",
+     "city": "Wilmington De",
+     "kind": "SNAP/benefits office",
+     "name": "Delaware ADRC (New Castle County)",
+     "details": "Senior meals, SNAP & Medicaid navigation",
+     "phone": "800-223-9074",
+     "url": "https://delawareadrc.com/"
+    }
+   ]
+  },
+  "DC": {
+   "state": "District of Columbia",
+   "abbr": "DC",
+   "slug": "district-of-columbia",
+   "snap": {
+    "program": "District of Columbia SNAP",
+    "phone": "",
+    "website": "",
+    "localOfficeDirectory": "",
+    "applyOnline": ""
+   },
+   "medicaid": {
+    "agency": "DC Medicaid",
+    "phones": "Customer Service: 855-532-5465 | Status of Benefits: (202) 727-5355 / TTD: (800) 877-8339 | TTY: 711",
+    "website": "https://districtdirect.dc.gov/ua/",
+    "contactsPage": "https://districtdirect.dc.gov/ua/contactus",
+    "eligibilityPage": "https://districtdirect.dc.gov/ua/eligibility/",
+    "enrollmentPage": "https://www.dchealthlink.com/individuals/medicaid"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": []
+  },
+  "FL": {
+   "state": "Florida",
+   "abbr": "FL",
+   "slug": "florida",
+   "snap": {
+    "program": "ACCESS card",
+    "phone": "866-762-2237",
+    "website": "https://www.myflfamilies.com/services/public-assistance",
+    "localOfficeDirectory": "https://familyresourcecenter.myflfamilies.com/",
+    "applyOnline": "https://www.myflfamilies.com/services/public-assistance/applying-for-assistance"
+   },
+   "medicaid": {
+    "agency": "Florida Agency for Health Care Administration",
+    "phones": "Toll-free: 888-419-3456 | Florida Relay Service (TDD number): 800-955-8771",
+    "website": "https://ahca.myflorida.com/",
+    "contactsPage": "https://ahca.myflorida.com/contact-ahca.html",
+    "eligibilityPage": "https://www.myflfamilies.com/services/public-assistance",
+    "enrollmentPage": "https://myaccess.myflfamilies.com/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "cape-coral",
+     "city": "Cape Coral",
+     "kind": "AAA",
+     "name": "Area Agency on Aging for SWFL (Cape Coral)",
+     "details": "Lee County Elder Helpline: Cape Coral senior dining sites and home-delivered meals",
+     "phone": "866-413-5337; 800-963-5337",
+     "url": "https://www.myflfamilies.com/services/public-assistance/supplemental-nutrition-assistance-program-snap"
+    },
+    {
+     "citySlug": "daytona-beach",
+     "city": "Daytona Beach",
+     "kind": "other senior resource",
+     "name": "Council on Aging of Volusia County (Daytona Beach)",
+     "details": "420 Fentress Blvd., Daytona Beach, FL 32114; senior dining & Meals on Wheels",
+     "phone": "386-253-4700",
+     "url": "https://www.coavolusia.org/"
+    },
+    {
+     "citySlug": "daytona-beach",
+     "city": "Daytona Beach",
+     "kind": "AAA",
+     "name": "ElderSource (PSA 4 AAA) (Daytona Beach)",
+     "details": "Daytona Beach: Volusia County Area Agency on Aging & Elder Helpline for care referrals",
+     "phone": "888-242-4464; 800-963-5337",
+     "url": "https://myeldersource.org/"
+    },
+    {
+     "citySlug": "orlando",
+     "city": "Orlando",
+     "kind": "other senior resource",
+     "name": "Senior Resource Alliance (ADRC) (Orlando)",
+     "details": "3319 Maguire Blvd., Suite 100, Orlando, FL 32803; Mon-Fri 8:00 a.m.-5:00 p.m.",
+     "phone": "407-514-1800; 800-963-5337",
+     "url": ""
+    },
+    {
+     "citySlug": "tallahassee",
+     "city": "Tallahassee",
+     "kind": "AAA",
+     "name": "Advantage Aging Solutions (AAA) (Tallahassee)",
+     "details": "2414 Mahan Dr., Tallahassee, FL 32308; North Florida Elder Helpline",
+     "phone": "800-963-5337",
+     "url": "https://advantageaging.org/"
+    }
+   ]
+  },
+  "GA": {
+   "state": "Georgia",
+   "abbr": "GA",
+   "slug": "georgia",
+   "snap": {
+    "program": "Georgia EBT Card",
+    "phone": "877-423-4746",
+    "website": "https://dfcs.georgia.gov/services/snap",
+    "localOfficeDirectory": "https://dfcs.georgia.gov/locations",
+    "applyOnline": "https://dfcs.georgia.gov/services/snap"
+   },
+   "medicaid": {
+    "agency": "Georgia Medicaid",
+    "phones": "Primary: 866-211-0950 | Member Eligibility Inquiries: Gateway Customer Service Center at 1-877-423-4746 | Member Address Updates (Contact Information Updates): Gateway Customer Service Center at 1-877-423-4746 | General Member Inquiries (Benefits, ID Cards, Provider Listings): GAMMIS Member Call Center at 1-866-211-0950 | Provider Relations (Claims, Password Resets, Updating Provider Contact Info.) : GAMMIS Provider Call Center at 1-800-766-4456 | Member SSA Questions: Social Security Administration at 1-800-772-1213",
+    "website": "https://dch.georgia.gov/",
+    "contactsPage": "http://dch.georgia.gov/contact-us",
+    "eligibilityPage": "https://medicaid.georgia.gov/how-apply/basic-eligibility",
+    "enrollmentPage": "https://medicaid.georgia.gov/how-apply"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "savannah",
+     "city": "Savannah",
+     "kind": "SNAP/benefits office",
+     "name": "Georgia DFCS Contact Center (Savannah)",
+     "details": "Statewide SNAP, Medicaid, and Senior SNAP application & case status phone line",
+     "phone": "877-423-4746",
+     "url": "https://dfcs.georgia.gov/services/snap/senior-snap"
+    }
+   ]
+  },
+  "HI": {
+   "state": "Hawaii",
+   "abbr": "HI",
+   "slug": "hawaii",
+   "snap": {
+    "program": "Chase U CARD",
+    "phone": "855-643-1643",
+    "website": "https://humanservices.hawaii.gov/bessd/snap/",
+    "localOfficeDirectory": "https://humanservices.hawaii.gov/bessd/files/2012/12/Statewide-processing-Centers-1.26.15.pdf",
+    "applyOnline": "https://pais-benefits.dhs.hawaii.gov/"
+   },
+   "medicaid": {
+    "agency": "Hawaii Med-QUEST Division",
+    "phones": "Customer Service Branch (Enrollment) Call Center: 808-524-3370 or 800-316-8005 , | TTY: 711",
+    "website": "https://medquest.hawaii.gov/",
+    "contactsPage": "https://medquest.hawaii.gov/en/contact-us",
+    "eligibilityPage": "https://medical.mybenefits.hawaii.gov/home.html",
+    "enrollmentPage": "https://medquest.hawaii.gov/en/members-applicants/get-started/how-to-apply"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "honolulu",
+     "city": "Honolulu",
+     "kind": "SNAP/benefits office",
+     "name": "Hawaii DHS — KPT Processing Center",
+     "details": "1485 Linapuni St., Suite 122, Honolulu, HI 96819",
+     "phone": "855-643-1643; 808-832-3392",
+     "url": "https://humanservices.hawaii.gov/bessd/snap-financial-assistance-processing-centers-statewide-locations/"
+    },
+    {
+     "citySlug": "honolulu",
+     "city": "Honolulu",
+     "kind": "SNAP/benefits office",
+     "name": "Hawaii DHS — OR&L Processing Center",
+     "details": "333 North King St., Honolulu, HI 96817",
+     "phone": "855-643-1643",
+     "url": "https://humanservices.hawaii.gov/bessd/snap-financial-assistance-processing-centers-statewide-locations/"
+    }
+   ]
+  },
+  "ID": {
+   "state": "Idaho",
+   "abbr": "ID",
+   "slug": "idaho",
+   "snap": {
+    "program": "Idaho Quest Card",
+    "phone": "877-456-1233",
+    "website": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/about-snap",
+    "localOfficeDirectory": "https://healthandwelfare.idaho.gov/offices",
+    "applyOnline": "https://publicdocuments.dhw.idaho.gov:443/WebLink/Browse.aspx?id=3170&dbid=0&repo=PUBLIC-DOCUMENTS&cr=1"
+   },
+   "medicaid": {
+    "agency": "Idaho Department of Health & Welfare",
+    "phones": "877-456-1233",
+    "website": "https://healthandwelfare.idaho.gov/",
+    "contactsPage": "https://healthandwelfare.idaho.gov/contact-us",
+    "eligibilityPage": "https://healthandwelfare.idaho.gov/services-programs/medicaid-health/about-medicaid-adults",
+    "enrollmentPage": "https://healthandwelfare.idaho.gov/services-programs/medicaid-health"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "boise",
+     "city": "Boise",
+     "kind": "other senior resource",
+     "name": "IDHW Boise Office (Westgate)",
+     "details": "1720 Westgate Dr., Boise, ID 83704; M–F 8:00 a.m.–5:00 p.m. (call ahead for in-person services)",
+     "phone": "877-456-1233",
+     "url": "https://healthandwelfare.idaho.gov/dhw/boise-office-westgate-building"
+    },
+    {
+     "citySlug": "boise",
+     "city": "Boise",
+     "kind": "AAA",
+     "name": "Area 3 Senior Services Agency (Ada / Boise)",
+     "details": "1505 S. Eagle Rd., Suite 120, Meridian, ID 83642; Ada County AAA & Meals on Wheels intake",
+     "phone": "208-898-7060",
+     "url": "https://www.a3ssa.com/contact-us/"
+    },
+    {
+     "citySlug": "nampa",
+     "city": "Nampa",
+     "kind": "other senior resource",
+     "name": "IDHW Caldwell Office (Canyon County)",
+     "details": "3402 Franklin Rd., Caldwell, ID 83605; M–F 8:00 a.m.–5:00 p.m. (call ahead for lobby services)",
+     "phone": "877-456-1233",
+     "url": "https://healthandwelfare.idaho.gov/dhw/caldwell-office"
+    },
+    {
+     "citySlug": "nampa",
+     "city": "Nampa",
+     "kind": "AAA",
+     "name": "Area 3 Senior Services Agency (Canyon / Nampa)",
+     "details": "1505 S. Eagle Rd., Suite 120, Meridian, ID 83642; Canyon County AAA & meal referrals",
+     "phone": "208-898-7060",
+     "url": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/apply-snap"
+    },
+    {
+     "citySlug": "nampa",
+     "city": "Nampa",
+     "kind": "other senior resource",
+     "name": "Meals on Wheels Metro Boise (Canyon Office)",
+     "details": "4307 Skyway St., Caldwell, ID 83605; home-delivered meal operations (intake via SWIA3)",
+     "phone": "208-321-0031",
+     "url": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/apply-snap"
+    }
+   ]
+  },
+  "IL": {
+   "state": "Illinois",
+   "abbr": "IL",
+   "slug": "illinois",
+   "snap": {
+    "program": "Illinois Link Card",
+    "phone": "800-843-6154",
+    "website": "https://www.dhs.state.il.us/page.aspx?item=30357",
+    "localOfficeDirectory": "https://www.dhs.state.il.us/page.aspx?module=12&officetype=&county=",
+    "applyOnline": "https://abe.illinois.gov/access/"
+   },
+   "medicaid": {
+    "agency": "Illinois Department of Healthcare and Family Services",
+    "phones": "800-843-6154 | TTY: 1-866-324-5553",
+    "website": "https://hfs.illinois.gov/",
+    "contactsPage": "https://hfs.illinois.gov/medicalclients.html",
+    "eligibilityPage": "https://hfs.illinois.gov/medicalclients/medicaidguide/apply.html",
+    "enrollmentPage": "https://hfs.illinois.gov/medicalclients/medicaidguide/applying.html"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "joliet",
+     "city": "Joliet",
+     "kind": "SNAP/benefits office",
+     "name": "IDHS Will County FCRC (Joliet)",
+     "details": "45 E. Webster St., Joliet, IL 60432; local SNAP, Medicaid & cash intake (TTY 866-322-2586)",
+     "phone": "866-322-2586; 815-740-5350",
+     "url": "https://www.dhs.state.il.us/page.aspx?module=12&officeid=92"
+    },
+    {
+     "citySlug": "joliet",
+     "city": "Joliet",
+     "kind": "other senior resource",
+     "name": "Senior Services of Will County (Joliet)",
+     "details": "Joliet-based senior advocacy, meal referrals, and benefits navigation (P.O. Box 2127, Joliet)",
+     "phone": "815-240-3050",
+     "url": "https://willcountyseniors.org/contact-us/"
+    },
+    {
+     "citySlug": "joliet",
+     "city": "Joliet",
+     "kind": "AAA",
+     "name": "AgeGuide Area Agency on Aging (Joliet)",
+     "details": "1910 S. Highland Ave., Ste. 100, Lombard, IL 60148; Will County PSA 2 aging & nutrition",
+     "phone": "800-528-2000",
+     "url": "https://willcountyseniors.org/contact-us/"
+    },
+    {
+     "citySlug": "rockford",
+     "city": "Rockford",
+     "kind": "SNAP/benefits office",
+     "name": "IDHS Winnebago County FCRC (Rockford)",
+     "details": "171 Executive Pkwy., Suite 101, Rockford, IL 61107; local SNAP & Medicaid intake",
+     "phone": "815-987-7620",
+     "url": "https://www.dhs.state.il.us/page.aspx?module=12&county=Winnebago"
+    },
+    {
+     "citySlug": "rockford",
+     "city": "Rockford",
+     "kind": "SNAP/benefits office",
+     "name": "IDHS Help Line / ABE Portal (Rockford)",
+     "details": "Statewide SNAP phone assistance and online case management at ABE.Illinois.gov",
+     "phone": "800-843-6154",
+     "url": "https://abe.illinois.gov/access/"
+    },
+    {
+     "citySlug": "springfield-il",
+     "city": "Springfield Il",
+     "kind": "SNAP/benefits office",
+     "name": "IDHS Sangamon County FCRC (Springfield)",
+     "details": "600 E. Ash St., Bldg. 500, 1st Fl., Springfield, IL 62703; SNAP & Medicaid (Fax 217-524-6955)",
+     "phone": "217-524-6955; 217-782-0400",
+     "url": "https://www.dhs.state.il.us/page.aspx?module=12&item=27893&officeid=75"
+    },
+    {
+     "citySlug": "springfield-il",
+     "city": "Springfield Il",
+     "kind": "other senior resource",
+     "name": "Illinois Senior HelpLine (Springfield)",
+     "details": "Statewide Dept. on Aging information & referral line (711 TRS accessible)",
+     "phone": "800-252-8966",
+     "url": "https://ilaging.illinois.gov/forprofessionals/aaa-list.html"
+    }
+   ]
+  },
+  "IN": {
+   "state": "Indiana",
+   "abbr": "IN",
+   "slug": "indiana",
+   "snap": {
+    "program": "Hoosier Works Card",
+    "phone": "800-403-0864",
+    "website": "https://www.in.gov/fssa/dfr/snap-food-assistance/",
+    "localOfficeDirectory": "https://secure.in.gov/apps/fssa/providersearch/#/map",
+    "applyOnline": "https://fssabenefits.in.gov/bp/"
+   },
+   "medicaid": {
+    "agency": "Indiana Family and Social Services Administration",
+    "phones": "800-403-0864",
+    "website": "https://www.in.gov/fssa/dfr/",
+    "contactsPage": "https://www.in.gov/fssa/contact-us/",
+    "eligibilityPage": "https://www.in.gov/fssa/dfr/medicaid-health-plans/",
+    "enrollmentPage": "https://fssabenefits.in.gov/bp/#/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": []
+  },
+  "IA": {
+   "state": "Iowa",
+   "abbr": "IA",
+   "slug": "iowa",
+   "snap": {
+    "program": "Iowa EBT Card",
+    "phone": "877-347-5678",
+    "website": "https://hhs.iowa.gov/assistance-programs/food-assistance/snap",
+    "localOfficeDirectory": "https://hhs.iowa.gov/hhs-office-locations",
+    "applyOnline": "https://hhsservices.iowa.gov/apspssp/ssp.portal"
+   },
+   "medicaid": {
+    "agency": "Iowa Department of Human Services",
+    "phones": "1-800-338-8366 (Toll Free) | 515-256-4606 (Des Moines Area)",
+    "website": "https://hhs.iowa.gov/",
+    "contactsPage": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=TXssjVoIF0aFNjinbRmw2vcriePgTwtLvNG40xpGi9RUQ0hEVlQ0Q1dRRUxOM1RRWVdYS0EwWk9INC4u&route=shorturl",
+    "eligibilityPage": "https://hhs.iowa.gov/medicaid/apply-medicaid/eligibility",
+    "enrollmentPage": "https://hhsservices.iowa.gov/apspssp/ssp.portal"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "cedar-rapids",
+     "city": "Cedar Rapids",
+     "kind": "SNAP/benefits office",
+     "name": "Linn County DHS (Community Services Bldg)",
+     "details": "1240 26th Ave. Ct. SW, Cedar Rapids, IA 52404; SNAP & Medicaid support",
+     "phone": "319-451-1640; 866-534-3112",
+     "url": "https://hhs.iowa.gov/locations/linn-county-dhs"
+    },
+    {
+     "citySlug": "cedar-rapids",
+     "city": "Cedar Rapids",
+     "kind": "AAA",
+     "name": "Heritage Area Agency on Aging",
+     "details": "6301 Kirkwood Blvd. SW, Cedar Rapids, IA 52406; senior dining & home meals",
+     "phone": "319-398-5559; 800-332-5934",
+     "url": "https://hhs.iowa.gov/locations/heritage-area-agency-aging"
+    },
+    {
+     "citySlug": "des-moines",
+     "city": "Des Moines",
+     "kind": "AAA",
+     "name": "Aging Resources of Central Iowa",
+     "details": "5838 Grand Ave., Suite 106, Des Moines, IA 50312; Polk County AAA & meals",
+     "phone": "515-255-1310; 800-747-5352",
+     "url": "https://hhs.iowa.gov/locations/aging-resources-central-iowa"
+    }
+   ]
+  },
+  "KS": {
+   "state": "Kansas",
+   "abbr": "KS",
+   "slug": "kansas",
+   "snap": {
+    "program": "Kansas Benefits Card",
+    "phone": "888-369-4777",
+    "website": "https://www.dcf.ks.gov/services/ees/Pages/Food/FoodAssistance.aspx",
+    "localOfficeDirectory": "https://www.dcf.ks.gov/Pages/contacts.aspx#:~:text=Utilities%20%26%20Energy%20Assistance-,Our%20Locations,-Search",
+    "applyOnline": "https://cssp.kees.ks.gov/apspssp/sspNonMed.portal"
+   },
+   "medicaid": {
+    "agency": "KanCare",
+    "phones": "General Enrollment and Eligibility: 800-792-4884 | Find Your Assigned Managed Care Plan: 866-305-5147",
+    "website": "https://www.kancare.ks.gov/",
+    "contactsPage": "https://www.kancare.ks.gov/contact-us",
+    "eligibilityPage": "https://www.kancare.ks.gov/apply-now/eligibility",
+    "enrollmentPage": "https://cssp.kees.ks.gov/apspssp/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "kansas-city-ks",
+     "city": "Kansas City Ks",
+     "kind": "AAA",
+     "name": "Wyandotte/Leavenworth AAA",
+     "details": "Unified Government Area Agency on Aging, Meals on Wheels, and senior centers",
+     "phone": "913-573-8531",
+     "url": ""
+    },
+    {
+     "citySlug": "overland-park",
+     "city": "Overland Park",
+     "kind": "AAA",
+     "name": "Johnson County Area Agency on Aging",
+     "details": "Home-delivered meals, Catch-a-Ride, and senior nutrition centers",
+     "phone": "913-715-8861",
+     "url": "https://www.jocogov.org/department/aging-and-human-services/information-and-community-resources"
+    },
+    {
+     "citySlug": "wichita",
+     "city": "Wichita",
+     "kind": "AAA",
+     "name": "Central Plains Area Agency on Aging (CPAAA)",
+     "details": "271 W. 3rd St. N., Suite 500, Wichita, KS 67202; weekdays 8:00 a.m.-5:00 p.m.",
+     "phone": "316-660-5120",
+     "url": "https://www.cpaaa.org/contact"
+    }
+   ]
+  },
+  "KY": {
+   "state": "Kentucky",
+   "abbr": "KY",
+   "slug": "kentucky",
+   "snap": {
+    "program": "Kentucky EBT Card",
+    "phone": "855-306-8959",
+    "website": "https://kynect.ky.gov/benefits/s/?language=en_US",
+    "localOfficeDirectory": "https://kynect.ky.gov/benefits/s/find-dcbs-office?language=en_US",
+    "applyOnline": "https://kynect.ky.gov/benefits/s/?language=en_US"
+   },
+   "medicaid": {
+    "agency": "Kentucky Cabinet for Health and Family Services",
+    "phones": "Kynect: 855-306-8959",
+    "website": "https://chfs.ky.gov/",
+    "contactsPage": "https://chfs.ky.gov/Pages/contact.aspx",
+    "eligibilityPage": "https://kynect.ky.gov/benefits/s/prescreening?retPage=Home&language=en_US",
+    "enrollmentPage": "https://kynect.ky.gov/benefits/s/?language=en_US"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "lexington",
+     "city": "Lexington",
+     "kind": "AAA",
+     "name": "Bluegrass ADRC (BGADD)",
+     "details": "Area Agency on Aging for Fayette County: senior meals and benefits counseling",
+     "phone": "866-665-7921",
+     "url": "https://bgadd.org/aging/"
+    },
+    {
+     "citySlug": "lexington",
+     "city": "Lexington",
+     "kind": "other senior resource",
+     "name": "BGADD Main Office",
+     "details": "699 Perimeter Dr, Lexington, KY 40517; regional aging administration",
+     "phone": "859-269-8021",
+     "url": ""
+    },
+    {
+     "citySlug": "louisville",
+     "city": "Louisville",
+     "kind": "AAA",
+     "name": "KIPDA Area Agency on Aging",
+     "details": "Jefferson County ADRC, senior meal referrals, and benefits navigation",
+     "phone": "502-266-5571",
+     "url": "https://www.kipda.org/social-services/"
+    }
+   ]
+  },
+  "LA": {
+   "state": "Louisiana",
+   "abbr": "LA",
+   "slug": "louisiana",
+   "snap": {
+    "program": "Louisiana Purchase Card",
+    "phone": "888-524-3578",
+    "website": "https://ldh.la.gov/supplemental-nutrition-assistance-program",
+    "localOfficeDirectory": "https://ldh.la.gov/directory/category/economic-stability-parishes",
+    "applyOnline": "https://ldh.la.gov/page/how-to-apply"
+   },
+   "medicaid": {
+    "agency": "Healthy Louisiana",
+    "phones": "888-342-6207 | TTY: 855-526-3346 | 800-220-5404",
+    "website": "https://www.myplan.healthy.la.gov/",
+    "contactsPage": "https://ldh.la.gov/directory/category/158",
+    "eligibilityPage": "https://ldh.la.gov/get-covered",
+    "enrollmentPage": "https://sspweb.lameds.ldh.la.gov/selfservice/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "baton-rouge",
+     "city": "Baton Rouge",
+     "kind": "other senior resource",
+     "name": "East Baton Rouge Council on Aging",
+     "details": "965 North 18th St, Baton Rouge, LA 70802; Meals on Wheels & senior centers",
+     "phone": "225-923-8000",
+     "url": "https://ebrcoa.org/contact-us/"
+    },
+    {
+     "citySlug": "new-orleans",
+     "city": "New Orleans",
+     "kind": "AAA",
+     "name": "New Orleans Council on Aging (NOCOA)",
+     "details": "Orleans Parish Area Agency on Aging: home-delivered meals & senior centers",
+     "phone": "504-821-4121",
+     "url": "https://nocoa.org/contact/"
+    },
+    {
+     "citySlug": "shreveport",
+     "city": "Shreveport",
+     "kind": "other senior resource",
+     "name": "Caddo Council on Aging",
+     "details": "6005 Financial Plaza, Suite 202, Shreveport, LA 71129; Mon-Thu 8-4:30, Fri 8-2",
+     "phone": "318-676-7900",
+     "url": "https://caddocoa.org/contact/"
+    }
+   ]
+  },
+  "ME": {
+   "state": "Maine",
+   "abbr": "ME",
+   "slug": "maine",
+   "snap": {
+    "program": "Maine EBT Card",
+    "phone": "800-442-6003",
+    "website": "https://www.maine.gov/dhhs/ofi/programs-services/food-supplement",
+    "localOfficeDirectory": "https://www.maine.gov/dhhs/about/contact/offices",
+    "applyOnline": "https://www.mymaineconnection.gov/benefits/s/?language=en_US"
+   },
+   "medicaid": {
+    "agency": "Maine Department of Health and Human Services",
+    "phones": "MaineCare: 855-797-4357",
+    "website": "https://www.maine.gov/dhhs/",
+    "contactsPage": "https://www.maine.gov/dhhs/ofi/about-us/contact",
+    "eligibilityPage": "https://www.maine.gov/dhhs/ofi/programs-services/health-care-assistance",
+    "enrollmentPage": "https://www.mymaineconnection.gov/benefits"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "portland-me",
+     "city": "Portland Me",
+     "kind": "SNAP/benefits office",
+     "name": "Maine DHHS Portland District Office",
+     "details": "151 Jetport Blvd., South Portland (Mail: Portland, ME 04102-1946)",
+     "phone": "207-822-2000; 800-482-7520",
+     "url": "https://www.maine.gov/dhhs/about/contact/offices"
+    },
+    {
+     "citySlug": "portland-me",
+     "city": "Portland Me",
+     "kind": "AAA",
+     "name": "Southern Maine Agency on Aging (SMAA)",
+     "details": "Cumberland & York County AAA & Meals on Wheels",
+     "phone": "207-396-6500",
+     "url": "https://www.smaaa.org/services-for-older-adults/community-resources/"
+    }
+   ]
+  },
+  "MD": {
+   "state": "Maryland",
+   "abbr": "MD",
+   "slug": "maryland",
+   "snap": {
+    "program": "Independence Card",
+    "phone": "800-332-6347",
+    "website": "https://dhs.maryland.gov/supplemental-nutrition-assistance-program/",
+    "localOfficeDirectory": "https://mydhrbenefits.dhr.state.md.us/dashboardclient/#/dssMap",
+    "applyOnline": "https://mydhrbenefits.dhr.state.md.us/dashboardClient/#/register"
+   },
+   "medicaid": {
+    "agency": "Maryland Department of Health",
+    "phones": "Maryland Health Connection: 855-642-8572 | Deaf & Hard of Hearing Use Relay Service: 877-623-7773",
+    "website": "https://health.maryland.gov/",
+    "contactsPage": "https://health.maryland.gov/Pages/contactus.aspx",
+    "eligibilityPage": "https://health.maryland.gov/mmcp/eligibility/Pages/Home.aspx",
+    "enrollmentPage": "https://health.maryland.gov/mmcp/eligibility/Pages/apply.aspx"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "rockville",
+     "city": "Rockville",
+     "kind": "SNAP/benefits office",
+     "name": "Maryland DHS Call Center",
+     "details": "Statewide SNAP case status, One Application, and interpreter support",
+     "phone": "800-332-6347",
+     "url": "https://dhs.maryland.gov/restaurant-meals-program/"
+    },
+    {
+     "citySlug": "rockville",
+     "city": "Rockville",
+     "kind": "other senior resource",
+     "name": "Montgomery Senior Nutrition",
+     "details": "Congregate senior lunches and address-matched Meals on Wheels referrals",
+     "phone": "240-777-3810",
+     "url": "https://www.montgomerycountymd.gov/department-health-human-services/about-us/aging-disability-services"
+    }
+   ]
+  },
+  "MA": {
+   "state": "Massachusetts",
+   "abbr": "MA",
+   "slug": "massachusetts",
+   "snap": {
+    "program": "Massachusetts EBT Card",
+    "phone": "877-382-2363",
+    "website": "https://www.mass.gov/snap-benefits-food-stamps",
+    "localOfficeDirectory": "https://www.mass.gov/orgs/department-of-transitional-assistance/locations?_page=1",
+    "applyOnline": "https://dtaconnect.eohhs.mass.gov/apply"
+   },
+   "medicaid": {
+    "agency": "MassHealth",
+    "phones": "MassHealth: 800-841-2900 | TTY: 711",
+    "website": "https://www.mass.gov/topics/masshealth",
+    "contactsPage": "https://www.mass.gov/info-details/contact-masshealth-information-for-members#masshealth-member-customer-service-center-",
+    "eligibilityPage": "https://www.mass.gov/information-for-masshealth-applicants",
+    "enrollmentPage": ""
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "lowell",
+     "city": "Lowell",
+     "kind": "SNAP/benefits office",
+     "name": "DTA Davidson Street Office",
+     "details": "131 Davidson St, Lowell, MA 01852; in-person SNAP intake and EBT help",
+     "phone": "978-446-2400",
+     "url": ""
+    },
+    {
+     "citySlug": "springfield-ma",
+     "city": "Springfield Ma",
+     "kind": "other senior resource",
+     "name": "Greater Springfield Senior Services",
+     "details": "Homebound Meals on Wheels and Hampden County community dining sites",
+     "phone": "413-781-8800",
+     "url": "https://www.gsssi.org/"
+    },
+    {
+     "citySlug": "worcester",
+     "city": "Worcester",
+     "kind": "SNAP/benefits office",
+     "name": "DTA Sudbury Street Office",
+     "details": "13 Sudbury St, Worcester, MA 01609; SNAP intake, document drop-off, EBT help",
+     "phone": "508-767-3100",
+     "url": ""
+    },
+    {
+     "citySlug": "worcester",
+     "city": "Worcester",
+     "kind": "other senior resource",
+     "name": "Elder Services of Worcester Area",
+     "details": "Senior dining centers and homebound Meals on Wheels across Worcester County",
+     "phone": "508-756-1545",
+     "url": "https://eswa.org/programs/nutrition-program/"
+    }
+   ]
+  },
+  "MI": {
+   "state": "Michigan",
+   "abbr": "MI",
+   "slug": "michigan",
+   "snap": {
+    "program": "Michigan Bridge Card",
+    "phone": "844-464-3447",
+    "website": "https://www.michigan.gov/en/mdhhs/assistance-programs/food",
+    "localOfficeDirectory": "https://www.michigan.gov/mdhhs/inside-mdhhs/county-offices",
+    "applyOnline": "https://newmibridges.michigan.gov"
+   },
+   "medicaid": {
+    "agency": "Michigan Department of Health & Human Services",
+    "phones": "Michigan ENROLLS: 833-599-6444 | TTY: 866-501-5656",
+    "website": "https://www.michigan.gov/mdhhs/",
+    "contactsPage": "https://www.michigan.gov/mdhhs/contact-mdhhs",
+    "eligibilityPage": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/health-care-programs-eligibility",
+    "enrollmentPage": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid/portalhome/beneficiaries"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "lansing",
+     "city": "Lansing",
+     "kind": "other senior resource",
+     "name": "Tri-County Office on Aging (Lansing)",
+     "details": "5303 S. Cedar St., Suite 1, Lansing, MI 48911; Clinton, Eaton & Ingham senior I&A & meals",
+     "phone": "517-887-1440",
+     "url": "https://tcoa.org/service/information-and-assistance/"
+    },
+    {
+     "citySlug": "sterling-heights",
+     "city": "Sterling Heights",
+     "kind": "AAA",
+     "name": "AgeWays Nonprofit Senior Services (Sterling Heights)",
+     "details": "Southeast Michigan Region 1-B Area Agency on Aging serving Macomb County seniors",
+     "phone": "800-852-7795",
+     "url": "https://www.ageways.org/"
+    }
+   ]
+  },
+  "MN": {
+   "state": "Minnesota",
+   "abbr": "MN",
+   "slug": "minnesota",
+   "snap": {
+    "program": "Minnesota EBT Card",
+    "phone": "800-657-3698",
+    "website": "http://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/?ssa=eab83f4d-ab09-45ed-aae6-5f2b612cbdb0&ssb=92233241570&ssc=https%3A%2F%2Fmn.gov%2Fdhs%2Fmnfoodhelper%2F&ssi=cfd2cad8-bf56-4dba-b005-5b3bceff87c3&ssk=support@shieldsquare.com&ssm=36902688853131691109608441744476&ssn=623c9a564d0a0b3a7f18cef7879a68a671dbd52fc680-d4af-4e9e-bd1031&sso=c3053a7b-e7a32f04b8c8b58bb739c73701e6aa4a59c95111ced2bce1&ssp=95568242601798156024179819434769102&ssq=43221332176785016846321767359240302250543&ssr=NjkuMTk1LjE3Mi4xNDE=&sst=Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/124+Safari/537.36&ssu=&ssv=&ssw=&ssx=W10=",
+    "localOfficeDirectory": "http://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/?ssa=e0f3d595-a18b-4317-ba66-e93fec228f30&ssb=92233241570&ssc=https%3A%2F%2Fmn.gov%2Fdhs%2Fgeneral-public%2Fabout-dhs%2Fcontact-us%2Fcounty-and-tribal-nation-offices%2F&ssi=c051ed79-bf56-47da-861b-ddb0874db88d&ssk=support@shieldsquare.com&ssm=36902688853131691109608441744476&ssn=623c9a5685088dab2047166b3ffe68a671db6006b34c-7cee-4ef2-ad1031&sso=c3053112-66daa2c9a6a9b58bb73902906eefd3075fbc6a24ced2bce1&ssp=95568242601798156024179819434769102&ssq=43221332176785016846321767359240302250543&ssr=NjkuMTk1LjE3Mi4xMzg=&sst=Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/124+Safari/537.36&ssu=&ssv=&ssw=&ssx=W10=",
+    "applyOnline": "http://validate.perfdrive.com/2cc48464ef2d8aaa7fb31cc757ef5456/?ssa=6c4c1d3d-3f13-4c83-a966-579db3064cfb&ssb=92233241570&ssc=https%3A%2F%2Fmnbenefits.mn.gov%2F&ssi=e7635625-bomz-4d72-8b00-a7ec12283165&ssk=support@shieldsquare.com&ssm=36902688853131691109608441744476&ssn=623c9a567fc5e1728775b002af5a68a671db28a7203d-08d3-4d68-9d1031&sso=c3053c74-32318d96c45bb58bb739a4d8654782f7a7efac5aced2bce1&ssp=95568242601798156024179819434769102&ssq=43221332176785016846321767359240302250543&ssr=NjkuMTk1LjE3Mi4xNDk=&sst=Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/124+Safari/537.36&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDAyOGE3MjAzZC0wOGQzLTRkNjgtOWM3NC0zMjMxOGQ5NmM0NWIxLTE3OTgxMjE3Njc0NzIwLTAwNjE4MWIwZTc2ZTk3ZGI0YzgxMCIsInJkIjoibW4uZ292IiwidXpteCI6IjdmYzAwMDlhZTA1NjY1LTE0NDgtNGU1NS1hZjUyLTcyNDkxNzdhMGY5OTEtMTc5ODEyMTc2NzQ3MjAtMDEzZGZjNGYwMDYwZDY2NjA5MzEwIn0="
+   },
+   "medicaid": {
+    "agency": "Minnesota Department of Human Services",
+    "phones": "For Consumers: 800-657-3672 | For Providers: 800-366-5411",
+    "website": "https://mn.gov/dhs/",
+    "contactsPage": "https://mn.gov/dhs/about-us/contact-us/",
+    "eligibilityPage": "https://mn.gov/dhs/health-care/",
+    "enrollmentPage": "https://mn.gov/dhs/health-care/apply/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "minneapolis",
+     "city": "Minneapolis",
+     "kind": "other senior resource",
+     "name": "Senior LinkAge Line (Twin Cities)",
+     "details": "Free MNbenefits application help, Medicare counseling & meal referrals",
+     "phone": "800-333-2433",
+     "url": "https://mnbenefits.mn.gov/"
+    },
+    {
+     "citySlug": "rochester-mn",
+     "city": "Rochester Mn",
+     "kind": "AAA",
+     "name": "Southeastern Minnesota AAA / Senior LinkAge",
+     "details": "Rochester congregate dining, Meals on Wheels & SNAP guidance",
+     "phone": "800-333-2433",
+     "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf"
+    },
+    {
+     "citySlug": "st-paul",
+     "city": "St Paul",
+     "kind": "SNAP/benefits office",
+     "name": "Senior LinkAge Line (East Metro)",
+     "details": "Ramsey County senior nutrition referrals, caregiver & SNAP help",
+     "phone": "800-333-2433",
+     "url": ""
+    }
+   ]
+  },
+  "MS": {
+   "state": "Mississippi",
+   "abbr": "MS",
+   "slug": "mississippi",
+   "snap": {
+    "program": "Mississippi EBT Card",
+    "phone": "800-948-3050",
+    "website": "https://www.mdhs.ms.gov/help/snap/",
+    "localOfficeDirectory": "https://www.mdhs.ms.gov/contact/",
+    "applyOnline": "https://www.access.ms.gov/consumer/login"
+   },
+   "medicaid": {
+    "agency": "Mississippi Division of Medicaid",
+    "phones": "800-421-2408",
+    "website": "https://www.medicaid.ms.gov/",
+    "contactsPage": "https://www.ms.gov/agency-directory",
+    "eligibilityPage": "https://portal.ms-medicaid-mesa.com/ms/member/Home/tabid/55/Default.aspx",
+    "enrollmentPage": "https://www.access.ms.gov/consumer/login/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "jackson",
+     "city": "Jackson",
+     "kind": "SNAP/benefits office",
+     "name": "MDHS ESAP / MSCAP Team",
+     "details": "Dedicated simplified SNAP team for adults 65+ (form EA 904) and SSI",
+     "phone": "800-948-4060",
+     "url": ""
+    },
+    {
+     "citySlug": "jackson",
+     "city": "Jackson",
+     "kind": "SNAP/benefits office",
+     "name": "MDHS SNAP Customer Service",
+     "details": "200 South Lamar St, Jackson, MS 39201; standard SNAP case support",
+     "phone": "800-948-3050",
+     "url": "https://www.mdhs.ms.gov/contact/"
+    },
+    {
+     "citySlug": "jackson",
+     "city": "Jackson",
+     "kind": "AAA",
+     "name": "CMPDD Area Agency on Aging",
+     "details": "1020 Centre Pointe Blvd, Pearl, MS 39208; Hinds County senior meals & ADRC",
+     "phone": "601-981-1511",
+     "url": "https://cmpdd.org/"
+    }
+   ]
+  },
+  "MO": {
+   "state": "Missouri",
+   "abbr": "MO",
+   "slug": "missouri",
+   "snap": {
+    "program": "Missouri EBT Card",
+    "phone": "855-373-4636",
+    "website": "https://dss.mo.gov/food-assistance/apply-for-snap",
+    "localOfficeDirectory": "https://dss.mo.gov/dss-map",
+    "applyOnline": "https://connect.dss.mo.gov/dssconnect"
+   },
+   "medicaid": {
+    "agency": "Missouri Department of Social Services",
+    "phones": "573-751-3425",
+    "website": "https://dss.mo.gov/",
+    "contactsPage": "https://dss.mo.gov/toll",
+    "eligibilityPage": "https://mydss.mo.gov/healthcare",
+    "enrollmentPage": "https://mydss.mo.gov/renew"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "columbia-mo",
+     "city": "Columbia Mo",
+     "kind": "AAA",
+     "name": "Aging Best (Central Missouri AAA)",
+     "details": "Boone County senior dining, homebound meal referrals & care advice",
+     "phone": "800-369-5211",
+     "url": "https://dss.mo.gov/snap-medical-deductions-elderly-and-disabled-missourians"
+    },
+    {
+     "citySlug": "columbia-mo",
+     "city": "Columbia Mo",
+     "kind": "AAA",
+     "name": "Missouri Senior Services Referral Line",
+     "details": "Statewide Area Agency on Aging & caregiver support routing",
+     "phone": "800-235-5503",
+     "url": "https://dss.mo.gov/snap-medical-deductions-elderly-and-disabled-missourians"
+    },
+    {
+     "citySlug": "kansas-city",
+     "city": "Kansas City",
+     "kind": "AAA",
+     "name": "MARC Area Agency on Aging",
+     "details": "Kansas City 5-county home-delivered meals, senior dining & referrals",
+     "phone": "816-421-4980; 800-593-7948",
+     "url": "https://marc.org/aging/aging-and-adult-services"
+    },
+    {
+     "citySlug": "springfield-mo",
+     "city": "Springfield Mo",
+     "kind": "AAA",
+     "name": "SeniorAge Area Agency on Aging",
+     "details": "Springfield senior centers, homebound meal delivery & care advice",
+     "phone": "417-862-0762; 800-497-0822",
+     "url": ""
+    }
+   ]
+  },
+  "MT": {
+   "state": "Montana",
+   "abbr": "MT",
+   "slug": "montana",
+   "snap": {
+    "program": "Montana Access Card",
+    "phone": "888-706-1535",
+    "website": "https://dphhs.mt.gov/hcsd/SNAP",
+    "localOfficeDirectory": "https://dphhs.mt.gov/hcsd/OfficeofPublicAssistance",
+    "applyOnline": "https://apply.mt.gov/"
+   },
+   "medicaid": {
+    "agency": "Montana Department of Public Health and Human Services",
+    "phones": "Member Help Line: 800-362-8312",
+    "website": "https://dphhs.mt.gov/",
+    "contactsPage": "https://directory.mt.gov/govt/state-dir/agency/dphhs",
+    "eligibilityPage": "https://apply.mt.gov/",
+    "enrollmentPage": "https://apply.mt.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "billings",
+     "city": "Billings",
+     "kind": "SNAP/benefits office",
+     "name": "Billings Office of Public Assistance (OPA)",
+     "details": "111 North 31st St., Billings, MT 59101; Mon–Fri 8 a.m.–5 p.m.",
+     "phone": "888-706-1535",
+     "url": "https://dphhs.mt.gov/hcsd/officeofpublicassistance"
+    }
+   ]
+  },
+  "NE": {
+   "state": "Nebraska",
+   "abbr": "NE",
+   "slug": "nebraska",
+   "snap": {
+    "program": "Nebraska EBT Card",
+    "phone": "800-383-4278",
+    "website": "https://dhhs.ne.gov/Pages/SNAP.aspx",
+    "localOfficeDirectory": "https://dhhs.ne.gov/Pages/Public-Assistance-Offices.aspx",
+    "applyOnline": "https://accessnebraska.ne.gov/"
+   },
+   "medicaid": {
+    "agency": "Nebraska Department of Health and Human Services",
+    "phones": "855-632-7633",
+    "website": "https://dhhs.ne.gov/",
+    "contactsPage": "https://dhhs.ne.gov/Pages/ACCESSNebraska-Contact-Us.aspx",
+    "eligibilityPage": "https://dhhs.ne.gov/pages/accessnebraska.aspx",
+    "enrollmentPage": "https://iserve.nebraska.gov/apply/start"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "lincoln",
+     "city": "Lincoln",
+     "kind": "other senior resource",
+     "name": "Aging Partners (Victory Park)",
+     "details": "600 S. 70th St., Lincoln, NE 68510; senior meals, case & waiver help",
+     "phone": "402-441-7070",
+     "url": ""
+    },
+    {
+     "citySlug": "omaha",
+     "city": "Omaha",
+     "kind": "other senior resource",
+     "name": "Eastern Nebraska Office on Aging (ENOA)",
+     "details": "4780 S. 131st St., Omaha, NE 68137; senior meals & care navigation",
+     "phone": "402-444-6536; 888-554-2711",
+     "url": "https://enoa.org/who-we-are/locations.html"
+    }
+   ]
+  },
+  "NV": {
+   "state": "Nevada",
+   "abbr": "NV",
+   "slug": "nevada",
+   "snap": {
+    "program": "Nevada EBT Card",
+    "phone": "800-992-0900",
+    "website": "https://www.dss.nv.gov/programs/snap/",
+    "localOfficeDirectory": "https://www.dss.nv.gov/contact/",
+    "applyOnline": "https://accessnevada.nv.gov/public/landing-page"
+   },
+   "medicaid": {
+    "agency": "Nevada Department of Health and Human Services",
+    "phones": "877-638-3472",
+    "website": "https://www.dhs.nv.gov/",
+    "contactsPage": "https://www.dhs.nv.gov/contact/",
+    "eligibilityPage": "https://accessnevada.nv.gov/public/landing-page",
+    "enrollmentPage": "https://accessnevada.nv.gov/public/sign-in-page"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "henderson",
+     "city": "Henderson",
+     "kind": "other senior resource",
+     "name": "Nevada DSS Henderson District Office",
+     "details": "520 S. Boulder Hwy., Henderson, NV 89015-7512; M–F 7:00 a.m.–5:00 p.m. (reschedule: 702-486-1079)",
+     "phone": "702-486-1079; 702-486-1001",
+     "url": "https://www.dss.nv.gov/contact/welfare-district-offices-south/"
+    },
+    {
+     "citySlug": "henderson",
+     "city": "Henderson",
+     "kind": "other senior resource",
+     "name": "Nevada ADSD (Las Vegas Regional Office)",
+     "details": "7150 Pollock Dr., Las Vegas, NV 89119; Clark County senior services & nutrition referrals",
+     "phone": "702-486-3545",
+     "url": "https://adsd.nv.gov/Contact/Contact_AgingDisability/"
+    },
+    {
+     "citySlug": "las-vegas",
+     "city": "Las Vegas",
+     "kind": "other senior resource",
+     "name": "Nevada DSS Belrose District Office",
+     "details": "700 Belrose St., Las Vegas, NV 89107; M–F 7:00 a.m.–5:00 p.m.",
+     "phone": "702-486-1646",
+     "url": "https://www.dss.nv.gov/contact/welfare-district-offices-south/"
+    },
+    {
+     "citySlug": "las-vegas",
+     "city": "Las Vegas",
+     "kind": "other senior resource",
+     "name": "Nevada DSS Flamingo & Durango Offices",
+     "details": "3330 E. Flamingo Rd., Ste 55 (702-486-9400) & 3965 S. Durango Dr. (702-631-3212); M–F 7 a.m.–5 p.m.",
+     "phone": "(702-486-9400; (702-631-3212; 702-486-9400",
+     "url": "https://www.dss.nv.gov/contact/welfare-district-offices-south/"
+    },
+    {
+     "citySlug": "las-vegas",
+     "city": "Las Vegas",
+     "kind": "other senior resource",
+     "name": "Nevada ADSD (Las Vegas Office)",
+     "details": "7150 Pollock Dr., Las Vegas, NV 89119; Clark County senior services",
+     "phone": "702-486-3545",
+     "url": "https://adsd.nv.gov/Contact/Contact_AgingDisability/"
+    },
+    {
+     "citySlug": "north-las-vegas",
+     "city": "North Las Vegas",
+     "kind": "other senior resource",
+     "name": "Nevada DSS Craig Road District Office",
+     "details": "3223 W. Craig Rd., Suite 140, North Las Vegas, NV 89032; M–F 7:00 a.m.–5:00 p.m.",
+     "phone": "702-631-3386",
+     "url": "https://www.dss.nv.gov/contact/welfare-district-offices-south/"
+    },
+    {
+     "citySlug": "reno",
+     "city": "Reno",
+     "kind": "other senior resource",
+     "name": "Nevada DSS Reno District Office",
+     "details": "4055 S. Virginia St., Reno, NV 89502; M–F 7:00 a.m.–5:00 p.m. (reschedule: 775-448-5003)",
+     "phone": "775-448-5003; 775-684-7200",
+     "url": "https://www.dss.nv.gov/contact/welfare-district-offices-north/"
+    },
+    {
+     "citySlug": "reno",
+     "city": "Reno",
+     "kind": "other senior resource",
+     "name": "Washoe County Senior Services",
+     "details": "1155 E. 9th St., Reno, NV 89512; M–F 8:00 a.m.–5:00 p.m. (sr_info@washoecounty.gov)",
+     "phone": "775-328-2575",
+     "url": "https://www.washoecounty.gov/seniorsrv/contact_us/index.php"
+    },
+    {
+     "citySlug": "reno",
+     "city": "Reno",
+     "kind": "other senior resource",
+     "name": "Nevada ADSD (Reno Regional Office)",
+     "details": "10375 Professional Cir., Reno, NV 89521; Northern Nevada aging & disability support",
+     "phone": "775-687-0800",
+     "url": "https://adsd.nv.gov/Contact/Contact_AgingDisability/"
+    }
+   ]
+  },
+  "NH": {
+   "state": "New Hampshire",
+   "abbr": "NH",
+   "slug": "new-hampshire",
+   "snap": {
+    "program": "New Hampshire EBT Card",
+    "phone": "603-271-9700",
+    "website": "https://www.dhhs.nh.gov/programs-services/food-meals-assistance/supplemental-nutrition-assistance-program-snap",
+    "localOfficeDirectory": "https://www.dhhs.nh.gov/about-dhhs/locations-facilities#locations",
+    "applyOnline": "https://nheasy.nh.gov/"
+   },
+   "medicaid": {
+    "agency": "New Hampshire Department of Health and Human Services",
+    "phones": "844-275-3447 (844-ASK-DHHS), select option #3 | TDD: 1-800-735-2964",
+    "website": "https://www.dhhs.nh.gov/",
+    "contactsPage": "https://www.dhhs.nh.gov/contact-directory",
+    "eligibilityPage": "https://www.dhhs.nh.gov/apply-assistance",
+    "enrollmentPage": "https://nheasy.nh.gov/#/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "manchester",
+     "city": "Manchester",
+     "kind": "SNAP/benefits office",
+     "name": "NH DHHS Manchester District Office",
+     "details": "1050 Perimeter Rd., Suite 501, Manchester, NH 03103",
+     "phone": "844-275-3447",
+     "url": ""
+    }
+   ]
+  },
+  "NJ": {
+   "state": "New Jersey",
+   "abbr": "NJ",
+   "slug": "new-jersey",
+   "snap": {
+    "program": "Families First EBT Card",
+    "phone": "800-792-9773",
+    "website": "https://www.nj.gov/humanservices/njsnap/",
+    "localOfficeDirectory": "https://www.nj.gov/humanservices/dfd/counties/",
+    "applyOnline": "https://mynjhelps.gov/home"
+   },
+   "medicaid": {
+    "agency": "New Jersey Department of Human Services",
+    "phones": "800-701-0710",
+    "website": "https://www.nj.gov/humanservices/",
+    "contactsPage": "https://njfamilycare.dhs.state.nj.us/",
+    "eligibilityPage": "https://njfamilycare.dhs.state.nj.us/who_eligbl.aspx",
+    "enrollmentPage": "https://www.njhelps.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "trenton",
+     "city": "Trenton",
+     "kind": "other senior resource",
+     "name": "Mercer County Office on Aging / ADRC (Trenton)",
+     "details": "2210 Hamilton Ave., Hamilton, NJ 08619 (mail: 640 S. Broad St., PO Box 8068, Trenton, NJ 08650-0068); form help & senior nutrition",
+     "phone": "609-989-6661",
+     "url": ""
+    }
+   ]
+  },
+  "NM": {
+   "state": "New Mexico",
+   "abbr": "NM",
+   "slug": "new-mexico",
+   "snap": {
+    "program": "New Mexico EBT Card",
+    "phone": "855-309-3766",
+    "website": "https://www.hsd.state.nm.us/lookingforassistance/supplemental_nutrition_assistance_program__snap/",
+    "localOfficeDirectory": "https://www.hsd.state.nm.us/lookingforassistance/field_offices_1/",
+    "applyOnline": "https://yes.nm.gov/nmhr/s/?language=en_US"
+   },
+   "medicaid": {
+    "agency": "New Mexico Human Services Department",
+    "phones": "800-283-4465",
+    "website": "https://www.hca.nm.gov/",
+    "contactsPage": "https://www.hsd.state.nm.us/contact_us/",
+    "eligibilityPage": "https://www.hsd.state.nm.us/wp-content/uploads/2020/12/English-Flyer-Coverage-Options-FINAL-2020-4-9.pdf",
+    "enrollmentPage": "https://yes.nm.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "albuquerque",
+     "city": "Albuquerque",
+     "kind": "other senior resource",
+     "name": "NM HCA Bernalillo SW ISD Field Office",
+     "details": "3280 Bridge Blvd. SW, Albuquerque, NM 87121",
+     "phone": "800-283-4465",
+     "url": ""
+    },
+    {
+     "citySlug": "albuquerque",
+     "city": "Albuquerque",
+     "kind": "other senior resource",
+     "name": "NM HCA Bernalillo SE ISD Field Office",
+     "details": "1711 Randolph Rd. SE, Albuquerque, NM 87106",
+     "phone": "800-283-4465",
+     "url": ""
+    },
+    {
+     "citySlug": "albuquerque",
+     "city": "Albuquerque",
+     "kind": "AAA",
+     "name": "City of Albuquerque Dept. of Senior Affairs (AAA)",
+     "details": "Bernalillo County Senior Meals & Information Line",
+     "phone": "505-764-6400",
+     "url": "https://www.cabq.gov/seniors/senior-services/senior-meals"
+    }
+   ]
+  },
+  "NY": {
+   "state": "New York",
+   "abbr": "NY",
+   "slug": "new-york",
+   "snap": {
+    "program": "Common Benefit Identification Card (CBIC)",
+    "phone": "800-342-3009 (Upstate)",
+    "website": "https://otda.ny.gov/programs/snap/",
+    "localOfficeDirectory": "https://otda.ny.gov/workingfamilies/dss.asp",
+    "applyOnline": "https://mybenefits.ny.gov/"
+   },
+   "medicaid": {
+    "agency": "New York State Department of Health",
+    "phones": "If you enrolled through NY State of Health , call 855-355-5777 . If you enrolled through your Local Department of Social Services or HRA, find the phone number here .",
+    "website": "https://www.health.ny.gov/health_care/medicaid/",
+    "contactsPage": "https://www.health.ny.gov/health_care/medicaid/ldss.htm",
+    "eligibilityPage": "https://www.health.ny.gov/health_care/medicaid/how_do_i_apply.htm",
+    "enrollmentPage": "https://www.health.ny.gov/health_care/medicaid/how_do_i_apply.htm"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "rochester",
+     "city": "Rochester",
+     "kind": "SNAP/benefits office",
+     "name": "Monroe County DHS — SNAP (Rochester)",
+     "details": "111 Westfall Rd. (14620) & 691 St. Paul St. (14605), Rochester, NY; M–F 8 a.m.–4 p.m.",
+     "phone": "585-753-2740",
+     "url": "https://www.monroecounty.gov/hs"
+    },
+    {
+     "citySlug": "rochester",
+     "city": "Rochester",
+     "kind": "other senior resource",
+     "name": "Monroe County Office for the Aging (Rochester)",
+     "details": "435 E. Henrietta Rd., 3rd Fl. Faith West, Rochester, NY 14620; M–F 8 a.m.–5 p.m.",
+     "phone": "585-753-6280",
+     "url": "https://www.monroecounty.gov/aging"
+    },
+    {
+     "citySlug": "syracuse",
+     "city": "Syracuse",
+     "kind": "AAA",
+     "name": "Onondaga Office for Aging (Syracuse)",
+     "details": "421 Montgomery St., 10th Fl. Civic Center, Syracuse, NY 13202; designated AAA & senior meals",
+     "phone": "315-435-2362",
+     "url": "https://onondaga.gov/aging/"
+    }
+   ]
+  },
+  "NC": {
+   "state": "North Carolina",
+   "abbr": "NC",
+   "slug": "north-carolina",
+   "snap": {
+    "program": "North Carolina EBT Card",
+    "phone": "866-719-0141",
+    "website": "https://www.ncdhhs.gov/divisions/child-and-family-well-being/food-and-nutrition-services-food-stamps",
+    "localOfficeDirectory": "https://www.ncdhhs.gov/divisions/social-services/local-dss-directory",
+    "applyOnline": "https://epass.nc.gov/"
+   },
+   "medicaid": {
+    "agency": "North Carolina Medicaid",
+    "phones": "888-245-0179",
+    "website": "https://medicaid.ncdhhs.gov/",
+    "contactsPage": "https://medicaid.ncdhhs.gov/about-nc-medicaid/contacts",
+    "eligibilityPage": "https://ncgov.servicenowservices.com/sp_beneficiary?id=bnf_index",
+    "enrollmentPage": "https://medicaid.ncdhhs.gov/apply"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": []
+  },
+  "ND": {
+   "state": "North Dakota",
+   "abbr": "ND",
+   "slug": "north-dakota",
+   "snap": {
+    "program": "North Dakota EBT Card",
+    "phone": "800-755-2716; 701-328-2328",
+    "website": "https://www.hhs.nd.gov/applyforhelp/snap",
+    "localOfficeDirectory": "https://www.hhs.nd.gov/service-locations/human-service/zones",
+    "applyOnline": "https://www.hhs.nd.gov/applyforhelp"
+   },
+   "medicaid": {
+    "agency": "North Dakota Department of Human Services",
+    "phones": "800-755-2604",
+    "website": "https://www.hhs.nd.gov/",
+    "contactsPage": "https://www.hhs.nd.gov/contact",
+    "eligibilityPage": "https://www.hhs.nd.gov/healthcare/medicaid/eligibility",
+    "enrollmentPage": "https://www.hhs.nd.gov/healthcare/medicaid/apply"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "fargo",
+     "city": "Fargo",
+     "kind": "other senior resource",
+     "name": "Valley Senior Services (Fargo)",
+     "details": "Cass County hot daily senior meals, Meals on Wheels & rides",
+     "phone": "701-293-1440; 877-827-1916",
+     "url": "https://www.valleyseniorservices.org/"
+    }
+   ]
+  },
+  "OH": {
+   "state": "Ohio",
+   "abbr": "OH",
+   "slug": "ohio",
+   "snap": {
+    "program": "Ohio Direction Card",
+    "phone": "866-244-0071",
+    "website": "https://benefits.ohio.gov/home/resources/assistance-programs/01-snap",
+    "localOfficeDirectory": "https://jfs.ohio.gov/about/local-agencies-directory",
+    "applyOnline": "https://ssp.benefits.ohio.gov/apspssp/ssp.portal"
+   },
+   "medicaid": {
+    "agency": "Ohio Department of Medicaid",
+    "phones": "800-324-8680",
+    "website": "https://medicaid.ohio.gov/",
+    "contactsPage": "https://medicaid.ohio.gov/home/contact-us/contact-us",
+    "eligibilityPage": "https://medicaid.ohio.gov/families-and-individuals",
+    "enrollmentPage": "https://benefits.ohio.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "dayton",
+     "city": "Dayton",
+     "kind": "AAA",
+     "name": "Area Agency on Aging, PSA 2 (Dayton)",
+     "details": "220 E. Monument Ave., Suite 200, Dayton, OH 45402; Montgomery County senior meals & PASSPORT",
+     "phone": "937-223-4357",
+     "url": "https://info4seniors.org/contact/"
+    },
+    {
+     "citySlug": "toledo",
+     "city": "Toledo",
+     "kind": "SNAP/benefits office",
+     "name": "Area Office on Aging NW Ohio (Toledo)",
+     "details": "2155 Arlington Ave., Toledo, OH 43609; direct SNAP application & recertification assistance",
+     "phone": "419-382-0624",
+     "url": "https://ssp.benefits.ohio.gov/apspssp/ssp.portal"
+    },
+    {
+     "citySlug": "toledo",
+     "city": "Toledo",
+     "kind": "other senior resource",
+     "name": "Area Office on Aging Toll-Free (Toledo)",
+     "details": "Lucas County senior meal sites, homebound deliveries, and PASSPORT home care intake",
+     "phone": "800-472-7277",
+     "url": "https://www.fns.usda.gov/snap/supplemental-nutrition-assistance-program"
+    }
+   ]
+  },
+  "OK": {
+   "state": "Oklahoma",
+   "abbr": "OK",
+   "slug": "oklahoma",
+   "snap": {
+    "program": "Oklahoma Access Card",
+    "phone": "405-487-LIVE; 405-487-5483",
+    "website": "https://oklahoma.gov/okdhs/services/snap.html",
+    "localOfficeDirectory": "https://www.google.com/maps/d/viewer?mid=1w_a87-58BajiMsz61WcDuiR8LaT6FPw&femb=1&ll=35.763391013710645%2C-98.20431631305772&z=7",
+    "applyOnline": "https://www.okdhslive.org/"
+   },
+   "medicaid": {
+    "agency": "Oklahoma Health Care Authority",
+    "phones": "800-987-7767",
+    "website": "https://oklahoma.gov/ohca.html",
+    "contactsPage": "https://oklahoma.gov/ohca/contact-us.html",
+    "eligibilityPage": "https://oklahoma.gov/ohca/individuals/mysoonercare/apply-for-soonercare-online/eligibility.html",
+    "enrollmentPage": "https://oklahoma.gov/ohca/individuals/mysoonercare/apply-for-soonercare-online/apply-for-soonercare.html"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "oklahoma-city",
+     "city": "Oklahoma City",
+     "kind": "SNAP/benefits office",
+     "name": "Oklahoma Human Services (OKDHS)",
+     "details": "Oklahoma County SNAP applications, interviews, and benefit updates",
+     "phone": "405-522-5050",
+     "url": "https://www.okdhslive.org/"
+    },
+    {
+     "citySlug": "oklahoma-city",
+     "city": "Oklahoma City",
+     "kind": "other senior resource",
+     "name": "Oklahoma Senior Information Line",
+     "details": "Statewide OAA referral line for senior dining & home-delivered meals",
+     "phone": "800-211-2116",
+     "url": "https://www.okdhslive.org/"
+    },
+    {
+     "citySlug": "oklahoma-city",
+     "city": "Oklahoma City",
+     "kind": "AAA",
+     "name": "Areawide Aging Agency",
+     "details": "Oklahoma City metro Area Agency on Aging: senior nutrition & homebound meals",
+     "phone": "405-942-8500",
+     "url": "https://www.areawideaging.org/"
+    },
+    {
+     "citySlug": "tulsa",
+     "city": "Tulsa",
+     "kind": "SNAP/benefits office",
+     "name": "Oklahoma Human Services (OKDHS)",
+     "details": "Tulsa County SNAP applications, phone interviews, and case updates",
+     "phone": "405-522-5050",
+     "url": "https://www.okdhslive.org/"
+    },
+    {
+     "citySlug": "tulsa",
+     "city": "Tulsa",
+     "kind": "AAA",
+     "name": "INCOG Area Agency on Aging",
+     "details": "Tulsa, Creek, and Osage County senior nutrition & benefits navigation",
+     "phone": "800-211-2116",
+     "url": "https://www.incog.org/agency_on_aging/aaa_main.html"
+    }
+   ]
+  },
+  "OR": {
+   "state": "Oregon",
+   "abbr": "OR",
+   "slug": "oregon",
+   "snap": {
+    "program": "Oregon Trail Card",
+    "phone": "800-723-3638; 211*",
+    "website": "https://www.oregon.gov/odhs/food/Pages/snap.aspx",
+    "localOfficeDirectory": "https://www.oregon.gov/odhs/Pages/office-finder.aspx",
+    "applyOnline": "https://one.oregon.gov/"
+   },
+   "medicaid": {
+    "agency": "OregONEligibility",
+    "phones": "800-699-9075",
+    "website": "https://one.oregon.gov/",
+    "contactsPage": "https://www.oregon.gov/odhs/about/pages/contact.aspx?utm_source=ODHS&utm_medium=egov_redirect&utm_campaign=https%3A%2F%2Fwww.oregon.gov%2Fdhs%2Faboutdhs%2Fpages%2Fcontact.aspx",
+    "eligibilityPage": "https://www.oregon.gov/oha/HSD/OHP/Pages/Splash.aspx",
+    "enrollmentPage": "https://one.oregon.gov/UserRegistration/SettingUpAccount"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "eugene",
+     "city": "Eugene",
+     "kind": "SNAP/benefits office",
+     "name": "LCOG Senior & Disability Services (Eugene)",
+     "details": "1015 Willamette St., Eugene, OR 97401; full-service SNAP/Medicaid intake & ADRC",
+     "phone": "541-682-3353",
+     "url": ""
+    },
+    {
+     "citySlug": "portland",
+     "city": "Portland",
+     "kind": "other senior resource",
+     "name": "Multnomah County ADVSD (Central Office)",
+     "details": "209 SW 4th Ave., Ste 510, Portland, OR 97204; 24-hour ADRC helpline & 6 branch sites",
+     "phone": "503-988-3646",
+     "url": "https://multco.us/info/aging-disability-and-veterans-services-locations"
+    },
+    {
+     "citySlug": "salem",
+     "city": "Salem",
+     "kind": "AAA",
+     "name": "NorthWest Senior & Disability Services (Salem)",
+     "details": "3410 Cherry Ave NE, Salem, OR 97303; Marion County SNAP/Medicaid & AAA office",
+     "phone": "503-304-3400",
+     "url": "https://www.nwsds.org/locations/"
+    }
+   ]
+  },
+  "PA": {
+   "state": "Pennsylvania",
+   "abbr": "PA",
+   "slug": "pennsylvania",
+   "snap": {
+    "program": "Pennsylvania Access Card",
+    "phone": "800-692-7462; 800-451-5886 (TDD)",
+    "website": "https://www.pa.gov/agencies/dhs/resources/snap",
+    "localOfficeDirectory": "https://www.pa.gov/agencies/dhs/contact/cao-information",
+    "applyOnline": "https://www.compass.dhs.pa.gov/home/#/"
+   },
+   "medicaid": {
+    "agency": "Pennsylvania Department of Human Services",
+    "phones": "800-692-7462 | TTY: 800-451-5886 (TDD for individuals with hearing impairments)",
+    "website": "https://www.pa.gov/agencies/dhs",
+    "contactsPage": "https://www.pa.gov/agencies/dhs/contact/helpful-phone-numbers",
+    "eligibilityPage": "https://www.compass.dhs.pa.gov/home/#/",
+    "enrollmentPage": "https://www.compass.dhs.pa.gov/intake/#/getstarted"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": []
+  },
+  "RI": {
+   "state": "Rhode Island",
+   "abbr": "RI",
+   "slug": "rhode-island",
+   "snap": {
+    "program": "Rhode Island EBT Card",
+    "phone": "855-MYRIDHS; 855-697-4347",
+    "website": "https://dhs.ri.gov/programs-and-services",
+    "localOfficeDirectory": "https://dhs.ri.gov/about-us/dhs-offices",
+    "applyOnline": "https://healthyrhode.ri.gov/"
+   },
+   "medicaid": {
+    "agency": "Rhode Island Executive Office of Health and Human Services",
+    "phones": "HealthSource RI: 855-840-4774",
+    "website": "https://eohhs.ri.gov/",
+    "contactsPage": "https://eohhs.ri.gov/about-eohhs/contact",
+    "eligibilityPage": "https://eohhs.ri.gov/Consumer/ConsumerInformation.aspx",
+    "enrollmentPage": "https://healthyrhode.ri.gov/HIXWebI3/CreateGenericUserAccount.action?accountFlow=true&request_locale=enUS"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "providence",
+     "city": "Providence",
+     "kind": "SNAP/benefits office",
+     "name": "RI DHS Call Center & HealthyRhode",
+     "details": "healthyrhode.ri.gov | Phone rep hours Mon/Tue/Thu/Fri 8:30 a.m.–3:00 p.m.",
+     "phone": "855-697-4347",
+     "url": "https://dhs.ri.gov/about-us/dhs-offices"
+    },
+    {
+     "citySlug": "providence",
+     "city": "Providence",
+     "kind": "SNAP/benefits office",
+     "name": "The Shepard Building (Providence) & Pawtucket DHS",
+     "details": "Shepard Bldg. main lobby drop box (8:30 a.m.–4:00 p.m.); Walk-ins at 249 Roosevelt Ave., Pawtucket",
+     "phone": "855-697-4347",
+     "url": "https://dhs.ri.gov/programs-and-services/long-term-services-and-supports/resources?language=en"
+    },
+    {
+     "citySlug": "providence",
+     "city": "Providence",
+     "kind": "other senior resource",
+     "name": "RI Office of Healthy Aging — The Point",
+     "details": "24/7 statewide senior helpdesk & case management",
+     "phone": "401-462-4444; 401-462-4445",
+     "url": "https://dhs.ri.gov/programs-and-services/long-term-services-and-supports/resources?language=en"
+    }
+   ]
+  },
+  "SC": {
+   "state": "South Carolina",
+   "abbr": "SC",
+   "slug": "south-carolina",
+   "snap": {
+    "program": "South Carolina EBT Card",
+    "phone": "800-616-1309",
+    "website": "https://dss.sc.gov/assistance-programs/snap/",
+    "localOfficeDirectory": "https://dss.sc.gov/contact-dss/",
+    "applyOnline": "https://benefitsportal.dss.sc.gov/#/login"
+   },
+   "medicaid": {
+    "agency": "South Carolina Health Connections Medicaid",
+    "phones": "(888) 549-0820",
+    "website": "https://www.scdhhs.gov/",
+    "contactsPage": "https://www.scdhhs.gov/contact",
+    "eligibilityPage": "https://www.scdhhs.gov/members/getting-started",
+    "enrollmentPage": "https://apply.scdhhs.gov/CitizenPortal/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "charleston",
+     "city": "Charleston",
+     "kind": "AAA",
+     "name": "Trident Area Agency on Aging",
+     "details": "2456 Remount Rd., Suite 305-C, North Charleston, SC 29406",
+     "phone": "843-554-2275; 800-894-0415",
+     "url": "https://www.tridentaaa.org/contact/index.php"
+    },
+    {
+     "citySlug": "columbia",
+     "city": "Columbia",
+     "kind": "AAA",
+     "name": "Central Midlands Area Agency on Aging",
+     "details": "Serves Richland, Lexington, Fairfield & Newberry counties",
+     "phone": "803-376-5390",
+     "url": "https://getcare.sc.gov/aaa"
+    },
+    {
+     "citySlug": "north-charleston",
+     "city": "North Charleston",
+     "kind": "AAA",
+     "name": "Trident Area Agency on Aging",
+     "details": "2456 Remount Rd., Suite 305-C, North Charleston, SC 29406",
+     "phone": "843-554-2275; 800-894-0415",
+     "url": "https://www.tridentaaa.org/contact/index.php"
+    }
+   ]
+  },
+  "SD": {
+   "state": "South Dakota",
+   "abbr": "SD",
+   "slug": "south-dakota",
+   "snap": {
+    "program": "South Dakota EBT Card",
+    "phone": "877-999-5612",
+    "website": "https://dss.sd.gov/economicassistance/snap.aspx",
+    "localOfficeDirectory": "https://dss.sd.gov/findyourlocaloffice/",
+    "applyOnline": "https://eaportal.sd.gov/"
+   },
+   "medicaid": {
+    "agency": "South Dakota Department of Social Services",
+    "phones": "800-597-1603",
+    "website": "https://dss.sd.gov/",
+    "contactsPage": "https://dss.sd.gov/contactus/",
+    "eligibilityPage": "https://dss.sd.gov/economicassistance/medical_eligibility.aspx",
+    "enrollmentPage": "https://eaportal.sd.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "sioux-falls",
+     "city": "Sioux Falls",
+     "kind": "SNAP/benefits office",
+     "name": "South Dakota DSS — Sioux Falls Office",
+     "details": "1501 S. Highline Ave., Sioux Falls, SD 57110; SNAP & Medicaid intake",
+     "phone": "605-367-5444; 866-801-5421",
+     "url": "https://dss.sd.gov/findyourlocaloffice/"
+    }
+   ]
+  },
+  "TN": {
+   "state": "Tennessee",
+   "abbr": "TN",
+   "slug": "tennessee",
+   "snap": {
+    "program": "Tennessee EBT Card",
+    "phone": "866-311-4287",
+    "website": "http://www.tennessee.gov/humanservices/topic/supplemental-nutrition-assistance-program-snap",
+    "localOfficeDirectory": "http://tennessee.gov/humanservices/article/office-locator-family-assistance",
+    "applyOnline": "https://onedhs.tn.gov/csp?id=start_snap_application"
+   },
+   "medicaid": {
+    "agency": "Tennessee Department of Health",
+    "phones": "855-259-0701",
+    "website": "https://www.tn.gov/health.html",
+    "contactsPage": "https://www.tn.gov/tenncare/contact-us.html",
+    "eligibilityPage": "https://www.tn.gov/tenncare/members-applicants/eligibility.html",
+    "enrollmentPage": "https://tenncareconnect.tn.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "chattanooga",
+     "city": "Chattanooga",
+     "kind": "SNAP/benefits office",
+     "name": "Hamilton County TDHS (Eastgate)",
+     "details": "5600 Brainerd Rd, Suite 602-A, Chattanooga, TN 37411; Mon-Fri 8:00 a.m.-4:30 p.m. EST",
+     "phone": "833-772-8347",
+     "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/office-locator-family-assistance.html"
+    },
+    {
+     "citySlug": "chattanooga",
+     "city": "Chattanooga",
+     "kind": "other senior resource",
+     "name": "SETAAAD Senior Nutrition",
+     "details": "Weekday group dining sites and noontime home-delivered meals for adults 60+",
+     "phone": "866-836-6678",
+     "url": "https://setaaad.org/nutritional-programs"
+    },
+    {
+     "citySlug": "clarksville",
+     "city": "Clarksville",
+     "kind": "SNAP/benefits office",
+     "name": "TDHS Chesapeake Lane Office",
+     "details": "200 Chesapeake Ln, Ste B, Clarksville, TN 37040; weekdays 8:00 a.m.-4:30 p.m.",
+     "phone": "833-772-8347",
+     "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/office-locator-family-assistance.html"
+    },
+    {
+     "citySlug": "clarksville",
+     "city": "Clarksville",
+     "kind": "AAA",
+     "name": "GNRC Middle TN Helpline",
+     "details": "Area Agency on Aging referrals and benefits counseling, Mon-Fri 8 a.m.-4:30 p.m.",
+     "phone": "615-255-1010",
+     "url": "https://www.gnrc.org/163/Aging-and-Disability-Services"
+    },
+    {
+     "citySlug": "knoxville",
+     "city": "Knoxville",
+     "kind": "SNAP/benefits office",
+     "name": "TDHS Middlebrook Pike Office",
+     "details": "2700 Middlebrook Pike, Suite 200, Knoxville, TN 37921; weekdays 8:00 a.m.-4:30 p.m.",
+     "phone": "833-772-8347",
+     "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/office-locator-family-assistance.html"
+    },
+    {
+     "citySlug": "knoxville",
+     "city": "Knoxville",
+     "kind": "other senior resource",
+     "name": "CAC Office on Aging Mobile Meals",
+     "details": "Weekday volunteer meal delivery and safety checks for homebound Knox seniors",
+     "phone": "865-524-2786",
+     "url": "https://www.knoxseniors.org/our-services/senior-nutrition/mobile-meals/"
+    },
+    {
+     "citySlug": "memphis",
+     "city": "Memphis",
+     "kind": "SNAP/benefits office",
+     "name": "TDHS Winchester Road Office",
+     "details": "6941 Winchester Rd, Memphis, TN 38115; weekdays 8:00 a.m.-4:30 p.m.",
+     "phone": "833-772-8347",
+     "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/office-locator-family-assistance.html"
+    },
+    {
+     "citySlug": "memphis",
+     "city": "Memphis",
+     "kind": "other senior resource",
+     "name": "Aging Commission of the Mid-South",
+     "details": "160 North Main St, 3rd Floor, Memphis, TN 38103; senior meals and in-home care",
+     "phone": "901-222-4111; 866-836-6678",
+     "url": ""
+    },
+    {
+     "citySlug": "nashville",
+     "city": "Nashville",
+     "kind": "SNAP/benefits office",
+     "name": "Davidson Full Service TDHS",
+     "details": "5216 Hickory Hollow Pkwy, Antioch, TN 37013; Mon-Fri 8:00 a.m.-4:30 p.m.",
+     "phone": "833-772-8347",
+     "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/office-locator-family-assistance.html"
+    },
+    {
+     "citySlug": "nashville",
+     "city": "Nashville",
+     "kind": "SNAP/benefits office",
+     "name": "Davidson Self-Service TDHS",
+     "details": "227 French Landing, 1st Floor, Nashville, TN 37228; Mon-Fri 8:00 a.m.-4:30 p.m.",
+     "phone": "833-772-8347",
+     "url": "https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/office-locator-family-assistance.html"
+    },
+    {
+     "citySlug": "nashville",
+     "city": "Nashville",
+     "kind": "other senior resource",
+     "name": "GNRC Aging Helpline",
+     "details": "Middle Tennessee options counseling and referrals, Mon-Fri 8:00 a.m.-4:30 p.m.",
+     "phone": "615-255-1010",
+     "url": "https://www.gnrc.org/163/Aging-and-Disability-Services"
+    }
+   ]
+  },
+  "TX": {
+   "state": "Texas",
+   "abbr": "TX",
+   "slug": "texas",
+   "snap": {
+    "program": "Lone Star Card",
+    "phone": "877-541-7905; 211*",
+    "website": "https://www.hhs.texas.gov/services/food/snap-food-benefits",
+    "localOfficeDirectory": "https://www.yourtexasbenefits.com/Screener/FindanOffice",
+    "applyOnline": "https://www.yourtexasbenefits.com/Learn/Home#tab-apply"
+   },
+   "medicaid": {
+    "agency": "Texas Health and Human Services",
+    "phones": "800-335-8957",
+    "website": "https://www.hhs.texas.gov/",
+    "contactsPage": "https://www.hhs.texas.gov/contact/hhs-locations",
+    "eligibilityPage": "https://yourtexasbenefits.com/Learn/Home",
+    "enrollmentPage": "https://yourtexasbenefits.com/Learn/Home"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "arlington",
+     "city": "Arlington",
+     "kind": "AAA",
+     "name": "Tarrant County Area Agency on Aging (Arlington)",
+     "details": "201 N. Rupert St., Suite 107, Fort Worth, TX 76107; Medicare, SNAP, and caregiver counseling",
+     "phone": "817-258-8102",
+     "url": "https://mealsonwheels.org/contact/"
+    },
+    {
+     "citySlug": "corpus-christi",
+     "city": "Corpus Christi",
+     "kind": "AAA",
+     "name": "Coastal Bend Area Agency on Aging (Corpus Christi)",
+     "details": "2910 Leopard St., Corpus Christi, TX 78408; benefits counseling & senior care",
+     "phone": "361-883-3935",
+     "url": "https://coastalbendfoodbank.org/contact-us/"
+    },
+    {
+     "citySlug": "el-paso",
+     "city": "El Paso",
+     "kind": "AAA",
+     "name": "Rio Grande Area Agency on Aging (El Paso)",
+     "details": "8037 Lockheed Dr., Suite 100, El Paso, TX 79925; benefits counseling & care coordination",
+     "phone": "915-533-0998",
+     "url": "https://www.riocog.org/aging-services/"
+    },
+    {
+     "citySlug": "el-paso",
+     "city": "El Paso",
+     "kind": "other senior resource",
+     "name": "El Paso City-County Nutrition Program (El Paso)",
+     "details": "16 Senior Nutrition Centers serving weekday congregate lunches & home-delivered meals",
+     "phone": "915-273-3498",
+     "url": "https://epcounty.com/270/Nutrition-Program"
+    },
+    {
+     "citySlug": "fort-worth",
+     "city": "Fort Worth",
+     "kind": "AAA",
+     "name": "Tarrant County Area Agency on Aging (Fort Worth)",
+     "details": "201 N. Rupert St., Suite 107, Fort Worth, TX 76107; Medicare & SNAP counseling",
+     "phone": "817-258-8102",
+     "url": "https://www.unitedwaytarrant.org/what-we-do/area-agency-aging-aaa"
+    },
+    {
+     "citySlug": "irving",
+     "city": "Irving",
+     "kind": "AAA",
+     "name": "Dallas County Area Agency on Aging (Irving)",
+     "details": "3910 Harry Hines Blvd., Dallas, TX 75219; benefits counseling & SNAP navigation",
+     "phone": "214-871-5065",
+     "url": ""
+    },
+    {
+     "citySlug": "lubbock",
+     "city": "Lubbock",
+     "kind": "AAA",
+     "name": "South Plains Area Agency on Aging (Lubbock)",
+     "details": "6811 Indiana Ave., Suite B, Lubbock, TX 79413; benefits counseling & ADRC intake",
+     "phone": "806-687-0940",
+     "url": "https://www.spag.org/programs-services/area-agency-on-aging/"
+    }
+   ]
+  },
+  "UT": {
+   "state": "Utah",
+   "abbr": "UT",
+   "slug": "utah",
+   "snap": {
+    "program": "Horizon Card",
+    "phone": "866-526-3663",
+    "website": "https://jobs.utah.gov/customereducation/services/foodstamps/index.html",
+    "localOfficeDirectory": "https://jobs.utah.gov/Regions/ec.html",
+    "applyOnline": "https://jobs.utah.gov/mycase-app/ui/home"
+   },
+   "medicaid": {
+    "agency": "Utah Department of Health Medicaid",
+    "phones": "866-435-7414",
+    "website": "https://medicaid.utah.gov/",
+    "contactsPage": "https://medicaid.utah.gov/contact/",
+    "eligibilityPage": "https://medicaid.utah.gov/medical-programs/",
+    "enrollmentPage": "https://medicaid.utah.gov/apply-medicaid/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "provo",
+     "city": "Provo",
+     "kind": "AAA",
+     "name": "MAG Senior Helpline (Utah County AAA)",
+     "details": "Utah, Wasatch & Summit County aging navigation & food referrals",
+     "phone": "801-229-3804",
+     "url": "https://jobs.utah.gov/department/contact/eligibility.html"
+    },
+    {
+     "citySlug": "salt-lake-city",
+     "city": "Salt Lake City",
+     "kind": "other senior resource",
+     "name": "Salt Lake County Aging & Adult Services",
+     "details": "2001 S. State St., Ste S1-600, Salt Lake City, UT 84190; M–F 8:00 a.m.–4:30 p.m.",
+     "phone": "385-468-3200",
+     "url": "https://www.saltlakecounty.gov/aging-adult-services/contact/"
+    },
+    {
+     "citySlug": "west-valley-city",
+     "city": "West Valley City",
+     "kind": "other senior resource",
+     "name": "SLCo Aging & Adult Services (West Valley)",
+     "details": "West Valley senior meal enrollment (M–F 8 a.m.–4 p.m.) & Rides for Wellness",
+     "phone": "385-468-3200",
+     "url": "https://jobs.utah.gov/department/contact/eligibility.html"
+    }
+   ]
+  },
+  "VT": {
+   "state": "Vermont",
+   "abbr": "VT",
+   "slug": "vermont",
+   "snap": {
+    "program": "Vermont EBT Card",
+    "phone": "800-479-6151",
+    "website": "https://dcf.vermont.gov/benefits/3SquaresVT",
+    "localOfficeDirectory": "https://dcf.vermont.gov/esd/contact/districts",
+    "applyOnline": "https://dcf.vermont.gov/esd/applicants/mybenefits"
+   },
+   "medicaid": {
+    "agency": "Vermont Health Connect",
+    "phones": "855-899-9600 | TTY/TDD 888-834-7898",
+    "website": "https://dvha.vermont.gov/",
+    "contactsPage": "https://dvha.vermont.gov/department-vermont-health-access-contact-information",
+    "eligibilityPage": "https://portal.healthconnect.vermont.gov/VTHBELand/welcome.action",
+    "enrollmentPage": "https://portal.healthconnect.vermont.gov/VTHBELand/welcome.action"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "burlington",
+     "city": "Burlington",
+     "kind": "SNAP/benefits office",
+     "name": "Vermont DCF Burlington District Office (Relocated)",
+     "details": "128 Lakeside Ave., Suite 301, Burlington, VT 05401-5906",
+     "phone": "800-479-6151",
+     "url": "https://dcf.vermont.gov/esd/contact/districts"
+    }
+   ]
+  },
+  "VA": {
+   "state": "Virginia",
+   "abbr": "VA",
+   "slug": "virginia",
+   "snap": {
+    "program": "Virginia EBT Card",
+    "phone": "800-552-3431",
+    "website": "https://www.dss.virginia.gov/relief/",
+    "localOfficeDirectory": "https://www.dss.virginia.gov/localagency/index",
+    "applyOnline": "https://commonhelp.virginia.gov/access/"
+   },
+   "medicaid": {
+    "agency": "Virginia Department of Medical Assistance Services",
+    "phones": "833-522-5582 (1-833-5CALLVA)",
+    "website": "https://www.dmas.virginia.gov/",
+    "contactsPage": "https://coverva.dmas.virginia.gov/contact/",
+    "eligibilityPage": "https://www.dmas.virginia.gov/for-applicants/eligibility-guidance/",
+    "enrollmentPage": "https://www.dmas.virginia.gov/for-applicants/applying-for-medicaid/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "newport-news",
+     "city": "Newport News",
+     "kind": "SNAP/benefits office",
+     "name": "Newport News DHS — Rouse Tower (Newport News)",
+     "details": "6060 Jefferson Ave., Newport News, VA 23605; M–F 8:00 a.m.–5:00 p.m. (Fax 757-926-6118)",
+     "phone": "757-926-6118; 757-926-6300",
+     "url": "https://www.nnva.gov/300/Benefit-Programs"
+    },
+    {
+     "citySlug": "newport-news",
+     "city": "Newport News",
+     "kind": "other senior resource",
+     "name": "Peninsula Agency on Aging (Newport News)",
+     "details": "Nutrition, home-delivered meals, senior transportation & care services across the Peninsula",
+     "phone": "757-873-0541",
+     "url": "https://paainc.org/"
+    },
+    {
+     "citySlug": "norfolk",
+     "city": "Norfolk",
+     "kind": "SNAP/benefits office",
+     "name": "Norfolk Dept. of Human Services (Norfolk)",
+     "details": "741 Monticello Ave., Norfolk, VA 23510; M–F 8:30 a.m.–5:00 p.m.; SNAP & Benefit Programs",
+     "phone": "757-664-6000",
+     "url": "https://www.dss.virginia.gov/relief/food-assistance/snap/"
+    },
+    {
+     "citySlug": "norfolk",
+     "city": "Norfolk",
+     "kind": "AAA",
+     "name": "Senior Services of SE Virginia / SSSEVA (Norfolk)",
+     "details": "2551 Eltham Ave., Suite Q, Norfolk, VA 23513; M–F 8:30 a.m.–4:30 p.m.; AAA & meals",
+     "phone": "757-461-9481",
+     "url": "https://www.ssseva.org/contact-us/"
+    }
+   ]
+  },
+  "WA": {
+   "state": "Washington",
+   "abbr": "WA",
+   "slug": "washington",
+   "snap": {
+    "program": "Washington EBT QUEST Card",
+    "phone": "877-501-2233",
+    "website": "https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits",
+    "localOfficeDirectory": "https://www.dshs.wa.gov/office-locations",
+    "applyOnline": "https://www.washingtonconnection.org"
+   },
+   "medicaid": {
+    "agency": "Washington State Health Care Authority",
+    "phones": "800-562-3022",
+    "website": "https://www.hca.wa.gov/",
+    "contactsPage": "https://www.hca.wa.gov/about-hca/contact-hca",
+    "eligibilityPage": "https://www.hca.wa.gov/free-or-low-cost-health-care/i-need-medical-dental-or-vision-care/eligibility-overview",
+    "enrollmentPage": "https://www.hca.wa.gov/free-or-low-cost-health-care/apply-or-renew-coverage"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "bellevue",
+     "city": "Bellevue",
+     "kind": "other senior resource",
+     "name": "Eastside Meal Referrals (CLC)",
+     "details": "King County Aging & Disability Services helpline for Meals on Wheels and dining",
+     "phone": "206-962-8467",
+     "url": "https://www.dshs.wa.gov/office-locations"
+    },
+    {
+     "citySlug": "spokane",
+     "city": "Spokane",
+     "kind": "other senior resource",
+     "name": "ALTCEW Senior Helpline",
+     "details": "Referrals to Greater Spokane County Meals on Wheels and local congregate dining",
+     "phone": "509-960-7281",
+     "url": "https://www.altcew.org/programs-services/nutrition-assistance/"
+    }
+   ]
+  },
+  "WV": {
+   "state": "West Virginia",
+   "abbr": "WV",
+   "slug": "west-virginia",
+   "snap": {
+    "program": "Mountain State Card",
+    "phone": "877-716-1212",
+    "website": "https://bfa.wv.gov/snap",
+    "localOfficeDirectory": "https://dohs.wv.gov/field-offices",
+    "applyOnline": "https://www.wvpath.wv.gov/"
+   },
+   "medicaid": {
+    "agency": "West Virginia Department of Health and Human Resources",
+    "phones": "877-716-1212",
+    "website": "https://dhhr.wv.gov",
+    "contactsPage": "https://dohs.wv.gov/contact-us",
+    "eligibilityPage": "https://www.wvpath.wv.gov/programs&services",
+    "enrollmentPage": "https://www.wvpath.wv.gov/application"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "charleston-wv",
+     "city": "Charleston Wv",
+     "kind": "other senior resource",
+     "name": "Kanawha County DoHS Office",
+     "details": "4190 Washington St. West, Charleston, WV 25313",
+     "phone": "304-746-2360; 304-558-0851",
+     "url": "https://bms.wv.gov/field-offices"
+    },
+    {
+     "citySlug": "charleston-wv",
+     "city": "Charleston Wv",
+     "kind": "AAA",
+     "name": "Kanawha Valley Senior Services (Metro AAA)",
+     "details": "1710 Pennsylvania Ave., Charleston, WV 25311",
+     "phone": "304-348-0707",
+     "url": "https://www.metroaaa.com/kanawha.html"
+    }
+   ]
+  },
+  "WI": {
+   "state": "Wisconsin",
+   "abbr": "WI",
+   "slug": "wisconsin",
+   "snap": {
+    "program": "Wisconsin QUEST card",
+    "phone": "800-362-3002",
+    "website": "https://www.dhs.wisconsin.gov/foodshare/index.htm",
+    "localOfficeDirectory": "https://www.dhs.wisconsin.gov/forwardhealth/imagency/index.htm",
+    "applyOnline": "https://www.dhs.wisconsin.gov/forwardhealth/apply.htm"
+   },
+   "medicaid": {
+    "agency": "Wisconsin Department of Health Services",
+    "phones": "800-362-3002",
+    "website": "https://www.dhs.wisconsin.gov/",
+    "contactsPage": "https://www.dhs.wisconsin.gov/forwardhealth/imagency/index.htm",
+    "eligibilityPage": "https://www.dhs.wisconsin.gov/forwardhealth/apply.htm",
+    "enrollmentPage": "https://access.wi.gov/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "green-bay",
+     "city": "Green Bay",
+     "kind": "other senior resource",
+     "name": "ADRC of Brown County (Main Office)",
+     "details": "300 S. Adams St., Green Bay, WI 54301; elder benefit specialists",
+     "phone": "920-448-4300",
+     "url": "https://adrcofbrowncounty.org/adrc-home-delivered-meal-program-hbm/"
+    },
+    {
+     "citySlug": "madison",
+     "city": "Madison",
+     "kind": "SNAP/benefits office",
+     "name": "Wisconsin DHS FoodShare Help",
+     "details": "Statewide FoodShare language & accessibility assistance",
+     "phone": "800-362-3002",
+     "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-32.pdf"
+    }
+   ]
+  },
+  "WY": {
+   "state": "Wyoming",
+   "abbr": "WY",
+   "slug": "wyoming",
+   "snap": {
+    "program": "Wyoming Card",
+    "phone": "307-777-7564",
+    "website": "https://dfs.wyo.gov/",
+    "localOfficeDirectory": "https://docs.google.com/document/d/12-lvMvb2Tn230-FN-bC9Tt0N5RjgcaqkvSSaNc0tw84/edit",
+    "applyOnline": "https://dfs.wyo.gov/assistance-programs/food-assistance/supplemental-nutrition-assistance-program-snap/snap-how-to-apply-and-frequently-used-forms/"
+   },
+   "medicaid": {
+    "agency": "Wyoming Department of Health",
+    "phones": "855-294-2127",
+    "website": "https://health.wyo.gov/",
+    "contactsPage": "https://health.wyo.gov/contact/",
+    "eligibilityPage": "https://health.wyo.gov/healthcarefin/medicaid/programs-and-eligibility/",
+    "enrollmentPage": "https://health.wyo.gov/healthcarefin/apply/"
+   },
+   "eldercare": {
+    "name": "Eldercare Locator (U.S. Administration on Aging)",
+    "phone": "1-800-677-1116",
+    "website": "https://eldercare.acl.gov/"
+   },
+   "localOffices": [
+    {
+     "citySlug": "cheyenne",
+     "city": "Cheyenne",
+     "kind": "other senior resource",
+     "name": "Wyoming DFS — Laramie County Field Office",
+     "details": "1022 Airport Parkway, Cheyenne, WY 82001",
+     "phone": "307-777-7921",
+     "url": "https://dfs.wyo.gov/about/contact-us/laramie-county/"
+    },
+    {
+     "citySlug": "cheyenne",
+     "city": "Cheyenne",
+     "kind": "other senior resource",
+     "name": "Wyoming DFS State Office",
+     "details": "2300 Capitol Ave., 3rd Floor, Cheyenne, WY 82002",
+     "phone": "307-777-7564",
+     "url": "https://dfs.wyo.gov/about/contact-us/laramie-county/"
+    },
+    {
+     "citySlug": "cheyenne",
+     "city": "Cheyenne",
+     "kind": "other senior resource",
+     "name": "Laramie County Senior Services & Community Action",
+     "details": "Cheyenne senior meals & Wyoming Home Services (1700 Westland Rd.)",
+     "phone": "307-637-6480; 307-635-9291",
+     "url": "https://health.wyo.gov/aging/communityliving/service-area-maps/"
+    }
+   ]
+  }
+ }
+}
