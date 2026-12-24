@@ -451,6 +451,7 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
     let h = fs.readFileSync(fp, 'utf8');
     const urlPath = '/' + path.relative(REPO_ROOT, fp).split(path.sep).join('/').replace(/index\.html$/, '');
     const orig = h;
+      h = h.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging');
     const noMain = !/<\/main>/i.test(h);
     if (noMain) continue;
     // affiliates.js

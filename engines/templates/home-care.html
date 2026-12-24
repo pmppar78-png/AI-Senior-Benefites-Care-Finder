@@ -218,6 +218,18 @@
     <section class="content-section" id="how-to-reduce">
       <h2>How to Reduce Home Care Costs in {{currentYear}}</h2>
       <p>At a median of {{avgHourlyCost}} in {{locationName}}, home care costs add up quickly &mdash; especially for full-time care. Here are ways to lower your costs: <sup style="font-size:0.7em;"><a href="https://www.carescout.com/cost-of-care" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[CareScout 2025]</a></sup></p>
+      {{#if costSavingSteps}}
+      <ol class="steps-list">
+        {{#each costSavingSteps}}
+        <li>
+          <div class="step-content">
+            <h4>{{title}}</h4>
+            <p>{{description}}</p>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+      {{else}}
       <ol class="steps-list">
         <li>
           <div class="step-content">
@@ -256,6 +268,7 @@
           </div>
         </li>
       </ol>
+      {{/if}}
       <div class="info-box highlight">
         <h3>Home Care vs. Assisted Living: Which Costs Less?</h3>
         <p>For seniors needing full-time care (44+ hours/week), assisted living may actually cost less than in-home care when you factor in housing, meals, and utilities. For part-time care needs, home care is usually more affordable. <a href="/compare/home-care-vs-assisted-living/" style="color:#38bdf8;">See full cost comparison &rarr;</a></p>
@@ -356,6 +369,10 @@
 
     {{> city-links}}
     {{> state-index}}
+
+    {{#if localAnalysisHtml}}
+{{{localAnalysisHtml}}}
+{{/if}}
 
     {{> faq-section}}
   </main>

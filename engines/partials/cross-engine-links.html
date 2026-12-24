@@ -6,7 +6,7 @@
       {{#each crossEngineLinks}}
       <a href="{{url}}" class="info-box" style="text-decoration:none;color:inherit;">
         <h3>{{name}} in {{_parent.locationName}}</h3>
-        <p>See {{_parent.currentYear}} {{name}} information for {{_parent.locationName}}.</p>
+        <span class="related-link-desc" style="display:block;margin-top:0.35rem;color:var(--text-secondary);font-size:0.95rem;">See {{_parent.currentYear}} {{name}} information for {{_parent.locationName}}.</span>
       </a>
       {{/each}}
     </div>

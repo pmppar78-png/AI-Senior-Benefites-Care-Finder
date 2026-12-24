@@ -5,6 +5,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const localNarratives = require('./lib/local-narratives.js');
 
 const DATA_DIR = path.join(__dirname, 'data');
 
@@ -230,7 +231,81 @@ function rot(slug, n) {
   return Math.abs(h) % n;
 }
 
+const ENGINE_ID_BY_FILE = {
+  'medicare.json': 'medicare',
+  'medicaid.json': 'medicaid',
+  'assisted-living.json': 'assisted-living',
+  'social-security.json': 'social-security',
+  'home-care.json': 'home-care',
+  'prescription-assistance.json': 'prescription-assistance',
+  'veterans-benefits.json': 'veterans-benefits',
+  'low-income-programs.json': 'low-income-programs',
+  'long-term-care.json': 'long-term-care',
+  'senior-legal.json': 'senior-legal',
+  'provider-directory.json': 'providers',
+};
+
+const ENGINE_TOPIC_LABELS = {
+  'medicare': 'Medicare Plans & Enrollment',
+  'medicaid': 'Medicaid Long-Term Care & Eligibility',
+  'assisted-living': 'Assisted Living Costs & Options',
+  'social-security': 'Social Security & SSI Benefits',
+  'home-care': 'In-Home Senior Care',
+  'prescription-assistance': 'Prescription Drug Assistance',
+  'veterans-benefits': 'VA Senior & Aid and Attendance Benefits',
+  'low-income-programs': 'Senior Low-Income Assistance Programs',
+  'long-term-care': 'Long-Term Care Planning',
+  'senior-legal': 'Senior Legal & Elder Abuse Protection',
+  'providers': 'Senior Care Providers',
+};
+
+function enrichStateCityEntries(filename, data) {
+  const engineId = ENGINE_ID_BY_FILE[filename];
+  if (!engineId || !Array.isArray(data)) return data;
+  for (const entry of data) {
+    if (!entry || !entry.stateSlug) continue;
+    const sub = entry.providerType || null;
+    const topicLabel = entry.providerTypeLabel || ENGINE_TOPIC_LABELS[engineId] || engineId;
+    const ctx = localNarratives.getLocationContext(entry.stateSlug, entry.citySlug || null, engineId, sub);
+    const paras = engineId === 'providers'
+      ? localNarratives.buildProviderNarratives(entry.providerType, entry.stateSlug, entry.citySlug || null)
+      : localNarratives.buildTopicNarratives(engineId, sub, topicLabel, ctx);
+    const heading = '2026 ' + topicLabel + ' Local Data & Analysis for ' + ctx.geoLabel;
+    entry.localAnalysisHtml = [
+      '    <section class="content-section state-local-analysis" aria-label="' + localNarratives.escHtml(heading) + '">',
+      '      <h2>' + localNarratives.escHtml(heading) + '</h2>',
+      ...paras.map(p => '      <p>' + localNarratives.escHtml(p) + '</p>'),
+      '    </section>',
+    ].join('\n');
+    // Replace generic repeated FAQ answers with genuinely data-backed state/city FAQs
+    const faqEngine = engineId === 'providers'
+      ? (entry.providerType === 'home-health-agencies' ? 'home-care' : 'long-term-care')
+      : engineId;
+    const stateFaqs = localNarratives.buildStateSpecificFaqs(faqEngine, entry.stateSlug, entry.citySlug || null, topicLabel);
+    if (stateFaqs && stateFaqs.length > 0) {
+      entry.faqs = stateFaqs.map(f => ({ question: f.q, answer: f.a }));
+    }
+    if (engineId === 'providers' && entry.providerType) {
+      entry.howToChoose = localNarratives.buildProviderHowToChoose(entry.providerType, entry.stateSlug, entry.citySlug || null);
+    }
+    if (engineId === 'social-security' || engineId === 'medicaid') {
+      entry.applicationMethods = localNarratives.buildEngineActionSteps(engineId, entry.stateSlug, entry.citySlug || null);
+    } else if (engineId === 'veterans-benefits' || engineId === 'prescription-assistance') {
+      entry.applicationSteps = localNarratives.buildEngineActionSteps(engineId, entry.stateSlug, entry.citySlug || null);
+    } else if (engineId === 'long-term-care') {
+      entry.planningSteps = localNarratives.buildEngineActionSteps(engineId, entry.stateSlug, entry.citySlug || null);
+    } else if (engineId === 'home-care') {
+      entry.howToChoose = localNarratives.buildEngineActionSteps(engineId, entry.stateSlug, entry.citySlug || null);
+      entry.costSavingSteps = localNarratives.buildHomeCareCostSteps(entry.stateSlug, entry.citySlug || null);
+    } else if (engineId === 'medicare') {
+      entry.howToChoose = localNarratives.buildMedicareChooseSteps(entry.stateSlug, entry.citySlug || null);
+    }
+  }
+  return data;
+}
+
 function write(filename, data) {
+  enrichStateCityEntries(filename, data);
   const fp = path.join(DATA_DIR, filename);
   fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf8');
   console.log(`  Created ${filename} (${data.length} entries)`);

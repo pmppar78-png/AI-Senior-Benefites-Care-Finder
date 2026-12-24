@@ -224,6 +224,18 @@
     <!-- Section: How to Choose -->
     <section class="content-section" id="how-to-choose">
       <h2>How to Choose the Right Medicare Plan in {{locationName}}</h2>
+      {{#if howToChoose}}
+      <ol class="steps-list">
+        {{#each howToChoose}}
+        <li>
+          <div class="step-content">
+            <h4>{{title}}</h4>
+            <p>{{description}}</p>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+      {{else}}
       <ol class="steps-list">
         <li>
           <div class="step-content">
@@ -262,6 +274,7 @@
           </div>
         </li>
       </ol>
+      {{/if}}
     </section>
 
     <!-- Section: Local Resources -->
@@ -324,6 +337,10 @@
 
     {{> city-links}}
     {{> state-index}}
+
+    {{#if localAnalysisHtml}}
+{{{localAnalysisHtml}}}
+{{/if}}
 
     {{> faq-section}}
   </main>
