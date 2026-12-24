@@ -16,6 +16,7 @@
   <meta name="twitter:description" content="The sources Senior Benefits Care Finder actually cites: CMS, Medicare.gov, SSA, USDA FNS, VA, HHS, KFF, CareScout 2025 and AALTCI 2026, and how figures are labeled." />
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/engine.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
 </head>
 <body class="site-body">
 
@@ -28,6 +29,8 @@
       </a>
     </div>
     <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income</a></nav>
+
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -85,7 +88,7 @@
     <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "WebPage", "dateModified": "2026-11-15",
     "name": "Sources & Research Methodology – Senior Benefits Care Finder",
     "description": "The sources Senior Benefits Care Finder actually cites: CMS, Medicare.gov, SSA, USDA FNS, VA, HHS, KFF, CareScout 2025 and AALTCI 2026, and how figures are labeled.",
     "url": "https://seniorbenefitscarefinder.com/sources-methodology",
@@ -122,7 +125,7 @@
       <ul style="margin:1rem 0;padding-left:1.5rem;color:var(--text-main);">
         <li style="margin-bottom:0.5rem;"><strong>CMS and Medicare.gov</strong> &ndash; Medicare premiums and deductibles (<a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">2026 Parts A &amp; B fact sheet</a>), <a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Part D costs</a> including the $2,100 2026 cap, Extra Help and Medicare Savings Program limits, plan landscape data, and Medicaid spousal-impoverishment bulletins.</li>
         <li style="margin-bottom:0.5rem;"><strong>Social Security Administration</strong> &ndash; the 2026 COLA and SSI payment rates, and average benefits by state from SSA&rsquo;s annual statistical tables.</li>
-        <li style="margin-bottom:0.5rem;"><strong>USDA Food and Nutrition Service</strong> &ndash; SNAP <a href="https://www.fna.usda.gov/snap/recipient/eligibility" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">income limits and benefit amounts</a> (FY2027), the <a href="https://www.fna.usda.gov/snap/broad-based-categorical-eligibility" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">broad-based categorical eligibility chart</a>, and the <a href="https://www.fna.usda.gov/snap/state-directory" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">state SNAP agency directory</a>.</li>
+        <li style="margin-bottom:0.5rem;"><strong>USDA Food and Nutrition Service</strong> &ndash; SNAP <a href="https://www.fns.usda.gov/snap/recipient/eligibility" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">income limits and benefit amounts</a> (FY2027), the <a href="https://www.fns.usda.gov/snap/broad-based-categorical-eligibility" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">broad-based categorical eligibility chart</a>, and the <a href="https://www.fns.usda.gov/snap/state-directory" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">state SNAP agency directory</a>.</li>
         <li style="margin-bottom:0.5rem;"><strong>Department of Veterans Affairs</strong> &ndash; <a href="https://www.va.gov/pension/veterans-pension-rates/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">pension and Aid &amp; Attendance rates</a> (effective December 1, 2025).</li>
         <li style="margin-bottom:0.5rem;"><strong>HHS</strong> &ndash; the 2026 <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">poverty guidelines</a>.</li>
         <li style="margin-bottom:0.5rem;"><strong>Other federal and state sources</strong> &ndash; LIHEAP (HHS ACF), Lifeline (USAC), the Weatherization Assistance Program (Energy Department), HUD, the Eldercare Locator (ACL), and state agency pages for state programs.</li>
@@ -149,7 +152,40 @@
       </ul>
     </section>
 
-    <section class="content-section">
+    <!-- wave4-cms-methodology-start -->
+    <section class="content-section" id="cms-care-compare">
+      <h2>CMS Care Compare Data Methodology (Dec 2, 2026 Release)</h2>
+      <p>Our <a href="/providers/" style="color:var(--accent);">Senior Care Provider Directory</a> publishes facility-level tables extracted directly from official Centers for Medicare &amp; Medicaid Services (CMS) Care Compare public datasets:</p>
+      <div class="cms-table-wrap">
+        <table class="cms-table">
+          <caption>CMS Care Compare datasets used on Senior Benefits Care Finder</caption>
+          <thead><tr><th>Dataset</th><th>CMS Dataset ID</th><th>Records Included</th><th>Release / Processing Date</th></tr></thead>
+          <tbody>
+            <tr><td>Nursing Home Provider Information</td><td><code>4pq5-n9py</code></td><td>14,681 total (14,671 in 50 states + DC)</td><td>Released Dec 2, 2026 (processed Nov 1, 2026)</td></tr>
+            <tr><td>Nursing Home Health Deficiencies &amp; Penalties</td><td><code>r5ix-sfxw</code>, <code>g6vv-u9sr</code>, <code>tbry-pc2d</code></td><td>418,221 citation rows; 14,540 penalty rows</td><td>Released Dec 2, 2026</td></tr>
+            <tr><td>Home Health Care Agencies</td><td><code>6jpm-sxkc</code></td><td>12,409 total (12,360 in 50 states + DC)</td><td>Released Dec 2, 2026</td></tr>
+            <tr><td>Hospice General Information</td><td><code>yc9t-dji3</code></td><td>6,470 total (6,422 in 50 states + DC)</td><td>Released Dec 2, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>City &amp; Metro Mapping:</strong> City directory pages list facilities whose CMS street city matches that city. On the 5 suburban city pages where CMS lists 0 nursing homes inside city limits (Palmdale, CA; Rancho Cucamonga, CA; Santa Clarita, CA; Coral Springs, FL; and Miramar, FL), we map facilities by official OMB Core-Based Statistical Area (CBSA) code and label the table explicitly as <strong>metro-area</strong> facilities rather than in-city facilities.</li>
+        <li><strong>What CMS Does Not Publish:</strong> CMS Care Compare does <em>not</em> publish private-pay monthly room prices, real-time Medicaid bed openings, or national registries for state-licensed assisted living, memory care, or adult day care facilities. We never invent facilities or unlisted prices.</li>
+        <li><strong>Updates &amp; Corrections:</strong> CMS refreshes nursing home files monthly. Every facility table displays its <em>Data as of</em> date and links each provider directly to its live Medicare.gov Care Compare record. To report an outdated detail or correction, email <a href="mailto:contact@seniorbenefitscarefinder.com" style="color:var(--accent);">contact@seniorbenefitscarefinder.com</a> or use our <a href="/contact/" style="color:var(--accent);">Contact page</a>.</li>
+      </ul>
+    </section>
+<!-- wave4-cms-methodology-end -->
+<!-- wave4-studies-start -->
+    <section class="content-section" id="original-studies">
+      <h2>Original Data Studies</h2>
+      <ul>
+        <li><a href="/studies/2026-nursing-home-inspection-index/">2026 State-by-State Nursing Home Inspection &amp; Quality Index</a> &ndash; state rankings of CMS star ratings, inspection citations, and federal fines.</li>
+        <li><a href="/studies/2026-medicaid-snap-senior-gap-report/">2026 Senior Medicaid &amp; SNAP Benefits Gap Report</a> &ndash; 2026 Medicaid spousal protections, FY2027 SNAP rules, and official state offices.</li>
+      </ul>
+    </section>
+<!-- wave4-studies-end -->
+
+<section class="content-section">
       <h2>Limits</h2>
       <p>Program rules change, and states and counties apply them differently. A figure here can lag behind a change or not fit a particular household. Always confirm with the agency that runs the program before you act, and see <a href="/fact-checking/" style="color:var(--accent);">Fact-Checking</a> for how errors are handled.</p>
     </section>
@@ -213,6 +249,7 @@
         <a href="/fact-checking/" style="color:var(--text-muted);text-decoration:none;">Fact-Checking</a>
         <a href="/privacy-policy/" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
         <a href="/terms-of-use/" style="color:var(--text-muted);text-decoration:none;">Terms of Use</a>
+        <a href="/disclaimer/" style="color:var(--text-muted);text-decoration:none;">Disclaimer</a>
         <a href="/contact/" style="color:var(--text-muted);text-decoration:none;">Contact</a>
       </div>
       <p class="footer-text small" style="margin-top:0.6rem;">

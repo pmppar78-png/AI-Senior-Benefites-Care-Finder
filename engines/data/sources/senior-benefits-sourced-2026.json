@@ -66,7 +66,7 @@
   },
   "usda_snap_fy27": {
    "title": "USDA FNS, SNAP Eligibility (Oct 1, 2026 to Sept 30, 2027)",
-   "url": "https://www.fna.usda.gov/snap/recipient/eligibility"
+   "url": "https://www.fns.usda.gov/snap/recipient/eligibility"
   },
   "aaltci_2026": {
    "title": "AALTCI, 2026 Long-Term Care Insurance Price Index (July 2026)",
@@ -92,7 +92,7 @@
   },
   "usda_bbce_nov2026": {
    "title": "USDA FNA, Broad-Based Categorical Eligibility chart (Nov 2026; web page updated Nov 12, 2026)",
-   "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+   "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
   },
   "usda_snap_fy27_ies": {
    "title": "USDA FNA, SNAP FY2027 Income Eligibility Standards (incl. Alaska and Hawaii)",
@@ -104,7 +104,7 @@
   },
   "usda_snap_directory": {
    "title": "USDA FNA, SNAP State Directory of Resources",
-   "url": "https://www.fna.usda.gov/snap/state-directory"
+   "url": "https://www.fns.usda.gov/snap/state-directory"
   },
   "in_fssa_bbce_end": {
    "title": "Indiana FSSA DFR Program Policy Manual and SFY26 Q4 review: Indiana ended BBCE July 1, 2026 (Senate Enrolled Act 1); federal asset limits restored",
@@ -446,7 +446,7 @@
     "agencyUrl": null,
     "applyUrl": "https://alaskaconnect.ilinx.com/engage/dpa",
     "phone": "907-465-3347",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/alaska",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/alaska",
     "netIncomeLimit": {
      "1": 1663,
      "2": 2255
@@ -549,7 +549,7 @@
     "agencyUrl": "https://dhr.alabama.gov/food-assistance/",
     "applyUrl": "https://mydhr.alabama.gov/",
     "phone": "334-242-1700",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/alabama",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/alabama",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -651,7 +651,7 @@
     "agencyUrl": null,
     "applyUrl": "https://access.arkansas.gov/Learn/Home",
     "phone": "1-855-372-1084",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/arkansas",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/arkansas",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -754,7 +754,7 @@
     "agencyUrl": null,
     "applyUrl": "https://www.healthearizonaplus.gov/Default/Default.aspx",
     "phone": "855-777-8590",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/arizona",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/arizona",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -856,7 +856,7 @@
     "agencyUrl": "https://cdss.ca.gov/inforesources/calfresh",
     "applyUrl": "https://benefitscal.com/",
     "phone": "877-847-3663",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/california",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/california",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -958,7 +958,7 @@
     "agencyUrl": "https://cdhs.colorado.gov/snap",
     "applyUrl": null,
     "phone": "800-536-5298",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/colorado",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/colorado",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1060,7 +1060,7 @@
     "agencyUrl": null,
     "applyUrl": "https://www.connect.ct.gov/access/jsp/access/Home.jsp",
     "phone": "855-626-6632",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/connecticut",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/connecticut",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1160,7 +1160,7 @@
     "agencyUrl": "https://dhs.dc.gov/snapinfo",
     "applyUrl": "https://districtdirect.dc.gov/ua/",
     "phone": "202-724-5506",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/district-columbia",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/district-columbia",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1263,7 +1263,7 @@
     "agencyUrl": "https://dhss.delaware.gov/dss/division-of-social-services/snap/",
     "applyUrl": "https://assist.dhss.delaware.gov/",
     "phone": "800-372-2022",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/delaware",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/delaware",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1365,7 +1365,7 @@
     "agencyUrl": "https://www.myflfamilies.com/services/public-assistance",
     "applyUrl": null,
     "phone": "866-762-2237",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/florida",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/florida",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1467,7 +1467,7 @@
     "agencyUrl": "https://dfcs.georgia.gov/snap-food-stamps",
     "applyUrl": "https://dfcs.georgia.gov/services/snap",
     "phone": "877-423-4746",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/georgia",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/georgia",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1569,7 +1569,7 @@
     "agencyUrl": null,
     "applyUrl": "https://pais-benefits.dhs.hawaii.gov/",
     "phone": "855-643-1643",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/hawaii",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/hawaii",
     "netIncomeLimit": {
      "1": 1530,
      "2": 2075
@@ -1671,7 +1671,7 @@
     "agencyUrl": "https://hhs.iowa.gov/food-assistance/snap",
     "applyUrl": "https://hhsservices.iowa.gov/apspssp/ssp.portal",
     "phone": "877-347-5678",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/iowa",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/iowa",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1773,7 +1773,7 @@
     "agencyUrl": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/about-snap",
     "applyUrl": null,
     "phone": "877-456-1233",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/idaho",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/idaho",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1867,7 +1867,7 @@
     "agencyUrl": "https://www.dhs.state.il.us/page.aspx?item=30357",
     "applyUrl": "https://abe.illinois.gov/access/",
     "phone": "800-843-6154",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/illinois",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/illinois",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -1971,7 +1971,7 @@
     "agencyUrl": "https://www.in.gov/fssa/dfr/snap-food-assistance/",
     "applyUrl": "https://fssabenefits.in.gov/CitizenPortal/application.do",
     "phone": "800-403-0864",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/indiana",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/indiana",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2069,7 +2069,7 @@
     "agencyUrl": null,
     "applyUrl": null,
     "phone": "888-369-4777",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/kansas",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/kansas",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2163,7 +2163,7 @@
     "agencyUrl": "https://benefind.ky.gov/General/SnapOverview",
     "applyUrl": "https://benefind.ky.gov/",
     "phone": "855-306-8959",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/kentucky",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/kentucky",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2265,7 +2265,7 @@
     "agencyUrl": "https://ldh.la.gov/supplemental-nutrition-assistance-program",
     "applyUrl": "https://ldh.la.gov/page/how-to-apply",
     "phone": "888-524-3578",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/louisiana",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/louisiana",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2369,7 +2369,7 @@
     "agencyUrl": null,
     "applyUrl": "https://dtaconnect.eohhs.mass.gov/apply",
     "phone": "877-382-2363",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/massachusetts",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/massachusetts",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2473,7 +2473,7 @@
     "agencyUrl": null,
     "applyUrl": "https://mydhrbenefits.dhr.state.md.us/dashboardClient/#/register",
     "phone": "800-332-6347",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/maryland",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/maryland",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2577,7 +2577,7 @@
     "agencyUrl": "https://www.maine.gov/dhhs/ofi/programs-services/food-supplement",
     "applyUrl": null,
     "phone": "800-442-6003",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/maine",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/maine",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2679,7 +2679,7 @@
     "agencyUrl": null,
     "applyUrl": "https://newmibridges.michigan.gov",
     "phone": "844-464-3447",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/michigan",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/michigan",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2781,7 +2781,7 @@
     "agencyUrl": null,
     "applyUrl": null,
     "phone": "800-657-3698",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/minnesota",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/minnesota",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2885,7 +2885,7 @@
     "agencyUrl": "https://mydss.mo.gov/food-assistance/apply-for-snap",
     "applyUrl": "https://formsportal.mo.gov/content/forms/af/moa/my-dss/family-support-division/FS-1/fs-1.html",
     "phone": "855-373-4636",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/missouri",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/missouri",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -2979,7 +2979,7 @@
     "agencyUrl": "https://www.mdhs.ms.gov/economic-assistance/snap/",
     "applyUrl": "https://www.access.ms.gov/consumer/login",
     "phone": "800-948-3050",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/mississippi",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/mississippi",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3075,7 +3075,7 @@
     "agencyUrl": null,
     "applyUrl": null,
     "phone": "888-706-1535",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/montana",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/montana",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3177,7 +3177,7 @@
     "agencyUrl": "https://www.ncdhhs.gov/assistance/low-income-services/food-nutrition-services-food-stamps",
     "applyUrl": "https://epass.nc.gov/",
     "phone": "866-719-0141",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/north-carolina",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/north-carolina",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3279,7 +3279,7 @@
     "agencyUrl": "https://www.hhs.nd.gov/applyforhelp/snap",
     "applyUrl": "https://www.applyforhelp.nd.gov/",
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/north-dakota",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/north-dakota",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3381,7 +3381,7 @@
     "agencyUrl": null,
     "applyUrl": null,
     "phone": "800-383-4278",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/nebraska",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/nebraska",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3483,7 +3483,7 @@
     "agencyUrl": null,
     "applyUrl": null,
     "phone": "603-271-9700",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/new-hampshire",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/new-hampshire",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3587,7 +3587,7 @@
     "agencyUrl": null,
     "applyUrl": "https://mynjhelps.gov/home",
     "phone": "800-792-9773",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/new-jersey",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/new-jersey",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3689,7 +3689,7 @@
     "agencyUrl": "https://www.hsd.state.nm.us/lookingforassistance/supplemental_nutrition_assistance_program__snap/",
     "applyUrl": "https://www.yes.state.nm.us/",
     "phone": "855-309-3766",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/new-mexico",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/new-mexico",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3792,7 +3792,7 @@
     "agencyUrl": "https://www.dss.nv.gov/programs/snap/",
     "applyUrl": "https://accessnevada.nv.gov/public/landing-page",
     "phone": "800-992-0900",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/nevada",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/nevada",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3896,7 +3896,7 @@
     "agencyUrl": null,
     "applyUrl": null,
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/new-york",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/new-york",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -3999,7 +3999,7 @@
     "agencyUrl": null,
     "applyUrl": "https://ssp.benefits.ohio.gov/apspssp/ssp.portal",
     "phone": "866-244-0071",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/ohio",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/ohio",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4101,7 +4101,7 @@
     "agencyUrl": "https://oklahoma.gov/okdhs/services/snap.html",
     "applyUrl": null,
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/oklahoma",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/oklahoma",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4203,7 +4203,7 @@
     "agencyUrl": "https://www.oregon.gov/odhs/food/Pages/snap.aspx",
     "applyUrl": "https://one.oregon.gov/",
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/oregon",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/oregon",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4307,7 +4307,7 @@
     "agencyUrl": "https://www.dhs.pa.gov/Services/Assistance/Pages/SNAP.aspx",
     "applyUrl": "https://www.compass.dhs.pa.gov/home/#/",
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/pennsylvania",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/pennsylvania",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4411,7 +4411,7 @@
     "agencyUrl": null,
     "applyUrl": "https://healthyrhode.ri.gov/",
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/rhode-island",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/rhode-island",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4513,7 +4513,7 @@
     "agencyUrl": "https://dss.sc.gov/assistance-programs/snap/",
     "applyUrl": "https://benefitsportal.dss.sc.gov/#/login",
     "phone": "800-616-1309",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/south-carolina",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/south-carolina",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4615,7 +4615,7 @@
     "agencyUrl": "https://dss.sd.gov/economicassistance/snap.aspx",
     "applyUrl": "https://eaportal.sd.gov/",
     "phone": "877-999-5612",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/south-dakota",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/south-dakota",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4709,7 +4709,7 @@
     "agencyUrl": null,
     "applyUrl": "https://onedhs.tn.gov/csp?id=start_snap_application",
     "phone": "866-311-4287",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/tennessee",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/tennessee",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4803,7 +4803,7 @@
     "agencyUrl": null,
     "applyUrl": "https://www.yourtexasbenefits.com/Learn/Home#tab-apply",
     "phone": null,
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/texas",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/texas",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4905,7 +4905,7 @@
     "agencyUrl": "https://jobs.utah.gov/customereducation/services/foodstamps/index.html",
     "applyUrl": "https://jobs.utah.gov/mycase-app/ui/home",
     "phone": "866-526-3663",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/utah",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/utah",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -4999,7 +4999,7 @@
     "agencyUrl": null,
     "applyUrl": "https://commonhelp.virginia.gov/access/",
     "phone": "800-552-3431",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/virginia",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/virginia",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -5103,7 +5103,7 @@
     "agencyUrl": "https://dcf.vermont.gov/benefits/3SquaresVT",
     "applyUrl": "https://dcf.vermont.gov/esd/applicants/mybenefits",
     "phone": "800-479-6151",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/vermont",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/vermont",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -5205,7 +5205,7 @@
     "agencyUrl": "https://www.dshs.wa.gov/esa/community-services-offices/basic-food",
     "applyUrl": "https://www.washingtonconnection.org",
     "phone": "877-501-2233",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/washington",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/washington",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -5309,7 +5309,7 @@
     "agencyUrl": "https://www.dhs.wisconsin.gov/foodshare/index.htm",
     "applyUrl": "https://www.dhs.wisconsin.gov/forwardhealth/apply.htm",
     "phone": "800-362-3002",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/wisconsin",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/wisconsin",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -5413,7 +5413,7 @@
     "agencyUrl": "https://bfa.wv.gov/bfa-programs/snap",
     "applyUrl": "https://www.wvpath.wv.gov/",
     "phone": "877-716-1212",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/west-virginia",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/west-virginia",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804
@@ -5515,7 +5515,7 @@
     "agencyUrl": null,
     "applyUrl": "https://dfs.wyo.gov/assistance-programs/food-assistance/supplemental-nutrition-assistance-program-snap/snap-how-to-apply-and-frequently-used-forms/",
     "phone": "307-777-7564",
-    "usdaDirectoryUrl": "https://www.fna.usda.gov/snap-directory-entry/wyoming",
+    "usdaDirectoryUrl": "https://www.fns.usda.gov/snap-directory-entry/wyoming",
     "netIncomeLimit": {
      "1": 1330,
      "2": 1804

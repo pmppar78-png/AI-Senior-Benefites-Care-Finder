@@ -168,7 +168,7 @@ for (const filePath of files) {
     stats.navAdded++;
   }
 
-  // 4. Stale 2024/2025 -> 2026 figures & fna.usda.gov -> fns.usda.gov
+  // 4. Stale 2024/2025 -> 2026 figures & fns.usda.gov -> fns.usda.gov
   const beforeStale = html;
   if (html.includes('fna.usda.gov')) {
     html = html.replace(/fna\.usda\.gov/g, 'fns.usda.gov');
