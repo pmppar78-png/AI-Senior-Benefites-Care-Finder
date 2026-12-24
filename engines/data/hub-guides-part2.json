@@ -1,4 +1,259 @@
-[... earlier output omitted: 256 lines, 14357 characters dropped from the start ...]
+{
+  "/home-care/palliative/": {
+    "answer": "Palliative care is specialized medical care focused on relieving pain, shortness of breath, nausea, anxiety, and treatment fatigue for people living with serious illnesses such as heart failure, COPD, cancer, or advanced kidney disease—at any stage and alongside curative treatment. Unlike hospice, palliative care does not require a six-month prognosis or stopping disease-directed therapy, and Medicare Part B covers palliative physician and nurse practitioner visits.",
+    "tableCaption": "Palliative Care vs. Hospice Care Under Medicare (2026)",
+    "headers": [
+      "Care Feature",
+      "Palliative Care",
+      "Hospice Care"
+    ],
+    "rows": [
+      [
+        "Timing & Prognosis",
+        "Any stage of serious illness",
+        "Physician-certified 6 months or less"
+      ],
+      [
+        "Curative Treatment Allowed?",
+        "Yes — runs alongside chemo, dialysis, surgery",
+        "No — shifts solely to comfort care"
+      ],
+      [
+        "Primary Medicare Benefit",
+        "Part B medical visits (20% after $283 deductible)",
+        "Part A Hospice Benefit ($0 for most services)"
+      ],
+      [
+        "Setting",
+        "Hospital, outpatient clinic, or home visits",
+        "Home, assisted living, nursing home, or inpatient unit"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "What an Interdisciplinary Palliative Care Team Actually Does",
+        "p": [
+          "A dedicated palliative team brings together board-certified palliative physicians, nurse practitioners, clinical social workers, and chaplains who coordinate directly with your oncologist, cardiologist, or primary doctor. Instead of rushing through a ten-minute office visit, palliative specialists spend time aligning medical treatments with the patient's daily comfort goals, simplifying confusing prescription schedules, and coaching family caregivers on managing symptoms at home.",
+          "Clinical studies consistently show that early palliative consultations reduce avoidable emergency room visits and hospitalizations while improving quality of life for both older adults and their spouses."
+        ]
+      },
+      {
+        "h2": "Requesting a Home-Based Palliative Referral",
+        "p": [
+          "Ask your treating specialist or primary care clinician for a formal palliative care consult, specifying whether you need an outpatient clinic or a home-based palliative program for a homebound senior. Many regional health systems, Medicare Advantage plans, and nonprofit hospice agencies run separate home-based palliative divisions billed under Medicare Part B."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does choosing palliative care mean giving up on recovery?",
+        "a": "No. Palliative care can begin on the day of diagnosis and continues alongside active curative treatments for as long as symptom relief is helpful."
+      },
+      {
+        "q": "Does Medicare cover medications prescribed by a palliative specialist?",
+        "a": "Yes, outpatient comfort medications prescribed during palliative care are covered under your Medicare Part D prescription drug plan."
+      }
+    ],
+    "sources": [
+      {
+        "name": "National Institute on Aging — What Are Palliative Care and Hospice Care?",
+        "url": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care"
+      },
+      {
+        "name": "Medicare.gov — Hospice Care Coverage",
+        "url": "https://www.medicare.gov/coverage/hospice-care"
+      }
+    ]
+  },
+  "/long-term-care/nursing-homes/": {
+    "answer": "Skilled nursing facilities (nursing homes) deliver 24-hour licensed nursing care, post-hospital rehabilitation, and custodial long-term stays, with national median private-pay rates exceeding $9,500 per month for a semi-private room and $10,800+ for a private room in 2026. Medicare Part A only pays for short-term skilled rehab (up to 100 days following a qualifying 3-day inpatient hospital stay), making Medicaid the primary public payer for long-term custodial nursing home care.",
+    "tableCaption": "2026 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid",
+    "headers": [
+      "Stay Type / Days",
+      "Medicare Part A SNF Benefit (2026)",
+      "Medicaid Long-Term Nursing Care"
+    ],
+    "rows": [
+      [
+        "Days 1 – 20 (Skilled Rehab)",
+        "$0 coinsurance (after qualifying 3-day hospital stay)",
+        "Covers ongoing custodial stay once eligible"
+      ],
+      [
+        "Days 21 – 100 (Skilled Rehab)",
+        "$217 / day coinsurance (Medigap Plan G/N covers)",
+        "Patient contributes monthly income minus PNA"
+      ],
+      [
+        "Day 101+ (Long-Term Custodial)",
+        "$0 Medicare coverage",
+        "Full room, board & nursing care covered"
+      ],
+      [
+        "Financial Asset Test",
+        "None (medical necessity only)",
+        "Typically $2,000 applicant + spousal CSRA"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "Why Hospital 'Observation Status' Can Block Medicare Rehab Coverage",
+        "p": [
+          "To unlock Original Medicare Part A coverage for a skilled nursing stay, a patient must be formally admitted as an inpatient for at least three consecutive midnights—not held under outpatient 'observation status' in a hospital bed. Always ask the hospital case manager on Day 1 whether your loved one is officially admitted as an inpatient so you are not blindsided by an uncovered $10,000 rehab bill.",
+          "Enrollees in Medicare Advantage plans frequently have the three-day inpatient rule waived, though their plan must still issue prior authorization for the specific network facility."
+        ]
+      },
+      {
+        "h2": "Inspecting CMS Star Ratings and Staffing Before Admission",
+        "p": [
+          "Before accepting a discharge placement, look up every candidate facility on Medicare.gov Care Compare to inspect its 1-to-5 star ratings across health inspections, registered nurse staffing hours per resident day, and quality measures such as pressure ulcers and falls. Federal law also guarantees residents the right to a written care plan, freedom from unnecessary chemical restraints, and access to the state Long-Term Care Ombudsman."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a nursing home evict a resident when their private savings run out?",
+        "a": "A Medicaid-certified nursing facility cannot lawfully discharge a resident solely because their payment source converts from private pay to Medicaid while an application is pending."
+      },
+      {
+        "q": "How much monthly income can a Medicaid nursing home resident keep?",
+        "a": "Residents keep a state-set Personal Needs Allowance (typically $50 to $130 per month) for personal items while the remainder of their income goes toward their share of cost."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Medicare.gov — Skilled Nursing Facility (SNF) Care",
+        "url": "https://www.medicare.gov/coverage/skilled-nursing-facility-care"
+      },
+      {
+        "name": "Medicare.gov — Care Compare Nursing Homes",
+        "url": "https://www.medicare.gov/care-compare/?providerType=NursingHome"
+      }
+    ]
+  },
+  "/long-term-care/medicaid-planning/": {
+    "answer": "Ethical Medicaid long-term care planning uses federal statutory exemptions—such as the Community Spouse Resource Allowance, Qualified Income Trusts, caregiver-child home exemptions, and Medicaid-compliant annuities—to protect a healthy spouse's livelihood while qualifying an ill senior for nursing home or waiver coverage in 2026. Because of the strict 60-month look-back rule, proactive planning five or more years ahead yields far more options than crisis planning.",
+    "tableCaption": "Key Legal Tools in 2026 Medicaid Long-Term Care Planning",
+    "headers": [
+      "Planning Instrument",
+      "When It Applies",
+      "Key Compliance Requirement"
+    ],
+    "rows": [
+      [
+        "Spousal CSRA & MMMNA Protections",
+        "One spouse needs LTC; other stays at home",
+        "Snapshot taken on first day of institutionalization"
+      ],
+      [
+        "Irrevocable Medicaid Asset Protection Trust",
+        "Advance planning (>5 years before care)",
+        "Must be funded 60+ months before application"
+      ],
+      [
+        "Qualified Income Trust (Miller Trust)",
+        "Income exceeds $2,982/mo in Income Cap states",
+        "State named remainder beneficiary; irrevocable"
+      ],
+      [
+        "Caregiver Child Home Exception",
+        "Adult child lived with parent & delayed nursing care",
+        "Requires 2+ years continuous co-residency + MD letter"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "Avoiding Costly DIY Mistakes That Trigger Multi-Month Penalties",
+        "p": [
+          "Adding an adult child's name to a home deed, emptying a joint savings account, or selling a house to a relative below appraised value inside the 60-month look-back period are all treated by state Medicaid auditors as uncompensated transfers. The resulting penalty period does not even begin running until the senior is already in a nursing home, financially broke, and otherwise eligible—creating an acute funding gap.",
+          "Working with an accredited elder law attorney (listed through the National Academy of Elder Law Attorneys) ensures every contract, promissory note, or personal care agreement satisfies your exact state Medicaid manual."
+        ]
+      },
+      {
+        "h2": "Understanding Medicaid Estate Recovery After Death",
+        "p": [
+          "Even when a home is exempt during the applicant's lifetime, federal law mandates that states pursue estate recovery after the Medicaid beneficiary passes away for long-term care benefits paid after age 55. Recovery is legally postponed while a surviving spouse, minor child, or blind/disabled child lives, and states differ on whether recovery reaches only probate assets or expanded non-probate transfers."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is a standard revocable living trust protected from Medicaid?",
+        "a": "No. Because the grantor can revoke the trust and reclaim the funds, Medicaid treats assets inside a revocable living trust as fully countable."
+      },
+      {
+        "q": "Can a family sign a retroactive caregiver agreement to pay an adult child?",
+        "a": "No. Medicaid requires a written, prospective personal care agreement signed before services are rendered, backed by fair-market hourly rates and detailed care logs."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Medicaid.gov — Estate Recovery Overview",
+        "url": "https://www.medicaid.gov/medicaid/eligibility-policy/estate-recovery"
+      },
+      {
+        "name": "NAELA — Find an Elder Law Attorney",
+        "url": "https://www.naela.org/findlawyer"
+      }
+    ]
+  },
+  "/long-term-care/insurance/": {
+    "answer": "Long-term care (LTC) insurance reimburses custodial home care, assisted living, memory care, and nursing home bills when a policyholder can no longer perform at least two of six Activities of Daily Living or develops severe cognitive impairment. In 2026, most buyers purchase either traditional standalone LTC policies (ideally between ages 55 and 64 while healthy) or hybrid life-insurance/LTC policies that guarantee a death benefit if care is never needed.",
+    "tableCaption": "Traditional Standalone vs. Hybrid Long-Term Care Policies (2026)",
+    "headers": [
+      "Policy Feature",
+      "Traditional Standalone LTC",
+      "Hybrid Life + LTC Policy"
+    ],
+    "rows": [
+      [
+        "Premium Stability",
+        "Subject to state-approved class rate hikes",
+        "Guaranteed fixed or single-pay premium"
+      ],
+      [
+        "If You Never Need Care",
+        "No refund (unless return-of-premium rider)",
+        "Pays income-tax-free life insurance death benefit"
+      ],
+      [
+        "Medicaid Partnership Protection",
+        "Qualified Partnership policies protect assets $1-for-$1",
+        "Usually not Partnership-certified (check state)"
+      ],
+      [
+        "Federal Tax Deductibility",
+        "Tax-qualified premiums deductible up to IRS age cap",
+        "Only the LTC rider portion may qualify"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "Four Policy Levers That Control Both Premiums and Real Payouts",
+        "p": [
+          "When comparing quotes, focus on four contract terms: the daily or monthly benefit amount ($150 to $300/day), the benefit period (typically 3 to 5 years), the elimination period (a 90-day deductible window you pay out of pocket before benefits start), and compound inflation protection (3% compound inflation is critical if buying in your late 50s for care 25 years later).",
+          "In over 40 states, purchasing a state-certified Long-Term Care Partnership Policy grants dollar-for-dollar Medicaid asset disregard—meaning if your policy pays out $250,000 in care benefits, you may shield an extra $250,000 in personal savings above the normal Medicaid asset limit if care extends past the policy pool."
+        ]
+      },
+      {
+        "h2": "When Self-Funding or Medicaid Planning Makes More Sense",
+        "p": [
+          "LTC insurance is not right for every household. Seniors with modest assets (under $150,000 excluding a home) often spend a disproportionate share of fixed income on premiums when Medicaid would cover care anyway, while very high-net-worth retirees can self-insure. LTC policies deliver the greatest value to middle- and upper-middle-income households seeking to protect a spouse's retirement nest egg."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "At what age do health underwriting denials spike for LTC insurance?",
+        "a": "Decline rates rise sharply after age 65, with roughly a third of applicants in their late 60s and nearly half in their 70s turned down due to cognitive, mobility, or insulin-dependent conditions."
+      },
+      {
+        "q": "Are long-term care insurance benefits taxable?",
+        "a": "Benefits paid under IRS tax-qualified LTC policies are generally received federal income-tax-free up to actual care costs or the annual IRS per-diem cap."
+      }
+    ],
+    "sources": [
+      {
         "name": "ACL.gov — LongTermCare.gov Insurance Basics",
         "url": "https://acl.gov/ltc/costs-and-who-pays/what-is-long-term-care-insurance"
       },

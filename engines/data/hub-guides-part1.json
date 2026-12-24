@@ -1,4 +1,270 @@
-[... earlier output omitted: 267 lines, 15171 characters dropped from the start ...]
+{
+  "/medicaid/spend-down/": {
+    "answer": "In 2026, seniors whose monthly income or countable savings exceed state Medicaid limits can still qualify for long-term care or community coverage through a Medicaid spend-down. Depending on your state, you either deduct recurring medical bills under a Medically Needy pathway, channel excess income into a Qualified Income Trust (Miller Trust) above the $2,982 federal income cap, or spend down countable assets toward the $2,000 individual threshold on exempt items.",
+    "tableCaption": "2026 Federal Medicaid Spend-Down Benchmarks",
+    "headers": [
+      "Rule or Limit",
+      "2026 Individual Figure",
+      "2026 Married (One Spouse Applying)"
+    ],
+    "rows": [
+      [
+        "Special Income Cap (300% of SSI FBR)",
+        "$2,982 / month",
+        "$2,982 / month (applicant only)"
+      ],
+      [
+        "Countable Asset Limit (Most States)",
+        "$2,000",
+        "$2,000 applicant + up to $162,660 CSRA"
+      ],
+      [
+        "Home Equity Limit (Federal Floor / Cap)",
+        "$730,000 – $1,097,000",
+        "Exempt if spouse lives in home"
+      ],
+      [
+        "Asset Transfer Look-Back Window",
+        "60 months (5 years)",
+        "60 months (transfers to spouse exempt)"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "How Income Spend-Down Differs from Asset Spend-Down",
+        "p": [
+          "Families routinely confuse two separate Medicaid spend-down mechanisms. An income spend-down applies in roughly 34 Medically Needy states where you subtract documented out-of-pocket medical bills—such as Medicare Part B premiums ($202.90/month in 2026), prescription copays, dental work, and private caregiver invoices—over a one-to-six-month budget period until net income reaches the state medically needy income level.",
+          "In Income Cap states like Florida, Texas, and Georgia, excess monthly income above $2,982 cannot be spent down with bills alone; instead, applicants establish an irrevocable Qualified Income Trust (often called a Miller Trust) so every dollar above the cap flows toward the patient share of care costs without triggering a denial."
+        ]
+      },
+      {
+        "h2": "Permissible Ways to Spend Down Countable Assets Without Penalty",
+        "p": [
+          "Medicaid penalizes uncompensated gifts made during the 60-month look-back window by imposing a coverage penalty divisor, yet spending your own money for fair market value is completely lawful. Common compliant expenditures include paying off a mortgage or vehicle loan, purchasing an irrevocable prepaid funeral and burial contract, funding essential home safety modifications like walk-in showers or ramps, and replacing an aging primary vehicle.",
+          "Married couples benefit from Community Spouse Resource Allowance (CSRA) protections and the Minimum Monthly Maintenance Needs Allowance, allowing the healthy spouse at home to retain substantial liquid assets and household income while the ill spouse qualifies for institutional or waiver services."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does Medicaid spend-down force a healthy spouse to sell the family home?",
+        "a": "No. Under federal spousal impoverishment rules, the primary residence remains exempt while a community spouse resides there, regardless of equity value."
+      },
+      {
+        "q": "Can I gift $19,000 to my children under the IRS gift tax exclusion without a Medicaid penalty?",
+        "a": "No. IRS gift tax reporting thresholds are completely separate from Medicaid; any uncompensated gift within the 60-month look-back period can delay Medicaid long-term care coverage."
+      },
+      {
+        "q": "Are Medicare premiums counted toward a monthly Medically Needy spend-down?",
+        "a": "Yes. Unreimbursed health insurance premiums, including Medicare Part B, Part D, and Medigap policies, generally reduce countable income during the budget period."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Medicaid.gov — Eligibility & Financial Criteria",
+        "url": "https://www.medicaid.gov/medicaid/eligibility-policy"
+      },
+      {
+        "name": "Medicaid.gov — Spousal Impoverishment Standards",
+        "url": "https://www.medicaid.gov/medicaid/eligibility-policy/spousal-impoverishment"
+      }
+    ]
+  },
+  "/medicaid/home-care-waivers/": {
+    "answer": "Medicaid Home and Community-Based Services (HCBS) waivers pay for personal care aides, adult day health, home modifications, and respite services so seniors who meet a nursing-facility level of care can remain at home in 2026. Most state waivers use the $2,982 monthly income cap (300% of the $994 SSI rate) and a $2,000 individual asset limit, though waiting lists vary widely by state.",
+    "tableCaption": "2026 HCBS Waiver Core Eligibility & Services Overview",
+    "headers": [
+      "Waiver Component",
+      "Typical 2026 Standard",
+      "Key Verification Step"
+    ],
+    "rows": [
+      [
+        "Monthly Income Ceiling",
+        "Up to $2,982/mo (300% FBR)",
+        "Check if your state allows a Miller Trust"
+      ],
+      [
+        "Functional Clinical Standard",
+        "Nursing Facility Level of Care (NFLOC)",
+        "Complete state functional ADL assessment"
+      ],
+      [
+        "Self-Directed Care Option",
+        "Available in 40+ states",
+        "Confirm whether adult children or spouses may be paid"
+      ],
+      [
+        "Enrollment Priority",
+        "State-managed waitlists or slots",
+        "Request immediate waitlist placement via AAA"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "Services Covered Under Aged and Disabled HCBS Waivers",
+        "p": [
+          "Unlike standard state-plan Medicaid, which primarily guarantees institutional nursing home coverage, Section 1915(c) and Section 1115 HCBS waivers fund non-medical supports that keep older adults safe in private residences or assisted living communities. Covered services routinely include hands-on help with bathing, dressing, meal preparation, medication reminders, personal emergency response systems, home-delivered meals, and short-term caregiver respite.",
+          "Many states also operate consumer-directed or self-directed waiver tracks that allow an eligible senior to hire, schedule, and supervise a trusted family caregiver—including an adult child and, in certain states, even a spouse—through a fiscal intermediary."
+        ]
+      },
+      {
+        "h2": "Navigating Waiver Waitlists and Dual Clinical Assessments",
+        "p": [
+          "Because federal law permits states to cap total enrollment slots for HCBS waivers, applicants should request a functional screening through their local Area Agency on Aging or Aging and Disability Resource Center as soon as care needs emerge. Getting on the interest list early locks in your timestamp even if financial paperwork takes several weeks to assemble.",
+          "Every applicant must satisfy both financial criteria and a clinical Nursing Facility Level of Care evaluation measuring assistance needed with Activities of Daily Living such as transferring, toileting, mobility, and cognitive supervision."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do Medicaid home care waivers cover 24-hour live-in care?",
+        "a": "Most waivers authorize a capped number of weekly personal care hours based on your clinical assessment rather than round-the-clock one-on-one staffing."
+      },
+      {
+        "q": "Will applying for an HCBS waiver trigger Medicaid estate recovery?",
+        "a": "Federal law requires states to seek estate recovery for long-term services and supports—including HCBS waivers—paid after age 55, though recovery is deferred while a surviving spouse lives."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Medicaid.gov — Home & Community Based Services 1915(c)",
+        "url": "https://www.medicaid.gov/medicaid/home-community-based-services/home-community-based-services-authorities/home-community-based-services-1915c"
+      },
+      {
+        "name": "Eldercare Locator — Area Agency on Aging Directory",
+        "url": "https://eldercare.acl.gov/"
+      }
+    ]
+  },
+  "/medicaid/eligibility/": {
+    "answer": "For seniors age 65 and older in 2026, Medicaid eligibility is determined by separate aged, blind, and disabled (ABD) rules rather than MAGI tax rules. Regular ABD community Medicaid often ties closely to the $994 monthly SSI rate or 100% of the Federal Poverty Level, while long-term care Medicaid typically uses a $2,982 monthly income limit and $2,000 countable asset cap.",
+    "tableCaption": "2026 Senior Medicaid Pathway Comparison",
+    "headers": [
+      "Medicaid Category",
+      "Typical 2026 Monthly Income Limit",
+      "Typical Countable Asset Limit"
+    ],
+    "rows": [
+      [
+        "Aged, Blind & Disabled (ABD) Regular",
+        "$994 – $1,304 (varies by state)",
+        "$2,000 individual / $3,000 couple"
+      ],
+      [
+        "Nursing Home / HCBS Long-Term Care",
+        "$2,982 (300% of SSI FBR)",
+        "$2,000 applicant (CSRA for spouse)"
+      ],
+      [
+        "Qualified Medicare Beneficiary (QMB)",
+        "100% FPL (+$20 disregard)",
+        "$9,660 individual / $14,470 couple"
+      ],
+      [
+        "Specified Low-Income Medicare Beneficiary (SLMB)",
+        "120% FPL (+$20 disregard)",
+        "$9,660 individual / $14,470 couple"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "Countable Versus Exempt Resources Under Senior Medicaid",
+        "p": [
+          "State Medicaid offices count checking and savings balances, certificates of deposit, brokerage accounts, secondary real estate, and cash-value life insurance above small face-value thresholds. By contrast, federal rules exclude household furnishings, personal belongings, one primary automobile, burial spaces, irrevocable funeral trusts, and the applicant's primary residence up to state home-equity ceilings.",
+          "California eliminated its traditional asset test for Medi-Cal in 2024 and continues reviewing asset policies separately, while New York maintains substantially higher asset allowances than the classic $2,000 baseline—making state-level verification essential before assuming you are over-resourced."
+        ]
+      },
+      {
+        "h2": "Dual Eligibility: Pairing Medicaid with Original Medicare",
+        "p": [
+          "Older adults who hold both Medicare and full Medicaid—known as dual eligibles—receive Medicaid as a secondary payer that absorbs Part B premiums, deductibles, coinsurance, and long-term custodial services Medicare excludes. Even seniors whose incomes sit slightly above full Medicaid ceilings often qualify for Medicare Savings Programs (QMB, SLMB, or QI) that pay the $202.90 monthly Part B premium and automatically unlock Part D Extra Help."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does Social Security count as income for Medicaid?",
+        "a": "Yes. Gross Social Security benefits—before the Medicare Part B deduction is withheld—count toward monthly Medicaid income limits."
+      },
+      {
+        "q": "Can I qualify for Medicaid if I own my house?",
+        "a": "Yes. A primary home is generally exempt if you intend to return, your equity is within the state limit, or a spouse or disabled child lives there."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Medicaid.gov — Seniors & Medicare and Medicaid Enrollees",
+        "url": "https://www.medicaid.gov/medicaid/eligibility-policy/seniors-medicare-and-medicaid-enrollees"
+      },
+      {
+        "name": "Medicare.gov — Medicare Savings Programs",
+        "url": "https://www.medicare.gov/basics/costs/help/medicare-savings-programs"
+      }
+    ]
+  },
+  "/medicaid/application/": {
+    "answer": "Applying for senior Medicaid in 2026 requires filing directly with your state Medicaid agency, Department of Human Services, or local county welfare office—not through HealthCare.gov, which only screens MAGI under-65 plans. Long-term care applications require up to 60 months of bank, investment, and property records, and federal rules allow up to 45 days (or 90 days for disability claims) for a determination.",
+    "tableCaption": "Core Verification Packet for 2026 Senior Medicaid Applications",
+    "headers": [
+      "Document Group",
+      "What Caseworkers Request",
+      "Common Delay Trigger"
+    ],
+    "rows": [
+      [
+        "Identity & Residency",
+        "Birth certificate, Medicare card, state ID, utility bill",
+        "Missing proof of citizenship or lawful status"
+      ],
+      [
+        "Income Proof",
+        "2026 SSA award letter, pension 1099-R, annuity statements",
+        "Reporting net Social Security instead of gross"
+      ],
+      [
+        "Financial Statements",
+        "Bank, CD, IRA, and brokerage statements (up to 60 months for LTC)",
+        "Unexplained cash withdrawals or closed accounts"
+      ],
+      [
+        "Insurance & Real Estate",
+        "Life insurance cash value letters, property deeds, burial trusts",
+        "Unverified face value on whole-life policies"
+      ]
+    ],
+    "sections": [
+      {
+        "h2": "Step-by-Step Filing Sequence for Faster Approval",
+        "p": [
+          "Gather your gross 2026 Social Security benefit letter and recent financial statements before submitting the initial intake form so the application date locks in potential retroactive coverage. Under federal law, state Medicaid agencies can cover unpaid medical bills incurred up to three calendar months prior to the application month if you met eligibility criteria during those months.",
+          "Always request a stamped receipt or online confirmation number when submitting paperwork, and respond to any Request for Verification before the 10-day deadline so the file is not administratively closed."
+        ]
+      },
+      {
+        "h2": "Appealing a Denial or Requesting a Fair Hearing",
+        "p": [
+          "If a county office denies an application over a missing document, miscalculated income disregard, or disputed transfer penalty, federal Medicaid regulations guarantee the right to an impartial Fair Hearing. Requesting a hearing in writing within the notice window—typically 30 to 90 days depending on the state—preserves your original filing date while you submit corrected documentation."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How long does a senior Medicaid approval take?",
+        "a": "Standard aged Medicaid decisions take up to 45 days, while complex long-term care cases with 5-year financial reviews often take 45 to 90 days."
+      },
+      {
+        "q": "Can an adult child sign a Medicaid application for a parent with dementia?",
+        "a": "Yes, if the adult child holds a valid Durable Power of Attorney, legal guardianship, or is designated as an Authorized Representative on the state form."
+      }
+    ],
+    "sources": [
+      {
+        "name": "USA.gov — How to Apply for Medicaid",
+        "url": "https://www.usa.gov/medicaid-chip-insurance"
+      },
+      {
+        "name": "Medicaid.gov — State Overviews & Contacts",
         "url": "https://www.medicaid.gov/state-overviews"
       }
     ]

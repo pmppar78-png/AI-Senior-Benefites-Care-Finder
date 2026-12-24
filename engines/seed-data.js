@@ -1,4 +1,621 @@
-[... earlier output omitted: 618 lines, 51510 characters dropped from the start ...]
+/**
+ * Seed Data Generator — creates minimal JSON data files for all engines.
+ * Run once: node engines/seed-data.js
+ * Then run: node engines/generator.js
+ */
+const fs = require('fs');
+const path = require('path');
+
+const DATA_DIR = path.join(__dirname, 'data');
+
+// Deterministic PRNG. This script runs on every Netlify build; with the
+// native Math.random() every deploy silently changed figures on thousands of
+// pages (costs, plan counts, yes/no program flags), which Google sees as
+// unstable content. Seeding keeps output identical across rebuilds.
+// TODO (see edu-sites/senior_benefits_indexing_plan_20261115.md): replace the
+// remaining generated estimates with sourced figures.
+Math.random = (function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+})(20261115);
+const states = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'states.json'), 'utf8'));
+const cities = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'top-cities.json'), 'utf8'));
+
+// Per-state facts (real Medicaid program names, SHIP phones, tax treatment,
+// county terminology, APS hotlines) used to break the scaled-content
+// footprint of identical state intros. See data/state-facts.json.
+const stateFacts = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'state-facts.json'), 'utf8'));
+// Medicaid names in state-facts.json sometimes list non-senior programs (CHIP, expansion
+// or family plans such as Nevada Check Up, ARHOME, STAR Kids, Healthy Indiana Plan). Senior
+// pages use the plain state Medicaid name for those states instead.
+const SENIOR_MEDICAID_NAME = {
+  'arkansas': 'Arkansas Medicaid', 'delaware': 'Delaware Medicaid', 'florida': 'Florida Medicaid',
+  'indiana': 'Indiana Medicaid', 'louisiana': 'Louisiana Medicaid', 'maryland': 'Maryland Medicaid',
+  'michigan': 'Michigan Medicaid', 'minnesota': 'Medical Assistance (Minnesota Medicaid)', 'nevada': 'Nevada Medicaid',
+  'new-mexico': 'New Mexico Medicaid', 'north-carolina': 'NC Medicaid', 'rhode-island': 'Rhode Island Medicaid',
+  'texas': 'Texas Medicaid', 'west-virginia': 'West Virginia Medicaid', 'wisconsin': 'Wisconsin Medicaid',
+};
+function sf(slug) {
+  const f = stateFacts[slug] || {};
+  return SENIOR_MEDICAID_NAME[slug] ? { ...f, medicaidProgram: SENIOR_MEDICAID_NAME[slug] } : f;
+}
+// Senior HCBS programs, each read on its official page on 2026-11-15. States not listed get
+// generic wording ("<State>'s Medicaid HCBS waivers for older adults"), never a guessed name.
+const SENIOR_WAIVERS = {
+  'ohio': {
+    hc: { name: 'PASSPORT', url: 'https://aging.ohio.gov/care-and-living/get-help/home-and-community-care/passport-1',
+      fact: "PASSPORT, Ohio's Medicaid waiver run by the Ohio Department of Aging, pays for in-home help such as personal care, homemaker services and home-delivered meals for older Ohioans who need a nursing-home level of care and qualify financially for Medicaid. Call 1-866-243-5678 to reach the area agency on aging that screens applicants." },
+    al: { name: "Ohio Medicaid's Assisted Living Waiver", url: 'https://medicaid.ohio.gov/families-and-individuals/citizen-programs-and-initiatives/hcbs/waivers/',
+      fact: "Ohio Medicaid lists an Assisted Living Waiver alongside PASSPORT among its home and community-based waivers; it can pay for services (not room and board) in a participating assisted living community for residents who need a nursing-home level of care. Call 1-866-243-5678 to reach the local area agency on aging." },
+  },
+  'texas': {
+    hc: { name: 'STAR+PLUS Home and Community Based Services (HCBS)', url: 'https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/starplus',
+      fact: "Texas pays for in-home long-term care through STAR+PLUS Home and Community Based Services (HCBS), a Texas Health and Human Services program for adults 21 and older with full Medicaid eligibility who need a nursing-facility level of care. Services include personal assistance, home-delivered meals, respite and minor home modifications. People are placed on the STAR+PLUS HCBS interest list through HHSC or their STAR+PLUS health plan." },
+    al: { name: 'STAR+PLUS Home and Community Based Services (HCBS)', url: 'https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/starplus',
+      fact: "Texas Health and Human Services lists assisted living among the services covered by STAR+PLUS Home and Community Based Services (HCBS), for adults 21 and older with full Medicaid eligibility who need a nursing-facility level of care. People are placed on the STAR+PLUS HCBS interest list through HHSC or their STAR+PLUS health plan." },
+  },
+  'arkansas': {
+    hc: { name: 'ARChoices in Homecare', url: 'https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/find-home-community-based-services-for-adults-seniors/archoices-in-homecare/',
+      fact: "Arkansas's in-home Medicaid waiver is ARChoices in Homecare, run by the Department of Human Services for people 65 or older (or 21 to 64 with a physical disability) who meet the intermediate nursing-home level of care and financial criteria. It covers attendant care, home-delivered meals, adult day services, respite and home modifications. DHS's options line is 1-866-801-3435." },
+    al: { name: 'Living Choices Assisted Living', url: 'https://humanservices.arkansas.gov/wp-content/uploads/Living-Choices-Simple-Fact-Sheet.pdf',
+      fact: "Arkansas's assisted living Medicaid waiver is Living Choices Assisted Living, for adults who need an intermediate nursing-facility level of care and meet financial criteria; it covers attendant care, medication oversight and other services in participating assisted living facilities. DHS's options line is 1-866-801-3435." },
+  },
+  'nevada': {
+    hc: { name: 'Waiver for the Frail Elderly (FE)', url: 'https://www.nevadamedicaid.nv.gov/programs/long-term-services-support/waiver-for-the-frail-elderly-fe/',
+      fact: "Nevada's senior home care waiver is the Medicaid Waiver for the Frail Elderly (FE), operated with the Aging and Disability Services Division (ADSD) for people 65 or older who meet a nursing-facility level of care and would otherwise need placement soon. It covers homemaker and chore services, respite, adult day care, companion services, emergency response systems and home-delivered meals. Requests go through the local ADSD office." },
+    al: { name: 'Waiver for the Frail Elderly (FE)', url: 'https://www.nevadamedicaid.nv.gov/programs/long-term-services-support/waiver-for-the-frail-elderly-fe/',
+      fact: "Nevada Medicaid's Waiver for the Frail Elderly (FE), operated with the Aging and Disability Services Division (ADSD), includes augmented personal care in assisted living and residential facilities for groups, for people 65 or older who meet a nursing-facility level of care. Requests go through the local ADSD office." },
+  },
+  'kansas': {
+    hc: { name: 'Frail Elderly (FE) waiver', url: 'https://www.kdads.ks.gov/services-programs/long-term-services-supports/home-and-community-based-services-hcbs-programs/hcbs-programs/frail-elderly-fe',
+      fact: "Kansas's senior home care waiver is the KanCare Frail Elderly (FE) waiver, run by the Kansas Department for Aging and Disability Services for people 65 and older who meet the Medicaid nursing-facility threshold and are financially eligible. It covers personal care, adult day care, medication reminders and emergency response. Apply through the Aging and Disability Resource Center at 1-855-200-2372." },
+    al: { name: 'Frail Elderly (FE) waiver', url: 'https://www.kdads.ks.gov/services-programs/long-term-services-supports/home-and-community-based-services-hcbs-programs/hcbs-programs/frail-elderly-fe',
+      fact: "The KanCare Frail Elderly (FE) waiver can pay for some, but not all, services delivered in an assisted living facility, residential health care facility or home plus, for people 65 and older who meet the Medicaid nursing-facility threshold. Apply through the Aging and Disability Resource Center at 1-855-200-2372." },
+  },
+  'connecticut': {
+    hc: { name: 'Connecticut Home Care Program for Elders (CHCPE)', url: 'https://portal.ct.gov/dss/health-and-home-care/connecticut-home-care-program-for-elders/connecticut-home-care-program-for-elders-chcpe',
+      fact: "Connecticut's main senior home care program is the Department of Social Services' Connecticut Home Care Program for Elders (CHCPE), for residents 65 and older who are at risk of nursing home placement and meet its financial criteria. Services include care management, homemaker and companion services, home-delivered meals and adult day health. Referrals: 1-800-445-5394, option 4." },
+    al: { name: 'Connecticut Home Care Program for Elders (CHCPE)', url: 'https://portal.ct.gov/dss/health-and-home-care/connecticut-home-care-program-for-elders/connecticut-home-care-program-for-elders-chcpe',
+      fact: "In Connecticut, assisted living services are among the services of the Department of Social Services' Connecticut Home Care Program for Elders (CHCPE), for residents 65 and older who are at risk of nursing home placement and meet its financial criteria. Referrals: 1-800-445-5394, option 4." },
+  },
+  'florida': {
+    hc: { name: 'Statewide Medicaid Managed Care Long-Term Care (SMMC LTC) program', url: 'https://ahca.myflorida.com/medicaid/statewide-medicaid-managed-care/long-term-care-program.html',
+      fact: "Florida delivers Medicaid home and community-based long-term care through the Agency for Health Care Administration's Statewide Medicaid Managed Care Long-Term Care (SMMC LTC) program, which has a waitlist; AHCA's Long-term Care Program page explains enrollment." },
+    al: { name: 'Statewide Medicaid Managed Care Long-Term Care (SMMC LTC) program', url: 'https://ahca.myflorida.com/medicaid/statewide-medicaid-managed-care/long-term-care-program.html',
+      fact: "Florida Medicaid covers long-term care services, including in assisted living, through the Agency for Health Care Administration's Statewide Medicaid Managed Care Long-Term Care (SMMC LTC) program, which has a waitlist; AHCA's Long-term Care Program page explains enrollment." },
+  },
+};
+// Remaining states: senior HCBS waiver or LTSS program from senior-waivers-2026.json (Medicaid.gov
+// waiver factsheets and state Medicaid pages, read 2026-11-15). Hand-written entries above win.
+{
+  const file = path.join(__dirname, 'data/sources/senior-waivers-2026.json');
+  if (fs.existsSync(file)) {
+    for (const [slug, w] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')).states)) {
+      if (SENIOR_WAIVERS[slug]) continue;
+      SENIOR_WAIVERS[slug] = {};
+      for (const kind of ['hc', 'al']) {
+        if (!w[kind]) continue;
+        const onMedicaidGov = /medicaid\.gov\//.test(w[kind].url);
+        SENIOR_WAIVERS[slug][kind] = { ...w[kind], linkText: onMedicaidGov ? `Medicaid.gov waiver factsheet (${w[kind].name})` : w[kind].name };
+      }
+    }
+  }
+}
+// Phrase for the waiver sentence: the verified senior program, or generic wording.
+function waiverPhrase(slug, stateName, kind) {
+  const w = (SENIOR_WAIVERS[slug] || {})[kind];
+  if (!w) return `${stateName}'s Medicaid HCBS waivers for older adults`;
+  return w.name.startsWith(stateName) ? w.name : `${stateName}'s ${w.name}`;
+}
+function waiverParagraph(slug, kind) {
+  const w = (SENIOR_WAIVERS[slug] || {})[kind];
+  return w ? `<p>${w.fact} Official page: <a href="${w.url}" target="_blank" rel="noopener noreferrer">${w.linkText || w.name}</a>.</p>` : '';
+}
+
+// Sourced figures. Every cost, benefit amount, plan count and yes/no program
+// flag below comes from data/sources/senior-benefits-sourced-2026.json, where
+// each value carries a source id that resolves to a title + URL (retrieved
+// 2026-11-15). Where no city-level figure exists we use the state figure and
+// the page says so. Do not reintroduce generated (Math.random) figures.
+const SRC = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'sources', 'senior-benefits-sourced-2026.json'), 'utf8'));
+const FED = SRC.federal;
+const usd = n => (n == null ? 'Not published' : '$' + Math.round(n).toLocaleString('en-US'));
+const usd2 = n => '$' + Number(n).toFixed(2);
+// Every figure in the sourced file was retrieved on SRC.retrieved (2026-11-15).
+const RETRIEVED_LABEL = new Date(SRC.retrieved + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// "Checked <date>" is printed only for a source whose URL actually loaded in the last run of
+// scripts/check-sources.py (engines/data/sources/source-checks.json), for the same URL.
+// A source that failed, or was never checked, gets no stamp and is flagged in the build log.
+const SRC_CHECKS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'sources', 'source-checks.json'), 'utf8')).results || {}; }
+  catch (e) { return {}; }
+})();
+const UNCHECKED_SOURCES = new Set();
+const checkLabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const srcRef = id => {
+  const s = SRC.sources[id];
+  const c = SRC_CHECKS[id];
+  const ok = !!(c && c.ok && c.url === s.url && c.checkedAt);
+  if (!ok) UNCHECKED_SOURCES.add(id);
+  return ok ? { title: s.title, url: s.url, verifiedDate: checkLabel(c.checkedAt) } : { title: s.title, url: s.url, sourceCheckFailed: true };
+};
+process.on('exit', () => {
+  const failed = Object.keys(SRC.sources).filter(id => !(SRC_CHECKS[id] && SRC_CHECKS[id].ok && SRC_CHECKS[id].url === SRC.sources[id].url));
+  if (failed.length) console.warn(`SOURCE CHECK FLAG: ${failed.length} source URL(s) did not load in the last browser check (never stamped "Checked"): ${failed.join(', ')}`);
+  if (UNCHECKED_SOURCES.size) console.warn(`SOURCE CHECK FLAG: ${UNCHECKED_SOURCES.size} source(s) did not load in the last check and get no "Checked" stamp: ${[...UNCHECKED_SOURCES].join(', ')}. Run python3 scripts/check-sources.py.`);
+});
+function abbrOf(slug) { const st = states.find(x => x.slug === slug); return st ? st.abbr : null; }
+function stData(slug) { return SRC.states[abbrOf(slug)]; }
+// Care costs (CareScout 2025) for a state, or for a city when CareScout
+// reports a matching metro area; otherwise the state median, labelled.
+function careCosts(stateSlug, city) {
+  const st = stData(stateSlug);
+  const ci = city ? SRC.cities[`${stateSlug}/${city.slug}`] : null;
+  const v = {}, scope = {};
+  Object.keys(st.careCosts2025).forEach(k => {
+    const cv = ci && ci.careCosts2025 && !/ChangePct$/.test(k) ? ci.careCosts2025[k] : null;
+    // A metro cell identical to the state median is shown as the statewide
+    // median (CareScout's metro tool falls back to state values for some care
+    // types, e.g. adult day care), so it is never presented as a local figure.
+    if (cv != null && cv !== st.careCosts2025[k]) { v[k] = cv; scope[k] = 'metro'; }
+    else { v[k] = st.careCosts2025[k]; scope[k] = cv != null ? 'same' : 'state'; }
+  });
+  const area = ci && ci.careScoutArea ? ci.careScoutArea : null;
+  const label = k => (scope[k] === 'metro'
+    ? `CareScout 2025 median for the ${area} area`
+    : scope[k] === 'same'
+      ? `${st.name} statewide median, CareScout 2025; its ${area} figure is the same`
+      : (city ? `${st.name} statewide median; CareScout publishes no separate ${city.name} figure` : `${st.name} statewide median, CareScout 2025`));
+  const tag = k => (scope[k] === 'metro' || !city ? 'median' : `${st.name} median`);
+  return { v, scope, area, label, tag, stateName: st.name, releaseUrl: st.careScoutReleaseUrl };
+}
+const NAT = FED.careCostsNational2025;
+const CARE_SRC = srcRef('carescout2025');
+const SS = FED.socialSecurity;
+const EH = FED.extraHelp2026;
+const MAPR = FED.vaPension.mapr;
+const aaMonthly = usd(MAPR.aidAttendance / 12);          // $2,424
+const aaMonthlyDep = usd(MAPR.aidAttendanceOneDependent / 12); // $2,874
+const pensionMonthly = usd(MAPR.basicNoDependents / 12); // $1,453
+const pensionMonthlyDep = usd(MAPR.basicOneDependent / 12);
+const AA_TEXT = `up to ${aaMonthly}/month for a veteran with no dependents, or ${aaMonthlyDep}/month with one dependent (VA maximum annual pension rates effective December 1, 2026, reduced by countable income)`;
+const PARTD = FED.medicare;
+// Directory links used where a page used to have a dead '#' link. Each was
+// checked on 2026-11-15.
+const LINKS = {
+  medicaidState: { title: 'USA.gov: find your state Medicaid agency', url: 'https://www.usa.gov/medicaid' },
+  hcbs: { title: 'Medicaid.gov: Home & Community-Based Services', url: 'https://www.medicaid.gov/medicaid/home-community-based-services' },
+  ssaContact: { title: 'Social Security: contact options', url: 'https://www.ssa.gov/agency/contact/' },
+  ssaLocator: { title: 'Social Security Office Locator', url: 'https://www.ssa.gov/locator/' },
+  stateVa: { title: 'VA: State Veterans Affairs offices', url: 'https://www.va.gov/statedva.htm' },
+  insurance: { title: 'NAIC: state insurance departments', url: 'https://content.naic.org/state-insurance-departments' },
+  aps: { title: 'NAPSA: find Adult Protective Services in your state', url: 'https://www.napsa-now.org/help-in-your-area/' },
+  socialServices: { title: 'USA.gov: state social services agencies', url: 'https://www.usa.gov/state-social-services' },
+  snapStates: { title: 'USDA: SNAP state directory of resources', url: 'https://www.fna.usda.gov/snap/state-directory' },
+  energy: { title: 'USA.gov: help with energy bills (LIHEAP)', url: 'https://www.usa.gov/help-with-energy-bills' },
+  housing: { title: 'HUD: public housing agency contacts', url: 'https://www.hud.gov/contactus/public-housing-contacts' },
+  eldercare: { title: 'Eldercare Locator (ACL)', url: 'https://eldercare.acl.gov/' },
+  stateTaxes: { title: 'USA.gov: state tax agencies', url: 'https://www.usa.gov/state-taxes' },
+};
+// SNAP FY2027 (Oct 1, 2026 - Sept 30, 2027) facts for one state: USDA income
+// standards and allotments, plus broad-based categorical eligibility (BBCE)
+// from USDA's Nov 2026 chart. Households with a member 60+ or disabled skip
+// the gross test under regular rules but must pass the net test.
+function snapFacts(stateSlug) {
+  const st = stData(stateSlug), sn = st.snap, b = sn.bbce;
+  const link = sn.agencyUrl || sn.usdaDirectoryUrl;
+  const applyUrl = sn.applyUrl || link;
+  let rule;
+  if (b.uses && st.name === 'New York') {
+    rule = `New York's broad-based categorical eligibility covers households with dependent-care costs (up to 200% of poverty) or earnings (up to 150%); most retired seniors use the regular rules: net income at or below ${usd(sn.netIncomeLimit['1'])}/month for one person (${usd(sn.netIncomeLimit['2'])} for two) and countable resources under $4,750 when a member is 60+ or disabled.`;
+  } else if (b.uses) {
+    const assets = b.noAssetLimit ? 'no asset test' : `an asset limit of ${b.assetLimit}`;
+    rule = `${st.name} uses broad-based categorical eligibility: a household with gross income up to ${b.grossLimitPct}% of the poverty guideline (${usd(b.grossLimit['1'])}/month for one person, ${usd(b.grossLimit['2'])} for two) is categorically eligible, with ${assets}. Households above that use the regular rules: a member 60+ or disabled only has to pass the net income test (${usd(sn.netIncomeLimit['1'])}/${usd(sn.netIncomeLimit['2'])}) and have countable resources under $4,750.`;
+  } else {
+    rule = `${st.name} does not use broad-based categorical eligibility${st.name === 'Indiana' ? ' (it ended on July 1, 2026)' : ''}, so the regular federal rules apply: a household with a member 60+ or disabled skips the gross income test but must have net income at or below ${usd(sn.netIncomeLimit['1'])}/month for one person (${usd(sn.netIncomeLimit['2'])} for two) and countable resources under $4,750.`;
+  }
+  const maxText = `${usd(sn.maxAllotment['1'])}/month for one person and ${usd(sn.maxAllotment['2'])} for two${st.name === 'Alaska' ? ' in urban Alaska (higher in rural areas)' : ''}`;
+  const grossShort = b.uses && st.name !== 'New York' ? `Up to ${usd(b.grossLimit['1'])}/mo gross (BBCE, 1 person)` : `Net ${usd(sn.netIncomeLimit['1'])}/mo (1 person, 60+)`;
+  const sources = [srcRef('usda_snap_fy27'), srcRef('usda_bbce_nov2026'), { title: `${sn.agency}: ${sn.programName}`, url: link }];
+  return { sn, b, link, applyUrl, rule, maxText, grossShort, sources, agency: sn.agency, program: sn.programName, phone: sn.phone };
+}
+// Deterministic rotation so a given state always lands on the same template.
+function rot(slug, n) {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = ((h << 5) - h + slug.charCodeAt(i)) | 0;
+  return Math.abs(h) % n;
+}
+
+function write(filename, data) {
+  const fp = path.join(DATA_DIR, filename);
+  fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf8');
+  console.log(`  Created ${filename} (${data.length} entries)`);
+}
+
+// ---- ENGINE 1: Medicare (state + city) ----
+// Plan counts and premium medians: CMS CY2026 Landscape file (Sept 2026),
+// state level. Medigap plans are federally standardized (letters A-N) except
+// in Massachusetts, Minnesota and Wisconsin, which standardize their own.
+function medicareFigures(stateSlug) {
+  const m = stData(stateSlug).medicare2026;
+  const ownMedigap = ['massachusetts', 'minnesota', 'wisconsin'].includes(stateSlug);
+  const premMA = !m.maPlans ? 'No plans listed'
+    : (m.maMedianPremium === 0 ? `$0 median (${m.maZeroPremium} of ${m.maPlans} plans)` : `${usd2(m.maMedianPremium)} median`);
+  const premPD = m.pdpMedianPremium == null ? 'Not listed' : `${usd2(m.pdpMedianPremium)} median (lowest ${usd2(m.pdpLowestPremium)})`;
+  return {
+    maPlans: m.maPlans, pdPlans: m.pdpPlans,
+    mgPlans: ownMedigap ? 'State-standardized' : 'Plans A–N',
+    premMA, premPD, premMG: 'Varies by age, ZIP and insurer',
+    countSentence: (stName, county) => (m.maPlans
+      ? `CMS lists ${m.maPlans} Medicare Advantage plans (excluding Special Needs Plans) and ${m.pdpPlans} stand-alone Part D plans offered somewhere in ${stName} for 2026; which ones you can buy depends on your ${county}.`
+      : `CMS lists no Medicare Advantage plans open to general enrollment in ${stName} for 2026, so most residents use Original Medicare with one of ${m.pdpPlans} stand-alone Part D plans and, optionally, a Medigap policy.`),
+    premFaq: stName => (!m.maPlans ? `CMS lists no general-enrollment Medicare Advantage plans in ${stName} for 2026.`
+      : `Across the ${m.maPlans} Medicare Advantage plans CMS lists in ${stName} for 2026, ${m.maZeroPremium} charge a $0 monthly plan premium; the median plan premium is ${usd2(m.maMedianPremium)}.`),
+  };
+}
+// Medicare FAQ rotation — first question template pool (5 variants).
+const medicareFaqTemplates = [
+  (s, f, maPlans) => ({
+    question: `Who runs Medicare counseling for ${s.name} residents?`,
+    answer: `Free, unbiased Medicare counseling in ${s.name} is provided by the ${f.shipName || 'state SHIP office'}${f.shipPhone ? ` — call ${f.shipPhone}` : ''}. SHIP counselors help compare Advantage plans, Medigap policies, and Part D options at no cost.`,
+  }),
+  (s, f, maPlans) => ({
+    question: `How many Medicare Advantage plans are sold in ${s.name}?`,
+    answer: `CMS's 2026 plan data lists ${maPlans} Medicare Advantage plans (not counting Special Needs Plans) offered somewhere in ${s.name}. Availability varies by ${f.countyTerm || 'county'}, so Medicare.gov's Plan Finder is the way to see the plans sold at your ZIP code.`,
+  }),
+  (s, f) => ({
+    question: `Does ${f.medicaidProgram || s.name + ' Medicaid'} help pay Medicare premiums?`,
+    answer: `Yes. Low-income ${s.name} residents can apply for Medicare Savings Programs through ${f.medicaidProgram || s.name + ' Medicaid'}, which cover Part B premiums and often Part A cost-sharing. Contact your local ${f.countyTerm || 'county'} Medicaid office to apply.`,
+  }),
+  (s, f) => ({
+    question: `When does Medicare open enrollment start in ${s.name}?`,
+    answer: `${s.name} follows the federal calendar: Annual Enrollment runs October 15 through December 7, the Medicare Advantage Open Enrollment Period runs January 1 through March 31, and your Initial Enrollment is a 7-month window around your 65th birthday.`,
+  }),
+  (s, f) => ({
+    question: `Where do I report Medicare fraud in ${s.name}?`,
+    answer: `Report suspected Medicare fraud to 1-800-MEDICARE (1-800-633-4227) or to the ${f.insuranceCommissioner || s.name + ' Department of Insurance'}. The ${f.shipName || s.name + ' SHIP'} Senior Medicare Patrol team also investigates fraud reports at no cost.`,
+  }),
+];
+
+const medicareEntries = [];
+states.forEach(s => {
+  const f = sf(s.slug);
+  const mc = medicareFigures(s.slug);
+  const { maPlans, mgPlans, pdPlans } = mc;
+
+  // First FAQ varies across 5 templates keyed on state slug.
+  const firstFaq = medicareFaqTemplates[rot(s.slug, medicareFaqTemplates.length)](s, f, maPlans);
+
+  const opening = `Medicare beneficiaries in ${s.name} get free plan counseling from the ${f.shipName || 'state SHIP office'}${f.shipPhone ? ` at ${f.shipPhone}` : ''}, and can reach the ${f.insuranceCommissioner || s.name + ' Department of Insurance'} for complaints about Medicare Advantage or Medigap carriers.`;
+
+  medicareEntries.push({
+    stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
+    h1: `Medicare Plans in ${s.name} (2026)`,
+    // titleHook/metaHook consumed by config.js SEO pattern fallbacks.
+    titleHook: `${maPlans} Plans`,
+    metaHook: `${maPlans} MA and ${pdPlans} Part D plans`,
+    // stateSpecificOpening used by the template's first content paragraph.
+    stateSpecificOpening: `<p>${opening}</p>`,
+    introText: `<p>${opening} ${mc.countSentence(s.name, f.countyTerm || 'county')} Below are 2026 premiums from CMS plan data, the Part D out-of-pocket cap, and enrollment deadlines.</p>`,
+    localContext: [
+      { label: `${s.name} SHIP`, value: `${f.shipName || 'State Health Insurance Assistance Program'}${f.shipPhone ? ` — ${f.shipPhone}` : ''}` },
+      { label: 'Insurance regulator', value: f.insuranceCommissioner || `${s.name} Department of Insurance` },
+      { label: 'Medicaid MSP', value: `${f.medicaidProgram || s.name + ' Medicaid'} administers Medicare Savings Programs` },
+    ],
+    advantagePlans: maPlans, medigapPlans: mgPlans, partDPlans: pdPlans,
+    avgPremiumMA: mc.premMA, avgPremiumMedigap: mc.premMG, avgPremiumPartD: mc.premPD,
+    planCountScope: `Counts cover all of ${s.name}.`,
+    enrollmentPeriods: [
+      { name: 'Initial Enrollment Period', startDate: '3 months before turning 65', endDate: '3 months after turning 65', description: 'Sign up for Medicare Parts A and B' },
+      { name: 'Annual Enrollment Period', startDate: 'October 15', endDate: 'December 7', description: 'Switch Medicare Advantage or Part D plans' },
+      { name: 'Medicare Advantage Open Enrollment', startDate: 'January 1', endDate: 'March 31', description: 'Switch MA plans or return to Original Medicare' },
+    ],
+    specialPrograms: [
+      { name: f.shipName || `${s.name} SHIP Program`, description: `Free Medicare counseling for ${s.name} residents${f.shipPhone ? ` — call ${f.shipPhone}` : ''}. Get help comparing plans, understanding benefits, and resolving billing issues.` },
+      { name: 'Medicare Savings Programs', description: `Low-income ${s.name} residents may qualify for help paying Medicare premiums, deductibles, and copayments through ${f.medicaidProgram || s.name + ' Medicaid'}.` },
+    ],
+    localResources: [
+      { name: '1-800-MEDICARE', phone: '1-800-633-4227', description: 'Official Medicare hotline, available 24/7.' },
+      { name: f.insuranceCommissioner || `${s.name} Department of Insurance`, phone: f.insuranceCommissionerPhone || '', description: `Contact ${f.insuranceCommissioner || s.name + "'s insurance department"} for help with Medicare plan complaints and questions.` },
+    ],
+    faqs: [
+      firstFaq,
+      { question: `When can I enroll in Medicare in ${s.name}?`, answer: `Most people first become eligible at age 65. Your Initial Enrollment Period is a 7-month window around your 65th birthday. You can also make changes during the Annual Enrollment Period (October 15 – December 7).` },
+      { question: `Does ${s.name} have a Medicare Savings Program?`, answer: `Yes. If you have limited income, ${f.medicaidProgram || s.name + ' Medicaid'} may help pay your Medicare premiums and cost-sharing through Medicare Savings Programs. Contact your local ${f.countyTerm || 'county'} office for details.` },
+    ],
+    sources: [
+      { title: 'Medicare.gov', url: 'https://www.medicare.gov' },
+      srcRef('cms_landscape_2026'),
+      srcRef('cms_ma_partd_2026_press'),
+    ],
+  });
+});
+// City-level Medicare pages
+cities.forEach(c => {
+  const st = states.find(s => s.slug === c.stateSlug);
+  const stName = st ? st.name : '';
+  const f = sf(c.stateSlug);
+  const mc = medicareFigures(c.stateSlug);
+  const { maPlans, mgPlans, pdPlans } = mc;
+  medicareEntries.push({
+    stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
+    citySlug: c.slug, city: c.name,
+    h1: `Medicare Plans in ${c.name}, ${c.stateAbbr} (2026)`,
+    titleHook: `${maPlans} Plans`,
+    metaHook: `${maPlans} MA and ${pdPlans} Part D plans statewide`,
+    stateSpecificOpening: `<p>Medicare shoppers in ${c.name}, ${c.stateAbbr} can get free plan counseling from the ${f.shipName || stName + ' SHIP office'}${f.shipPhone ? ` at ${f.shipPhone}` : ''} and review insurer complaint records with the ${f.insuranceCommissioner || stName + ' Department of Insurance'}.</p>`,
+    introText: `<p>${mc.countSentence(stName, f.countyTerm || 'county')} Only some of those plans serve ${c.name}, and networks and drug formularies vary by ${f.countyTerm || 'county'}, so compare by ZIP code before enrolling.</p>`,
+    advantagePlans: maPlans, medigapPlans: mgPlans, partDPlans: pdPlans,
+    avgPremiumMA: mc.premMA, avgPremiumMedigap: mc.premMG, avgPremiumPartD: mc.premPD,
+    planCountScope: `Counts and medians cover all of ${stName}; fewer plans serve any one ZIP code in ${c.name}.`,
+    enrollmentPeriods: [
+      { name: 'Initial Enrollment Period', startDate: '3 months before turning 65', endDate: '3 months after turning 65', description: 'Sign up for Medicare Parts A and B' },
+      { name: 'Annual Enrollment Period', startDate: 'October 15', endDate: 'December 7', description: 'Switch Medicare Advantage or Part D plans' },
+      { name: 'Medicare Advantage Open Enrollment', startDate: 'January 1', endDate: 'March 31', description: 'Switch MA plans or return to Original Medicare' },
+    ],
+    specialPrograms: [
+      { name: f.shipName || `${stName} SHIP Program`, description: `Free Medicare counseling for ${c.name} residents${f.shipPhone ? ` — call ${f.shipPhone}` : ''}. Get help comparing plans and resolving billing issues from trained ${stName} counselors.` },
+      { name: 'Medicare Savings Programs', description: `Low-income residents in ${c.name} may qualify for help paying Medicare premiums through ${f.medicaidProgram || stName + ' Medicaid'} Medicare Savings Programs.` },
+    ],
+    localResources: [
+      { name: '1-800-MEDICARE', phone: '1-800-633-4227', description: 'Official Medicare hotline, available 24/7.' },
+      { name: `${c.name} Area Agency on Aging`, description: `Contact the ${c.name} Area Agency on Aging for local Medicare counseling and senior services.` },
+    ],
+    faqs: [
+      { question: `How many Medicare Advantage plans are available in ${c.name}, ${c.stateAbbr}?`, answer: `CMS's 2026 plan data lists ${maPlans} Medicare Advantage plans (excluding Special Needs Plans) offered somewhere in ${stName}; only some of them serve ${c.name}. Availability varies by ${f.countyTerm || 'county'} within the ${c.metro || c.name} metro area, so use Medicare.gov's Plan Finder to see the plans at your ZIP code.` },
+      { question: `What does a Medicare Advantage plan cost in ${c.name}?`, answer: `${mc.premFaq(stName)} CMS projected the national average Medicare Advantage premium at ${usd2(PARTD.avgMAPremium2026Projected)}/month for 2026. $0-premium plans may have higher copays and narrower networks, and you still pay the Part B premium (${usd2(PARTD.partBPremium2026)}/month in 2026).` },
+      { question: `Where can I get free Medicare help in ${c.name}?`, answer: `Contact the ${f.shipName || stName + ' SHIP'}${f.shipPhone ? ` at ${f.shipPhone}` : ''} for free, unbiased Medicare counseling. You can also call 1-800-MEDICARE or visit your local ${c.name} Area Agency on Aging.` },
+    ],
+    sources: [
+      { title: 'Medicare.gov', url: 'https://www.medicare.gov' },
+      srcRef('cms_landscape_2026'),
+      srcRef('cms_ma_partd_2026_press'),
+    ],
+  });
+});
+write('medicare.json', medicareEntries);
+
+// ---- ENGINE 2: Medicaid (state + city) ----
+// Medicaid names fallback. state-facts.json is the canonical source.
+const medicaidNames = { 'california': 'Medi-Cal', 'tennessee': 'TennCare', 'massachusetts': 'MassHealth', 'oregon': 'Oregon Health Plan', 'hawaii': 'Med-QUEST', 'minnesota': 'Medical Assistance', 'wisconsin': 'BadgerCare Plus' };
+
+// First-FAQ rotation for Medicaid — 5 templates.
+const medicaidFaqTemplates = [
+  (s, f, progName) => ({
+    question: `What is the Medicaid program called in ${s.name}?`,
+    answer: `${s.name}'s Medicaid program is called ${progName}. It covers low-income seniors, people with disabilities, and qualifying families, and is administered through the state's ${f.countyTerm || 'county'} social services offices.`,
+  }),
+  (s, f, progName) => ({
+    question: `How do I apply for ${progName} in ${s.name}?`,
+    answer: `You can apply for ${progName} online through the ${s.name} Medicaid portal, by phone, by mail, or in person at your local ${f.countyTerm || 'county'} Department of Social Services. Processing typically takes 30–45 days.`,
+  }),
+  (s, f, progName) => ({
+    question: `Does ${progName} cover nursing home care in ${s.name}?`,
+    answer: `Yes. ${progName} pays for nursing facility care for ${s.name} seniors who meet the income, asset, and level-of-care requirements. Applicants face a 5-year look-back on asset transfers and must spend down to the state's asset limit (often $2,000 for a single person) before qualifying.`,
+  }),
+  (s, f, progName) => ({
+    question: `What counts as income for ${s.name} Medicaid eligibility?`,
+    answer: `${progName} counts Social Security, pensions, SSI, and most earned income toward eligibility. In states that expanded Medicaid, adults under 65 qualify below 138% of the 2026 poverty guideline (about $1,835/month for one person in the 48 contiguous states); people 65+ are usually judged under separate aged, blind and disabled rules with lower limits that vary by state.`,
+  }),
+  (s, f, progName) => ({
+    question: `Who administers ${progName} at the local level in ${s.name}?`,
+    answer: `${progName} is run statewide by ${s.name}'s Medicaid agency, with applications processed at your local ${f.countyTerm || 'county'} social services office. ${f.countyTermNote ? f.countyTermNote + ' ' : ''}You can also apply online or by phone.`,
+  }),
+];
+
+const medicaidEntries = [];
+// 2026 HHS poverty guideline x 138% (ACA expansion adult group, under 65);
+// expansion status per KFF. Seniors 65+ qualify through Aged, Blind and
+// Disabled rules that each state sets.
+function medicaidIncome(stateSlug) {
+  const ab = abbrOf(stateSlug);
+  const g = ab === 'AK' ? FED.fpl2026.alaska : ab === 'HI' ? FED.fpl2026.hawaii : FED.fpl2026.contiguous;
+  const expanded = stData(stateSlug).medicaidExpansion.expanded;
+  const one = usd(g['1'] * 1.38 / 12), two = usd(g['2'] * 1.38 / 12);
+  return {
+    expansionStatus: expanded ? 'expanded' : 'not expanded',
+    incomeLimit: expanded
+      ? { individual: `${one}/month (adults under 65)`, couple: `${two}/month (adults under 65)`, fpl: `138% of the 2026 federal poverty guideline applies to adults under 65. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2026).` }
+      : { individual: 'No expansion group', couple: 'No expansion group', fpl: `This state has not adopted the ACA expansion. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2026).` },
+    assetLimit: { individual: 'Set by state (often $2,000)', couple: 'Set by state (often $3,000)', exemptions: ['Primary home', 'One vehicle', 'Personal belongings', 'Burial plot'] },
+  };
+}
+// Shorten long Medicaid program names for use in titles only. Prefer the
+// parenthetical acronym when present; else truncate to first two words + " Medicaid".
+function progShortFor(progName, stateName) {
+  if (!progName) return `${stateName} Medicaid`;
+  const paren = progName.match(/\(([A-Z][A-Za-z-]{1,10}[A-Z]?|[A-Z]{2,}|[A-Z][a-z]+)\)/);
+  if (paren && paren[1].length <= 12 && paren[1] !== 'Medicaid') return paren[1];
+  // Known short brand names
+  const brand = { 'Medi-Cal':'Medi-Cal','TennCare':'TennCare','MassHealth':'MassHealth','KanCare':'KanCare','MaineCare':'MaineCare','Med-QUEST':'Med-QUEST','MO HealthNet':'MO HealthNet' };
+  if (brand[progName]) return brand[progName];
+  // Strip parenthetical aside then trim common noisy suffixes.
+  let stripped = progName.replace(/\s*\([^)]*\)\s*/g, '').trim();
+  stripped = stripped.replace(/ Agency$/, '').replace(/ Program$/, '').replace(/\s*\/\s*.*$/, '').trim();
+  if (stripped.length <= 22) return stripped;
+  return `${stateName} Medicaid`;
+}
+states.forEach(s => {
+  const f = sf(s.slug);
+  const progName = f.medicaidProgram || medicaidNames[s.slug] || `${s.name} Medicaid`;
+  const progShort = progShortFor(progName, s.name);
+  const firstFaq = medicaidFaqTemplates[rot(s.slug, medicaidFaqTemplates.length)](s, f, progName);
+
+  const opening = `${s.name}'s Medicaid program is called ${progName}, administered at the ${f.countyTerm || 'county'} level${f.countyTermNote ? ' — ' + f.countyTermNote.toLowerCase().replace(/\.$/, '') : ''}. Adult Protective Services can be reached at ${f.apsHotline || '1-800-677-1116'} for eligibility and safeguarding questions.`;
+
+  medicaidEntries.push({
+    stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
+    h1: `${progName} Eligibility in ${s.name} (2026)`,
+    titleHook: progShort,
+    programShortName: progShort,
+    metaHook: `${progShort} 2026 income limits`,
+    stateSpecificOpening: `<p>${opening}</p>`,
+    introText: `<p>${opening} Below are the 2026 income and asset limits, the documents you need to apply, and the waiver programs ${progName} uses for home and community-based services.</p>`,
+    localContext: [
+      { label: 'Program name', value: progName },
+      { label: `Local ${f.countyTerm || 'county'} application`, value: `Apply at your local ${f.countyTerm || 'county'} Department of Social Services` },
+      { label: 'Adult Protective Services', value: f.apsHotline || '1-800-677-1116' },
+    ],
+    programName: progName,
+    ...medicaidIncome(s.slug),
+    applicationMethods: [
+      { method: 'Online', description: `Apply online through ${s.name}'s Medicaid portal (find it via USA.gov)`, url: LINKS.medicaidState.url },
+      { method: 'Phone', description: `Call your local ${f.countyTerm || 'county'} Department of Social Services`, url: LINKS.socialServices.url },
+      { method: 'In Person', description: `Visit your local ${f.countyTerm || 'county'} office`, url: LINKS.socialServices.url },
+    ],
+    requiredDocuments: ['Photo ID', 'Proof of income', 'Proof of residency', 'Social Security card', 'Bank statements'],
+    programs: [
+      { name: 'Aged, Blind, and Disabled', description: 'Coverage for seniors 65+ and people with disabilities', eligibility: 'Income and asset limits set by the state', url: LINKS.medicaidState.url },
+      { name: 'Home and Community-Based Services', description: 'Waiver program for in-home care as an alternative to nursing facilities', eligibility: 'Nursing home level of care needed', url: LINKS.hcbs.url },
+    ],
+    managedCare: true,
+    processingTime: '30-45 days',
+    faqs: [
+      firstFaq,
+      { question: `How do I apply for Medicaid in ${s.name}?`, answer: `You can apply online, by phone, by mail, or in person at your local ${f.countyTerm || 'county'} office. Processing typically takes 30-45 days.` },
+    ],
+    sources: [
+      { title: 'Medicaid.gov', url: 'https://www.medicaid.gov' },
+      { title: `${progName}: ${LINKS.medicaidState.title}`, url: LINKS.medicaidState.url },
+      srcRef('hhs_fpl_2026'),
+      srcRef('kff_expansion'),
+    ],
+  });
+});
+// City-level Medicaid pages
+cities.forEach(c => {
+  const st = states.find(s => s.slug === c.stateSlug);
+  const stName = st ? st.name : '';
+  const f = sf(c.stateSlug);
+  const progName = f.medicaidProgram || medicaidNames[c.stateSlug] || `${stName} Medicaid`;
+  const progShort = progShortFor(progName, stName);
+  medicaidEntries.push({
+    stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
+    citySlug: c.slug, city: c.name,
+    h1: `${progName} Eligibility in ${c.name}, ${c.stateAbbr} (2026)`,
+    titleHook: progShort,
+    programShortName: progShort,
+    metaHook: `${progShort} 2026 limits`,
+    stateSpecificOpening: `<p>${progName} applications for ${c.name}, ${c.stateAbbr} residents are processed at the ${c.name} ${f.countyTerm || 'county'} Department of Social Services. Adult Protective Services for the area can be reached at ${f.apsHotline || '1-800-677-1116'}.</p>`,
+    introText: `<p>${progName} is ${stName}'s Medicaid program. ${c.name}, ${c.stateAbbr} residents apply through their local ${f.countyTerm || 'county'} office, with 30–45 day processing. Below are 2026 income and asset limits and the documents you need.</p>`,
+    programName: progName,
+    ...medicaidIncome(c.stateSlug),
+    applicationMethods: [
+      { method: 'Online', description: `Apply online through the ${stName} Medicaid portal (find it via USA.gov)`, url: LINKS.medicaidState.url },
+      { method: 'Phone', description: `Call the ${c.name} Department of Social Services`, url: LINKS.socialServices.url },
+      { method: 'In Person', description: `Visit your local ${c.name} ${f.countyTerm || 'county'} office`, url: LINKS.socialServices.url },
+    ],
+    requiredDocuments: ['Photo ID', 'Proof of income', 'Proof of residency', 'Social Security card', 'Bank statements'],
+    programs: [
+      { name: 'Aged, Blind, and Disabled', description: `Coverage for seniors 65+ in ${c.name} with disabilities`, eligibility: 'Income and asset limits set by the state', url: LINKS.medicaidState.url },
+      { name: 'Home and Community-Based Services', description: `Waiver program for in-home care in ${c.name} as an alternative to nursing facilities`, eligibility: 'Nursing home level of care needed', url: LINKS.hcbs.url },
+    ],
+    managedCare: true,
+    processingTime: '30-45 days',
+    faqs: [
+      { question: `What are the ${progName} income limits in ${c.name}, ${c.stateAbbr}?`, answer: `In ${c.name}, ${progName} income limits follow the statewide ${stName} rules. ${stData(c.stateSlug).medicaidExpansion.expanded ? `${stName} has expanded Medicaid, so adults under 65 qualify up to 138% of the federal poverty guideline (${medicaidIncome(c.stateSlug).incomeLimit.individual.replace(' (adults under 65)', '')} for one person in 2026).` : `${stName} has not adopted the ACA Medicaid expansion.`} Seniors 65+ qualify under Aged, Blind and Disabled limits; contact the ${c.name} ${f.countyTerm || 'county'} office for exact figures.` },
+      { question: `Where can I apply for ${progName} in ${c.name}?`, answer: `Apply online through the ${stName} Medicaid portal, by phone, or in person at the ${c.name} ${f.countyTerm || 'county'} Department of Social Services. Processing typically takes 30-45 days.` },
+      { question: `Does ${progName} cover home care in ${c.name}?`, answer: `Yes, ${progName} may cover home and community-based services in ${c.name} through waiver programs. These allow eligible seniors to receive care at home rather than in a nursing facility.` },
+    ],
+    sources: [
+      { title: 'Medicaid.gov', url: 'https://www.medicaid.gov' },
+      { title: `${progName}: ${LINKS.medicaidState.title}`, url: LINKS.medicaidState.url },
+      srcRef('hhs_fpl_2026'),
+      srcRef('kff_expansion'),
+    ],
+  });
+});
+write('medicaid.json', medicaidEntries);
+
+// ---- ENGINE 3: Assisted Living (state + city) ----
+const alFaqTemplates = [
+  (s, f, cost, progName) => ({
+    question: `Does ${progName} pay for assisted living in ${s.name}?`,
+    answer: `${progName} doesn't directly pay assisted living room-and-board, but ${s.name} uses Medicaid HCBS waivers to cover personal-care services in some assisted living settings. Eligibility requires both a nursing-home level of care determination and income under the waiver limit.`,
+  }),
+  (s, f, cost) => ({
+    question: `What does assisted living actually cover in ${s.name}?`,
+    answer: `An ${s.name} assisted living community typically bundles meals, housekeeping, 24-hour staffing, medication management, and help with bathing and dressing into the monthly rate (CareScout's 2025 statewide median is $${cost.toLocaleString()}/month). Memory care and skilled medical needs cost extra.`,
+  }),
+  (s, f, cost) => ({
+    question: `How do I check an assisted living facility's inspection record in ${s.name}?`,
+    answer: `${s.name} assisted living facilities are licensed and inspected by the state. Check recent inspection reports through ${s.name}'s Department of Health or Department of Social Services before signing a residency agreement — violations and citations are public.`,
+  }),
+  (s, f, cost) => ({
+    question: `Can VA Aid & Attendance help pay for assisted living in ${s.name}?`,
+    answer: `Yes. Wartime-era veterans in ${s.name} who need help with daily activities may qualify for VA pension with Aid & Attendance, ${AA_TEXT}. Surviving spouses have separate, lower rates. The benefit can be applied to assisted living fees. Apply through a ${f.vaDept || s.name + ' Department of Veterans Affairs'} accredited claims officer.`,
+  }),
+  (s, f, cost) => ({
+    question: `Who licenses assisted living communities in ${s.name}?`,
+    answer: `Assisted living in ${s.name} is licensed by the state and monitored through routine inspections. Complaints can be filed with ${s.name}'s licensing agency or with Adult Protective Services at ${f.apsHotline || '1-800-677-1116'} for abuse or neglect concerns.`,
+  }),
+];
+
+const alEntries = [];
+// CareScout 2025 cost fields shared by state and city assisted-living pages.
+function alCostFields(cc) {
+  const v = cc.v;
+  const pct = cc.v.assistedLivingChangePct;
+  return {
+    avgMonthlyCost: usd(v.assistedLiving),
+    costScope: cc.label('assistedLiving'),
+    nursingHomeMonthly: usd(v.nursingHomeSemiPrivate),
+    homeCareMonthly: usd(v.homeCareMonthly),
+    nationalAvg: usd(NAT.monthly.assisted_living),
+    costByLevel: [
+      { level: 'Assisted living community', monthlyCost: usd(v.assistedLiving), description: cc.label('assistedLiving') },
+      { level: 'Nursing home, semi-private room', monthlyCost: usd(v.nursingHomeSemiPrivate), description: cc.label('nursingHomeSemiPrivate') },
+      { level: 'Nursing home, private room', monthlyCost: usd(v.nursingHomePrivate), description: cc.label('nursingHomePrivate') },
+      { level: 'Home care, 44 hours/week', monthlyCost: `${usd(v.homeCareMonthly)} (${usd(v.homeCareHourly)}/hr)`, description: cc.label('homeCareMonthly') },
+      { level: 'Adult day care', monthlyCost: usd(v.adultDayMonthly), description: cc.label('adultDayMonthly') },
+    ].filter(r => !/^Not published/.test(r.monthlyCost)),
+    // Change % from CareScout's own state release ("Change Since 2024" column,
+    // Business Wire, Mar 2, 2026); the release uses its own annual figures.
+    costTrend: pct == null ? '' : `CareScout's March 2, 2026 release for ${cc.stateName} reports that its assisted living median ${pct > 0 ? `rose ${pct}%` : pct < 0 ? `fell ${-pct}%` : 'was unchanged'} from 2024 to 2025; nationally it rose 5%. <a href="${cc.releaseUrl}" target="_blank" rel="noopener noreferrer">[CareScout ${cc.stateName} release]</a>`,
+  };
+}
+states.forEach(s => {
+  const f = sf(s.slug);
+  const cc = careCosts(s.slug);
+  const baseCost = cc.v.assistedLiving;
+  const progName = f.medicaidProgram || `${s.name} Medicaid`;
+  const firstFaq = alFaqTemplates[rot(s.slug, alFaqTemplates.length)](s, f, baseCost, progName);
+  const opening = `Assisted living in ${s.name} is licensed by the state. CareScout's 2025 Cost of Care Survey puts the statewide median at ${usd(baseCost)}/month, compared with a national median of ${usd(NAT.monthly.assisted_living)}. ${waiverPhrase(s.slug, s.name, 'al')} may cover personal-care services for qualifying residents.`;
+
+  alEntries.push({
+    stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
+    h1: `Assisted Living Cost in ${s.name} (2026)`,
+    titleHook: `${usd(baseCost)}/mo median`,
+    metaHook: `${usd(baseCost)}/mo median`,
+    // Distinct from introText (which already carries the opening): the state's senior waiver, sourced.
+    stateSpecificOpening: waiverParagraph(s.slug, 'al'),
+    introText: `<p>${opening} The breakdown below compares assisted living with nursing home, home care and adult day costs in ${s.name}, and shows how residents use Medicaid waivers, VA Aid & Attendance, and long-term care insurance to cover them.</p>`,
+    localContext: [
+      { label: `${s.name} median (CareScout 2025)`, value: `${usd(baseCost)}/month (vs. ${usd(NAT.monthly.assisted_living)} national)` },
+      { label: 'Medicaid pathway', value: `${(SENIOR_WAIVERS[s.slug] || {}).al ? SENIOR_WAIVERS[s.slug].al.name : 'Medicaid HCBS waivers'} may cover personal-care services` },
+      { label: 'Report neglect', value: `Adult Protective Services: ${f.apsHotline || '1-800-677-1116'}` },
+    ],
+    ...alCostFields(cc),
+    includedServices: ['Three meals daily', 'Housekeeping', 'Laundry', 'Transportation', '24-hour staff', 'Social activities', 'Medication management'],
+    paymentOptions: [
+      { method: 'Private Pay', description: 'Out-of-pocket payment is the most common method', eligible: 'All residents' },
+      { method: 'Long-Term Care Insurance', description: 'Policies may cover part or all of assisted living costs', eligible: 'Policyholders' },
+      { method: 'Medicaid Waiver', description: `${waiverPhrase(s.slug, s.name, 'al')} may cover personal-care services in assisted living`, eligible: 'Income-qualified residents' },
+      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2025 rates) applied through ${f.vaDept || s.name + ' VA'}`, eligible: 'Qualifying veterans and spouses' },
+    ],
+    faqs: [
+      firstFaq,
+      { question: `How much does assisted living cost in ${s.name}?`, answer: `CareScout's 2025 Cost of Care Survey puts the ${s.name} median at ${usd(baseCost)}/month, against a national median of ${usd(NAT.monthly.assisted_living)}. Individual communities charge more or less depending on location, room type, and care needs.` },
+    ],
+    sources: [CARE_SRC],
+  });
+});
+// City-level assisted living pages
+cities.forEach(c => {
   const cc = careCosts(c.stateSlug, c);
   const cityCost = cc.v.assistedLiving;
   alEntries.push({
