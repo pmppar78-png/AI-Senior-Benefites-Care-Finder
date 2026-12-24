@@ -550,3 +550,26 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
 })();
 
 require('./apply-sitewide-polish.cjs');
+
+// ===== Sitewide grammar polish: fix "a <vowel-state>" and "a SSI" (Dec 24, 2026) =====
+(function sitewideGrammarFix() {
+  function walkAll(dir, out) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) walkAll(fp, out);
+      else if (e.isFile() && e.name.endsWith('.html')) out.push(fp);
+    }
+    return out;
+  }
+  let fixed = 0;
+  for (const fp of walkAll(REPO_ROOT, [])) {
+    const h = fs.readFileSync(fp, 'utf8');
+    let x = h.replace(/\ba (Alabama|Alaska|Arizona|Arkansas|Idaho|Illinois|Indiana|Iowa|Ohio|Oklahoma|Oregon)\b/g, 'an $1');
+    x = x.replace(/\bA (Alabama|Alaska|Arizona|Arkansas|Idaho|Illinois|Indiana|Iowa|Ohio|Oklahoma|Oregon)\b/g, 'An $1');
+    x = x.replace(/\ba (SSI|SSDI|HMO)\b/g, 'an $1');
+    if (x !== h) { fs.writeFileSync(fp, x); fixed++; }
+  }
+  console.log('[sitewide-polish] grammar fixes applied to files: ' + fixed);
+})();
+
