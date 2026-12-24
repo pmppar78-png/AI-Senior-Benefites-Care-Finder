@@ -343,7 +343,7 @@
           "name": "Alameda County Area Agency on Aging (Fremont)",
           "details": "Senior information & assistance, Fremont meal programs, and caregiver support",
           "phone": "800-510-2020",
-          "url": "https://benefitscal.com/"
+          "url": "https://www.alamedacountysocialservices.org/our-services/Seniors-and-Disabled/Area-Agency-on-Aging/Area-agency-on-aging"
         },
         {
           "citySlug": "fresno",
@@ -379,7 +379,7 @@
           "name": "California Senior Info Line (Riverside) (Moreno Valley)",
           "details": "Toll-free connection to Moreno Valley congregate and home-delivered meals",
           "phone": "800-510-2020",
-          "url": "https://benefitscal.com/"
+          "url": "https://www.aging.ca.gov/Find_Services_in_My_County/"
         },
         {
           "citySlug": "oakland",
@@ -388,7 +388,7 @@
           "name": "Alameda County Area Agency on Aging (Oakland)",
           "details": "Oakland senior meal sites, home-delivered meal referrals, and caregiver support",
           "phone": "800-510-2020",
-          "url": "https://benefitscal.com/"
+          "url": "https://www.alamedacountysocialservices.org/our-services/Seniors-and-Disabled/Area-Agency-on-Aging/Area-agency-on-aging"
         },
         {
           "citySlug": "oceanside",
@@ -676,7 +676,7 @@
           "name": "Agency on Aging of South Central CT (AOASCC)",
           "details": "117 Washington Ave., Suite 17, North Haven, CT 06473",
           "phone": "203-785-8533; 800-994-9422",
-          "url": "https://wcaaa.org/resources/community-services/additional-resources/useful-contacts"
+          "url": "https://www.aoascc.org/"
         },
         {
           "citySlug": "stamford",
@@ -783,7 +783,7 @@
           "name": "Area Agency on Aging for SWFL (Cape Coral)",
           "details": "Lee County Elder Helpline: Cape Coral senior dining sites and home-delivered meals",
           "phone": "866-413-5337; 800-963-5337",
-          "url": "https://www.myflfamilies.com/services/public-assistance/supplemental-nutrition-assistance-program-snap"
+          "url": "https://aaaswfl.org/"
         },
         {
           "citySlug": "daytona-beach",
@@ -867,7 +867,7 @@
         "program": "Chase U CARD",
         "phone": "855-643-1643",
         "website": "https://humanservices.hawaii.gov/bessd/snap/",
-        "localOfficeDirectory": "https://humanservices.hawaii.gov/bessd/files/2012/12/Statewide-processing-Centers-1.26.15.pdf",
+        "localOfficeDirectory": "https://humanservices.hawaii.gov/bessd/snap/",
         "applyOnline": "https://pais-benefits.dhs.hawaii.gov/"
       },
       "medicaid": {
@@ -963,7 +963,7 @@
           "name": "Area 3 Senior Services Agency (Canyon / Nampa)",
           "details": "1505 S. Eagle Rd., Suite 120, Meridian, ID 83642; Canyon County AAA & meal referrals",
           "phone": "208-898-7060",
-          "url": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/apply-snap"
+          "url": "https://www.a3ssa.com/"
         },
         {
           "citySlug": "nampa",
@@ -972,7 +972,7 @@
           "name": "Meals on Wheels Metro Boise (Canyon Office)",
           "details": "4307 Skyway St., Caldwell, ID 83605; home-delivered meal operations (intake via SWIA3)",
           "phone": "208-321-0031",
-          "url": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/apply-snap"
+          "url": "https://www.metromealsonwheels.net/"
         }
       ]
     },
@@ -1547,7 +1547,7 @@
           "name": "Southeastern Minnesota AAA / Senior LinkAge",
           "details": "Rochester congregate dining, Meals on Wheels & SNAP guidance",
           "phone": "800-333-2433",
-          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf"
+          "url": "https://semaaa.org/"
         },
         {
           "citySlug": "st-paul",
@@ -1646,7 +1646,7 @@
           "name": "Aging Best (Central Missouri AAA)",
           "details": "Boone County senior dining, homebound meal referrals & care advice",
           "phone": "800-369-5211",
-          "url": "https://dss.mo.gov/snap-medical-deductions-elderly-and-disabled-missourians"
+          "url": "https://www.agingbest.org/"
         },
         {
           "citySlug": "columbia-mo",
@@ -1655,7 +1655,7 @@
           "name": "Missouri Senior Services Referral Line",
           "details": "Statewide Area Agency on Aging & caregiver support routing",
           "phone": "800-235-5503",
-          "url": "https://dss.mo.gov/snap-medical-deductions-elderly-and-disabled-missourians"
+          "url": "https://health.mo.gov/seniors/aaa/"
         },
         {
           "citySlug": "kansas-city",
@@ -1954,7 +1954,7 @@
         "phones": "800-283-4465",
         "website": "https://www.hca.nm.gov/",
         "contactsPage": "https://www.hsd.state.nm.us/contact_us/",
-        "eligibilityPage": "https://www.hsd.state.nm.us/wp-content/uploads/2020/12/English-Flyer-Coverage-Options-FINAL-2020-4-9.pdf",
+        "eligibilityPage": "https://www.hca.nm.gov/",
         "enrollmentPage": "https://yes.nm.gov/"
       },
       "eldercare": {
@@ -2158,7 +2158,7 @@
           "name": "Area Office on Aging Toll-Free (Toledo)",
           "details": "Lucas County senior meal sites, homebound deliveries, and PASSPORT home care intake",
           "phone": "800-472-7277",
-          "url": "https://www.fns.usda.gov/snap/supplemental-nutrition-assistance-program"
+          "url": "https://areaofficeonaging.com/"
         }
       ]
     },
@@ -2364,7 +2364,7 @@
           "name": "RI Office of Healthy Aging — The Point",
           "details": "24/7 statewide senior helpdesk & case management",
           "phone": "401-462-4444; 401-462-4445",
-          "url": "https://dhs.ri.gov/programs-and-services/long-term-services-and-supports/resources?language=en"
+          "url": "https://oha.ri.gov/get-help"
         }
       ]
     },
@@ -2616,7 +2616,7 @@
           "name": "Tarrant County Area Agency on Aging (Arlington)",
           "details": "201 N. Rupert St., Suite 107, Fort Worth, TX 76107; Medicare, SNAP, and caregiver counseling",
           "phone": "817-258-8102",
-          "url": "https://mealsonwheels.org/contact/"
+          "url": "https://www.unitedwaytarrant.org/what-we-do/area-agency-aging-aaa"
         },
         {
           "citySlug": "corpus-christi",
@@ -2625,7 +2625,7 @@
           "name": "Coastal Bend Area Agency on Aging (Corpus Christi)",
           "details": "2910 Leopard St., Corpus Christi, TX 78408; benefits counseling & senior care",
           "phone": "361-883-3935",
-          "url": "https://coastalbendfoodbank.org/contact-us/"
+          "url": "https://coastalbendcog.org/aaa"
         },
         {
           "citySlug": "el-paso",
@@ -2706,7 +2706,7 @@
           "name": "MAG Senior Helpline (Utah County AAA)",
           "details": "Utah, Wasatch & Summit County aging navigation & food referrals",
           "phone": "801-229-3804",
-          "url": "https://jobs.utah.gov/department/contact/eligibility.html"
+          "url": "https://magutah.gov/"
         },
         {
           "citySlug": "salt-lake-city",
@@ -2724,7 +2724,7 @@
           "name": "SLCo Aging & Adult Services (West Valley)",
           "details": "West Valley senior meal enrollment (M–F 8 a.m.–4 p.m.) & Rides for Wellness",
           "phone": "385-468-3200",
-          "url": "https://jobs.utah.gov/department/contact/eligibility.html"
+          "url": "https://www.saltlakecounty.gov/aging-adult-services/contact/"
         }
       ]
     },
@@ -2859,7 +2859,7 @@
           "name": "Eastside Meal Referrals (CLC)",
           "details": "King County Aging & Disability Services helpline for Meals on Wheels and dining",
           "phone": "206-962-8467",
-          "url": "https://www.dshs.wa.gov/office-locations"
+          "url": "https://www.agingkingcounty.org/"
         },
         {
           "citySlug": "spokane",
@@ -2949,7 +2949,7 @@
           "name": "ADRC of Brown County (Main Office)",
           "details": "300 S. Adams St., Green Bay, WI 54301; elder benefit specialists",
           "phone": "920-448-4300",
-          "url": "https://adrcofbrowncounty.org/adrc-home-delivered-meal-program-hbm/"
+          "url": "https://adrcofbrowncounty.org/"
         },
         {
           "citySlug": "madison",
@@ -2958,7 +2958,7 @@
           "name": "Wisconsin DHS FoodShare Help",
           "details": "Statewide FoodShare language & accessibility assistance",
           "phone": "800-362-3002",
-          "url": "https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-32.pdf"
+          "url": "https://www.dhs.wisconsin.gov/foodshare/index.htm"
         }
       ]
     },

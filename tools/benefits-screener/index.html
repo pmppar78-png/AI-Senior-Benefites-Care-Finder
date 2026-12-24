@@ -531,7 +531,8 @@
 
         wrap.innerHTML =
           zipNote + '<h3 style="margin:0 0 0.45rem;color:var(--accent);font-size:1.05rem;">Where to Apply in ' + escO(stateName) + ' (Official Contacts)</h3>' +
-          '<div class="cms-table-wrap"><table class="cms-table"><caption>Official free government offices for ' + escO(stateName) + ' &mdash; plain links, zero referral fees, zero server storage</caption>' +
+          '<div class="cms-table-title" id="screener-offices-title">Official free government offices for ' + escO(stateName) + ' &mdash; plain links, zero referral fees, zero server storage</div>' +
+          '<div class="cms-table-wrap"><table class="cms-table" aria-labelledby="screener-offices-title">' +
           '<thead><tr><th>Program / Agency</th><th>Phone</th><th>Official Links</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + localNote;
       }
       if (OFFICES_CACHE && LOCAL_OFFICES_CACHE && MEDICAID_LOCAL_CACHE) { paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE, MEDICAID_LOCAL_CACHE); return; }
