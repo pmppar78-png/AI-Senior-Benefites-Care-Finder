@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Printable SHIP &amp; Caseworker Prep Sheet | Senior Benefits Care Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free zero-storage printable SHIP, SNAP, and Medicaid caseworker prep sheet: organize monthly income, medical deductions, document checklist, and key questions, then print a clean 1–2 page worksheet." />
+  <link rel="canonical" href="https://seniorbenefitscarefinder.com/tools/caseworker-prep-sheet/" />
+  <meta property="og:title" content="Printable SHIP &amp; Caseworker Prep Sheet | Senior Benefits Care Finder" />
+  <meta property="og:description" content="Organize income, medical receipts, and your document checklist privately in your browser, then print a clean 1–2 page sheet for your SHIP or county caseworker." />
+  <meta property="og:url" content="https://seniorbenefitscarefinder.com/tools/caseworker-prep-sheet/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Senior Benefits Care Finder" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/engine.css" />
+  <style>
+    .tool-shell { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.25rem; margin: 1.25rem 0; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .tool-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .tool-field label { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+    .tool-field input, .tool-field select, .tool-field textarea {
+      width: 100%; max-width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.6rem;
+      border: 1px solid #334155; background: #0f172a; color: var(--text-main);
+      font-size: 1rem; font-family: inherit;
+    }
+    .tool-field input:focus, .tool-field select:focus, .tool-field textarea:focus {
+      outline: 2px solid var(--accent); border-color: var(--accent);
+    }
+    .tool-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.1rem; }
+    .btn-primary-tool {
+      background: var(--accent); color: #020617; font-weight: 700; border: none;
+      border-radius: 0.6rem; padding: 0.7rem 1.2rem; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-primary-tool:hover { filter: brightness(1.06); }
+    .btn-secondary-tool {
+      background: #1e293b; color: var(--text-main); font-weight: 600;
+      border: 1px solid #334155; border-radius: 0.6rem; padding: 0.7rem 1.1rem;
+      font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-secondary-tool:hover { border-color: var(--accent); color: var(--accent); }
+    .result-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .result-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 0.85rem; padding: 1rem; }
+    .result-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; }
+    .status-pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.5rem; }
+    .pill-likely { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .pill-check { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .pill-warn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .pill-info { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .next-step-slot {
+      min-height: 120px; margin-top: 1.15rem; padding: 1rem 1.15rem;
+      border-radius: 0.85rem; border: 1px solid #334155;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.75));
+    }
+    .next-step-slot h3 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--accent); }
+    .next-step-slot ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .next-step-slot li { margin: 0.3rem 0; }
+    .privacy-badge { font-size: 0.82rem; color: #93c5fd; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 0.6rem; padding: 0.55rem 0.8rem; margin: 0.75rem 0; }
+    @media (max-width: 420px) {
+      .engine-page { padding: 1.1rem 0.85rem 2.2rem; }
+      .tool-shell { padding: 1rem 0.85rem; }
+      .tool-grid, .result-card-grid { grid-template-columns: 1fr; }
+    }
+
+    .check-list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.55rem; }
+    .check-item { display: flex; align-items: flex-start; gap: 0.55rem; background: #0f172a; border: 1px solid #1e293b; border-radius: 0.6rem; padding: 0.6rem 0.75rem; font-size: 0.9rem; cursor: pointer; }
+    .check-item input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; accent-color: var(--accent); flex-shrink: 0; }
+    .totals-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-top: 0.9rem; padding: 0.85rem; border-radius: 0.75rem; background: #0f172a; border: 1px solid #334155; }
+    .total-box span { display: block; font-size: 0.76rem; color: var(--text-muted); }
+    .total-box strong { font-size: 1.15rem; color: var(--accent); }
+    .q-list { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+    .q-list li { margin: 0.45rem 0; font-size: 0.92rem; line-height: 1.45; }
+    .print-only-header { display: none; }
+    @media print {
+      @page { margin: 0.5in; }
+      body.site-body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .site-header, .site-footer, .breadcrumbs, .no-print, .privacy-badge, .tool-actions, .reviewed-line { display: none !important; }
+      .print-only-header { display: block !important; border-bottom: 2px solid #000; padding-bottom: 6pt; margin-bottom: 10pt; }
+      .print-only-header h1 { font-size: 15pt; margin: 0; color: #000; }
+      .print-only-header p { font-size: 9pt; margin: 2pt 0 0; color: #333; }
+      .engine-page { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .engine-content > h1, .engine-intro { display: none !important; }
+      .tool-shell { background: #fff !important; border: 1px solid #888 !important; border-radius: 4pt !important; padding: 8pt 10pt !important; margin: 0 0 8pt !important; break-inside: avoid; }
+      .tool-shell h2 { font-size: 11.5pt !important; color: #000 !important; margin: 0 0 6pt !important; border-bottom: 1px solid #ccc; padding-bottom: 3pt; }
+      .tool-field label { color: #000 !important; font-size: 8.5pt !important; }
+      .tool-field input, .tool-field select, .tool-field textarea { background: #fff !important; color: #000 !important; border: 1px solid #999 !important; padding: 3pt 5pt !important; font-size: 9.5pt !important; }
+      .totals-strip { background: #f5f5f5 !important; border: 1px solid #888 !important; padding: 6pt !important; }
+      .total-box span { color: #333 !important; }
+      .total-box strong { color: #000 !important; font-size: 11pt !important; }
+      .check-list { grid-template-columns: 1fr 1fr !important; gap: 4pt !important; }
+      .check-item { background: #fff !important; border: 1px solid #bbb !important; color: #000 !important; padding: 4pt 6pt !important; font-size: 9pt !important; }
+      .q-list li { color: #000 !important; font-size: 9.5pt !important; margin: 3pt 0 !important; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Printable SHIP & Caseworker Prep Sheet","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","url":"https://seniorbenefitscarefinder.com/tools/caseworker-prep-sheet/","description":"Zero-storage interactive browser worksheet for older adults and caregivers preparing for SHIP Medicare counseling, SNAP interviews, or Medicaid caseworker appointments.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is any information I type into this prep sheet saved online?","acceptedAnswer":{"@type":"Answer","text":"No. This worksheet runs 100% in your browser with zero server storage and zero tracking of your entries. When you close or refresh the page, your entries clear automatically—just click Print Worksheet to keep a paper copy or save a local PDF."}},{"@type":"Question","name":"What documents matter most for a senior SNAP or Medicaid appointment?","acceptedAnswer":{"@type":"Answer","text":"Bring photo ID, your Social Security award letter, Medicare card, recent bank statements, rent or property tax bills, utility bills, and recurring out-of-pocket medical receipts (Medicare premiums, Medigap, prescriptions, dental/vision) so your caseworker applies every senior deduction."}}]}</script>
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="logo-block">
+      <div class="logo-icon">&#10022;</div>
+      <a href="/" class="logo-text" style="text-decoration:none;color:inherit;">
+        <span class="logo-title">Senior Benefits Care Finder</span>
+        <span class="logo-subtitle">Trust-first guide for seniors &amp; caregivers</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="/chat" class="btn-ai-pill">Try our AI</a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="/" class="mobile-menu-link">Home</a>
+      <a href="/chat" class="mobile-menu-link">Talk to the AI guide</a>
+      <a href="/medicare/" class="mobile-menu-link">Medicare</a>
+      <a href="/medicaid/" class="mobile-menu-link">Medicaid</a>
+      <a href="/assisted-living/" class="mobile-menu-link">Assisted Living</a>
+      <a href="/social-security/" class="mobile-menu-link">Social Security</a>
+      <a href="/home-care/" class="mobile-menu-link">Home Care</a>
+      <a href="/veterans-benefits/" class="mobile-menu-link">Veterans Benefits</a>
+      <a href="/tools/" class="mobile-menu-link">Benefits Tools</a>
+    </nav>
+  </header>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function() {
+        var open = menu.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', function(e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          menu.classList.remove('open');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+  <main class="engine-page">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Home</span></a><meta itemprop="position" content="1" /></li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/tools/"><span itemprop="name">Benefits Tools</span></a><meta itemprop="position" content="2" /></li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Caseworker Prep Sheet</span><meta itemprop="position" content="3" /></li>
+      </ol>
+    </nav>
+
+    <article class="engine-content">
+      <div class="print-only-header">
+        <h1>SHIP, SNAP &amp; Medicaid Caseworker Prep Sheet</h1>
+        <p>Prepared via SeniorBenefitsCareFinder.com &middot; Personal planning worksheet (not an official government application)</p>
+      </div>
+
+      <h1>Printable SHIP &amp; Caseworker Prep Sheet</h1>
+      <p class="engine-intro">Fill in your monthly income, medical bills, and document checklist below, then print a clean 1–2 page black-and-white worksheet to bring to your SHIP Medicare counselor, county SNAP interview, or Medicaid caseworker. Nothing you type is ever sent to or stored on a server.</p>
+      <p class="reviewed-line"><em>Zero-storage browser worksheet &middot; Last updated December 23, 2026.</em></p>
+
+      <div class="privacy-badge">Private by design: zero server storage, no cookies for your entries, local print only.</div>
+
+      <div class="tool-actions no-print" style="margin-bottom:1rem;">
+        <button type="button" id="printSheetBtn" class="btn-primary-tool">Print Worksheet (1–2 Pages)</button>
+        <button type="button" id="resetSheetBtn" class="btn-secondary-tool">Clear All Fields</button>
+      </div>
+
+      <section class="tool-shell">
+        <h2 style="margin-top:0;">1. Applicant &amp; Appointment Basics</h2>
+        <div class="tool-grid">
+          <div class="tool-field"><label for="pName">Applicant Name (or Initials)</label><input id="pName" type="text" placeholder="e.g., Margaret R." /></div>
+          <div class="tool-field"><label for="pLoc">City &amp; State</label><input id="pLoc" type="text" placeholder="e.g., Cheyenne, WY" /></div>
+          <div class="tool-field"><label for="pAge">Age / Household Size</label><input id="pAge" type="text" placeholder="e.g., 71 / 1 person" /></div>
+          <div class="tool-field"><label for="pAppt">Appointment Date &amp; Office / Counselor</label><input id="pAppt" type="text" placeholder="e.g., SHIP counselor, Tue 10:00 a.m." /></div>
+        </div>
+      </section>
+
+      <section class="tool-shell">
+        <h2 style="margin-top:0;">2. Monthly Income, Medical &amp; Shelter Summary</h2>
+        <div class="tool-grid">
+          <div class="tool-field"><label for="incSS">Social Security (Gross, before Part B)</label><input id="incSS" class="num-calc" type="number" min="0" step="1" placeholder="0" /></div>
+          <div class="tool-field"><label for="incOther">Pension / Retirement / Other Income</label><input id="incOther" class="num-calc" type="number" min="0" step="1" placeholder="0" /></div>
+          <div class="tool-field"><label for="medPrem">Medicare Part B/D &amp; Medigap Premiums</label><input id="medPrem" class="num-calc" type="number" min="0" step="1" placeholder="0" /></div>
+          <div class="tool-field"><label for="medRx">Monthly Rx, Dental, Vision &amp; Medical Travel</label><input id="medRx" class="num-calc" type="number" min="0" step="1" placeholder="0" /></div>
+          <div class="tool-field"><label for="shRent">Rent / Mortgage / Property Tax / Insurance</label><input id="shRent" class="num-calc" type="number" min="0" step="1" placeholder="0" /></div>
+          <div class="tool-field"><label for="shUtil">Monthly Heating, Electric, Water &amp; Phone</label><input id="shUtil" class="num-calc" type="number" min="0" step="1" placeholder="0" /></div>
+        </div>
+        <div class="totals-strip">
+          <div class="total-box"><span>Total Gross Income</span><strong id="totInc">$0/mo</strong></div>
+          <div class="total-box"><span>Total Out-of-Pocket Medical</span><strong id="totMed">$0/mo</strong></div>
+          <div class="total-box"><span>Medical Over $35 (SNAP Deductible)</span><strong id="totMedDed">$0/mo</strong></div>
+          <div class="total-box"><span>Total Shelter &amp; Utilities</span><strong id="totSh">$0/mo</strong></div>
+        </div>
+      </section>
+
+      <section class="tool-shell">
+        <h2 style="margin-top:0;">3. Document Checklist (<span id="checkCount">0 of 8 ready</span>)</h2>
+        <ul class="check-list" id="docChecklist">
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Photo ID (driver's license, state ID, or passport)</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Social Security Award Letter or recent SSA-1099</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Red, white &amp; blue Medicare card (+ Advantage/Medigap card)</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Last 1–3 months of checking &amp; savings statements</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Rent receipt, lease, mortgage, or property tax bill</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Recent heating, electric, gas, or water utility bills</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Out-of-pocket medical &amp; Rx receipts (for SNAP &gt;$35 deduction)</span></label></li>
+          <li><label class="check-item"><input type="checkbox" class="doc-chk" /><span>Power of Attorney or Authorized Representative form (if caregiver)</span></label></li>
+        </ul>
+      </section>
+
+      <section class="tool-shell">
+        <h2 style="margin-top:0;">4. Top Questions to Ask Your SHIP / SNAP / Medicaid Caseworker</h2>
+        <ol class="q-list">
+          <li><strong>SNAP Medical Deduction:</strong> Does my state offer a flat Standard Medical Deduction (SMD), or should I submit itemized receipts above $35/month?</li>
+          <li><strong>Senior Certification Length:</strong> Do I qualify for a 24-month elderly certification or a 36-month ESAP simplified certification with waived recertification interviews?</li>
+          <li><strong>Medicare Savings Programs (QMB/SLMB/QI):</strong> Based on my gross income and my state's specific MSP limits, can Medicaid pay my $202.90/month Part B premium?</li>
+          <li><strong>Part D Extra Help &amp; Spend-Down:</strong> Am I eligible for Part D Extra Help (LIS) or a Medicaid Medically Needy / Spend-Down pathway using my recurring medical bills?</li>
+          <li><strong>LIHEAP &amp; Utility Allowances:</strong> Does enrolling in LIHEAP heating assistance automatically boost my SNAP Standard Utility Allowance?</li>
+        </ol>
+        <div class="tool-field" style="margin-top:0.85rem;">
+          <label for="pNotes">My Additional Questions &amp; Caseworker Notes</label>
+          <textarea id="pNotes" rows="3" placeholder="Write prescription names, case numbers, or follow-up deadlines here before printing..."></textarea>
+        </div>
+      </section>
+
+      <section class="info-block no-print">
+        <h2>Helpful companion tools</h2>
+        <ul>
+          <li><a href="/tools/benefits-screener/">Household Benefits &amp; Spend-Down Screener</a> — check your FY2027 SNAP, 2026 MSP, LIS, and LIHEAP signals before your appointment.</li>
+          <li><a href="/tools/medicare-penalty-calculator/">Medicare Enrollment &amp; Penalty Trap Calculator</a> — verify your 7-month IEP or 8-month SEP dates.</li>
+          <li><a href="/low-income-programs/snap/">All 50 State Senior SNAP Guides</a> — look up your exact county office address and phone number.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/editorial-policy/">Editorial Policy</a>
+      <a href="/how-we-research/">How We Research</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-use/">Terms of Use</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Senior Benefits Care Finder. All rights reserved.</p>
+    <p class="footer-disclaimer">This site is for informational purposes only and does not constitute legal, financial, or medical advice.</p>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script>
+  (function() {
+    function num(id) { return Math.max(0, Number(document.getElementById(id).value) || 0); }
+    function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US") + "/mo"; }
+
+    function updateTotals() {
+      var inc = num('incSS') + num('incOther');
+      var med = num('medPrem') + num('medRx');
+      var medDed = Math.max(0, med - 35);
+      var sh = num('shRent') + num('shUtil');
+      document.getElementById('totInc').textContent = fmt(inc);
+      document.getElementById('totMed').textContent = fmt(med);
+      document.getElementById('totMedDed').textContent = fmt(medDed);
+      document.getElementById('totSh').textContent = fmt(sh);
+      return { inc: inc, med: med, medDed: medDed, sh: sh };
+    }
+
+    function updateChecks() {
+      var boxes = document.querySelectorAll('.doc-chk');
+      var done = 0;
+      boxes.forEach(function(b) { if (b.checked) done++; });
+      document.getElementById('checkCount').textContent = done + " of " + boxes.length + " ready";
+    }
+
+    document.querySelectorAll('.num-calc').forEach(function(el) {
+      el.addEventListener('input', updateTotals);
+    });
+    document.querySelectorAll('.doc-chk').forEach(function(el) {
+      el.addEventListener('change', updateChecks);
+    });
+    document.getElementById('printSheetBtn').addEventListener('click', function() {
+      window.print();
+    });
+    document.getElementById('resetSheetBtn').addEventListener('click', function() {
+      document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(function(el) { el.value = ""; });
+      document.querySelectorAll('.doc-chk').forEach(function(el) { el.checked = false; });
+      updateTotals();
+      updateChecks();
+    });
+
+    updateTotals();
+    updateChecks();
+    window.__prepSheetTotals = updateTotals;
+  })();
+  </script>
+</body>
+</html>

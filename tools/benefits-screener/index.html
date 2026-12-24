@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free 5-input senior benefits screener for all 50 states + DC: check FY2027 SNAP (with AK/HI adjustments &amp; medical deductions), 2026 Medicare Savings Programs, Part D Extra Help, Medicaid Spend-Down, and LIHEAP." />
+  <link rel="canonical" href="https://seniorbenefitscarefinder.com/tools/benefits-screener/" />
+  <meta property="og:title" content="Household Benefits &amp; Spend-Down Screener | Senior Benefits Care Finder" />
+  <meta property="og:description" content="Screen a senior household in seconds for FY2027 SNAP, 2026 QMB/SLMB/QI, Part D Extra Help, Medicaid Spend-Down, and LIHEAP—with zero server storage and shareable URL links." />
+  <meta property="og:url" content="https://seniorbenefitscarefinder.com/tools/benefits-screener/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Senior Benefits Care Finder" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/engine.css" />
+  <style>
+    .tool-shell { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.25rem; margin: 1.25rem 0; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .tool-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .tool-field label { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+    .tool-field input, .tool-field select, .tool-field textarea {
+      width: 100%; max-width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.6rem;
+      border: 1px solid #334155; background: #0f172a; color: var(--text-main);
+      font-size: 1rem; font-family: inherit;
+    }
+    .tool-field input:focus, .tool-field select:focus, .tool-field textarea:focus {
+      outline: 2px solid var(--accent); border-color: var(--accent);
+    }
+    .tool-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.1rem; }
+    .btn-primary-tool {
+      background: var(--accent); color: #020617; font-weight: 700; border: none;
+      border-radius: 0.6rem; padding: 0.7rem 1.2rem; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-primary-tool:hover { filter: brightness(1.06); }
+    .btn-secondary-tool {
+      background: #1e293b; color: var(--text-main); font-weight: 600;
+      border: 1px solid #334155; border-radius: 0.6rem; padding: 0.7rem 1.1rem;
+      font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-secondary-tool:hover { border-color: var(--accent); color: var(--accent); }
+    .result-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .result-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 0.85rem; padding: 1rem; }
+    .result-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; }
+    .status-pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.5rem; }
+    .pill-likely { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .pill-check { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .pill-warn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .pill-info { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .next-step-slot {
+      min-height: 120px; margin-top: 1.15rem; padding: 1rem 1.15rem;
+      border-radius: 0.85rem; border: 1px solid #334155;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.75));
+    }
+    .next-step-slot h3 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--accent); }
+    .next-step-slot ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .next-step-slot li { margin: 0.3rem 0; }
+    .privacy-badge { font-size: 0.82rem; color: #93c5fd; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 0.6rem; padding: 0.55rem 0.8rem; margin: 0.75rem 0; }
+    @media (max-width: 420px) {
+      .engine-page { padding: 1.1rem 0.85rem 2.2rem; }
+      .tool-shell { padding: 1rem 0.85rem; }
+      .tool-grid, .result-card-grid { grid-template-columns: 1fr; }
+    }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Household Benefits & Spend-Down Screener","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://seniorbenefitscarefinder.com/tools/benefits-screener/","description":"Zero-storage senior benefits screener evaluating FY2027 SNAP, 2026 Medicare Savings Programs (QMB/SLMB/QI), Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP across all 50 states and DC.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this benefits screener save my income or medical costs?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations happen locally in your browser with zero server storage. If you click Copy Shareable Link, your inputs are encoded only in the URL hash on your device so you can share the scenario with a caregiver or reopen it later."}},{"@type":"Question","name":"Why do monthly out-of-pocket medical costs matter for SNAP and Medicaid?","acceptedAnswer":{"@type":"Answer","text":"For adults age 60+ or disabled, SNAP deducts unreimbursed monthly medical costs over $35 (or grants a flat Standard Medical Deduction in 25 states), which lowers countable net income. High recurring medical costs can also qualify seniors for Medicaid Medically Needy / Spend-Down pathways in participating states."}},{"@type":"Question","name":"Are Alaska and Hawaii SNAP limits higher in this screener?","acceptedAnswer":{"@type":"Answer","text":"Yes. Selecting Alaska or Hawaii automatically switches the screener to USDA FNS FY2027 Alaska and Hawaii income thresholds, standard deductions ($371 AK / $306 HI), and higher island or Urban/Rural maximum allotments."}}]}</script>
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="logo-block">
+      <div class="logo-icon">&#10022;</div>
+      <a href="/" class="logo-text" style="text-decoration:none;color:inherit;">
+        <span class="logo-title">Senior Benefits Care Finder</span>
+        <span class="logo-subtitle">Trust-first guide for seniors &amp; caregivers</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="/chat" class="btn-ai-pill">Try our AI</a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="/" class="mobile-menu-link">Home</a>
+      <a href="/chat" class="mobile-menu-link">Talk to the AI guide</a>
+      <a href="/medicare/" class="mobile-menu-link">Medicare</a>
+      <a href="/medicaid/" class="mobile-menu-link">Medicaid</a>
+      <a href="/assisted-living/" class="mobile-menu-link">Assisted Living</a>
+      <a href="/social-security/" class="mobile-menu-link">Social Security</a>
+      <a href="/home-care/" class="mobile-menu-link">Home Care</a>
+      <a href="/veterans-benefits/" class="mobile-menu-link">Veterans Benefits</a>
+      <a href="/tools/" class="mobile-menu-link">Benefits Tools</a>
+    </nav>
+  </header>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function() {
+        var open = menu.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', function(e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          menu.classList.remove('open');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+  <main class="engine-page">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Home</span></a><meta itemprop="position" content="1" /></li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/tools/"><span itemprop="name">Benefits Tools</span></a><meta itemprop="position" content="2" /></li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Benefits &amp; Spend-Down Screener</span><meta itemprop="position" content="3" /></li>
+      </ol>
+    </nav>
+
+    <article class="engine-content">
+      <h1>Household Benefits &amp; Spend-Down Screener</h1>
+      <p class="engine-intro">Enter five household numbers below to see screening signals for FY2027 SNAP (with Alaska/Hawaii tables and medical expense deductions), 2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP utility assistance. Calculations run privately in your browser.</p>
+      <p class="reviewed-line"><em>Calibrated December 23, 2026 to USDA FNS FY2027 SNAP standards, 2026 HHS Federal Poverty Guidelines, and 2026 CMS Medicare Savings Program &amp; Extra Help limits.</em></p>
+
+      <div class="privacy-badge">Private by design: zero server storage, no login required. Share a scenario anytime with the Copy Shareable Link button.</div>
+
+      <section class="tool-shell" aria-label="Household Benefits Screener Form">
+        <form id="screenerForm">
+          <div class="tool-grid">
+            <div class="tool-field">
+              <label for="scState">1. State</label>
+              <select id="scState" name="state" required></select>
+            </div>
+            <div class="tool-field">
+              <label for="scAge">2. Primary Applicant Age</label>
+              <select id="scAge" name="age">
+                <option value="65">65 or older (Medicare age)</option>
+                <option value="60">60–64 (SNAP senior rules)</option>
+              </select>
+            </div>
+            <div class="tool-field">
+              <label for="scHh">3. Household Size</label>
+              <select id="scHh" name="hh">
+                <option value="1">1 person (single adult)</option>
+                <option value="2">2 people (couple / 2+)</option>
+                <option value="3">3 people</option>
+                <option value="4">4 people</option>
+              </select>
+            </div>
+            <div class="tool-field">
+              <label for="scInc">4. Monthly Gross Income ($)</label>
+              <input id="scInc" name="inc" type="number" min="0" max="50000" step="10" value="1650" required />
+              <span class="tool-hint">Before Medicare Part B deduction (Social Security, pension, wages)</span>
+            </div>
+            <div class="tool-field">
+              <label for="scMed">5. Monthly Out-of-Pocket Medical ($)</label>
+              <input id="scMed" name="med" type="number" min="0" max="20000" step="5" value="210" required />
+              <span class="tool-hint">Part B/D premiums, Medigap, Rx copays, dental, vision, mileage</span>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <button type="submit" class="btn-primary-tool">Check Benefits Signals</button>
+            <button type="button" id="copyLinkBtn" class="btn-secondary-tool">Copy Shareable Link</button>
+            <span id="copyStatus" class="tool-hint" style="align-self:center;" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section id="screenerResults" class="tool-shell" aria-live="polite">
+        <h2 style="margin-top:0;">Your Screening Summary</h2>
+        <p id="summaryLead" class="tool-hint" style="font-size:0.94rem;color:var(--text-main);"></p>
+        <div id="resultCards" class="result-card-grid"></div>
+
+        <div id="nextStepSlot" class="next-step-slot" data-slot="benefits-screener-next-step">
+          <h3>Next Step Resources</h3>
+          <p style="margin:0 0 0.45rem;font-size:0.9rem;">Use these official free portals and guides to confirm eligibility or prepare your application:</p>
+          <ul id="nextStepList"></ul>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <h2>How the 2026–FY2027 screening math works</h2>
+        <p>For <strong>FY2027 SNAP</strong> (effective October 1, 2026 through September 30, 2027), USDA sets 100% net monthly income limits at $1,330 (1 person) / $1,804 (2 people) in the 48 contiguous states and DC, $1,663 / $2,255 in Alaska, and $1,530 / $2,075 in Hawaii. Adults age 60+ or disabled deduct unreimbursed medical costs over $35 per month—or a flat Standard Medical Deduction (SMD) in 25 participating states—plus uncapped excess shelter costs.</p>
+        <p>For <strong>2026 Medicare Savings Programs</strong>, federal baseline monthly limits (including the $20 general disregard) are $1,350/$1,824 for QMB, $1,616/$2,184 for SLMB, and $1,816/$2,455 for QI in the 48 states and DC (higher in Alaska and Hawaii, and several states set even higher limits or remove asset tests). <strong>2026 Part D Extra Help (LIS)</strong> covers individuals up to $23,940/year ($1,995/mo) and couples up to $32,460/year ($2,705/mo).</p>
+      </section>
+
+      <section class="info-block">
+        <h2>Official references</h2>
+        <ul>
+          <li><a href="https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy27-incomeEligibilityStandards.pdf" rel="noopener">USDA FNS — SNAP FY2027 Income Eligibility Standards (48 States, AK, HI)</a></li>
+          <li><a href="https://www.fns.usda.gov/snap/broad-based-categorical-eligibility" rel="noopener">USDA FNS — Broad-Based Categorical Eligibility Chart (Nov 2026)</a></li>
+          <li><a href="https://www.medicare.gov/basics/costs/help/medicare-savings-programs" rel="noopener">Medicare.gov — 2026 Medicare Savings Programs (QMB, SLMB, QI)</a></li>
+          <li><a href="https://www.medicare.gov/basics/costs/help/drug-costs" rel="noopener">Medicare.gov — 2026 Part D Extra Help (LIS) Limits</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/editorial-policy/">Editorial Policy</a>
+      <a href="/how-we-research/">How We Research</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-use/">Terms of Use</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Senior Benefits Care Finder. All rights reserved.</p>
+    <p class="footer-disclaimer">This site is for informational purposes only and does not constitute legal, financial, or medical advice.</p>
+  </footer>
+  <script src="/script.js" defer></script>
+  <script>
+  (function() {
+    // [abbr, name, slug, bbcePct (0=no BBCE), smdAmount (0=actual only)]
+    var STATES = [
+      ["AL","Alabama","alabama",130,165],["AK","Alaska","alaska",200,0],["AZ","Arizona","arizona",200,175],
+      ["AR","Arkansas","arkansas",165,103],["CA","California","california",200,120],["CO","Colorado","colorado",200,165],
+      ["CT","Connecticut","connecticut",200,0],["DE","Delaware","delaware",200,0],["DC","District of Columbia","district-of-columbia",200,0],
+      ["FL","Florida","florida",200,0],["GA","Georgia","georgia",130,185],["HI","Hawaii","hawaii",200,0],
+      ["ID","Idaho","idaho",130,144],["IL","Illinois","illinois",165,245],["IN","Indiana","indiana",130,0],
+      ["IA","Iowa","iowa",160,105],["KS","Kansas","kansas",0,175],["KY","Kentucky","kentucky",200,165],
+      ["LA","Louisiana","louisiana",130,115],["ME","Maine","maine",200,0],["MD","Maryland","maryland",200,0],
+      ["MA","Massachusetts","massachusetts",200,155],["MI","Michigan","michigan",200,165],["MN","Minnesota","minnesota",200,0],
+      ["MS","Mississippi","mississippi",0,0],["MO","Missouri","missouri",0,165],["MT","Montana","montana",200,0],
+      ["NE","Nebraska","nebraska",165,0],["NV","Nevada","nevada",200,0],["NH","New Hampshire","new-hampshire",200,135],
+      ["NJ","New Jersey","new-jersey",185,0],["NM","New Mexico","new-mexico",200,0],["NY","New York","new-york",200,0],
+      ["NC","North Carolina","north-carolina",200,0],["ND","North Dakota","north-dakota",200,165],["OH","Ohio","ohio",130,0],
+      ["OK","Oklahoma","oklahoma",130,0],["OR","Oregon","oregon",200,170],["PA","Pennsylvania","pennsylvania",200,0],
+      ["RI","Rhode Island","rhode-island",185,183],["SC","South Carolina","south-carolina",130,175],["SD","South Dakota","south-dakota",0,200],
+      ["TN","Tennessee","tennessee",0,0],["TX","Texas","texas",165,137],["UT","Utah","utah",0,0],
+      ["VT","Vermont","vermont",185,156],["VA","Virginia","virginia",200,200],["WA","Washington","washington",200,0],
+      ["WV","West Virginia","west-virginia",200,0],["WI","Wisconsin","wisconsin",200,0],["WY","Wyoming","wyoming",0,138]
+    ];
+
+    // FY2027 SNAP 100% FPL net monthly limits for sizes 1..4
+    var SNAP_NET = {
+      contig: [0, 1330, 1804, 2277, 2750],
+      AK:     [0, 1663, 2255, 2846, 3438],
+      HI:     [0, 1530, 2075, 2619, 3163]
+    };
+    var SNAP_MAX = {
+      contig: [0, 306, 562, 808, 1023],
+      AK:     [0, 392, 718, 1032, 1306], // Urban baseline; Rural 1 & 2 higher
+      HI:     [0, 496, 910, 1307, 1655]
+    };
+    var SNAP_STD_DED = {
+      contig: [0, 217, 217, 217, 229],
+      AK:     [0, 371, 371, 371, 371],
+      HI:     [0, 306, 306, 306, 306]
+    };
+
+    // 2026 FPL monthly (100%): Contiguous $1,330/$1,803, AK $1,663/$2,254, HI $1,530/$2,074
+    var MSP_2026 = {
+      contig: { qmb: [0,1350,1824], slmb: [0,1616,2184], qi: [0,1816,2455], lis: [0,1995,2705] },
+      AK:     { qmb: [0,1683,2275], slmb: [0,2015,2725], qi: [0,2265,3063], lis: [0,2494,3381] },
+      HI:     { qmb: [0,1550,2095], slmb: [0,1856,2509], qi: [0,2086,2820], lis: [0,2295,3111] }
+    };
+
+    var sel = document.getElementById('scState');
+    STATES.forEach(function(s) {
+      var opt = document.createElement('option');
+      opt.value = s[0];
+      opt.textContent = s[1];
+      sel.appendChild(opt);
+    });
+    sel.value = "CO";
+
+    function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+    function evaluate(stateCode, age, hh, inc, med) {
+      var st = STATES.find(function(x){ return x[0] === stateCode; }) || STATES[5];
+      var region = stateCode === "AK" ? "AK" : (stateCode === "HI" ? "HI" : "contig");
+      var hhIdx = Math.max(1, Math.min(4, Number(hh) || 1));
+      var mspIdx = hhIdx === 1 ? 1 : 2;
+      var netLimit = SNAP_NET[region][hhIdx];
+      var stdDed = SNAP_STD_DED[region][hhIdx];
+      var maxAllot = SNAP_MAX[region][hhIdx];
+      var bbcePct = st[3];
+      var smd = st[4];
+      var bbceGross = bbcePct > 0 ? Math.round(netLimit * (bbcePct / 100)) : 0;
+
+      // Medical deduction calculation (> $35)
+      var medDed = 0;
+      var medNote = "Add unreimbursed medical costs above $35/mo to lower countable income.";
+      if (med > 35) {
+        if (smd > 0 && (med - 35) <= smd) {
+          medDed = smd;
+          medNote = st[1] + " offers a flat " + fmt(smd) + "/mo Standard Medical Deduction (SMD) when verified costs exceed $35.";
+        } else {
+          medDed = med - 35;
+          medNote = "Your verified medical costs above $35 deduct " + fmt(medDed) + "/mo (plus uncapped excess shelter costs for age 60+).";
+        }
+      }
+
+      var estNetSnap = Math.max(0, inc - stdDed - medDed);
+      var snapStatus = "pill-check", snapLabel = "Check with Shelter Deductions", snapText = "";
+      if (estNetSnap <= netLimit && (bbceGross === 0 || inc <= bbceGross)) {
+        snapStatus = "pill-likely";
+        snapLabel = "Strong SNAP Signal";
+        snapText = "Estimated net income (" + fmt(estNetSnap) + "/mo before shelter deductions) is at or below the FY2027 " + st[1] + " net ceiling of " + fmt(netLimit) + "/mo. Max FY2027 allotment: " + fmt(maxAllot) + "/mo" + (region === "AK" ? " (Urban; up to $608/$1,115 Rural 2)" : "") + ". ";
+      } else if (inc <= bbceGross || (estNetSnap - netLimit) <= 600) {
+        snapStatus = "pill-check";
+        snapLabel = "Possible with Shelter Costs";
+        snapText = "Your pre-shelter net estimate is " + fmt(estNetSnap) + "/mo vs. the " + fmt(netLimit) + "/mo net ceiling. Because adults 60+ receive uncapped excess shelter deductions (rent, taxes, heating), submitting housing bills could bring you under the limit. ";
+      } else {
+        snapStatus = "pill-info";
+        snapLabel = "Above Typical SNAP Ceiling";
+        snapText = "Gross income of " + fmt(inc) + "/mo is above " + st[1] + "'s standard FY2027 SNAP thresholds (" + fmt(netLimit) + "/mo net), unless you have very high housing or medical bills. ";
+      }
+      snapText += (bbcePct > 0 ? st[1] + " uses " + bbcePct + "% BBCE (no asset test under " + fmt(bbceGross) + "/mo). " : st[1] + " has no BBCE ($4,750 elderly countable asset limit). ") + medNote;
+
+      // MSP (QMB / SLMB / QI)
+      var m = MSP_2026[region];
+      var mspStatus = "pill-info", mspLabel = "Check at Age 65", mspText = "";
+      if (Number(age) >= 65) {
+        if (inc <= m.qmb[mspIdx]) {
+          mspStatus = "pill-likely"; mspLabel = "Likely QMB Eligible";
+          mspText = "Income fits inside the 2026 federal QMB baseline (" + fmt(m.qmb[mspIdx]) + "/mo), which pays your $202.90/mo Part B premium plus Medicare deductibles and coinsurance.";
+        } else if (inc <= m.slmb[mspIdx]) {
+          mspStatus = "pill-likely"; mspLabel = "Likely SLMB Eligible";
+          mspText = "Income fits inside the 2026 SLMB baseline (" + fmt(m.slmb[mspIdx]) + "/mo), which pays your $202.90/mo Medicare Part B premium ($2,435/yr savings).";
+        } else if (inc <= m.qi[mspIdx]) {
+          mspStatus = "pill-likely"; mspLabel = "Likely QI Eligible";
+          mspText = "Income fits inside the 2026 QI baseline (" + fmt(m.qi[mspIdx]) + "/mo), which pays your $202.90/mo Part B premium (annual application required).";
+        } else {
+          mspStatus = "pill-check"; mspLabel = "Above Federal MSP Baseline";
+          mspText = "Income exceeds the 2026 federal QI baseline (" + fmt(m.qi[mspIdx]) + "/mo), though several states (including CT, NY, MA, ME, DC, IN) have higher state MSP limits or no asset test.";
+        }
+      } else {
+        mspText = "Medicare Savings Programs apply once you have Medicare Part A (typically age 65 or after 24 months of SSDI). For reference, 2026 federal QI reaches " + fmt(m.qi[mspIdx]) + "/mo.";
+      }
+
+      // Part D Extra Help (LIS)
+      var lisLimit = m.lis[mspIdx];
+      var lisStatus = Number(age) >= 65 ? (inc <= lisLimit ? "pill-likely" : "pill-info") : "pill-info";
+      var lisLabel = Number(age) >= 65 ? (inc <= lisLimit ? "Strong Extra Help Signal" : "Above 2026 LIS Limit") : "Applies with Medicare";
+      var lisText = inc <= lisLimit
+        ? "Income is at or below the 2026 Part D Extra Help (LIS) baseline of " + fmt(lisLimit) + "/mo (" + fmt(lisLimit * 12) + "/yr), which eliminates Part D premiums/deductibles and caps generic/brand copays (2026 resource limit: $18,090 single / $36,100 couple with burial)."
+        : "Income exceeds the 2026 federal Extra Help baseline of " + fmt(lisLimit) + "/mo. You still benefit from the 2026 $2,100 Part D annual out-of-pocket cap and the Medicare Prescription Payment Plan.";
+
+      // Medicaid Spend-Down Pathway
+      var afterMed = Math.max(0, inc - med);
+      var spendStatus = "pill-info", spendLabel = "Standard Medicaid Check", spendText = "";
+      if (med >= 250 && afterMed <= netLimit) {
+        spendStatus = "pill-check"; spendLabel = "Spend-Down Pathway Signal";
+        spendText = "Subtracting " + fmt(med) + "/mo in recurring medical costs reduces net income to " + fmt(afterMed) + "/mo. In states with a Medicaid Medically Needy / Spend-Down program, documented monthly medical bills can bridge you into Medicaid coverage.";
+      } else if (inc <= netLimit) {
+        spendStatus = "pill-likely"; spendLabel = "Direct Medicaid / Dual Signal";
+        spendText = "Gross income of " + fmt(inc) + "/mo is already near or below 100% FPL (" + fmt(netLimit) + "/mo), warranting a direct Aged/Blind/Disabled Medicaid and Dual-Eligible check with your state agency.";
+      } else {
+        spendText = "If out-of-pocket medical or home-care costs rise, ask your state Medicaid office or SHIP counselor whether " + st[1] + " offers a Medically Needy Spend-Down or Qualified Income Trust (Miller Trust) pathway.";
+      }
+
+      // LIHEAP Utility Assistance (federal ceiling 150% FPL or 60% SMI)
+      var liheap150 = Math.round(netLimit * 1.5);
+      var liheapStatus = inc <= liheap150 ? "pill-likely" : (inc <= Math.round(netLimit * 2.0) ? "pill-check" : "pill-info");
+      var liheapLabel = inc <= liheap150 ? "Strong LIHEAP Signal" : (inc <= Math.round(netLimit * 2.0) ? "Check State 60% SMI Limit" : "Above Typical LIHEAP Cap");
+      var liheapText = "Federal LIHEAP covers households up to at least 150% FPL (" + fmt(liheap150) + "/mo in " + st[1] + ") and many states extend eligibility up to 60% of State Median Income—especially for households with an adult age 60+.";
+
+      return {
+        st: st,
+        summary: "Screening for a " + hhIdx + "-person household (age " + (Number(age) >= 65 ? "65+" : "60–64") + ") in " + st[1] + " with " + fmt(inc) + "/mo gross income and " + fmt(med) + "/mo out-of-pocket medical costs:",
+        cards: [
+          { title: "FY2027 SNAP Food Benefits", pill: snapStatus, label: snapLabel, text: snapText },
+          { title: "2026 Medicare Savings Programs", pill: mspStatus, label: mspLabel, text: mspText },
+          { title: "2026 Part D Extra Help (LIS)", pill: lisStatus, label: lisLabel, text: lisText },
+          { title: "Medicaid & Spend-Down Pathway", pill: spendStatus, label: spendLabel, text: spendText },
+          { title: "LIHEAP Heating & Cooling Help", pill: liheapStatus, label: liheapLabel, text: liheapText }
+        ]
+      };
+    }
+
+    function render() {
+      var stateCode = document.getElementById('scState').value;
+      var age = document.getElementById('scAge').value;
+      var hh = document.getElementById('scHh').value;
+      var inc = Math.max(0, Number(document.getElementById('scInc').value) || 0);
+      var med = Math.max(0, Number(document.getElementById('scMed').value) || 0);
+
+      var res = evaluate(stateCode, age, hh, inc, med);
+      document.getElementById('summaryLead').textContent = res.summary;
+      var container = document.getElementById('resultCards');
+      container.innerHTML = res.cards.map(function(c) {
+        return '<div class="result-card"><span class="status-pill ' + c.pill + '">' + c.label + '</span><h3>' + c.title + '</h3><p style="margin:0;font-size:0.9rem;line-height:1.5;">' + c.text + '</p></div>';
+      }).join('');
+
+      var snapHref = res.st[2] !== "district-of-columbia" ? "/low-income-programs/snap/" + res.st[2] + "/" : "/low-income-programs/snap/";
+      document.getElementById('nextStepList').innerHTML =
+        '<li><a href="' + snapHref + '">Read our ' + res.st[1] + ' Senior SNAP Guide (FY2027 rules &amp; local offices)</a></li>' +
+        '<li><a href="/tools/caseworker-prep-sheet/">Print a Caseworker &amp; SHIP Prep Sheet</a> before calling your county office</li>' +
+        '<li><a href="https://www.ssa.gov/medicare/part-d-extra-help" rel="noopener">Apply for Part D Extra Help (LIS) on SSA.gov</a></li>' +
+        '<li><a href="https://eldercare.acl.gov/" rel="noopener">Find your local Area Agency on Aging &amp; SHIP counselor (Eldercare.acl.gov)</a></li>';
+
+      var hash = "#state=" + encodeURIComponent(stateCode) + "&age=" + encodeURIComponent(age) + "&hh=" + encodeURIComponent(hh) + "&inc=" + encodeURIComponent(inc) + "&med=" + encodeURIComponent(med);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", hash);
+      }
+    }
+
+    function loadFromHash() {
+      var h = (window.location.hash || "").replace(/^#/, "");
+      if (!h) return;
+      var params = new URLSearchParams(h);
+      if (params.get("state") && STATES.some(function(s){ return s[0] === params.get("state"); })) {
+        document.getElementById('scState').value = params.get("state");
+      }
+      if (params.get("age") === "60" || params.get("age") === "65") {
+        document.getElementById('scAge').value = params.get("age");
+      }
+      if (["1","2","3","4"].indexOf(params.get("hh")) >= 0) {
+        document.getElementById('scHh').value = params.get("hh");
+      }
+      if (params.get("inc") !== null && !isNaN(Number(params.get("inc")))) {
+        document.getElementById('scInc').value = Math.max(0, Number(params.get("inc")));
+      }
+      if (params.get("med") !== null && !isNaN(Number(params.get("med")))) {
+        document.getElementById('scMed').value = Math.max(0, Number(params.get("med")));
+      }
+    }
+
+    document.getElementById('screenerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      render();
+    });
+    ['scState','scAge','scHh','scInc','scMed'].forEach(function(id) {
+      document.getElementById(id).addEventListener('change', render);
+    });
+    document.getElementById('copyLinkBtn').addEventListener('click', function() {
+      render();
+      var url = window.location.href;
+      var st = document.getElementById('copyStatus');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function() {
+          st.textContent = "Shareable link copied!";
+          setTimeout(function(){ st.textContent = ""; }, 3000);
+        }).catch(function() {
+          st.textContent = "Copy the URL from your browser address bar.";
+        });
+      } else {
+        st.textContent = "Copy the URL from your browser address bar.";
+      }
+    });
+
+    loadFromHash();
+    render();
+    // Expose pure evaluator for automated verification
+    window.__evaluateBenefitsScreener = evaluate;
+  })();
+  </script>
+</body>
+</html>

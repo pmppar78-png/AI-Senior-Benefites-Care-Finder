@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Free Senior Benefits Calculators &amp; Tools | Senior Benefits Care Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Free zero-storage interactive tools for seniors and caregivers: Household Benefits &amp; Spend-Down Screener, Medicare Enrollment &amp; Penalty Calculator, Printable Caseworker Prep Sheet, and Care Cost Explorer." />
+  <link rel="canonical" href="https://seniorbenefitscarefinder.com/tools/" />
+  <meta property="og:title" content="Free Senior Benefits Calculators &amp; Tools | Senior Benefits Care Finder" />
+  <meta property="og:description" content="Estimate FY2027 SNAP, 2026 Medicare Savings Programs, Medicare late penalties, and prepare for SHIP or caseworker appointments—privately in your browser." />
+  <meta property="og:url" content="https://seniorbenefitscarefinder.com/tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Senior Benefits Care Finder" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/engine.css" />
+  <style>
+    .tool-shell { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.25rem; margin: 1.25rem 0; }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .tool-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .tool-field label { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+    .tool-field input, .tool-field select, .tool-field textarea {
+      width: 100%; max-width: 100%; padding: 0.65rem 0.75rem; border-radius: 0.6rem;
+      border: 1px solid #334155; background: #0f172a; color: var(--text-main);
+      font-size: 1rem; font-family: inherit;
+    }
+    .tool-field input:focus, .tool-field select:focus, .tool-field textarea:focus {
+      outline: 2px solid var(--accent); border-color: var(--accent);
+    }
+    .tool-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.1rem; }
+    .btn-primary-tool {
+      background: var(--accent); color: #020617; font-weight: 700; border: none;
+      border-radius: 0.6rem; padding: 0.7rem 1.2rem; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-primary-tool:hover { filter: brightness(1.06); }
+    .btn-secondary-tool {
+      background: #1e293b; color: var(--text-main); font-weight: 600;
+      border: 1px solid #334155; border-radius: 0.6rem; padding: 0.7rem 1.1rem;
+      font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-secondary-tool:hover { border-color: var(--accent); color: var(--accent); }
+    .result-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .result-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 0.85rem; padding: 1rem; }
+    .result-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; }
+    .status-pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.5rem; }
+    .pill-likely { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .pill-check { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .pill-warn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .pill-info { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .next-step-slot {
+      min-height: 120px; margin-top: 1.15rem; padding: 1rem 1.15rem;
+      border-radius: 0.85rem; border: 1px solid #334155;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.75));
+    }
+    .next-step-slot h3 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--accent); }
+    .next-step-slot ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .next-step-slot li { margin: 0.3rem 0; }
+    .privacy-badge { font-size: 0.82rem; color: #93c5fd; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 0.6rem; padding: 0.55rem 0.8rem; margin: 0.75rem 0; }
+    @media (max-width: 420px) {
+      .engine-page { padding: 1.1rem 0.85rem 2.2rem; }
+      .tool-shell { padding: 1rem 0.85rem; }
+      .tool-grid, .result-card-grid { grid-template-columns: 1fr; }
+    }
+
+    .hub-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem; }
+    .hub-card h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    .hub-card p { margin: 0; font-size: 0.94rem; line-height: 1.5; }
+    .hub-card a.hub-cta { align-self: flex-start; background: var(--accent); color: #020617; font-weight: 700; text-decoration: none; padding: 0.55rem 0.95rem; border-radius: 0.55rem; font-size: 0.9rem; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Free Senior Benefits Calculators and Interactive Tools","description":"Zero-storage browser tools for older adults and caregivers covering SNAP, Medicare Savings Programs, Part B/D late penalties, caseworker prep, and senior care costs.","url":"https://seniorbenefitscarefinder.com/tools/","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Senior Benefits Care Finder","url":"https://seniorbenefitscarefinder.com"}}</script>
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="logo-block">
+      <div class="logo-icon">&#10022;</div>
+      <a href="/" class="logo-text" style="text-decoration:none;color:inherit;">
+        <span class="logo-title">Senior Benefits Care Finder</span>
+        <span class="logo-subtitle">Trust-first guide for seniors &amp; caregivers</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="/chat" class="btn-ai-pill">Try our AI</a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="/" class="mobile-menu-link">Home</a>
+      <a href="/chat" class="mobile-menu-link">Talk to the AI guide</a>
+      <a href="/medicare/" class="mobile-menu-link">Medicare</a>
+      <a href="/medicaid/" class="mobile-menu-link">Medicaid</a>
+      <a href="/assisted-living/" class="mobile-menu-link">Assisted Living</a>
+      <a href="/social-security/" class="mobile-menu-link">Social Security</a>
+      <a href="/home-care/" class="mobile-menu-link">Home Care</a>
+      <a href="/veterans-benefits/" class="mobile-menu-link">Veterans Benefits</a>
+      <a href="/tools/" class="mobile-menu-link">Benefits Tools</a>
+    </nav>
+  </header>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function() {
+        var open = menu.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', function(e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          menu.classList.remove('open');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+  <main class="engine-page">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Home</span></a><meta itemprop="position" content="1" /></li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Benefits Tools</span><meta itemprop="position" content="2" /></li>
+      </ol>
+    </nav>
+
+    <article class="engine-content">
+      <h1>Free Senior Benefits Calculators &amp; Planning Tools</h1>
+      <p class="engine-intro">Use our interactive, zero-storage planning tools to screen for FY2027 SNAP and 2026 Medicare Savings Programs, avoid lifelong Medicare Part B and Part D late-enrollment penalties, and print a clean worksheet before your SHIP or caseworker appointment. Every calculation runs locally in your browser—nothing you type is saved to our servers.</p>
+      <p class="reviewed-line"><em>Updated December 23, 2026 using official USDA FNS FY2027 SNAP tables, 2026 CMS Medicare premiums, and 2026 Medicare.gov MSP &amp; Extra Help limits.</em></p>
+
+      <div class="result-card-grid">
+        <section class="hub-card">
+          <div>
+            <span class="status-pill pill-likely">All 50 States + DC</span>
+            <h2>Household Benefits &amp; Spend-Down Screener</h2>
+            <p>Enter five quick numbers to screen for FY2027 SNAP (including Alaska/Hawaii tiers and medical deductions), 2026 Medicare Savings Programs (QMB/SLMB/QI), Part D Extra Help, Medicaid Spend-Down pathways, and LIHEAP—with a shareable URL link.</p>
+          </div>
+          <a href="/tools/benefits-screener/" class="hub-cta">Open Benefits Screener &rarr;</a>
+        </section>
+
+        <section class="hub-card">
+          <div>
+            <span class="status-pill pill-warn">2026 CMS Rates</span>
+            <h2>Medicare Enrollment &amp; Penalty Trap Calculator</h2>
+            <p>See your exact 7-month Initial Enrollment Period dates, 8-month Special Enrollment Period rules, COBRA and under-20 employer trap warnings, and exact lifetime Part B ($202.90 base) and Part D ($38.99 base) late penalties.</p>
+          </div>
+          <a href="/tools/medicare-penalty-calculator/" class="hub-cta">Open Penalty Calculator &rarr;</a>
+        </section>
+
+        <section class="hub-card">
+          <div>
+            <span class="status-pill pill-info">Print-Ready Worksheet</span>
+            <h2>Printable SHIP / Caseworker Prep Sheet</h2>
+            <p>Organize income, monthly medical bills, and an interactive document checklist in your browser, then print a crisp 1–2 page black-and-white sheet to bring to your SHIP counselor, SNAP office, or Medicaid caseworker.</p>
+          </div>
+          <a href="/tools/caseworker-prep-sheet/" class="hub-cta">Open Prep Sheet &rarr;</a>
+        </section>
+
+        <section class="hub-card">
+          <div>
+            <span class="status-pill pill-check">State Medians</span>
+            <h2>Senior Care Cost Explorer</h2>
+            <p>Compare statewide assisted living, home care, adult day care, and nursing home medians across all 50 states to plan long-term care budgets alongside Medicaid waivers.</p>
+          </div>
+          <a href="/tools/senior-care-cost-explorer/" class="hub-cta">Open Cost Explorer &rarr;</a>
+        </section>
+      </div>
+
+      <section class="info-block" style="margin-top:1.5rem;">
+        <h2>How these tools protect your privacy</h2>
+        <p>Every tool on this page uses plain browser JavaScript with zero server storage and zero account sign-up. You can safely run estimates for yourself or an aging parent, print your prep sheet, or share a screening link with a family caregiver using only your device.</p>
+        <p>Because state agencies make final eligibility decisions, always verify your results with official <a href="https://www.medicare.gov/" rel="noopener">Medicare.gov</a>, <a href="https://www.ssa.gov/" rel="noopener">SSA.gov</a>, <a href="https://www.fns.usda.gov/snap" rel="noopener">USDA FNS</a>, or your state human services office. See our <a href="/disclaimer/">Disclaimer</a> for full details.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/editorial-policy/">Editorial Policy</a>
+      <a href="/how-we-research/">How We Research</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-use/">Terms of Use</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Senior Benefits Care Finder. All rights reserved.</p>
+    <p class="footer-disclaimer">This site is for informational purposes only and does not constitute legal, financial, or medical advice.</p>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>
