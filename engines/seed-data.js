@@ -287,6 +287,11 @@ function enrichStateCityEntries(filename, data) {
     }
     if (engineId === 'providers' && entry.providerType) {
       entry.howToChoose = localNarratives.buildProviderHowToChoose(entry.providerType, entry.stateSlug, entry.citySlug || null);
+      entry.overviewHtml = localNarratives.buildProviderOverviewHtml(entry.providerType, entry.stateSlug, entry.citySlug || null);
+      entry.officialDirectoriesHtml = localNarratives.buildProviderDirectoriesHtml(entry.providerType, entry.stateSlug, entry.citySlug || null);
+      entry.qualityMetricsIntroHtml = localNarratives.buildProviderQualityIntroHtml(entry.providerType, entry.stateSlug, entry.citySlug || null);
+      entry.questionsToAsk = localNarratives.buildProviderQuestionsToAsk(entry.providerType, entry.stateSlug, entry.citySlug || null);
+      entry.paymentHtml = localNarratives.buildProviderPaymentHtml(entry.providerType, entry.stateSlug, entry.citySlug || null);
     }
     if (engineId === 'social-security' || engineId === 'medicaid') {
       entry.applicationMethods = localNarratives.buildEngineActionSteps(engineId, entry.stateSlug, entry.citySlug || null);

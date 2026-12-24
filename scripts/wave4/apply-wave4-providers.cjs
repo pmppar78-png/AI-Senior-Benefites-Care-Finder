@@ -1028,7 +1028,7 @@ function buildRehabUpgradeSection(stOffice, cityName) {
     '          <tr><td><strong>SNF Rehab Days 21&ndash;100</strong></td><td><strong>$217.00 per day</strong> coinsurance</td><td>Medigap Plans C, D, F, G, M, and N typically cover this daily coinsurance</td></tr>\n' +
     '          <tr><td><strong>Days 101 and Beyond</strong></td><td>All costs (100% out-of-pocket)</td><td>Long-term custodial care is not covered by Medicare; Medicaid or LTC insurance may apply</td></tr>\n' +
     '        </tbody></table></div>\n' +
-    '      <div class="cms-footnote"><em>Medicare Advantage note:</em> Many Part C plans waive the 3-day inpatient rule but require in-network facilities and written prior authorization before transferring to a ' + escHtml(place) + ' rehab center.</div>\n' +
+    '      <div class="cms-footnote"><em>Medicare Advantage note:</em> Many Part C plans waive the 3-day inpatient rule but require in-network facilities and written prior authorization before transferring to a rehab center in ' + escHtml(place) + '.</div>\n' +
     '      <h3>How to Compare Rehabilitation Centers in ' + escHtml(place) + '</h3>\n' +
     '      <ul>\n' +
     '        <li><strong>Check short-stay quality on Care Compare:</strong> On <a href="https://www.medicare.gov/care-compare/?providerType=NursingHome" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a>, look specifically at the <em>short-stay</em> metrics: percentage of patients discharged safely back to the community and 30-day hospital re-admission rate.</li>\n' +
@@ -1329,6 +1329,19 @@ function main() {
           '        <li>\n          <div class="step-content">\n            <h4>' + localNarratives.escHtml(s.title) + '</h4>\n            <p>' + localNarratives.escHtml(s.description) + '</p>\n          </div>\n        </li>'
         ).join('\n') + '\n      </ol>';
         html = html.replace(/(<section class="content-section" id="how-to-choose">[\s\S]*?)<ol class="steps-list">[\s\S]*?<\/ol>/i, (_, pre) => pre + stepsHtml);
+        const ovHtml = localNarratives.buildProviderOverviewHtml(pt, st, t.city);
+        html = html.replace(/(<section class="content-section" id="overview">\s*<h2[^>]*>[\s\S]*?<\/h2>\s*)<p>Finding the right[\s\S]*?<\/p>/i, (_, pre) => pre + ovHtml);
+        const dirHtml = localNarratives.buildProviderDirectoriesHtml(pt, st, t.city);
+        html = html.replace(/(<section class="content-section" id="find-real">\s*<h2[^>]*>[\s\S]*?<\/h2>\s*)<p>Rather than listing[\s\S]*?<\/ul>/i, (_, pre) => pre + dirHtml);
+        const qgHtml = localNarratives.buildProviderQualityIntroHtml(pt, st, t.city);
+        html = html.replace(/(<section class="content-section" id="quality-guide">\s*<h2[^>]*>[\s\S]*?<\/h2>\s*)[\s\S]*?(?=<\/section>)/i, (_, pre) => pre + qgHtml + '\n    ');
+        const payHtml = localNarratives.buildProviderPaymentHtml(pt, st, t.city);
+        html = html.replace(/(<section class="content-section" id="payment">\s*<h2[^>]*>[\s\S]*?<\/h2>\s*)[\s\S]*?(?=<\/section>)/i, (_, pre) => pre + payHtml + '\n    ');
+        const qs = localNarratives.buildProviderQuestionsToAsk(pt, st, t.city);
+        if (qs && qs.length > 0) {
+          const qsHtml = '<ul>\n' + qs.map(q => '        <li>' + localNarratives.escHtml(q) + '</li>').join('\n') + '\n      </ul>';
+          html = html.replace(/(<section class="content-section" id="questions-to-ask">[\s\S]*?)<ul>[\s\S]*?<\/ul>/i, (_, pre) => pre + qsHtml);
+        }
         const faqEngine = pt === 'home-health-agencies' ? 'home-care' : 'long-term-care';
         const ptLbl = ({ 'nursing-homes': 'Nursing Homes', 'home-health-agencies': 'Home Health Agencies', 'hospice-providers': 'Hospice Providers', 'assisted-living-facilities': 'Assisted Living Facilities', 'memory-care-facilities': 'Memory Care Facilities', 'rehabilitation-centers': 'Rehabilitation Centers', 'adult-day-care': 'Adult Day Care Centers' })[pt] || pt;
         const cityFaqs = localNarratives.buildStateSpecificFaqs(faqEngine, st, t.city, ptLbl);
