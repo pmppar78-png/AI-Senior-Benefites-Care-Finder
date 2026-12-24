@@ -1,0 +1,91 @@
+{
+  "version": "2026.1",
+  "generated_date": "2026-12-24",
+  "site": "seniorbenefitscarefinder.com",
+  "entries": {
+    "medicaid": {
+      "binder_cta": {
+        "headline": "Keep Your Medicaid Paperwork & 60-Month Look-Back Organized",
+        "body": "Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.",
+        "button_text": "See What's Inside the $24 Binder",
+        "url": "/senior-benefits-binder/"
+      },
+      "care_matching_cta": {
+        "headline": "Need Local Medicaid Waiver or Long-Term Care Guidance?",
+        "body": "Before sharing your phone number with a commercial placement site, start with free, federally funded county counselors who never take facility commissions. Use our Ethical Care Matching directory to reach your Area Agency on Aging and State Ombudsman directly.",
+        "button_text": "Explore Free Official Care Help",
+        "url": "/care-matching/"
+      }
+    },
+    "medicare": {
+      "binder_cta": {
+        "headline": "Walk Into Your Medicare or SHIP Review Ready With Every Form",
+        "body": "Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare & SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.",
+        "button_text": "View the $24 Printable Binder",
+        "url": "/senior-benefits-binder/"
+      },
+      "care_matching_cta": {
+        "headline": "Get Free, Commission-Free Medicare Counseling Near You",
+        "body": "Every state funds certified SHIP counselors who compare Medicare Advantage, Medigap, and Part D plans without selling insurance or earning sales commissions. Visit our Ethical Care Matching page to find official, zero-pressure local help right now.",
+        "button_text": "Find Free Official SHIP & Aging Help",
+        "url": "/care-matching/"
+      }
+    },
+    "va": {
+      "binder_cta": {
+        "headline": "Organize Service Records, Care Receipts & Benefit Letters in One Folder",
+        "body": "Whether you are pairing VA Aid and Attendance with Medicaid or documenting recurring medical expenses for SNAP and pension reviews, clean paper records speed up every claim. Our $24 printable 16-page Senior Benefits Binder gives families ready-to-print checklists, caseworker logs, and 2026 federal benefit tables.",
+        "button_text": "Preview the $24 Senior Benefits Binder",
+        "url": "/senior-benefits-binder/"
+      },
+      "care_matching_cta": {
+        "headline": "Start With Commission-Free Veteran & Senior Care Support",
+        "body": "Families comparing VA Homemaker Aide Care, assisted living, or respite options deserve straightforward guidance—not endless sales calls from referral brokers. Visit our Ethical Care Matching hub to connect directly with free public aging offices and resident advocates.",
+        "button_text": "Connect With Free Official Help",
+        "url": "/care-matching/"
+      }
+    },
+    "assisted-living": {
+      "binder_cta": {
+        "headline": "Prepare Your Family's Financial & Care Folder Before Touring",
+        "body": "Comparing monthly care tiers, Medicaid waiver rules, and out-of-pocket medical deductions is much less stressful when every account balance and benefit limit sits in one binder. Grab our $24 printable 16-page Senior Benefits Binder for 2026 federal tables, look-back logs, and caseworker tracking sheets.",
+        "button_text": "Get the $24 Printable Binder",
+        "url": "/senior-benefits-binder/"
+      },
+      "care_matching_cta": {
+        "headline": "Skip Commercial Referral Brokers—Use Commission-Free Care Help",
+        "body": "National placement websites often earn a full month's rent in referral commissions and skip nonprofit or Medicaid-friendly communities. Our Ethical Care Matching page links you straight to your local Area Agency on Aging and State Long-Term Care Ombudsman at zero cost.",
+        "button_text": "Go to Ethical Care Matching",
+        "url": "/care-matching/"
+      }
+    },
+    "providers": {
+      "binder_cta": {
+        "headline": "Bring One Clean Packet to Every Discharge Meeting & Facility Tour",
+        "body": "Hospital discharges and facility searches move fast, and missing one award letter or medication sheet can stall Medicaid or SNAP help. Our $24 printable 16-page Senior Benefits Binder keeps 2026 federal limits, SNAP medical deduction worksheets, and caseworker call logs together in one US-Letter PDF.",
+        "button_text": "See the $24 Senior Benefits Binder",
+        "url": "/senior-benefits-binder/"
+      },
+      "care_matching_cta": {
+        "headline": "Compare Facilities Without Getting Flooded by Sales Calls",
+        "body": "Want help interpreting nursing home star ratings, checking assisted living complaints, or lining up in-home care without giving your phone number to lead-generation sites? Start at our Ethical Care Matching hub for free, official federal and state resources.",
+        "button_text": "Use Ethical Care Matching",
+        "url": "/care-matching/"
+      }
+    },
+    "studies": {
+      "binder_cta": {
+        "headline": "Turn These 2026 Numbers Into an Actionable Family Checklist",
+        "body": "Data tables show where the gaps are, and clean paperwork is how families close them at the county office. Our $24 printable 16-page Senior Benefits Binder puts the 2026 federal limits, SNAP medical-deduction worksheet, Medicaid look-back log, and appeal templates right at your kitchen table.",
+        "button_text": "Download Details for the $24 Binder",
+        "url": "/senior-benefits-binder/"
+      },
+      "care_matching_cta": {
+        "headline": "Looking for Real Local Help Beyond the State Averages?",
+        "body": "If you are helping an older parent navigate nursing home quality, Medicaid waivers, or local aging benefits right now, start with free public programs that answer to residents rather than facility commissions. Visit our Ethical Care Matching page for direct official contacts.",
+        "button_text": "Find Free Local Senior Help",
+        "url": "/care-matching/"
+      }
+    }
+  }
+}

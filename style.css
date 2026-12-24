@@ -737,6 +737,7 @@ textarea:focus-visible {
   color: var(--accent);
 }
 .binder-callout p,
+.binder-callout .binder-copy,
 .cross-link-box p {
   margin: 0 0 0.65rem;
   font-size: 0.93rem;
