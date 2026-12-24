@@ -168,8 +168,8 @@
               <span class="tool-hint">Part B/D premiums, Medigap, Rx copays, dental, vision, mileage</span>
             </div>
             <div class="tool-field">
-              <label for="scLoc">6. County or ZIP (optional)</label>
-              <input id="scLoc" name="loc" type="text" maxlength="60" placeholder="e.g., Allegheny or 15213" />
+              <label for="scLoc">6. City or County (optional)</label>
+              <input id="scLoc" name="loc" type="text" maxlength="60" placeholder="e.g., Pittsburgh or Allegheny" />
               <span class="tool-hint">Used locally in your browser to highlight matching verified local offices</span>
             </div>
           </div>
@@ -439,24 +439,30 @@
     
     var OFFICES_CACHE = null;
     var LOCAL_OFFICES_CACHE = null;
+    var MEDICAID_LOCAL_CACHE = null;
     function escO(s) {
       return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
     function renderWhereToApply(stateCode, stateName, locQuery) {
       var wrap = document.getElementById('whereToApplyWrap');
       if (!wrap) return;
-      function paint(data, localData) {
+      function paint(data, localData, medLocalData) {
         var st = data && data.states && data.states[stateCode];
         if (!st) { wrap.innerHTML = ''; return; }
         var sn = st.snap || {};
         var md = st.medicaid || {};
         var ec = st.eldercare || { name: 'Eldercare Locator', phone: '1-800-677-1116', website: 'https://eldercare.acl.gov/' };
         var q = (locQuery || '').trim().toLowerCase();
+        var isZipOnly = /^\d{5}(?:-\d{4})?$/.test(q);
+        var zipNote = isZipOnly ? '<p style="margin:0 0 0.75rem;padding:0.65rem 0.85rem;background:rgba(56,189,248,0.12);border-left:3px solid #38bdf8;border-radius:0.4rem;font-size:0.9rem;"><strong>Tip:</strong> Enter your <strong>city or county name</strong> (for example, Pittsburgh or Allegheny) to highlight matching local offices in ' + escO(stateName) + '. Official statewide offices are listed below.</p>' : '';
 
         var audited = (localData && localData.audited_local_offices || []).filter(function(o) { return o.state_slug === st.slug; });
         var metroAaas = (localData && localData.top_50_metro_aaas || []).filter(function(m) { return m.state === stateCode; });
         var localMatches = [];
         var metroMatches = [];
+        var medAgency = ((medLocalData && medLocalData.state_medicaid_agencies) || []).filter(function(a) { return a.state_abbr === stateCode; })[0] || null;
+        var medMetros = ((medLocalData && medLocalData.top_50_metro_medicaid_offices) || []).filter(function(m) { return m.state_abbr === stateCode; });
+        var medMatches = [];
 
         if (q) {
           localMatches = audited.filter(function(o) {
@@ -467,8 +473,13 @@
             var hay = ((m.metro || '') + ' ' + (m.counties_or_city_covered || '') + ' ' + (m.aaa_name || '')).toLowerCase();
             return hay.indexOf(q) !== -1;
           });
+          medMatches = medMetros.filter(function(m) {
+            var hay = ((m.city_slug || '').replace(/-/g, ' ') + ' ' + (m.metro || '') + ' ' + (m.county_or_city || '') + ' ' + (m.office_name || '')).toLowerCase();
+            return !isZipOnly && hay.indexOf(q) !== -1;
+          });
         } else {
           metroMatches = metroAaas.slice(0, 2);
+          medMatches = medMetros.slice(0, 2);
         }
 
         var snapLinks = [];
@@ -500,26 +511,39 @@
           rows += '<tr><td><strong>' + escO(m.aaa_name) + '</strong> (Metro AAA &mdash; ' + escO(m.metro) + ')<br><span style="font-size:0.78rem;color:var(--text-muted);">' + escO(m.counties_or_city_covered || '') + '</span></td><td>' + escO(m.phone || '&mdash;') + '</td><td>' + (href ? '<a href="' + escO(href) + '" target="_blank" rel="noopener noreferrer">Official AAA Website</a>' : '&mdash;') + '</td></tr>';
         });
 
+        medMatches.slice(0, 3).forEach(function(m) {
+          var key = 'med:' + (m.office_name || '').toLowerCase();
+          if (seen[key]) return; seen[key] = true;
+          rows += '<tr><td><strong>' + escO(m.office_name) + '</strong> (Local Medicaid Office &mdash; ' + escO(m.metro || '') + ')<br><span style="font-size:0.78rem;color:var(--text-muted);">Serves: ' + escO(m.county_or_city || '') + '</span></td><td>' + escO(m.phone || '&mdash;') + '</td><td>' + (m.website_url ? '<a href="' + escO(m.website_url) + '" target="_blank" rel="noopener noreferrer">Official Medicaid Office Page</a>' : '&mdash;') + '</td></tr>';
+        });
+        if (medAgency && medAgency.office_locator_url && medMatches.length === 0) {
+          var agLinks = '<a href="' + escO(medAgency.office_locator_url) + '" target="_blank" rel="noopener noreferrer">Medicaid Office Directory</a>';
+          if (medAgency.application_portal_url && medAgency.application_portal_url !== medAgency.office_locator_url) agLinks += ' &middot; <a href="' + escO(medAgency.application_portal_url) + '" target="_blank" rel="noopener noreferrer">Apply for Medicaid</a>';
+          rows += '<tr><td><strong>' + escO(medAgency.agency_name || medAgency.program_name) + '</strong> (Medicaid Office Locator)<br><span style="font-size:0.78rem;color:var(--text-muted);">' + escO(medAgency.office_locator_note || 'Official local Medicaid office directory') + '</span></td><td>' + escO(medAgency.phone || '&mdash;') + '</td><td>' + agLinks + '</td></tr>';
+        }
+
         var localNote = '';
-        if (q && !localMatches.length && !metroMatches.length) {
+        if (q && !localMatches.length && !metroMatches.length && !medMatches.length) {
           localNote = '<p class="tool-hint" style="margin-top:0.45rem;">No city/county row matched &ldquo;' + escO(locQuery) + '&rdquo; in our verified local office inventory yet. Use ' +
             (sn.localOfficeDirectory ? '<a href="' + escO(sn.localOfficeDirectory) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">' + escO(stateName) + '&rsquo;s official local office directory</a>' : 'the state SNAP/Medicaid links above') +
             ' or call the Eldercare Locator at <strong>1-800-677-1116</strong> for your county office.</p>';
         }
 
         wrap.innerHTML =
-          '<h3 style="margin:0 0 0.45rem;color:var(--accent);font-size:1.05rem;">Where to Apply in ' + escO(stateName) + ' (Official Contacts)</h3>' +
+          zipNote + '<h3 style="margin:0 0 0.45rem;color:var(--accent);font-size:1.05rem;">Where to Apply in ' + escO(stateName) + ' (Official Contacts)</h3>' +
           '<div class="cms-table-wrap"><table class="cms-table"><caption>Official free government offices for ' + escO(stateName) + ' &mdash; plain links, zero referral fees, zero server storage</caption>' +
           '<thead><tr><th>Program / Agency</th><th>Phone</th><th>Official Links</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + localNote;
       }
-      if (OFFICES_CACHE && LOCAL_OFFICES_CACHE) { paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE); return; }
+      if (OFFICES_CACHE && LOCAL_OFFICES_CACHE && MEDICAID_LOCAL_CACHE) { paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE, MEDICAID_LOCAL_CACHE); return; }
       Promise.all([
         OFFICES_CACHE ? Promise.resolve(OFFICES_CACHE) : fetch('/data/offices/state-offices.json').then(function(r){ return r.ok ? r.json() : null; }),
-        LOCAL_OFFICES_CACHE ? Promise.resolve(LOCAL_OFFICES_CACHE) : fetch('/data/offices/local-offices.json').then(function(r){ return r.ok ? r.json() : null; })
+        LOCAL_OFFICES_CACHE ? Promise.resolve(LOCAL_OFFICES_CACHE) : fetch('/data/offices/local-offices.json').then(function(r){ return r.ok ? r.json() : null; }),
+        MEDICAID_LOCAL_CACHE ? Promise.resolve(MEDICAID_LOCAL_CACHE) : fetch('/data/offices/medicaid-local-offices.json').then(function(r){ return r.ok ? r.json() : null; })
       ]).then(function(res) {
         if (res[0]) OFFICES_CACHE = res[0];
         if (res[1]) LOCAL_OFFICES_CACHE = res[1];
-        if (OFFICES_CACHE) paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE);
+        if (res[2]) MEDICAID_LOCAL_CACHE = res[2];
+        if (OFFICES_CACHE) paint(OFFICES_CACHE, LOCAL_OFFICES_CACHE, MEDICAID_LOCAL_CACHE);
       }).catch(function() {});
     }
 

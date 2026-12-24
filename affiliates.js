@@ -307,3 +307,5 @@
     init();
   }
 })();
+
+(function(){function b(){document.querySelectorAll('.faq-question').forEach(function(el){if(el.dataset.sbcfFaqBound)return;el.dataset.sbcfFaqBound='1';el.addEventListener('click',function(){var it=el.closest('.faq-item');var ex=el.getAttribute('aria-expanded')==='true';el.setAttribute('aria-expanded',ex?'false':'true');if(it)it.classList.toggle('open',!ex);});});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',b);else b();})();

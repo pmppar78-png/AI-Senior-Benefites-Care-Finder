@@ -52,7 +52,8 @@ function shouldNoindex(urlPath) {
   if (urlPath === '/404.html') return true;
   if (gscPaths.has(urlPath) || gscPaths.has(urlPath.replace(/\/$/, ''))) return false;
   if (urlPath.startsWith('/low-income-programs/snap/')) return false;
-  if (urlPath.startsWith('/providers/')) return true;
+  // All /providers/ pages now carry real CMS directories, CareScout pricing, state licensing/Ombudsman lookups, or CMS SNF rehab metrics
+  if (urlPath.startsWith('/providers/')) return false;
   const segs = urlPath.split('/').filter(Boolean);
   if (segs.length >= 4 || (segs.length === 3 && !['compare', 'tools', 'author'].includes(segs[0]))) {
     return true;
@@ -67,7 +68,7 @@ function getSilo(urlPath) {
       urlPath.startsWith('/editorial-policy/') || urlPath.startsWith('/fact-checking/') ||
       urlPath.startsWith('/how-we-research/') || urlPath.startsWith('/privacy-policy/') ||
       urlPath.startsWith('/terms-of-use/') || urlPath.startsWith('/transparency/') ||
-      urlPath.startsWith('/sources-methodology/') || urlPath.startsWith('/sitemap-guide/') ||
+      urlPath.startsWith('/sources-methodology/') || urlPath.startsWith('/studies/') || urlPath.startsWith('/care-matching/') || urlPath.startsWith('/ethical-local-sponsors/') || urlPath.startsWith('/sitemap-guide/') ||
       urlPath.startsWith('/ethical-local-sponsors/') || urlPath.startsWith('/senior-discounts/') ||
       urlPath.startsWith('/senior-life-insurance/') || urlPath.startsWith('/senior-financial-assistance/') ||
       urlPath.startsWith('/senior-care-planning/') || urlPath.startsWith('/caregiver-resources/') ||

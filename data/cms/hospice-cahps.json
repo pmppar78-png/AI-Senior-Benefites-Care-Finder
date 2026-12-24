@@ -1,0 +1,483 @@
+{
+  "source": "CMS Care Compare \u2014 CAHPS Hospice Survey Data (datasets a55e-5b88 & 7cv8-v37d)",
+  "released": "Dec 2, 2026",
+  "surveyDateRange": "01/01/2024-12/31/2025",
+  "measures": {
+    "EMO_REL_TBV": "The hospice team provided the right amount of emotional and spiritual support",
+    "RATING_TBV": "Caregivers rated the hospice agency a 9 or 10",
+    "RECOMMEND_TBV": "YES, they would definitely recommend the hospice",
+    "RESPECT_TBV": "The hospice team always treated the patient with respect",
+    "SYMPTOMS_TBV": "The patient always got the help they needed for pain and symptoms",
+    "TEAM_COMM_TBV": "The hospice team always communicated well",
+    "TIMELY_CARE_TBV": "The hospice team always provided timely help"
+  },
+  "national": {
+    "EMO_REL_TBV": 91,
+    "RATING_TBV": 83,
+    "RECOMMEND_TBV": 85,
+    "RESPECT_TBV": 92,
+    "SYMPTOMS_TBV": 77,
+    "TEAM_COMM_TBV": 82,
+    "TIMELY_CARE_TBV": 78
+  },
+  "states": {
+    "AK": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 92,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 77
+    },
+    "AL": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 87,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 82,
+      "TEAM_COMM_TBV": 86,
+      "TIMELY_CARE_TBV": 83
+    },
+    "AR": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 88,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 80,
+      "TEAM_COMM_TBV": 84,
+      "TIMELY_CARE_TBV": 82
+    },
+    "AZ": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 78
+    },
+    "CA": {
+      "EMO_REL_TBV": 90,
+      "RATING_TBV": 81,
+      "RECOMMEND_TBV": 82,
+      "RESPECT_TBV": 90,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 80,
+      "TIMELY_CARE_TBV": 73
+    },
+    "CO": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 83,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 75
+    },
+    "CT": {
+      "EMO_REL_TBV": 91,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 84,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 74
+    },
+    "DE": {
+      "EMO_REL_TBV": 91,
+      "RATING_TBV": 83,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 77
+    },
+    "FL": {
+      "EMO_REL_TBV": 89,
+      "RATING_TBV": 80,
+      "RECOMMEND_TBV": 82,
+      "RESPECT_TBV": 88,
+      "SYMPTOMS_TBV": 74,
+      "TEAM_COMM_TBV": 78,
+      "TIMELY_CARE_TBV": 73
+    },
+    "GA": {
+      "EMO_REL_TBV": 91,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 78
+    },
+    "HI": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 87,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 84,
+      "TIMELY_CARE_TBV": 78
+    },
+    "IA": {
+      "EMO_REL_TBV": 94,
+      "RATING_TBV": 87,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 94,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 80
+    },
+    "ID": {
+      "EMO_REL_TBV": 94,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 79
+    },
+    "IL": {
+      "EMO_REL_TBV": 91,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 83,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 77
+    },
+    "IN": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 78
+    },
+    "KS": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 86,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 81
+    },
+    "KY": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 88,
+      "RECOMMEND_TBV": 90,
+      "RESPECT_TBV": 94,
+      "SYMPTOMS_TBV": 82,
+      "TEAM_COMM_TBV": 86,
+      "TIMELY_CARE_TBV": 84
+    },
+    "LA": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 86,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 82,
+      "TEAM_COMM_TBV": 85,
+      "TIMELY_CARE_TBV": 82
+    },
+    "MA": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 77
+    },
+    "MD": {
+      "EMO_REL_TBV": 89,
+      "RATING_TBV": 80,
+      "RECOMMEND_TBV": 83,
+      "RESPECT_TBV": 90,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 80,
+      "TIMELY_CARE_TBV": 74
+    },
+    "ME": {
+      "EMO_REL_TBV": 94,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 94,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 79
+    },
+    "MI": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 83,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 77
+    },
+    "MN": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 76
+    },
+    "MO": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 80
+    },
+    "MS": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 86,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 81,
+      "TEAM_COMM_TBV": 85,
+      "TIMELY_CARE_TBV": 82
+    },
+    "MT": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 88,
+      "RESPECT_TBV": 94,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 78
+    },
+    "NC": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 87,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 85,
+      "TIMELY_CARE_TBV": 81
+    },
+    "ND": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 88,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 79
+    },
+    "NE": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 80
+    },
+    "NH": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 79
+    },
+    "NJ": {
+      "EMO_REL_TBV": 91,
+      "RATING_TBV": 80,
+      "RECOMMEND_TBV": 82,
+      "RESPECT_TBV": 90,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 79,
+      "TIMELY_CARE_TBV": 74
+    },
+    "NM": {
+      "EMO_REL_TBV": 90,
+      "RATING_TBV": 81,
+      "RECOMMEND_TBV": 82,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 80,
+      "TIMELY_CARE_TBV": 75
+    },
+    "NV": {
+      "EMO_REL_TBV": 90,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 82,
+      "RESPECT_TBV": 90,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 80,
+      "TIMELY_CARE_TBV": 75
+    },
+    "NY": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 88,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 84,
+      "TIMELY_CARE_TBV": 79
+    },
+    "OH": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 83,
+      "RECOMMEND_TBV": 84,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 78
+    },
+    "OK": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 87,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 81
+    },
+    "OR": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 80,
+      "TIMELY_CARE_TBV": 75
+    },
+    "PA": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 79
+    },
+    "PR": {
+      "EMO_REL_TBV": 85,
+      "RATING_TBV": 80,
+      "RECOMMEND_TBV": 80,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 72,
+      "TEAM_COMM_TBV": 79,
+      "TIMELY_CARE_TBV": 76
+    },
+    "RI": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 77
+    },
+    "SC": {
+      "EMO_REL_TBV": 91,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 79
+    },
+    "SD": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 78,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 80
+    },
+    "TN": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 83,
+      "TIMELY_CARE_TBV": 80
+    },
+    "TX": {
+      "EMO_REL_TBV": 90,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 83,
+      "RESPECT_TBV": 90,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 77
+    },
+    "UT": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 84,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 77,
+      "TEAM_COMM_TBV": 82,
+      "TIMELY_CARE_TBV": 76
+    },
+    "VA": {
+      "EMO_REL_TBV": 90,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 83,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 77
+    },
+    "VT": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 90,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 84,
+      "TIMELY_CARE_TBV": 78
+    },
+    "WA": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 82,
+      "RECOMMEND_TBV": 86,
+      "RESPECT_TBV": 91,
+      "SYMPTOMS_TBV": 75,
+      "TEAM_COMM_TBV": 80,
+      "TIMELY_CARE_TBV": 74
+    },
+    "WI": {
+      "EMO_REL_TBV": 93,
+      "RATING_TBV": 83,
+      "RECOMMEND_TBV": 85,
+      "RESPECT_TBV": 92,
+      "SYMPTOMS_TBV": 76,
+      "TEAM_COMM_TBV": 81,
+      "TIMELY_CARE_TBV": 77
+    },
+    "WV": {
+      "EMO_REL_TBV": 92,
+      "RATING_TBV": 85,
+      "RECOMMEND_TBV": 89,
+      "RESPECT_TBV": 93,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 85,
+      "TIMELY_CARE_TBV": 82
+    },
+    "WY": {
+      "EMO_REL_TBV": 94,
+      "RATING_TBV": 88,
+      "RECOMMEND_TBV": 90,
+      "RESPECT_TBV": 94,
+      "SYMPTOMS_TBV": 79,
+      "TEAM_COMM_TBV": 86,
+      "TIMELY_CARE_TBV": 82
+    }
+  }
+}
