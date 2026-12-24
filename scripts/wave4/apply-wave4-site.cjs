@@ -198,6 +198,9 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
   }
   const NON_DIR = new Set(['assisted-living-facilities', 'memory-care-facilities', 'rehabilitation-centers', 'adult-day-care']);
   const CMS_DIR = new Set(['nursing-homes', 'home-health-agencies', 'hospice-providers']);
+  const GSC_PROTECTED = new Set(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'engines', 'data', 'gsc-protected-paths.json'), 'utf8')).map((u) => (u.endsWith('/') ? u : u + '/')));
+  const protectedProviderUrls = new Set();
+  let gscKept = 0;
   const noindexUrls = new Set();
   let niCount = 0;
   const provRoot = path.join(REPO_ROOT, 'providers');
@@ -206,10 +209,21 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
     if (rel.length !== 4 || rel[3] !== 'index.html') continue;
     const cat = rel[0];
     let h = fs.readFileSync(fp, 'utf8');
+    const urlPath = '/providers/' + rel[0] + '/' + rel[1] + '/' + rel[2] + '/';
     let makeNoindex = NON_DIR.has(cat);
     if (CMS_DIR.has(cat)) {
       const links = new Set((h.match(/care-compare\/details\/[^"\s]+/g) || []));
       makeNoindex = links.size === 0;
+    }
+    if (GSC_PROTECTED.has(urlPath)) {
+      // Never noindex a Search Console protected URL; restore index if a previous pass noindexed it
+      if (/<meta\s+name=["']robots["'][^>]*noindex[^>]*>/i.test(h)) {
+        h = h.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index, follow" />');
+        fs.writeFileSync(fp, h);
+      }
+      if (makeNoindex) gscKept++;
+      protectedProviderUrls.add('https://seniorbenefitscarefinder.com' + urlPath);
+      continue;
     }
     if (!makeNoindex) continue;
     if (/<meta\s+name=["']robots["'][^>]*>/i.test(h)) {
@@ -231,6 +245,20 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
       return m;
     });
     if (y !== x) fs.writeFileSync(sp, y);
+  }
+  const spp = path.join(REPO_ROOT, 'sitemap-providers.xml');
+  if (fs.existsSync(spp)) {
+    let sm = fs.readFileSync(spp, 'utf8');
+    let added = 0;
+    for (const u of [...protectedProviderUrls].sort()) {
+      if (noindexUrls.has(u)) continue;
+      if (!sm.includes('<loc>' + u + '</loc>')) {
+        sm = sm.replace('</urlset>', () => '  <url><loc>' + u + '</loc><lastmod>2026-12-24</lastmod></url>\n</urlset>');
+        added++;
+      }
+    }
+    fs.writeFileSync(spp, sm);
+    console.log('[wave4/honest-reaudit] GSC-protected provider city pages kept indexable: ' + gscKept + '; re-added to sitemap-providers.xml: ' + added);
   }
   console.log('[wave4/honest-reaudit] placeholders fixed on ' + phFixed + ' files; date fixes ' + dates + '; caption files ' + caps + '; noindexed non-directory city pages ' + niCount + '; sitemap entries pruned ' + pruned);
 })();
@@ -338,3 +366,150 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
   }
   console.log('[wave4/honest-reaudit] category index guides added: ' + guides);
 })();
+
+// ===== Sitewide polish: title fixes (Dec 24, 2026) =====
+(function sitewideTitleFixes() {
+  const SPECIAL = {
+    '/medicaid/eligibility/illinois/aurora-il/': 'Illinois Medicaid (HFS) Eligibility in Aurora, IL (2026)',
+    '/medicaid/eligibility/illinois/joliet/': 'Illinois Medicaid (HFS) Eligibility in Joliet, IL (2026)',
+    '/medicaid/eligibility/oregon/eugene/': 'Oregon Health Plan (OHP) Medicaid in Eugene, OR (2026)',
+  };
+  function walk(dir, out) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) walk(fp, out);
+      else if (e.isFile() && e.name.endsWith('.html')) out.push(fp);
+    }
+    return out;
+  }
+  const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const encode = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function shorten(t) {
+    if (SPECIAL_TEXT[t]) return SPECIAL_TEXT[t];
+    const m = t.match(/^(.*?)\s[–—]\s.*$/);
+    if (m && m[1].length <= 70 && m[1].length >= 25) return m[1];
+    const c = t.match(/^(.*?):\s.*$/);
+    if (c && c[1].length <= 70 && c[1].length >= 25) return c[1];
+    let x = t.replace(/^How to Find /, '').replace(/ \(2026 Guide\)$/, ' (2026)');
+    x = x.replace(/\s*\((Chronic Obstructive Pulmonary Disease)\)/, '');
+    if (x.length > 70) x = x.replace(/\s*[–—]\s*.*$/, '');
+    return x;
+  }
+  const SPECIAL_TEXT = {
+    'Benefits for Seniors with COPD (Chronic Obstructive Pulmonary Disease) (2026) — Financial Help & Programs': 'Benefits for Seniors with COPD (2026): Financial Help & Programs',
+    '2026 Senior Benefits, SNAP & Medicaid Application Binder ($24 Printable PDF)': '2026 Senior Benefits & SNAP Application Binder ($24 PDF)',
+    'Delaware Rx Help 2026: Delaware Prescription Assistance Program (DPAP) + Extra Help': 'Delaware Rx Help 2026: DPAP & Extra Help for Seniors',
+    'Maine Rx Help 2026: Low Cost Drugs for the Elderly or Disabled (DEL) + Extra Help': 'Maine Rx Help 2026: DEL Program & Extra Help for Seniors',
+    'Maryland Rx Help 2026: Senior Prescription Drug Assistance Program (SPDAP) + Extra Help': 'Maryland Rx Help 2026: SPDAP & Extra Help for Seniors',
+    'New York Rx Help 2026: EPIC (Elderly Pharmaceutical Insurance Coverage) + Extra Help': 'New York Rx Help 2026: EPIC Program & Extra Help for Seniors',
+  };
+  let changed = 0;
+  for (const fp of walk(REPO_ROOT, [])) {
+    let h = fs.readFileSync(fp, 'utf8');
+    if (/<meta\s+name=["']robots["'][^>]*noindex/i.test(h)) continue;
+    const tm = h.match(/<title>([\s\S]*?)<\/title>/i);
+    if (!tm) continue;
+    const urlPath = '/' + path.relative(REPO_ROOT, fp).split(path.sep).join('/').replace(/index\.html$/, '');
+    const cur = decode(tm[1].trim());
+    let next = SPECIAL[urlPath] || cur;
+    if (!SPECIAL[urlPath] && cur.length > 70) next = shorten(cur);
+    if (next === cur) {
+      // keep social titles in sync when <title> itself is fine
+      const ogM = h.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i);
+      const twM = h.match(/<meta\s+name=["']twitter:title["']\s+content=["']([^"']*)["']/i);
+      const off = [ogM, twM].some((x) => x && decode(x[1].trim()) !== cur);
+      if (!off) continue;
+    }
+    const enc = encode(next);
+    h = h.replace(/<title>[\s\S]*?<\/title>/i, () => '<title>' + enc + '</title>');
+    h = h.replace(/(<meta\s+property=["']og:title["']\s+content=["'])[^"']*(["'])/i, (_, a, b) => a + enc + b);
+    h = h.replace(/(<meta\s+name=["']twitter:title["']\s+content=["'])[^"']*(["'])/i, (_, a, b) => a + enc + b);
+    fs.writeFileSync(fp, h);
+    changed++;
+  }
+  console.log('[sitewide-polish] titles updated: ' + changed);
+})();
+
+// ===== Sitewide polish: monetization placements (Dec 24, 2026) =====
+(function sitewideMonetization() {
+  function walk(dir, out) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) walk(fp, out);
+      else if (e.isFile() && e.name.endsWith('.html')) out.push(fp);
+    }
+    return out;
+  }
+  const BINDER = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable senior benefits application binder"><h3>Keep Every Benefit Application Organized</h3><p>Our <strong>2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</strong> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and appeal letter templates.</p><a class="binder-cta" href="/senior-benefits-binder/">Preview the 16-Page 2026 Application Binder &rarr;</a></aside>\n<!-- sitewide-binder-cta-end -->\n';
+  const CARE = '<!-- sitewide-care-matching-start -->\n    <p class="sitewide-care-matching" style="margin:1rem 0;"><a href="/care-matching/">Compare free official care-matching options &rarr;</a></p>\n<!-- sitewide-care-matching-end -->\n';
+  let aff = 0, binder = 0, care = 0;
+  for (const fp of walk(REPO_ROOT, [])) {
+    let h = fs.readFileSync(fp, 'utf8');
+    const urlPath = '/' + path.relative(REPO_ROOT, fp).split(path.sep).join('/').replace(/index\.html$/, '');
+    const orig = h;
+    const noMain = !/<\/main>/i.test(h);
+    if (noMain) continue;
+    // affiliates.js
+    const wantAff = urlPath.startsWith('/low-income-programs/snap/') ||
+      urlPath.startsWith('/assisted-living/') ||
+      /^\/providers\/[^/]+\/$/.test(urlPath) ||
+      urlPath.startsWith('/studies/') ||
+      urlPath.startsWith('/tools/') ||
+      urlPath.startsWith('/disability-benefits/') ||
+      urlPath.startsWith('/medicare/') ||
+      urlPath.startsWith('/prescription-assistance/');
+    if (wantAff && !/src=["']\/affiliates\.js["']/.test(h) && /<\/body>/i.test(h)) {
+      h = h.replace(/<\/body>/i, () => '<script src="/affiliates.js" defer><\/script>\n</body>');
+      aff++;
+    }
+    // binder CTA
+    const wantBinder = urlPath === '/' ||
+      urlPath.startsWith('/providers/') ||
+      urlPath.startsWith('/medicaid/') ||
+      urlPath.startsWith('/medicare/') ||
+      urlPath.startsWith('/veterans-benefits/') ||
+      urlPath.startsWith('/assisted-living/cost/') ||
+      urlPath.startsWith('/studies/');
+    h = h.replace(/<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->\n?/g, '');
+    if (wantBinder && !h.includes('href="/senior-benefits-binder/"')) {
+      h = h.replace(/<\/main>/i, () => BINDER + '  </main>');
+      binder++;
+    }
+    // care-matching links
+    const isCatIdx = /^\/providers\/[^/]+\/$/.test(urlPath);
+    const wantCare = urlPath === '/providers/' || isCatIdx || urlPath.startsWith('/assisted-living/') || urlPath.startsWith('/tools/');
+    h = h.replace(/<!-- sitewide-care-matching-start -->[\s\S]*?<!-- sitewide-care-matching-end -->\n?/g, '');
+    if (wantCare && !h.includes('href="/care-matching/"')) {
+      h = h.replace(/<\/main>/i, () => CARE + '  </main>');
+      care++;
+    }
+    if (h !== orig) fs.writeFileSync(fp, h);
+  }
+  console.log('[sitewide-polish] affiliates.js added: ' + aff + '; binder CTAs added: ' + binder + '; care-matching links added: ' + care);
+})();
+
+// ===== Sitewide polish: stale "Updated" dates on every built page (Dec 24, 2026) =====
+(function sitewideDateRefresh() {
+  let n = 0;
+  function walkAll(dir, out) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) walkAll(fp, out);
+      else if (e.isFile() && e.name.endsWith('.html')) out.push(fp);
+    }
+    return out;
+  }
+  for (const fp of walkAll(REPO_ROOT, [])) {
+    const h = fs.readFileSync(fp, 'utf8');
+    let x = h.replace(/"dateModified"\s*:\s*"(?:2026-05-09|2026-11-15|May 9, 2026|November 15, 2026)"/g, () => '"dateModified": "2026-12-24"');
+    x = x.replace(/<time datetime="2026-(?:05-09|11-15)">(?:May 9|November 15), 2026<\/time>/g, () => '<time datetime="2026-12-24">December 24, 2026</time>');
+    x = x.replace(/Updated:?\s*(?:May 9|November 15), 2026/g, (m) => m.includes(':') ? 'Updated: December 24, 2026' : 'Updated December 24, 2026');
+    if (x !== h) { fs.writeFileSync(fp, x); n++; }
+  }
+  console.log('[sitewide-polish] stale dates refreshed sitewide: ' + n);
+})();
+
+require('./apply-sitewide-polish.cjs');
