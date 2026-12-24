@@ -383,7 +383,7 @@ function main() {
       nhInMetro: intOrNull(r.nursing_homes_in_metro) || 0,
     };
   }
-  fs.writeFileSync(path.join(CMS_OUT, 'city-metro-map.json', 'hospice-cahps.json'), JSON.stringify(cityMetroMap, null, 1));
+  fs.writeFileSync(path.join(CMS_OUT, 'city-metro-map.json'), JSON.stringify(cityMetroMap, null, 1));
 
   // 5. State Offices JSON (/data/offices/state-offices.json)
   const snapRows = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR, 'offices', 'snap_state_contacts.json'), 'utf8'));
@@ -463,7 +463,14 @@ function main() {
     },
     states: stateOffices,
   };
-  fs.writeFileSync(path.join(OFFICES_OUT, 'state-offices.json'), JSON.stringify(officesPayload, null, 1));
+  // Keep the committed, hand-verified state-offices.json (corrected URLs, no bot-challenge links)
+  // instead of regenerating it from the raw upstream snapshot.
+  const stateOfficesPath = path.join(OFFICES_OUT, 'state-offices.json');
+  if (fs.existsSync(stateOfficesPath) && fs.statSync(stateOfficesPath).size > 2) {
+    console.log('[wave4/build-data] Keeping committed verified data/offices/state-offices.json.');
+  } else {
+    fs.writeFileSync(stateOfficesPath, JSON.stringify(officesPayload, null, 1));
+  }
 
   console.log(`[wave4/build-data] Built 51-state CMS JSONs: NH=${nhTotal}, HH=${hhTotal}, Hospice=${hospTotal}, Offices=51 states (${localCsvRows.length} local rows)`);
 }

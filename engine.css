@@ -1054,3 +1054,25 @@
   text-decoration: none;
 }
 .local-help-card a:hover { text-decoration: underline; }
+.cms-table-title {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: rgba(15, 23, 42, 0.8);
+  margin: 0.75rem 0 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.cms-table-title + .cms-table-wrap {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.cms-table-title + .data-table-wrap {
+  margin-top: 0;
+}
