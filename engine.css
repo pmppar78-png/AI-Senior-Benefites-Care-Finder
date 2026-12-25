@@ -1155,4 +1155,5 @@
     color: var(--text-muted);
     margin-bottom: 0.15rem;
   }
+  .sitewide-local-guide table caption { display: block; width: 100%; text-align: left; }
 }
