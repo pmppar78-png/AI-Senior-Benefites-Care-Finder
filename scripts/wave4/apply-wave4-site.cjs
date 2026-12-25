@@ -647,7 +647,7 @@ require('./apply-sitewide-polish.cjs');
     h = h.replace(/<h3>Key Cost Factors in [^<]*<\/h3>\s*<ul>[\s\S]*?<\/ul>\s*/, '');
     const tbl = localTable(stateSlug, citySlug);
     h = h.replace(/<section class="content-section" id="eligibility-tips">[\s\S]*?<\/section>/, () =>
-      '<section class="content-section" id="eligibility-tips">\n      <h2>Local Costs, Licensing and Payment Help</h2>\n' + tbl + '\n    </section>');
+      '<section class="content-section sitewide-local-guide" id="eligibility-tips">\n      <h2>Local Costs, Licensing and Payment Help</h2>\n' + tbl + '\n    </section>');
     if (h !== orig) { fs.writeFileSync(fp, h); changed++; }
   }
 
