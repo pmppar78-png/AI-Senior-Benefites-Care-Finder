@@ -685,7 +685,7 @@ states.forEach(s => {
       { method: 'Private Pay', description: 'Out-of-pocket payment is the most common method', eligible: 'All residents' },
       { method: 'Long-Term Care Insurance', description: 'Policies may cover part or all of assisted living costs', eligible: 'Policyholders' },
       { method: 'Medicaid Waiver', description: `${waiverPhrase(s.slug, s.name, 'al')} may cover personal-care services in assisted living`, eligible: 'Income-qualified residents' },
-      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2025 rates) applied through ${f.vaDept || s.name + ' VA'}`, eligible: 'Qualifying veterans and spouses' },
+      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2026 rates) applied through ${f.vaDept || s.name + ' VA'}`, eligible: 'Qualifying veterans and spouses' },
     ],
     faqs: [
       firstFaq,
@@ -709,7 +709,7 @@ cities.forEach(c => {
     paymentOptions: [
       { method: 'Private Pay', description: 'Out-of-pocket payment', eligible: 'All residents' },
       { method: 'Long-Term Care Insurance', description: 'May cover costs', eligible: 'Policyholders' },
-      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2025 rates)`, eligible: 'Qualifying veterans' },
+      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2026 rates)`, eligible: 'Qualifying veterans' },
     ],
     faqs: [
       { question: `How much does assisted living cost in ${c.name}?`, answer: `The median is ${usd(cityCost)}/month (${cc.label('assistedLiving')}), against a national median of ${usd(NAT.monthly.assisted_living)}. Individual communities charge more or less depending on room type and care needs.` },
@@ -1153,7 +1153,7 @@ cities.forEach(c => {
     faqs: [
       { question: `What VA facilities are near ${c.name}, ${c.stateAbbr}?`, answer: `The ${c.name} area is served by VA medical centers and outpatient clinics. Visit va.gov/find-locations to find the nearest VA facility to your ${c.name} address.` },
       { question: `How do I find a Veterans Service Organization in ${c.name}?`, answer: `Contact the ${stName} Department of Veterans Affairs or visit va.gov to find accredited Veterans Service Organizations (VSOs) serving the ${c.name} area. VSOs can help you file claims at no cost.` },
-      { question: `Can ${c.name} veterans get help paying for home care?`, answer: `Yes, ${c.name} veterans may qualify for VA Aid & Attendance (up to ${aaMonthly}/month for a single veteran at December 2025 rates), VA home care programs, and ${stName} veteran assistance programs that help cover in-home care costs.` },
+      { question: `Can ${c.name} veterans get help paying for home care?`, answer: `Yes, ${c.name} veterans may qualify for VA Aid & Attendance (up to ${aaMonthly}/month for a single veteran at December 2026 rates), VA home care programs, and ${stName} veteran assistance programs that help cover in-home care costs.` },
     ],
     sources: [
       { title: 'VA.gov', url: 'https://www.va.gov' },

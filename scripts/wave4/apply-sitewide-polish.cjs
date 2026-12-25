@@ -213,10 +213,11 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
     ];
   }
   if (top === 'veterans-benefits') {
+    // The two generic checklist lines that were identical on every VA page (DD-214 papers,
+    // unreimbursed care expenses) are covered by the page's own application sections; the
+    // checklist keeps the steps that name this page's forms, agency and local office.
     return [
-      'Locate the veteran’s DD-214 discharge papers confirming wartime service dates and honorable discharge status.',
       'Prepare VA Form 21P-527EZ (pension) and VA Form 21-2680 (physician exam) if applying for 2026 Aid & Attendance in ' + geoLabel + '.',
-      'Document recurring unreimbursed medical and care expenses (assisted living, home care, or Medicare premiums) that reduce countable VA income.',
       'File at zero cost with an accredited Veterans Service Officer through ' + agency + ' (' + phone + ') or ' + localOffice + '.',
     ];
   }

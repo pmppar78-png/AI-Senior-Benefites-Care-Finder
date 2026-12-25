@@ -569,6 +569,8 @@ require('./apply-sitewide-polish.cjs');
     let x = h.replace(/\ba (Alabama|Alaska|Arizona|Arkansas|Idaho|Illinois|Indiana|Iowa|Ohio|Oklahoma|Oregon)\b/g, 'an $1');
     x = x.replace(/\bA (Alabama|Alaska|Arizona|Arkansas|Idaho|Illinois|Indiana|Iowa|Ohio|Oklahoma|Oregon)\b/g, 'An $1');
     x = x.replace(/\ba (SSI|SSDI|HMO)\b/g, 'an $1');
+    x = x.replace(/\ba (Aurora|Austin|Atlanta|Anchorage|Anaheim|Arlington|Akron|Albuquerque|Allentown|Amarillo|Ann Arbor|Asheville|Athens|Augusta|Oceanside|Oakland|Omaha|Orlando|Overland Park|Ontario|Oxnard|El Paso|Elk Grove|Eugene|Evansville|Erie|Escondido|Indianapolis|Irvine|Irving|Independence|Inglewood|Assisted|Adult|Area|Aging|Eldercare|Office|Olathe)\b/g, 'an $1');
+    x = x.replace(/\bA (Aurora|Austin|Atlanta|Anchorage|Anaheim|Arlington|Akron|Albuquerque|Allentown|Amarillo|Ann Arbor|Asheville|Athens|Augusta|Oceanside|Oakland|Omaha|Orlando|Overland Park|Ontario|Oxnard|El Paso|Elk Grove|Eugene|Evansville|Erie|Escondido|Indianapolis|Irvine|Irving|Independence|Inglewood)\b/g, 'An $1');
     if (x !== h) { fs.writeFileSync(fp, x); fixed++; }
   }
   console.log('[sitewide-polish] grammar fixes applied to files: ' + fixed);
@@ -576,31 +578,174 @@ require('./apply-sitewide-polish.cjs');
 
 
 
-// Hard build-time check: fail if template leaks appear inside <main> on any built HTML page.
+
+// ===== PR #77: assisted-living cost pages — replace repeated generic boilerplate with local data =====
+(function differentiateAssistedLivingCostPages() {
+  const ln = require('../../engines/lib/local-narratives.js');
+  const base = path.join(REPO_ROOT, 'assisted-living', 'cost');
+  if (!fs.existsSync(base)) return;
+  const esc = ln.escHtml;
+  const usd = (n) => (typeof n === 'number' && Number.isFinite(n)) ? '$' + Math.round(n).toLocaleString('en-US') : null;
+  let changed = 0;
+
+  function localTable(stateSlug, citySlug) {
+    const ctx = ln.getLocationContext(stateSlug, citySlug, 'assisted-living', 'cost');
+    const isDcMetro = stateSlug === 'virginia' && citySlug === 'washington-dc';
+    const place = isDcMetro ? 'Washington, DC' : (ctx.cityName ? (ctx.cityName + ', ' + ctx.abbr) : ctx.stateName);
+    const cc = ctx.cc || {};
+    const st = ctx.ccState || {};
+    const nat = ln.NAT_COSTS || {};
+    const rows = [];
+    const areaLabel = ctx.cityName ? (ctx.ccCity ? ctx.costArea : (ctx.stateName + ' (statewide)')) : ctx.stateName;
+    if (cc.assistedLiving) rows.push(['Assisted living, ' + areaLabel, usd(cc.assistedLiving) + '/month' + (nat.assisted_living ? ' (national median ' + usd(nat.assisted_living) + ')' : '')]);
+    if (ctx.cityName && ctx.ccCity && st.assistedLiving) rows.push(['Assisted living, ' + ctx.stateName + ' statewide', usd(st.assistedLiving) + '/month']);
+    if (cc.nursingHomeSemiPrivate) rows.push(['Nursing home, semi-private room', usd(cc.nursingHomeSemiPrivate) + '/month']);
+    if (cc.nursingHomePrivate) rows.push(['Nursing home, private room', usd(cc.nursingHomePrivate) + '/month']);
+    if (cc.homeCareMonthly) rows.push(['Home care, 44 hours/week', usd(cc.homeCareMonthly) + '/month' + (cc.homeCareHourly ? ' ($' + cc.homeCareHourly + '/hour)' : '')]);
+    if (cc.adultDayMonthly) rows.push(['Adult day care', usd(cc.adultDayMonthly) + '/month']);
+    const alr = ctx.alr || {};
+    if (alr.licensing_agency) {
+      const link = alr.inspection_lookup_url ? '<a href="' + esc(alr.inspection_lookup_url) + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">' + esc(alr.licensing_agency) + '</a>' : esc(alr.licensing_agency);
+      rows.push(['Licensing and inspection records', link, true]);
+    }
+    if (alr.ombudsman_program_name) rows.push(['Long-term care ombudsman', esc(alr.ombudsman_program_name) + (alr.ombudsman_phone ? ' (' + esc(ln.cleanPhone(alr.ombudsman_phone, alr.ombudsman_phone)) + ')' : ''), true]);
+    const waiver = ln.getWaiverName(ctx);
+    if (waiver) rows.push(['Medicaid long-term care program', esc((ctx.medicaidProgram || ctx.stateName + ' Medicaid') + ': ' + waiver), true]);
+    if (ctx.localOffice) rows.push(['Free local aging counseling', esc(ctx.localOffice), true]);
+    const nh = ctx.cms && ctx.cms.nh;
+    if (nh && nh.scopeCount) {
+      const where = nh.isCityMatch && ctx.cityName ? ctx.cityName : ctx.stateName;
+      rows.push(['CMS-certified nursing homes in ' + where, nh.scopeCount.toLocaleString('en-US') + (nh.avg ? ' (average overall rating ' + nh.avg + ' of 5)' : '')]);
+    }
+    return [
+      '<!-- al-cost-local-start -->',
+      '      <h3>Local Costs, Licensing and Help in ' + esc(place) + '</h3>',
+      '      <div class="cms-table-wrap">',
+      '        <table class="cms-table">',
+      '          <caption>CareScout 2025 medians and official ' + esc(ctx.stateName) + ' contacts for assisted living decisions</caption>',
+      '          <thead><tr><th>Item</th><th>Verified detail</th></tr></thead>',
+      '          <tbody>',
+      ...rows.map(([k, v, raw]) => '            <tr><td data-label="Item"><strong>' + esc(k) + '</strong></td><td data-label="Verified detail">' + (raw ? v : esc(v)) + '</td></tr>'),
+      '          </tbody>',
+      '        </table>',
+      '      </div>',
+      '<!-- al-cost-local-end -->',
+    ].join('\n');
+  }
+
+  function processFile(fp, stateSlug, citySlug) {
+    let h = fs.readFileSync(fp, 'utf8');
+    const orig = h;
+    h = h.replace(/\s*<!-- al-cost-local-start -->[\s\S]*?<!-- al-cost-local-end -->/g, '');
+    if (!/id="eligibility-tips"/.test(h)) return;
+    h = h.replace(/<p>Memory care is a specialized form of assisted living designed for individuals[\s\S]*?<\/p>\s*/, '');
+    for (const t of ['Consider shared rooms', 'Negotiate rates directly', 'Choose all-inclusive pricing', 'Use long-term care insurance', 'Compare home care as an alternative']) {
+      const re = new RegExp('\\s*<li>\\s*<div class="step-content">\\s*<h4>' + t + '<\\/h4>[\\s\\S]*?<\\/li>');
+      h = h.replace(re, '');
+    }
+    h = h.replace(/<p>Understanding how [^<]*assisted living costs compare to the national average helps families budget accurately and evaluate whether relocating could save money\.<\/p>\s*/, '');
+    h = h.replace(/<h3>Key Cost Factors in [^<]*<\/h3>\s*<ul>[\s\S]*?<\/ul>\s*/, '');
+    const tbl = localTable(stateSlug, citySlug);
+    h = h.replace(/<section class="content-section" id="eligibility-tips">[\s\S]*?<\/section>/, () =>
+      '<section class="content-section" id="eligibility-tips">\n      <h2>Local Costs, Licensing and Payment Help</h2>\n' + tbl + '\n    </section>');
+    if (h !== orig) { fs.writeFileSync(fp, h); changed++; }
+  }
+
+  for (const st of fs.readdirSync(base)) {
+    const sd = path.join(base, st);
+    if (!fs.statSync(sd).isDirectory()) continue;
+    const stHtml = path.join(sd, 'index.html');
+    if (fs.existsSync(stHtml)) processFile(stHtml, st, null);
+    for (const c of fs.readdirSync(sd)) {
+      const cd = path.join(sd, c);
+      if (!fs.statSync(cd).isDirectory()) continue;
+      const cHtml = path.join(cd, 'index.html');
+      if (fs.existsSync(cHtml)) processFile(cHtml, st, c);
+    }
+  }
+  console.log('[pr77] assisted-living cost pages differentiated with local data: ' + changed);
+})();
+
+
+// ===== PR #77: fix slug-style city labels ("Wilmington De, DE") and "Washington, VA" for the DC-metro page =====
+(function fixSlugStyleCityLabels() {
+  const SUF = 'al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy';
+  const sufRe = new RegExp('-(' + SUF + ')$');
+  const names = new Map();
+  try {
+    const cities = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'engines/data/top-cities.json'), 'utf8'));
+    for (const c of cities) if (c.slug && sufRe.test(c.slug)) names.set(c.stateSlug + '/' + c.slug, c.name);
+  } catch (_) {}
+  try {
+    const src = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'engines/data/sources/senior-benefits-sourced-2026.json'), 'utf8'));
+    for (const [k, v] of Object.entries(src.staticCityCare || {})) if (sufRe.test(k.split('/')[1] || '') && v && v.city) names.set(k, v.city);
+    for (const [k, v] of Object.entries(src.cities || {})) if (sufRe.test(k.split('/')[1] || '') && v && v.city) names.set(k, v.city);
+  } catch (_) {}
+  const titleCase = (slug) => slug.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const rules = [];
+  for (const [key, clean] of names) {
+    const slug = key.split('/')[1];
+    const full = titleCase(slug);
+    const suffix = slug.match(sufRe)[1];
+    const upper = full.slice(0, full.length - suffix.length) + suffix.toUpperCase();
+    for (const bad of new Set([full, upper])) {
+      if (bad !== clean) rules.push([new RegExp('\\b' + bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g'), clean]);
+    }
+  }
+  function walk(dir, out) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'engines' || e.name === 'scripts' || e.name === 'netlify' || e.name === 'data') continue;
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) walk(fp, out);
+      else if (e.isFile() && e.name.endsWith('.html')) out.push(fp);
+    }
+    return out;
+  }
+  let fixed = 0;
+  for (const fp of walk(REPO_ROOT, [])) {
+    const h = fs.readFileSync(fp, 'utf8');
+    let x = h;
+    for (const [re, clean] of rules) x = x.replace(re, clean);
+    x = x.replace(/(href="\/[^"]*\/virginia\/washington-dc\/"[^>]*>)Washington, (?:VA|Virginia)</g, '$1Washington, DC<');
+    const rel = '/' + path.relative(REPO_ROOT, fp).split(path.sep).join('/');
+    if (/\/virginia\/washington-dc\/index\.html$/.test(rel)) {
+      x = x.replace(/\bWashington, VA\b/g, 'Washington, DC').replace(/\bWashington, Virginia\b/g, 'Washington, DC');
+    }
+    if (x !== h) { fs.writeFileSync(fp, x); fixed++; }
+  }
+  console.log('[pr77] slug-style city labels / Washington DC labels fixed in files: ' + fixed + ' (rules: ' + rules.length + ')');
+})();
+
+// Hard build-time check: fail if template leaks appear anywhere in the full HTML of any built page.
 (function assertNoTemplateLeaks() {
   const bad = [];
   function walk(dir) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'engines' || e.name === 'scripts' || e.name === 'netlify') continue;
+      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'engines' || e.name === 'scripts' || e.name === 'netlify' || e.name === 'data') continue;
       const fp = path.join(dir, e.name);
       if (e.isDirectory()) walk(fp);
       else if (e.isFile() && e.name.endsWith('.html')) {
         const h = fs.readFileSync(fp, 'utf8');
-        const m = h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-        if (!m) continue;
-        const main = m[1].replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
-        const text = main.replace(/<[^>]+>/g, ' ');
-        if (/\bundefined\b/.test(text) || /\bNaN\b/.test(text) || text.includes('[object Object]')) {
-          bad.push(path.relative(REPO_ROOT, fp));
-        }
+        // Full document except executable JS/CSS bodies; JSON-LD blocks stay included.
+        const full = h.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+        const visible = full.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ');
+        const title = (h.match(/<title>([\s\S]*?)<\/title>/i) || ['', ''])[1];
+        const metas = [...h.matchAll(/<meta\b[^>]*\bcontent="([^"]*)"/gi)].map(m => m[1]).join(' ');
+        const reasons = [];
+        if (/\bundefined\b/i.test(full)) reasons.push('undefined');
+        if (/\bnan\b/i.test(full)) reasons.push('NaN');
+        if (/\[object Object\]/i.test(full)) reasons.push('[object Object]');
+        if (/\{\{[^}]*\}\}/.test(full)) reasons.push('{{token}}');
+        if (/\bnull\b/i.test(visible + ' ' + title + ' ' + metas)) reasons.push('null');
+        if (reasons.length) bad.push(path.relative(REPO_ROOT, fp) + ' (' + reasons.join(', ') + ')');
       }
     }
   }
   walk(REPO_ROOT);
   if (bad.length) {
-    console.error('[build-check] undefined/NaN/[object Object] inside <main> on ' + bad.length + ' pages');
+    console.error('[build-check] template leaks in full HTML on ' + bad.length + ' pages');
     for (const f of bad.slice(0, 20)) console.error('  ' + f);
     process.exit(1);
   }
-  console.log('[build-check] 0 undefined/NaN/[object Object] inside <main>');
+  console.log('[build-check] 0 undefined/NaN/[object Object]/null/{{tokens}} in full HTML');
 })();
