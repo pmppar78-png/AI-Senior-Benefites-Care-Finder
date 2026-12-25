@@ -1,0 +1,202 @@
+#!/usr/bin/env node
+/**
+ * Senior Benefits wrap-up polish (build-time, idempotent).
+ *
+ * Re-applies the HONEST BOT pre-push cleared wrap-up (91fd6053) on every build:
+ *  1. Memory care provider state/city pages: visible breadcrumb trail that matches
+ *     the page's existing BreadcrumbList JSON-LD, plus the 4 corrected city labels
+ *     (Port St. Lucie, St. Petersburg, St. Paul, Winston-Salem) in that JSON-LD.
+ *  2. Rehabilitation center category index: BreadcrumbList JSON-LD.
+ *     Rehabilitation center state/city pages: visible breadcrumbs + BreadcrumbList JSON-LD.
+ *  3. Binder callout linking /senior-benefits-binder/ on 6 hubs that had none:
+ *     /tools/, /caregiver-resources/, /social-security/, /low-income-programs/,
+ *     /disability-benefits/, /senior-care-planning/.
+ *
+ * Safe to run repeatedly: nothing is added when it is already present.
+ * Never changes robots/noindex, redirects, or page content beyond these additions.
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const BASE = 'https://seniorbenefitscarefinder.com';
+
+const STATES = {
+  alabama: 'Alabama', alaska: 'Alaska', arizona: 'Arizona', arkansas: 'Arkansas', california: 'California',
+  colorado: 'Colorado', connecticut: 'Connecticut', delaware: 'Delaware', 'district-of-columbia': 'District of Columbia',
+  florida: 'Florida', georgia: 'Georgia', hawaii: 'Hawaii', idaho: 'Idaho', illinois: 'Illinois', indiana: 'Indiana',
+  iowa: 'Iowa', kansas: 'Kansas', kentucky: 'Kentucky', louisiana: 'Louisiana', maine: 'Maine', maryland: 'Maryland',
+  massachusetts: 'Massachusetts', michigan: 'Michigan', minnesota: 'Minnesota', mississippi: 'Mississippi',
+  missouri: 'Missouri', montana: 'Montana', nebraska: 'Nebraska', nevada: 'Nevada', 'new-hampshire': 'New Hampshire',
+  'new-jersey': 'New Jersey', 'new-mexico': 'New Mexico', 'new-york': 'New York', 'north-carolina': 'North Carolina',
+  'north-dakota': 'North Dakota', ohio: 'Ohio', oklahoma: 'Oklahoma', oregon: 'Oregon', pennsylvania: 'Pennsylvania',
+  'rhode-island': 'Rhode Island', 'south-carolina': 'South Carolina', 'south-dakota': 'South Dakota',
+  tennessee: 'Tennessee', texas: 'Texas', utah: 'Utah', vermont: 'Vermont', virginia: 'Virginia',
+  washington: 'Washington', 'west-virginia': 'West Virginia', wisconsin: 'Wisconsin', wyoming: 'Wyoming',
+};
+
+const CITY_LABEL_FIX = {
+  'port-st-lucie': 'Port St. Lucie',
+  'st-petersburg': 'St. Petersburg',
+  'st-paul': 'St. Paul',
+  'winston-salem': 'Winston-Salem',
+};
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function slugTitle(slug) {
+  return String(slug).split('-').map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : '')).join(' ');
+}
+
+function hasVisibleBreadcrumb(h) {
+  return /aria-label="[Bb]readcrumbs?"|class="[^"]*breadcrumb/.test(h);
+}
+
+function hasBreadcrumbSchema(h) {
+  return /"@type":\s*"BreadcrumbList"/.test(h) || h.includes('schema.org/BreadcrumbList');
+}
+
+function visibleNav(items) {
+  const parts = items.map(([name, url], i) => {
+    if (i < items.length - 1) {
+      const href = url.replace(BASE, '') || '/';
+      return '<a href="' + href + '" style="color:var(--accent);text-decoration:none;">' + escHtml(name) + '</a>';
+    }
+    return '<span>' + escHtml(name) + '</span>';
+  });
+  return '    <nav aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">\n      ' +
+    parts.join(' &rsaquo;\n      ') + '\n    </nav>';
+}
+
+function breadcrumbLd(items, compact) {
+  const list = items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }));
+  const obj = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list };
+  if (compact) {
+    const rows = list.map((x) => '      ' + JSON.stringify(x)).join(',\n');
+    return '  <script type="application/ld+json">\n  {\n    "@context": "https://schema.org",\n    "@type": "BreadcrumbList",\n    "itemListElement": [\n' +
+      rows + '\n    ]\n  }\n  </script>\n';
+  }
+  const body = JSON.stringify(obj, null, 2).replace(/\n/g, '\n  ');
+  return '  <script type="application/ld+json">\n' + body + '\n  </script>\n';
+}
+
+function insertVisible(h, items) {
+  const marker = '<main class="engine-page">';
+  if (h.split(marker).length !== 2) return null;
+  return h.replace(marker, () => marker + '\n' + visibleNav(items));
+}
+
+function readBreadcrumbLd(h) {
+  const blocks = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
+  for (const b of blocks) {
+    const inner = b.replace(/^<script type="application\/ld\+json">/, '').replace(/<\/script>$/, '');
+    try {
+      const d = JSON.parse(inner);
+      if (d && d['@type'] === 'BreadcrumbList' && Array.isArray(d.itemListElement)) return d;
+    } catch (e) { /* ignore */ }
+  }
+  return null;
+}
+
+function walkPages(dir, out) {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fp = path.join(dir, e.name);
+    if (e.isDirectory()) walkPages(fp, out);
+    else if (e.isFile() && e.name === 'index.html') out.push(fp);
+  }
+  return out;
+}
+
+const stats = { mcVisible: 0, mcLabels: 0, rehabVisible: 0, rehabLd: 0, rehabIndexLd: 0, callouts: 0, skipped: 0 };
+
+// 1. Memory care
+for (const fp of walkPages(path.join(ROOT, 'providers', 'memory-care-facilities'), [])) {
+  const rel = path.relative(path.join(ROOT, 'providers', 'memory-care-facilities'), path.dirname(fp)).split(path.sep).filter(Boolean);
+  if (rel.length === 0) continue; // category index already has a visible breadcrumb
+  let h = fs.readFileSync(fp, 'utf8');
+  const orig = h;
+  const citySlug = rel.length === 2 ? rel[1] : null;
+  if (citySlug && CITY_LABEL_FIX[citySlug]) {
+    const fixed = CITY_LABEL_FIX[citySlug];
+    const raw = slugTitle(citySlug);
+    if (raw !== fixed) {
+      const needle = '"name": "' + raw + '"';
+      if (h.includes(needle)) {
+        h = h.split(needle).join('"name": "' + fixed + '"');
+        stats.mcLabels++;
+      }
+    }
+  }
+  if (!hasVisibleBreadcrumb(h)) {
+    let items = null;
+    const bc = readBreadcrumbLd(h);
+    if (bc) items = bc.itemListElement.map((x) => [String(x.name), String(x.item)]);
+    if (!items) {
+      items = [['Home', BASE + '/'], ['Providers', BASE + '/providers/'], ['Memory Care Facilities', BASE + '/providers/memory-care-facilities/']];
+      items.push([STATES[rel[0]] || slugTitle(rel[0]), BASE + '/providers/memory-care-facilities/' + rel[0] + '/']);
+      if (citySlug) items.push([CITY_LABEL_FIX[citySlug] || slugTitle(citySlug), BASE + '/providers/memory-care-facilities/' + rel[0] + '/' + citySlug + '/']);
+    }
+    if (citySlug && CITY_LABEL_FIX[citySlug]) items[items.length - 1][0] = CITY_LABEL_FIX[citySlug];
+    const next = insertVisible(h, items);
+    if (next) { h = next; stats.mcVisible++; } else { stats.skipped++; console.warn('wrapup: no <main> marker in ' + fp); }
+  }
+  if (h !== orig) fs.writeFileSync(fp, h);
+}
+
+// 2. Rehabilitation centers
+const rehabRoot = path.join(ROOT, 'providers', 'rehabilitation-centers');
+for (const fp of walkPages(rehabRoot, [])) {
+  const rel = path.relative(rehabRoot, path.dirname(fp)).split(path.sep).filter(Boolean);
+  let h = fs.readFileSync(fp, 'utf8');
+  const orig = h;
+  const items = [['Home', BASE + '/'], ['Providers', BASE + '/providers/'], ['Rehabilitation Centers', BASE + '/providers/rehabilitation-centers/']];
+  if (rel.length >= 1) items.push([STATES[rel[0]] || slugTitle(rel[0]), BASE + '/providers/rehabilitation-centers/' + rel[0] + '/']);
+  if (rel.length === 2) {
+    let city = CITY_LABEL_FIX[rel[1]];
+    if (!city) {
+      const m = h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+      const h1 = m ? m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim() : '';
+      const hm = h1.match(/ in (.+), /);
+      city = hm ? hm[1] : slugTitle(rel[1]);
+    }
+    items.push([city, BASE + '/providers/rehabilitation-centers/' + rel[0] + '/' + rel[1] + '/']);
+  }
+  if (rel.length >= 1 && !hasVisibleBreadcrumb(h)) {
+    const next = insertVisible(h, items);
+    if (next) { h = next; stats.rehabVisible++; } else { stats.skipped++; console.warn('wrapup: no <main> marker in ' + fp); }
+  }
+  if (!hasBreadcrumbSchema(h) && h.includes('</head>')) {
+    h = h.replace('</head>', () => breadcrumbLd(items, rel.length === 0) + '</head>');
+    if (rel.length === 0) stats.rehabIndexLd++; else stats.rehabLd++;
+  }
+  if (h !== orig) fs.writeFileSync(fp, h);
+}
+
+// 3. Hub binder callouts
+const CALLOUT = '    <aside class="binder-callout" aria-label="Printable senior benefits application binder" style="margin:1.25rem 0;">\n' +
+  '      <h3>Keep Every Benefit Application Organized</h3>\n' +
+  '      <p>Our <a href="/senior-benefits-binder/">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</a> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and appeal letter templates.</p>\n' +
+  '    </aside>\n';
+const HUBS = ['tools', 'caregiver-resources', 'social-security', 'low-income-programs', 'disability-benefits', 'senior-care-planning'];
+for (const hub of HUBS) {
+  const fp = path.join(ROOT, hub, 'index.html');
+  if (!fs.existsSync(fp)) continue;
+  const h = fs.readFileSync(fp, 'utf8');
+  if (h.includes('href="/senior-benefits-binder/"')) continue;
+  if (h.split('</main>').length !== 2) { stats.skipped++; continue; }
+  fs.writeFileSync(fp, h.replace('</main>', () => CALLOUT + '  </main>'));
+  stats.callouts++;
+}
+
+console.log('[apply-wrapup-polish] memory-care visible breadcrumbs added: ' + stats.mcVisible +
+  '; memory-care city labels fixed: ' + stats.mcLabels +
+  '; rehab visible breadcrumbs added: ' + stats.rehabVisible +
+  '; rehab BreadcrumbList added: ' + stats.rehabLd +
+  '; rehab index BreadcrumbList added: ' + stats.rehabIndexLd +
+  '; hub binder callouts added: ' + stats.callouts +
+  '; skipped: ' + stats.skipped);
