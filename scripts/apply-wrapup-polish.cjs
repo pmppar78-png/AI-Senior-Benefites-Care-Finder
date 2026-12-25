@@ -76,7 +76,7 @@ function breadcrumbLd(items, compact) {
   const list = items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }));
   const obj = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list };
   if (compact) {
-    const rows = list.map((x) => '      ' + JSON.stringify(x)).join(',\n');
+    const rows = list.map((x) => '      { "@type": "ListItem", "position": ' + x.position + ', "name": ' + JSON.stringify(x.name) + ', "item": ' + JSON.stringify(x.item) + ' }').join(',\n');
     return '  <script type="application/ld+json">\n  {\n    "@context": "https://schema.org",\n    "@type": "BreadcrumbList",\n    "itemListElement": [\n' +
       rows + '\n    ]\n  }\n  </script>\n';
   }
@@ -171,25 +171,63 @@ for (const fp of walkPages(rehabRoot, [])) {
     if (next) { h = next; stats.rehabVisible++; } else { stats.skipped++; console.warn('wrapup: no <main> marker in ' + fp); }
   }
   if (!hasBreadcrumbSchema(h) && h.includes('</head>')) {
-    h = h.replace('</head>', () => breadcrumbLd(items, rel.length === 0) + '</head>');
+    // Same <head> position as built 91fd6053: directly before the GA gtag script
+    // (which is followed by any robots meta), never after gtag/robots. Fallback: before </head>.
+    const block = breadcrumbLd(items, rel.length === 0);
+    const headEnd = h.indexOf('</head>');
+    const gtagIdx = h.indexOf('<script async src="https://www.googletagmanager.com/gtag/js');
+    if (gtagIdx !== -1 && gtagIdx < headEnd) {
+      const lineStart = h.lastIndexOf('\n', gtagIdx) + 1;
+      h = h.slice(0, lineStart) + block + h.slice(lineStart);
+    } else {
+      h = h.replace('</head>', () => block + '</head>');
+    }
     if (rel.length === 0) stats.rehabIndexLd++; else stats.rehabLd++;
   }
   if (h !== orig) fs.writeFileSync(fp, h);
 }
 
-// 3. Hub binder callouts
-const CALLOUT = '    <aside class="binder-callout" aria-label="Printable senior benefits application binder" style="margin:1.25rem 0;">\n' +
+// 3. Hub binder callouts, in the same positions as built 91fd6053:
+//    - /tools/, /social-security/, /low-income-programs/, /disability-benefits/: directly before
+//      the <!-- sitewide-utility-context-start --> block.
+//    - /caregiver-resources/, /senior-care-planning/: directly before the <!-- CTA --> section.
+const CALLOUT_BODY = '<aside class="binder-callout" aria-label="Printable senior benefits application binder" style="margin:1.25rem 0;">\n' +
   '      <h3>Keep Every Benefit Application Organized</h3>\n' +
   '      <p>Our <a href="/senior-benefits-binder/">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</a> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and appeal letter templates.</p>\n' +
-  '    </aside>\n';
-const HUBS = ['tools', 'caregiver-resources', 'social-security', 'low-income-programs', 'disability-benefits', 'senior-care-planning'];
-for (const hub of HUBS) {
+  '    </aside>';
+const UTILITY = '<!-- sitewide-utility-context-start -->';
+const CTA = '<!-- CTA -->';
+const HUBS = [
+  { hub: 'tools', anchor: UTILITY, indent: '      ', after: '\n    \n' },
+  { hub: 'social-security', anchor: UTILITY, indent: '    ', after: '\n' },
+  { hub: 'low-income-programs', anchor: UTILITY, indent: '    ', after: '\n' },
+  { hub: 'disability-benefits', anchor: UTILITY, indent: '    ', after: '\n' },
+  { hub: 'caregiver-resources', anchor: CTA, indent: '    ', after: '\n' },
+  { hub: 'senior-care-planning', anchor: CTA, indent: '    ', after: '\n' },
+];
+for (const { hub, anchor, indent, after } of HUBS) {
   const fp = path.join(ROOT, hub, 'index.html');
   if (!fs.existsSync(fp)) continue;
   const h = fs.readFileSync(fp, 'utf8');
-  if (h.includes('href="/senior-benefits-binder/"')) continue;
-  if (h.split('</main>').length !== 2) { stats.skipped++; continue; }
-  fs.writeFileSync(fp, h.replace('</main>', () => CALLOUT + '  </main>'));
+  if (h.includes('aria-label="Printable senior benefits application binder"')) continue;
+  const idx = h.indexOf(anchor);
+  if (idx === -1 || h.indexOf(anchor, idx + 1) !== -1) {
+    stats.skipped++;
+    console.warn('wrapup: anchor ' + anchor + ' missing or repeated in ' + fp + '; callout not added');
+    continue;
+  }
+  let lineStart = h.lastIndexOf('\n', idx) + 1;
+  // In built 91fd6053 the callout sat in the source before later build passes, which
+  // left the marker comment that follows it unindented. Match that exactly.
+  let rest = h.slice(lineStart);
+  rest = rest.replace(/^[ \t]+(?=<!--)/, '');
+  if (hub === 'tools') {
+    // Drop the whitespace-only line that precedes the utility block on /tools/.
+    const prevStart = h.lastIndexOf('\n', lineStart - 2) + 1;
+    if (lineStart > 0 && /^[ \t]*\n$/.test(h.slice(prevStart, lineStart))) lineStart = prevStart;
+  }
+  const out = h.slice(0, lineStart) + indent + CALLOUT_BODY + after + rest;
+  fs.writeFileSync(fp, out);
   stats.callouts++;
 }
 
