@@ -903,3 +903,56 @@ textarea:focus-visible {
     text-align: center;
   }
 }
+
+/* Homepage Screen 1 quick-action pills, directly under the H1 */
+.hero-quickbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+}
+.hero-quickbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #94a3b8;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.2;
+  max-width: 100%;
+}
+.hero-quickbar a:hover,
+.hero-quickbar a:focus-visible {
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+.hero-quickbar a.hero-quickbar-binder {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #1c1917;
+}
+.hero-quickbar a.hero-quickbar-binder:hover,
+.hero-quickbar a.hero-quickbar-binder:focus-visible {
+  background: #fde68a;
+  border-color: #fde68a;
+  color: #1c1917;
+}
+@media (max-width: 640px) {
+  .hero-quickbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .hero-quickbar a {
+    width: 100%;
+    padding: 0.4rem 0.45rem;
+    font-size: 0.86rem;
+    text-align: center;
+  }
+}
