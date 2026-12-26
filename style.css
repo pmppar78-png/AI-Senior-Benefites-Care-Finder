@@ -789,3 +789,117 @@ textarea:focus-visible {
     text-overflow: clip;
   }
 }
+
+/* Senior Benefits nav + homepage tools/binder elevation */
+.mobile-menu {
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  max-width: calc(100vw - 1.5rem);
+}
+.mobile-menu-link.mobile-menu-primary {
+  font-weight: 700;
+  color: #fde68a;
+}
+.mobile-menu-link.mobile-menu-primary-end {
+  border-bottom: 1px solid #334155;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.7rem;
+}
+.desktop-nav a.desktop-nav-binder {
+  color: #1c1917;
+  background: #fbbf24;
+  font-weight: 700;
+}
+.desktop-nav a.desktop-nav-binder:hover,
+.desktop-nav a.desktop-nav-binder:focus-visible {
+  color: #1c1917;
+  background: #fde68a;
+}
+.home-tools-elevated {
+  margin: 1rem 0 0;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid #334155;
+  border-radius: 0.85rem;
+  background: #0b1220;
+}
+.home-tools-elevated h2 {
+  margin-top: 0;
+  color: #f8fafc;
+}
+.home-tools-lead {
+  font-size: 0.95rem;
+  color: #e5e7eb;
+  margin: 0 0 0.85rem;
+  line-height: 1.5;
+}
+.home-tools-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.home-tools-list a {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  background: #111827;
+  border: 1px solid #64748b;
+  border-radius: 0.5rem;
+  color: #fde68a;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  max-width: 100%;
+}
+.home-binder-card {
+  margin: 1rem 0 1.15rem;
+  padding: 1.2rem 1.25rem 1.3rem;
+  border-radius: 0.9rem;
+  border: 2px solid #fbbf24;
+  background: #0f172a;
+}
+.home-binder-kicker {
+  margin: 0 0 0.35rem;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+.home-binder-card h2 {
+  margin: 0 0 0.5rem;
+  color: #fffbeb;
+  font-size: 1.28rem;
+  line-height: 1.3;
+}
+.home-binder-card p {
+  margin: 0 0 0.9rem;
+  color: #f1f5f9;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+.home-binder-btn {
+  display: inline-block;
+  padding: 0.7rem 1.05rem;
+  border-radius: 0.55rem;
+  background: #fbbf24;
+  color: #1c1917;
+  font-weight: 800;
+  text-decoration: none;
+  max-width: 100%;
+}
+.home-binder-btn:hover,
+.home-binder-btn:focus-visible {
+  background: #fde68a;
+  color: #1c1917;
+}
+@media (max-width: 640px) {
+  .home-tools-list {
+    flex-direction: column;
+  }
+  .home-tools-list a,
+  .home-binder-btn {
+    display: block;
+    text-align: center;
+  }
+}
