@@ -28,10 +28,11 @@ const GA4_SNIPPET =
 
 const DESKTOP_NAV_HTML =
   '      <nav class="desktop-nav" aria-label="Primary navigation">' +
-  '<a href="/tools/">Tools</a>' +
+  '<a href="/tools/">Tools &amp; Calculators</a>' +
   '<a href="/medicare/">Medicare</a>' +
   '<a href="/medicaid/">Medicaid</a>' +
-  '<a href="/low-income-programs/">Low-Income</a>' +
+  '<a href="/low-income-programs/">Low-Income Programs</a>' +
+  '<a href="/senior-benefits-binder/" class="desktop-nav-binder">$24 Benefits Binder</a>' +
   '</nav>\n';
 
 const SNAP_BINDER_CALLOUT =

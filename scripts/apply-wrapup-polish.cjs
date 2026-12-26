@@ -238,3 +238,127 @@ console.log('[apply-wrapup-polish] memory-care visible breadcrumbs added: ' + st
   '; rehab index BreadcrumbList added: ' + stats.rehabIndexLd +
   '; hub binder callouts added: ' + stats.callouts +
   '; skipped: ' + stats.skipped);
+
+// 4. Sitewide navigation: put Tools & Calculators, Medicare, Medicaid,
+//    Low-Income Programs, and the $24 Benefits Binder at the top of every
+//    #mobileMenu, and give every .desktop-nav the same five destinations.
+//    Existing Home, AI guide, and About/policy links stay below the new top links.
+//    Idempotent. Does not touch robots/noindex.
+const PRIMARY_MOBILE = [
+  ['/tools/', 'Tools &amp; Calculators', false],
+  ['/medicare/', 'Medicare', false],
+  ['/medicaid/', 'Medicaid', false],
+  ['/low-income-programs/', 'Low-Income Programs', false],
+  ['/senior-benefits-binder/', '$24 Benefits Binder', true],
+];
+const PRIMARY_HREFS = new Set(PRIMARY_MOBILE.map((x) => x[0]));
+const DESKTOP_NAV = '<nav class="desktop-nav" aria-label="Primary navigation">' +
+  '<a href="/tools/">Tools &amp; Calculators</a>' +
+  '<a href="/medicare/">Medicare</a>' +
+  '<a href="/medicaid/">Medicaid</a>' +
+  '<a href="/low-income-programs/">Low-Income Programs</a>' +
+  '<a href="/senior-benefits-binder/" class="desktop-nav-binder">$24 Benefits Binder</a>' +
+  '</nav>';
+
+function primaryMobileHtml() {
+  return PRIMARY_MOBILE.map(([href, label, end]) => {
+    const cls = 'mobile-menu-link mobile-menu-primary' + (end ? ' mobile-menu-primary-end' : '');
+    return '      <a href="' + href + '" class="' + cls + '" data-nav-primary="1">' + label + '</a>';
+  }).join('\n');
+}
+
+function rewriteMobileMenu(html) {
+  return html.replace(/<nav class="mobile-menu" id="mobileMenu">([\s\S]*?)<\/nav>/g, (full, inner) => {
+    const anchors = inner.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
+    const kept = [];
+    for (const a of anchors) {
+      const href = (a.match(/href="([^"]+)"/) || [])[1] || '';
+      if (a.includes('data-nav-primary="1"')) continue;
+      if (PRIMARY_HREFS.has(href)) continue;
+      kept.push('      ' + a.trim());
+    }
+    return '<nav class="mobile-menu" id="mobileMenu">\n' + primaryMobileHtml() + (kept.length ? '\n' + kept.join('\n') : '') + '\n    </nav>';
+  });
+}
+
+function rewriteDesktopNav(html) {
+  let out = html.replace(/<nav class="desktop-nav"[^>]*>[\s\S]*?<\/nav>/g, DESKTOP_NAV);
+  if (out.includes('<div class="header-right">') && !out.includes('class="desktop-nav"')) {
+    out = out.replace('<div class="header-right">', '<div class="header-right">\n      ' + DESKTOP_NAV);
+  }
+  return out;
+}
+
+// 5. Grow by Mediavine hook. Inserts the official initializer only when Senior
+//    Benefits' own site id is supplied. Never falls back to another site's id.
+const FUNERAL_GROW_SITE_ID = 'U2l0ZTpjZDVkZWQ3MS0yOGI4LTQ3MTItOTE2Mi0xYjY0Njc1Yzk3YmU=';
+// Senior Benefits' own Grow site id from publishers.grow.me (not Funeral Cost Analyzer's).
+const SB_GROW_FAVES_SITE_ID = 'U2l0ZTplNGQ1NjZiMS02ODVmLTQ4MGQtOWJmNC02MmM4M2RjNTM0MGM=';
+
+function growSnippet(siteId) {
+  return '<script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","' + siteId + '");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>';
+}
+
+function injectGrow(html, siteId) {
+  if (!siteId) return html;
+  if (siteId === FUNERAL_GROW_SITE_ID) {
+    throw new Error('Refusing to install Funeral Cost Analyzer Grow Site ID on Senior Benefits');
+  }
+  if (html.includes('data-grow-initializer')) return html;
+  if (!html.includes('</head>')) return html;
+  return html.replace('</head>', '  ' + growSnippet(siteId) + '\n</head>');
+}
+
+const SKIP_DIRS = new Set(['.git', '.netlify', 'node_modules', 'engines', 'scripts', 'netlify']);
+function walkHtml(dir, out) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) {
+      if (SKIP_DIRS.has(e.name)) continue;
+      walkHtml(path.join(dir, e.name), out);
+    } else if (e.isFile() && e.name.endsWith('.html')) {
+      out.push(path.join(dir, e.name));
+    }
+  }
+  return out;
+}
+
+let navMobile = 0;
+let navDesktop = 0;
+let growAdded = 0;
+for (const fp of walkHtml(ROOT, [])) {
+  const orig = fs.readFileSync(fp, 'utf8');
+  let html = orig;
+  if (html.includes('id="mobileMenu"')) {
+    const next = rewriteMobileMenu(html);
+    if (next !== html) { html = next; navMobile++; }
+  }
+  if (html.includes('desktop-nav') || html.includes('header-right')) {
+    const next = rewriteDesktopNav(html);
+    if (next !== html) { html = next; navDesktop++; }
+  }
+  if (SB_GROW_FAVES_SITE_ID) {
+    const next = injectGrow(html, SB_GROW_FAVES_SITE_ID);
+    if (next !== html) { html = next; growAdded++; }
+  }
+  if (html !== orig) fs.writeFileSync(fp, html);
+}
+
+// 6. Homepage: keep Free Interactive Calculators & Tools and the $24 binder card
+//    directly below the hero, even if an earlier build step moved them.
+(function elevateHomepage() {
+  const fp = path.join(ROOT, 'index.html');
+  if (!fs.existsSync(fp)) return;
+  let h = fs.readFileSync(fp, 'utf8');
+  const toolsOk = h.includes('id="interactive-tools"') && h.includes('home-binder-card');
+  const hero = h.indexOf('<section class="hero hero-senior">');
+  const tools = h.indexOf('id="interactive-tools"');
+  const binder = h.indexOf('id="home-binder-card"');
+  const author = h.indexOf('Created &amp; maintained by');
+  if (toolsOk && hero !== -1 && tools > hero && binder > tools && (author === -1 || binder < author)) return;
+  console.warn('wrapup: homepage tools/binder elevation missing or out of order');
+})();
+
+console.log('[apply-wrapup-polish] mobile menus updated: ' + navMobile +
+  '; desktop navs updated: ' + navDesktop +
+  '; grow snippets added: ' + growAdded +
+  (SB_GROW_FAVES_SITE_ID ? '' : '; grow site id not set, snippet not installed'));
