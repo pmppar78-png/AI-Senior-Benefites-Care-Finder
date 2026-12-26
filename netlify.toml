@@ -2,7 +2,7 @@
 directory = "netlify/functions"
 
 [build]
-command = "node engines/seed-data.js && node engines/generator.js && node scripts/apply-sourced-facts.cjs && node scripts/add-static-city-links.cjs && node scripts/add-disclaimer-footer.cjs && node scripts/expand-thin-hubs.cjs && node scripts/apply-wave123-sitewide.cjs && node scripts/wave4/build-data.cjs && node scripts/wave4/apply-wave4-providers.cjs && node scripts/wave4/apply-wave4-site.cjs && node scripts/make-favicon.cjs && node scripts/write-binder-cover-png.cjs && node scripts/apply-wrapup-polish.cjs"
+command = "node engines/seed-data.js && node engines/generator.js && node scripts/apply-sourced-facts.cjs && node scripts/add-static-city-links.cjs && node scripts/add-disclaimer-footer.cjs && node scripts/expand-thin-hubs.cjs && node scripts/apply-wave123-sitewide.cjs && node scripts/wave4/build-data.cjs && node scripts/wave4/apply-wave4-providers.cjs && node scripts/wave4/apply-wave4-site.cjs && node scripts/make-favicon.cjs && node scripts/write-binder-cover-png.cjs && node scripts/apply-wrapup-polish.cjs && node scripts/add-event-tracking.cjs"
 publish = "."
 
 [build.processing.html]
