@@ -1,6 +1,6 @@
 {
   "/medicaid/spend-down/": {
-    "answer": "In 2026, seniors whose monthly income or countable savings exceed state Medicaid limits can still qualify for long-term care or community coverage through a Medicaid spend-down. Depending on your state, you either deduct recurring medical bills under a Medically Needy pathway, channel excess income into a Qualified Income Trust (Miller Trust) above the $2,982 federal income cap, or spend down countable assets toward the $2,000 individual threshold on exempt items.",
+    "answer": "In 2027, seniors whose monthly income or countable savings exceed state Medicaid limits can still qualify for long-term care or community coverage through a Medicaid spend-down. Depending on your state, you either deduct recurring medical bills under a Medically Needy pathway, channel excess income into a Qualified Income Trust (Miller Trust) above the $3,087 federal income cap, or spend down countable assets toward the $2,000 individual threshold on exempt items.",
     "tableCaption": "2026 Federal Medicaid Spend-Down Benchmarks",
     "headers": [
       "Rule or Limit",
@@ -10,13 +10,13 @@
     "rows": [
       [
         "Special Income Cap (300% of SSI FBR)",
-        "$2,982 / month",
-        "$2,982 / month (applicant only)"
+        "$3,087 / month",
+        "$3,087 / month (applicant only)"
       ],
       [
         "Countable Asset Limit (Most States)",
         "$2,000",
-        "$2,000 applicant + up to $162,660 CSRA"
+        "$2,000 applicant + up to $168,720 CSRA"
       ],
       [
         "Home Equity Limit (Federal Floor / Cap)",
@@ -33,8 +33,8 @@
       {
         "h2": "How Income Spend-Down Differs from Asset Spend-Down",
         "p": [
-          "Families routinely confuse two separate Medicaid spend-down mechanisms. An income spend-down applies in roughly 34 Medically Needy states where you subtract documented out-of-pocket medical bills—such as Medicare Part B premiums ($202.90/month in 2026), prescription copays, dental work, and private caregiver invoices—over a one-to-six-month budget period until net income reaches the state medically needy income level.",
-          "In Income Cap states like Florida, Texas, and Georgia, excess monthly income above $2,982 cannot be spent down with bills alone; instead, applicants establish an irrevocable Qualified Income Trust (often called a Miller Trust) so every dollar above the cap flows toward the patient share of care costs without triggering a denial."
+          "Families routinely confuse two separate Medicaid spend-down mechanisms. An income spend-down applies in roughly 34 Medically Needy states where you subtract documented out-of-pocket medical bills—such as Medicare Part B premiums ($209.40/month in 2027), prescription copays, dental work, and private caregiver invoices—over a one-to-six-month budget period until net income reaches the state medically needy income level.",
+          "In Income Cap states like Florida, Texas, and Georgia, excess monthly income above $3,087 cannot be spent down with bills alone; instead, applicants establish an irrevocable Qualified Income Trust (often called a Miller Trust) so every dollar above the cap flows toward the patient share of care costs without triggering a denial."
         ]
       },
       {
@@ -71,7 +71,7 @@
     ]
   },
   "/medicaid/home-care-waivers/": {
-    "answer": "Medicaid Home and Community-Based Services (HCBS) waivers pay for personal care aides, adult day health, home modifications, and respite services so seniors who meet a nursing-facility level of care can remain at home in 2026. Most state waivers use the $2,982 monthly income cap (300% of the $994 SSI rate) and a $2,000 individual asset limit, though waiting lists vary widely by state.",
+    "answer": "Medicaid Home and Community-Based Services (HCBS) waivers pay for personal care aides, adult day health, home modifications, and respite services so seniors who meet a nursing-facility level of care can remain at home in 2027. Most state waivers use the $3,087 monthly income cap (300% of the $1,029 SSI rate) and a $2,000 individual asset limit, though waiting lists vary widely by state.",
     "tableCaption": "2026 HCBS Waiver Core Eligibility & Services Overview",
     "headers": [
       "Waiver Component",
@@ -81,7 +81,7 @@
     "rows": [
       [
         "Monthly Income Ceiling",
-        "Up to $2,982/mo (300% FBR)",
+        "Up to $3,087/mo (300% FBR)",
         "Check if your state allows a Miller Trust"
       ],
       [
@@ -138,7 +138,7 @@
     ]
   },
   "/medicaid/eligibility/": {
-    "answer": "For seniors age 65 and older in 2026, Medicaid eligibility is determined by separate aged, blind, and disabled (ABD) rules rather than MAGI tax rules. Regular ABD community Medicaid often ties closely to the $994 monthly SSI rate or 100% of the Federal Poverty Level, while long-term care Medicaid typically uses a $2,982 monthly income limit and $2,000 countable asset cap.",
+    "answer": "For seniors age 65 and older in 2027, Medicaid eligibility is determined by separate aged, blind, and disabled (ABD) rules rather than MAGI tax rules. Regular ABD community Medicaid often ties closely to the $1,029 monthly SSI rate or 100% of the Federal Poverty Level, while long-term care Medicaid typically uses a $3,087 monthly income limit and $2,000 countable asset cap.",
     "tableCaption": "2026 Senior Medicaid Pathway Comparison",
     "headers": [
       "Medicaid Category",
@@ -148,12 +148,12 @@
     "rows": [
       [
         "Aged, Blind & Disabled (ABD) Regular",
-        "$994 – $1,304 (varies by state)",
+        "$1,029 – $1,304 (varies by state)",
         "$2,000 individual / $3,000 couple"
       ],
       [
         "Nursing Home / HCBS Long-Term Care",
-        "$2,982 (300% of SSI FBR)",
+        "$3,087 (300% of SSI FBR)",
         "$2,000 applicant (CSRA for spouse)"
       ],
       [
@@ -178,7 +178,7 @@
       {
         "h2": "Dual Eligibility: Pairing Medicaid with Original Medicare",
         "p": [
-          "Older adults who hold both Medicare and full Medicaid—known as dual eligibles—receive Medicaid as a secondary payer that absorbs Part B premiums, deductibles, coinsurance, and long-term custodial services Medicare excludes. Even seniors whose incomes sit slightly above full Medicaid ceilings often qualify for Medicare Savings Programs (QMB, SLMB, or QI) that pay the $202.90 monthly Part B premium and automatically unlock Part D Extra Help."
+          "Older adults who hold both Medicare and full Medicaid—known as dual eligibles—receive Medicaid as a secondary payer that absorbs Part B premiums, deductibles, coinsurance, and long-term custodial services Medicare excludes. Even seniors whose incomes sit slightly above full Medicaid ceilings often qualify for Medicare Savings Programs (QMB, SLMB, or QI) that pay the $209.40 monthly Part B premium and automatically unlock Part D Extra Help."
         ]
       }
     ],
@@ -204,7 +204,7 @@
     ]
   },
   "/medicaid/application/": {
-    "answer": "Applying for senior Medicaid in 2026 requires filing directly with your state Medicaid agency, Department of Human Services, or local county welfare office—not through HealthCare.gov, which only screens MAGI under-65 plans. Long-term care applications require up to 60 months of bank, investment, and property records, and federal rules allow up to 45 days (or 90 days for disability claims) for a determination.",
+    "answer": "Applying for senior Medicaid in 2027 requires filing directly with your state Medicaid agency, Department of Human Services, or local county welfare office—not through HealthCare.gov, which only screens MAGI under-65 plans. Long-term care applications require up to 60 months of bank, investment, and property records, and federal rules allow up to 45 days (or 90 days for disability claims) for a determination.",
     "tableCaption": "Core Verification Packet for 2026 Senior Medicaid Applications",
     "headers": [
       "Document Group",
@@ -270,7 +270,7 @@
     ]
   },
   "/medicaid/waiver-programs/": {
-    "answer": "Medicaid waiver programs let states customize benefits beyond traditional nursing home care, funding assisted living personal care, memory care supervision, adult foster homes, and in-home aides for qualifying seniors in 2026. Each state sets its own waiver names, covered service menus, enrollment caps, and geographic availability.",
+    "answer": "Medicaid waiver programs let states customize benefits beyond traditional nursing home care, funding assisted living personal care, memory care supervision, adult foster homes, and in-home aides for qualifying seniors in 2027. Each state sets its own waiver names, covered service menus, enrollment caps, and geographic availability.",
     "tableCaption": "Major Federal Authorities Behind State Senior Medicaid Waivers",
     "headers": [
       "Waiver Authority",
@@ -336,8 +336,8 @@
     ]
   },
   "/medicare/eligibility/": {
-    "answer": "Most U.S. citizens and lawful permanent residents with at least five continuous years of residency qualify for Medicare at age 65 in 2026. If you or your spouse earned 40 Social Security work credits (roughly 10 years of Medicare-taxed work), Part A hospital coverage is premium-free, while Part B carries a standard 2026 premium of $202.90 per month.",
-    "tableCaption": "2026 Medicare Core Eligibility & Standard Cost Reference",
+    "answer": "Most U.S. citizens and lawful permanent residents with at least five continuous years of residency qualify for Medicare at age 65 in 2027. If you or your spouse earned 40 Social Security work credits (roughly 10 years of Medicare-taxed work), Part A hospital coverage is premium-free, while Part B carries a standard 2026 premium of $209.40 per month.",
+    "tableCaption": "2027 Medicare Core Eligibility & Standard Cost Reference",
     "headers": [
       "Medicare Part",
       "Primary Eligibility Path",
@@ -352,12 +352,12 @@
       [
         "Part B (Medical Insurance)",
         "Eligible for Part A or age 65+ lawful resident (5 yrs)",
-        "$202.90 standard (+IRMAA if high income)"
+        "$209.40 standard (+IRMAA if high income)"
       ],
       [
         "Part D (Prescription Drugs)",
         "Enrolled in Part A and/or Part B",
-        "Varies by plan (~$38.99 national base)"
+        "Varies by plan (~$41.33 national base)"
       ],
       [
         "Special Under-65 Paths",
@@ -376,7 +376,7 @@
       {
         "h2": "How 2026 IRMAA High-Income Adjustments Affect Part B and Part D",
         "p": [
-          "Medicare bases 2026 Income-Related Monthly Adjustment Amounts (IRMAA) on your 2024 IRS federal tax return's Modified Adjusted Gross Income. Retirees whose income dropped substantially since 2024 due to work stoppage, retirement, or the death of a spouse can file Form SSA-44 with Social Security to appeal the surcharge and restore the standard $202.90 Part B rate."
+          "Medicare bases 2026 Income-Related Monthly Adjustment Amounts (IRMAA) on your 2024 IRS federal tax return's Modified Adjusted Gross Income. Retirees whose income dropped substantially since 2024 due to work stoppage, retirement, or the death of a spouse can file Form SSA-44 with Social Security to appeal the surcharge and restore the standard $209.40 Part B rate."
         ]
       }
     ],
@@ -396,14 +396,14 @@
         "url": "https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/how-does-medicare-work"
       },
       {
-        "name": "Medicare.gov — 2026 Medicare Costs",
+        "name": "Medicare.gov — 2027 Medicare Costs",
         "url": "https://www.medicare.gov/basics/costs/medicare-costs"
       }
     ]
   },
   "/medicare/enrollment/": {
     "answer": "Your Initial Enrollment Period (IEP) for Medicare spans seven months—starting three months before your 65th birthday month, including your birthday month, and ending three months afterward. Enrolling on time or maintaining creditable employer coverage for a company with 20+ employees avoids permanent 2026 late penalties of 10% per year on Part B and 1% per month on Part D.",
-    "tableCaption": "2026 Medicare Enrollment Windows & Coverage Start Dates",
+    "tableCaption": "2027 Medicare Enrollment Windows & Coverage Start Dates",
     "headers": [
       "Enrollment Period",
       "Dates / Window",
@@ -468,8 +468,8 @@
     ]
   },
   "/medicare/advantage/": {
-    "answer": "Medicare Advantage (Part C) plans bundle Part A hospital, Part B medical, and usually Part D prescription coverage into a single private insurer network approved by CMS. While many 2026 plans advertise $0 monthly plan premiums (you still pay the $202.90 Part B premium) and extra dental or vision allowances, they impose provider networks, prior authorizations, and annual out-of-pocket maximums.",
-    "tableCaption": "2026 Medicare Advantage vs. Original Medicare Trade-Offs",
+    "answer": "Medicare Advantage (Part C) plans bundle Part A hospital, Part B medical, and usually Part D prescription coverage into a single private insurer network approved by CMS. While many 2026 plans advertise $0 monthly plan premiums (you still pay the $209.40 Part B premium) and extra dental or vision allowances, they impose provider networks, prior authorizations, and annual out-of-pocket maximums.",
+    "tableCaption": "2027 Medicare Advantage vs. Original Medicare Trade-Offs",
     "headers": [
       "Feature",
       "Medicare Advantage (Part C)",
@@ -518,7 +518,7 @@
         "a": "Outside your initial 12-month trial right or specific guaranteed-issue events, most states allow Medigap insurers to use medical underwriting and decline applicants with chronic conditions."
       },
       {
-        "q": "Do I stop paying the $202.90 Part B premium if I join a $0 Medicare Advantage plan?",
+        "q": "Do I stop paying the $209.40 Part B premium if I join a $0 Medicare Advantage plan?",
         "a": "No. You must continue paying your Part B premium unless you qualify for a Medicare Savings Program or a plan with a Part B giveback benefit."
       }
     ],
@@ -534,22 +534,22 @@
     ]
   },
   "/medicare/part-d/": {
-    "answer": "Medicare Part D helps pay for outpatient prescription medications through standalone plans paired with Original Medicare or built into Medicare Advantage plans. Under federal reforms active in 2026, annual out-of-pocket spending on covered Part D drugs is strictly capped (building on the $2,000 cap indexed to $2,100 in 2026), and enrollees can spread high pharmacy bills into predictable monthly payments through the Medicare Prescription Payment Plan.",
-    "tableCaption": "2026 Medicare Part D Key Cost Protections",
+    "answer": "Medicare Part D helps pay for outpatient prescription medications through standalone plans paired with Original Medicare or built into Medicare Advantage plans. Under federal reforms active in 2027, annual out-of-pocket spending on covered Part D drugs is strictly capped (building on the $2,000 cap indexed to $2,400 in 2027), and enrollees can spread high pharmacy bills into predictable monthly payments through the Medicare Prescription Payment Plan.",
+    "tableCaption": "2027 Medicare Part D Key Cost Protections",
     "headers": [
-      "2026 Part D Protection",
+      "2027 Part D Protection",
       "Rule / Benchmark",
       "Who Benefits Most"
     ],
     "rows": [
       [
         "Annual Out-of-Pocket Drug Cap",
-        "$2,100 maximum for covered formulary drugs",
+        "$2,400 maximum for covered formulary drugs",
         "Seniors on specialty or brand-name prescriptions"
       ],
       [
         "National Base Beneficiary Premium",
-        "$38.99 / month (used for penalty math)",
+        "$41.33 / month (used for penalty math)",
         "Basis for 1%/month late enrollment penalty"
       ],
       [
@@ -567,7 +567,7 @@
       {
         "h2": "Why Annual Formulary Checks Save Hundreds Every Year",
         "p": [
-          "Standalone Part D insurers adjust their covered drug lists, preferred pharmacy networks, and copay tiers every January 1. A medication covered on Tier 2 at a local pharmacy in 2025 can shift to Tier 4 or require step therapy in 2026, dramatically altering out-of-pocket costs even if your monthly plan premium barely moved.",
+          "Standalone Part D insurers adjust their covered drug lists, preferred pharmacy networks, and copay tiers every January 1. A medication covered on Tier 2 at a local pharmacy in 2025 can shift to Tier 4 or require step therapy in 2027, dramatically altering out-of-pocket costs even if your monthly plan premium barely moved.",
           "Entering your exact dosages and preferred pharmacies into the Medicare.gov Plan Finder each October reveals the true combined annual cost—premium plus deductible plus copays—rather than guessing from monthly premium ads."
         ]
       },
@@ -605,20 +605,20 @@
     "headers": [
       "Plan Letter",
       "Covers Part B 20% Coinsurance?",
-      "Covers 2026 Part B $283 Deductible?",
+      "Covers 2027 Part B $292 Deductible?",
       "Notable Feature"
     ],
     "rows": [
       [
         "Plan G",
         "Yes (100%)",
-        "No (you pay $283/yr)",
+        "No (you pay $292/yr)",
         "Most comprehensive plan for new enrollees"
       ],
       [
         "Plan N",
         "Yes (except small office/ER copays)",
-        "No (you pay $283/yr)",
+        "No (you pay $292/yr)",
         "Lower premiums; up to $20 office / $50 ER copay"
       ],
       [
@@ -671,8 +671,8 @@
     ]
   },
   "/medicare/supplement-plans/": {
-    "answer": "Choosing among state-regulated Medigap supplement plans in 2026 comes down to matching standardized letter benefits (most commonly Plan G, Plan N, or High-Deductible Plan G) against state-specific rating rules, household discounts, and guaranteed-issue protections. Three states—Massachusetts, Minnesota, and Wisconsin—use their own standardized Medigap frameworks instead of the federal A–N letter chart.",
-    "tableCaption": "How State Rules Change Medigap Shopping in 2026",
+    "answer": "Choosing among state-regulated Medigap supplement plans in 2027 comes down to matching standardized letter benefits (most commonly Plan G, Plan N, or High-Deductible Plan G) against state-specific rating rules, household discounts, and guaranteed-issue protections. Three states—Massachusetts, Minnesota, and Wisconsin—use their own standardized Medigap frameworks instead of the federal A–N letter chart.",
+    "tableCaption": "How State Rules Change Medigap Shopping in 2027",
     "headers": [
       "State Policy Type",
       "Example States",
@@ -704,7 +704,7 @@
       {
         "h2": "Comparing Plan G Versus Plan N Over a Ten-Year Retirement Horizon",
         "p": [
-          "Plan G leaves only the $283 annual 2026 Part B deductible for the policyholder to pay on Medicare-approved services, making budgeting predictable for frequent doctor visitors. Plan N typically lowers monthly premiums by $30 to $60 per month in exchange for up to $20 copays at certain office visits, $50 non-admitted emergency room copays, and no coverage for Part B excess charges (which are already banned in eight MOM-law states including New York and Pennsylvania).",
+          "Plan G leaves only the $292 annual 2027 Part B deductible for the policyholder to pay on Medicare-approved services, making budgeting predictable for frequent doctor visitors. Plan N typically lowers monthly premiums by $30 to $60 per month in exchange for up to $20 copays at certain office visits, $50 non-admitted emergency room copays, and no coverage for Part B excess charges (which are already banned in eight MOM-law states including New York and Pennsylvania).",
           "Checking whether your state bans Part B excess charges and whether your household qualifies for a 5% to 12% spousal household discount often determines whether Plan N outperforms Plan G over a decade."
         ]
       },
@@ -737,7 +737,7 @@
     ]
   },
   "/assisted-living/cost/": {
-    "answer": "National median assisted living costs sit near $5,500 to $5,900 per month in 2026, though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
+    "answer": "National median assisted living costs sit near $5,500 to $5,900 per month in 2027, though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
     "tableCaption": "Typical 2026 Assisted Living Monthly Cost Breakdown",
     "headers": [
       "Billing Line Item",
@@ -770,7 +770,7 @@
       {
         "h2": "How Families Pay for Assisted Living Without Running Out of Savings",
         "p": [
-          "Original Medicare does not pay for room, board, or custodial personal care in an assisted living community. Most families combine Social Security retirement income, private pensions, home-sale proceeds, and long-term care insurance, then layer public offsets as assets decline: wartime veterans and surviving spouses may qualify for VA Aid and Attendance (over $2,300/month for a single veteran in 2026), while income-eligible seniors can apply for state Medicaid HCBS assisted living waivers.",
+          "Original Medicare does not pay for room, board, or custodial personal care in an assisted living community. Most families combine Social Security retirement income, private pensions, home-sale proceeds, and long-term care insurance, then layer public offsets as assets decline: wartime veterans and surviving spouses may qualify for VA Aid and Attendance (over $2,300/month for a single veteran in 2027), while income-eligible seniors can apply for state Medicaid HCBS assisted living waivers.",
           "Before signing a residency contract, request the facility's written three-year history of annual rent increases—typically 5% to 8% per year—and ask whether the community accepts Medicaid waivers if private funds are eventually exhausted."
         ]
       },
@@ -803,7 +803,7 @@
     ]
   },
   "/assisted-living/memory-care/": {
-    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide in 2026—roughly 20% to 30% above standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
+    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide in 2027—roughly 20% to 30% above standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
     "tableCaption": "Memory Care vs. Standard Assisted Living Safety & Cost Benchmarks",
     "headers": [
       "Care Feature",
@@ -869,7 +869,7 @@
     ]
   },
   "/assisted-living/respite-care/": {
-    "answer": "Short-term respite care provides temporary residential stays (usually 3 to 30 days) in a licensed assisted living community or in-home relief so family caregivers can recover from illness, travel, or avoid burnout. In 2026, residential assisted living respite typically runs $200 to $350 per day all-inclusive, and Medicare hospice, VA programs, and state caregiver grants can offset costs.",
+    "answer": "Short-term respite care provides temporary residential stays (usually 3 to 30 days) in a licensed assisted living community or in-home relief so family caregivers can recover from illness, travel, or avoid burnout. In 2027, residential assisted living respite typically runs $200 to $350 per day all-inclusive, and Medicare hospice, VA programs, and state caregiver grants can offset costs.",
     "tableCaption": "2026 Respite Care Settings & Payment Options",
     "headers": [
       "Respite Format",
@@ -936,7 +936,7 @@
   },
   "/assisted-living/types/": {
     "answer": "Senior living options span five distinct care tiers—from independent living apartments with no personal care up to licensed assisted living, residential board-and-care homes, memory care units, and Continuing Care Retirement Communities (CCRCs). Matching the right license type to your parent's actual mobility and cognitive needs prevents both overpaying for unused clinical staff and facing an unexpected forced move later.",
-    "tableCaption": "Comparing Senior Living Facility Types in 2026",
+    "tableCaption": "Comparing Senior Living Facility Types in 2027",
     "headers": [
       "Facility Type",
       "Care Provided",
@@ -1001,7 +1001,7 @@
     ]
   },
   "/home-care/cost/": {
-    "answer": "In 2026, licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour—meaning 20 hours of weekly help runs about $2,750 to $3,100 per month, while 44 hours per week exceeds $6,100 per month. Hiring an independent caregiver directly can lower hourly wages by 15% to 25%, but shifts payroll tax, workers' compensation, and backup-coverage duties onto the family.",
+    "answer": "In 2027, licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour—meaning 20 hours of weekly help runs about $2,750 to $3,100 per month, while 44 hours per week exceeds $6,100 per month. Hiring an independent caregiver directly can lower hourly wages by 15% to 25%, but shifts payroll tax, workers' compensation, and backup-coverage duties onto the family.",
     "tableCaption": "2026 In-Home Senior Care Cost Scenarios (National Medians)",
     "headers": [
       "Weekly Care Schedule",
@@ -1215,7 +1215,7 @@
       [
         "Medicare Part B Physical Therapy",
         "Leg weakness, gait instability, fear of falling",
-        "Medicare Part B (after $283 2026 deductible)"
+        "Medicare Part B (after $292 2026 deductible)"
       ],
       [
         "Pharmacist Polypharmacy Review",
