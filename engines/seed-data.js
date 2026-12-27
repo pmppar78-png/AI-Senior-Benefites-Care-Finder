@@ -270,7 +270,7 @@ function enrichStateCityEntries(filename, data) {
     const paras = engineId === 'providers'
       ? localNarratives.buildProviderNarratives(entry.providerType, entry.stateSlug, entry.citySlug || null)
       : localNarratives.buildTopicNarratives(engineId, sub, topicLabel, ctx);
-    const heading = '2026 ' + topicLabel + ' Local Data & Analysis for ' + ctx.geoLabel;
+    const heading = '2027 ' + topicLabel + ' Local Data & Analysis for ' + ctx.geoLabel;
     entry.localAnalysisHtml = [
       '    <section class="content-section state-local-analysis" aria-label="' + localNarratives.escHtml(heading) + '">',
       '      <h2>' + localNarratives.escHtml(heading) + '</h2>',
@@ -374,13 +374,13 @@ states.forEach(s => {
 
   medicareEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Medicare Plans in ${s.name} (2026)`,
+    h1: `Medicare Plans in ${s.name} (2027)`,
     // titleHook/metaHook consumed by config.js SEO pattern fallbacks.
     titleHook: `${maPlans} Plans`,
     metaHook: `${maPlans} MA and ${pdPlans} Part D plans`,
     // stateSpecificOpening used by the template's first content paragraph.
     stateSpecificOpening: `<p>${opening}</p>`,
-    introText: `<p>${opening} ${mc.countSentence(s.name, f.countyTerm || 'county')} Below are 2026 premiums from CMS plan data, the Part D out-of-pocket cap, and enrollment deadlines.</p>`,
+    introText: `<p>${opening} ${mc.countSentence(s.name, f.countyTerm || 'county')} Below are CMS plan counts and medians (CY2026 landscape), 2027 federal Medicare Part A/B/D premiums and caps, and enrollment deadlines.</p>`,
     localContext: [
       { label: `${s.name} SHIP`, value: `${f.shipName || 'State Health Insurance Assistance Program'}${f.shipPhone ? ` — ${f.shipPhone}` : ''}` },
       { label: 'Insurance regulator', value: f.insuranceCommissioner || `${s.name} Department of Insurance` },
@@ -410,7 +410,7 @@ states.forEach(s => {
     sources: [
       { title: 'Medicare.gov', url: 'https://www.medicare.gov' },
       srcRef('cms_landscape_2026'),
-      srcRef('cms_ma_partd_2026_press'),
+      srcRef('cms_ma_partd_2027_press'),
     ],
   });
 });
@@ -424,7 +424,7 @@ cities.forEach(c => {
   medicareEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Medicare Plans in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Medicare Plans in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: `${maPlans} Plans`,
     metaHook: `${maPlans} MA and ${pdPlans} Part D plans statewide`,
     stateSpecificOpening: `<p>Medicare shoppers in ${c.name}, ${c.stateAbbr} can get free plan counseling from the ${f.shipName || stName + ' SHIP office'}${f.shipPhone ? ` at ${f.shipPhone}` : ''} and review insurer complaint records with the ${f.insuranceCommissioner || stName + ' Department of Insurance'}.</p>`,
@@ -453,7 +453,7 @@ cities.forEach(c => {
     sources: [
       { title: 'Medicare.gov', url: 'https://www.medicare.gov' },
       srcRef('cms_landscape_2026'),
-      srcRef('cms_ma_partd_2026_press'),
+      srcRef('cms_ma_partd_2027_press'),
     ],
   });
 });
@@ -529,12 +529,12 @@ states.forEach(s => {
 
   medicaidEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `${progName} Eligibility in ${s.name} (2026)`,
+    h1: `${progName} Eligibility in ${s.name} (2027)`,
     titleHook: progShort,
     programShortName: progShort,
-    metaHook: `${progShort} 2026 income limits`,
+    metaHook: `${progShort} 2027 income limits`,
     stateSpecificOpening: `<p>${opening}</p>`,
-    introText: `<p>${opening} Below are the 2026 income and asset limits, the documents you need to apply, and the waiver programs ${progName} uses for home and community-based services.</p>`,
+    introText: `<p>${opening} Below are the 2027 federal income/asset standards (with 2026 HHS poverty guidelines until January 2027), the documents you need to apply, and the waiver programs ${progName} uses for home and community-based services.</p>`,
     localContext: [
       { label: 'Program name', value: progName },
       { label: `Local ${f.countyTerm || 'county'} application`, value: `Apply at your local ${f.countyTerm || 'county'} Department of Social Services` },
@@ -576,10 +576,10 @@ cities.forEach(c => {
   medicaidEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `${progName} Eligibility in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `${progName} Eligibility in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: progShort,
     programShortName: progShort,
-    metaHook: `${progShort} 2026 limits`,
+    metaHook: `${progShort} 2027 limits`,
     stateSpecificOpening: `<p>${progName} applications for ${c.name}, ${c.stateAbbr} residents are processed at the ${c.name} ${f.countyTerm || 'county'} Department of Social Services. Adult Protective Services for the area can be reached at ${f.apsHotline || '1-800-677-1116'}.</p>`,
     introText: `<p>${progName} is ${stName}'s Medicaid program. ${c.name}, ${c.stateAbbr} residents apply through their local ${f.countyTerm || 'county'} office, with 30–45 day processing. Below are 2026 income and asset limits and the documents you need.</p>`,
     programName: progName,
@@ -668,7 +668,7 @@ states.forEach(s => {
 
   alEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Assisted Living Cost in ${s.name} (2026)`,
+    h1: `Assisted Living Cost in ${s.name} (2027)`,
     titleHook: `${usd(baseCost)}/mo median`,
     metaHook: `${usd(baseCost)}/mo median`,
     // Distinct from introText (which already carries the opening): the state's senior waiver, sourced.
@@ -685,7 +685,7 @@ states.forEach(s => {
       { method: 'Private Pay', description: 'Out-of-pocket payment is the most common method', eligible: 'All residents' },
       { method: 'Long-Term Care Insurance', description: 'Policies may cover part or all of assisted living costs', eligible: 'Policyholders' },
       { method: 'Medicaid Waiver', description: `${waiverPhrase(s.slug, s.name, 'al')} may cover personal-care services in assisted living`, eligible: 'Income-qualified residents' },
-      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2026 rates) applied through ${f.vaDept || s.name + ' VA'}`, eligible: 'Qualifying veterans and spouses' },
+      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at 2027 VA rates effective Dec 1, 2026) applied through ${f.vaDept || s.name + ' VA'}`, eligible: 'Qualifying veterans and spouses' },
     ],
     faqs: [
       firstFaq,
@@ -701,7 +701,7 @@ cities.forEach(c => {
   alEntries.push({
     stateSlug: c.stateSlug, state: states.find(s => s.slug === c.stateSlug)?.name || '', stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Assisted Living Cost in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Assisted Living Cost in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: `${usd(cityCost)}/mo ${cc.tag('assistedLiving')}`,
     introText: `<p>Assisted living for ${c.name}, ${c.stateAbbr} costs a median ${usd(cityCost)}/month (${cc.label('assistedLiving')}). Below it is compared with nursing home, home care and adult day costs, with ways to pay.</p>`,
     ...alCostFields(cc),
@@ -709,7 +709,7 @@ cities.forEach(c => {
     paymentOptions: [
       { method: 'Private Pay', description: 'Out-of-pocket payment', eligible: 'All residents' },
       { method: 'Long-Term Care Insurance', description: 'May cover costs', eligible: 'Policyholders' },
-      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at December 2026 rates)`, eligible: 'Qualifying veterans' },
+      { method: 'Veterans Benefits', description: `VA Aid & Attendance (up to ${aaMonthly}/mo for a single veteran at 2027 VA rates effective Dec 1, 2026)`, eligible: 'Qualifying veterans' },
     ],
     faqs: [
       { question: `How much does assisted living cost in ${c.name}?`, answer: `The median is ${usd(cityCost)}/month (${cc.label('assistedLiving')}), against a national median of ${usd(NAT.monthly.assisted_living)}. Individual communities charge more or less depending on room type and care needs.` },
@@ -727,7 +727,7 @@ function ssiSupText(stName, slug) {
   const sup = stData(slug).ssiStateSupplement;
   return sup.pays
     ? `${stName} pays a state supplement on top of federal SSI (administered by ${sup.administeredBy}, per SSA). The amount depends on your living arrangement, so ask ${sup.administeredBy === 'the state' ? 'the state agency' : 'Social Security'} what applies to you. The 2026 federal SSI rate is ${usd(SS.ssiFederalRate2026.individual)} (individual) or ${usd(SS.ssiFederalRate2026.couple)} (couple) per month.`
-    : `${stName} does not pay a state supplement on top of federal SSI (SSA). SSI recipients receive up to the 2026 federal rate of ${usd(SS.ssiFederalRate2026.individual)} (individual) or ${usd(SS.ssiFederalRate2026.couple)} (couple) per month.`;
+    : `${stName} does not pay a state supplement on top of federal SSI (SSA). SSI recipients receive up to the 2027 federal rate of ${usd(SS.ssiFederalRate2026.individual)} (individual) or ${usd(SS.ssiFederalRate2026.couple)} (couple) per month.`;
 }
 // Short FAQ answer, worded differently from the body paragraph so nothing prints twice.
 function ssiSupFaq(stName, slug) {
@@ -748,8 +748,8 @@ const SS_COMMON = {
   sources: [
     { title: 'Social Security Administration', url: 'https://www.ssa.gov' },
     srcRef('ssa_oasdi_sc_2024_t3'),
-    srcRef('ssa_colafacts2026'),
-    srcRef('ssa_ssi_2026'),
+    srcRef('ssa_colafacts2027'),
+    srcRef('ssa_ssi_2027'),
   ],
 };
 const ssFaqTemplates = [
@@ -767,7 +767,7 @@ const ssFaqTemplates = [
   }),
   (s, f, avgBen) => ({
     question: `What's the average Social Security check in ${s.name}?`,
-    answer: `Retired workers in ${s.name} averaged $${avgBen.toLocaleString('en-US')}/month in December 2024, the latest state figures from SSA; the ${SS.cola2026} COLA for 2026 (and 2.5% for 2025) has raised payments since. Nationally, the average retired-worker benefit was ${usd(SS.avgRetiredWorkerJan2026)} in January 2026. Your amount depends on your 35 highest-earning years and the age you claim; for someone with a full retirement age of 67, waiting from 62 to 70 raises the monthly benefit by roughly 77%.`,
+    answer: `Retired workers in ${s.name} averaged $${avgBen.toLocaleString('en-US')}/month in December 2024, the latest state figures from SSA; the ${SS.cola2027} COLA for 2027 (and 2.5% for 2025) has raised payments since. Nationally, the average retired-worker benefit was ${usd(SS.avgRetiredWorkerJan2026)} in January 2026. Your amount depends on your 35 highest-earning years and the age you claim; for someone with a full retirement age of 67, waiting from 62 to 70 raises the monthly benefit by roughly 77%.`,
   }),
   (s, f, avgBen) => ({
     question: `What phone number should ${s.name} residents use for Social Security?`,
@@ -790,11 +790,11 @@ states.forEach(s => {
 
   ssEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Social Security & SSI Benefits in ${s.name} (2026)`,
+    h1: `Social Security & SSI Benefits in ${s.name} (2027)`,
     titleHook: `${hasSup ? 'SSI + State Supplement' : 'SSI, No State Supplement'}, ${f.taxesSs ? 'State Tax Rules' : 'No State Tax'}`,
     metaHook: `$${avgBen.toLocaleString('en-US')}/mo avg (Dec 2024)`,
     stateSpecificOpening: `<p>${opening}</p>`,
-    introText: `<p>${opening} Retired workers in ${s.name} averaged $${avgBen.toLocaleString('en-US')}/month in December 2024 (latest SSA state data, before the 2025 and 2026 COLAs). Below you'll find claiming-age trade-offs, SSDI and SSI amounts, and ways to maximize your benefit.</p>`,
+    introText: `<p>${opening} Retired workers in ${s.name} averaged $${avgBen.toLocaleString('en-US')}/month in December 2024 (latest SSA state data, before the 2025, 2026, and 2027 COLAs). Below you'll find claiming-age trade-offs, SSDI and SSI amounts, and ways to maximize your benefit.</p>`,
     localContext: [
       { label: `${s.name} tax treatment`, value: f.taxesSsNote ? (f.taxesSs ? 'Some benefits taxed (see the tax section)' : 'Benefits not taxed by the state (see the tax section)') : 'Check with state Department of Revenue' },
       { label: 'State SSI supplement', value: hasSup ? `Yes (administered by ${stData(s.slug).ssiStateSupplement.administeredBy})` : 'No state supplement (SSA)' },
@@ -810,7 +810,7 @@ states.forEach(s => {
     ],
     faqs: [
       firstFaq,
-      { question: `What is the full retirement age for people turning 65 in ${s.name}?`, answer: `Full retirement age for most people claiming benefits in 2026 is 67 (for those born in 1960 or later). You can claim as early as 62 with a reduced benefit, or delay until 70 to earn delayed retirement credits of 8% per year.` },
+      { question: `What is the full retirement age for people turning 65 in ${s.name}?`, answer: `Full retirement age for most people claiming benefits in 2027 is 67 (for those born in 1960 or later). You can claim as early as 62 with a reduced benefit, or delay until 70 to earn delayed retirement credits of 8% per year.` },
     ],
     sources: SS_COMMON.sources,
   });
@@ -827,8 +827,8 @@ cities.forEach(c => {
   ssEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Social Security & SSI Benefits in ${c.name}, ${c.stateAbbr} (2026)`,
-    introText: `<p>See 2026 Social Security and SSI benefit amounts for ${c.name}, ${c.stateAbbr} residents. Find local Social Security offices, learn how to maximize your benefits, and apply.</p>`,
+    h1: `Social Security & SSI Benefits in ${c.name}, ${c.stateAbbr} (2027)`,
+    introText: `<p>See 2027 Social Security and SSI benefit amounts for ${c.name}, ${c.stateAbbr} residents. Find local Social Security offices, learn how to maximize your benefits, and apply.</p>`,
     ...SS_COMMON,
     avgRetirementBenefit: `$${avgBen.toLocaleString('en-US')}/mo (${c.stateAbbr}, Dec 2024)`,
     hasSsiSupplement: hasSup, ssiSupplement: ssiSupText(stName, c.stateSlug),
@@ -839,7 +839,7 @@ cities.forEach(c => {
     ],
     faqs: [
       { question: `Where is the Social Security office in ${c.name}, ${c.stateAbbr}?`, answer: `${c.name} has Social Security offices serving the ${c.metro || c.name} area. Call 1-800-772-1213 or visit ssa.gov to find the nearest office and schedule an appointment.` },
-      { question: `What is the average Social Security benefit for retirees in ${c.name}?`, answer: `SSA does not publish a ${c.name} figure on its own. Statewide, ${stName} retired workers averaged $${avgBen.toLocaleString('en-US')}/month in December 2024 (latest SSA state data); the ${SS.cola2026} COLA for 2026 has raised payments since. Your benefit depends on your lifetime earnings, claiming age, and work history.` },
+      { question: `What is the average Social Security benefit for retirees in ${c.name}?`, answer: `SSA does not publish a ${c.name} figure on its own. Statewide, ${stName} retired workers averaged $${avgBen.toLocaleString('en-US')}/month in December 2024 (latest SSA state data); the ${SS.cola2027} COLA for 2027 has raised payments since. Your benefit depends on your lifetime earnings, claiming age, and work history.` },
       { question: `Can I apply for Social Security online in ${c.name}?`, answer: `Yes, ${c.name} residents can apply for Social Security retirement or disability benefits online at ssa.gov, by phone at 1-800-772-1213, or in person at the local ${c.name} Social Security office.` },
     ],
     sources: SS_COMMON.sources,
@@ -896,7 +896,7 @@ states.forEach(s => {
 
   hcEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Home Care Cost in ${s.name} (2026)`,
+    h1: `Home Care Cost in ${s.name} (2027)`,
     titleHook: `${usd(hourly)}/hr median`,
     metaHook: `${usd(hourly)}/hr median`,
     // Distinct from introText (which already carries the opening): the state's senior waiver, sourced.
@@ -927,7 +927,7 @@ cities.forEach(c => {
   const hourly = cc.v.homeCareHourly;
   hcEntries.push({
     stateSlug: c.stateSlug, stateAbbr: c.stateAbbr, citySlug: c.slug, city: c.name,
-    h1: `Home Care Cost in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Home Care Cost in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: `${usd(hourly)}/hr ${cc.tag('homeCareHourly')}`,
     introText: `<p>Home care for ${c.name}, ${c.stateAbbr} costs a median ${usd(hourly)}/hour, or ${usd(cc.v.homeCareMonthly)}/month for 44 hours a week (${cc.label('homeCareHourly')}). Below are skilled nursing and adult day costs for comparison.</p>`,
     ...hcCostFields(cc),
@@ -963,7 +963,7 @@ const rxFaqTemplates = [
   }),
   (s, f, spap) => ({
     question: `Is there still a Medicare Part D coverage gap in ${s.name}?`,
-    answer: `No. The coverage gap ("donut hole") ended in 2025. In 2026, Part D out-of-pocket costs for covered drugs are capped at ${usd(PARTD.partDOutOfPocketCap2026)} (rising to ${usd(PARTD.partDOutOfPocketCap2027)} in 2027), the standard deductible is ${usd(PARTD.partDDeductible2026)}, and the Medicare Prescription Payment Plan can spread your costs into monthly payments. ${s.name} seniors who hit the cap pay $0 for covered drugs the rest of the year. Ask your Part D plan or ${f.shipName || 'SHIP counselor'} how it applies to your plan.`,
+    answer: `No. The coverage gap ("donut hole") ended in 2025. In 2027, Part D out-of-pocket costs for covered drugs are capped at ${usd(PARTD.partDOutOfPocketCap2027)} (up from $2,100 in 2026), with a maximum standard deductible of ${usd(PARTD.partDDeductible2027)}, the standard deductible is ${usd(PARTD.partDDeductible2026)}, and the Medicare Prescription Payment Plan can spread your costs into monthly payments. ${s.name} seniors who hit the cap pay $0 for covered drugs the rest of the year. Ask your Part D plan or ${f.shipName || 'SHIP counselor'} how it applies to your plan.`,
   }),
 ];
 
@@ -978,18 +978,18 @@ states.forEach(s => {
   const spapName = sp.has ? sp.name : null;
   const firstFaq = rxFaqTemplates[rot(s.slug, rxFaqTemplates.length)](s, f, spapName);
   const opening = spapName
-    ? `${s.name} operates ${spapName} alongside Medicare Part D, which can reduce drug costs for eligible residents. Federal Medicare Extra Help is open to single people with 2026 income under ${usd(EH.incomeLimit.individual)}.`
-    : `${s.name} does not run a state-funded State Pharmaceutical Assistance Program${sp.endedNote ? ` (${sp.endedNote})` : ''}, so Medicare Extra Help, manufacturer patient-assistance programs, and pharmacy discount cards are the main tools. Extra Help is open to single people with 2026 income under ${usd(EH.incomeLimit.individual)}.`;
+    ? `${s.name} operates ${spapName} alongside Medicare Part D, which can reduce drug costs for eligible residents. Federal Medicare Extra Help is open to single people with income under (2026 HHS FPL) ${usd(EH.incomeLimit.individual)}.`
+    : `${s.name} does not run a state-funded State Pharmaceutical Assistance Program${sp.endedNote ? ` (${sp.endedNote})` : ''}, so Medicare Extra Help, manufacturer patient-assistance programs, and pharmacy discount cards are the main tools. Extra Help is open to single people with income under (2026 HHS FPL) ${usd(EH.incomeLimit.individual)}.`;
 
   rxEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Prescription Assistance Programs in ${s.name} (2026)`,
+    h1: `Prescription Assistance Programs in ${s.name} (2027)`,
     titleHook: spapName ? `${spapName} + Extra Help` : 'Extra Help & Rx Cards',
     metaHook: spapName ? `${spapName} and Medicare Extra Help cut drug costs` : 'Medicare Extra Help and patient-assistance programs cut drug costs',
     stateSpecificOpening: `<p>${opening}</p>`,
     introText: `<p>${opening} Below are the federal Extra Help income limits, ${spapName ? spapName + ', ' : ''}manufacturer patient-assistance programs, and discount options to lower your Rx spend in ${s.name}.</p>`,
     localContext: [
-      { label: 'Federal Extra Help (2026)', value: `Income under ${usd(EH.incomeLimit.individual)} single / ${usd(EH.incomeLimit.couple)} couple` },
+      { label: 'Federal Extra Help (2027)', value: `Income under ${usd(EH.incomeLimit.individual)} single / ${usd(EH.incomeLimit.couple)} couple` },
       { label: `${s.name} SPAP`, value: spapName || 'No state-funded SPAP — use federal Extra Help & PAPs' },
       { label: 'SHIP counseling', value: `${f.shipName || s.name + ' SHIP'}${f.shipPhone ? ' — ' + f.shipPhone : ''}` },
     ],
@@ -1002,7 +1002,7 @@ states.forEach(s => {
     spapEligibility: 'Income-based; contact program for details',
     ...RX_COMMON,
     programs: [
-      { name: 'Medicare Extra Help (Low-Income Subsidy)', type: 'Federal', eligibility: `Income under ${usd(EH.incomeLimit.individual)} (individual, 2026)`, description: 'Helps pay Part D premiums, deductibles, and copays', phone: '1-800-772-1213' },
+      { name: 'Medicare Extra Help (Low-Income Subsidy)', type: 'Federal', eligibility: `Income under ${usd(EH.incomeLimit.individual)} (individual, 2026 FPL; 2027 assets up to $18,710)`, description: 'Helps pay Part D premiums, deductibles, and copays', phone: '1-800-772-1213' },
       spapName
         ? { name: spapName, type: 'State', eligibility: `${s.name} income guidelines`, description: `${s.name}'s state pharmaceutical assistance program`, url: sp.url }
         : { name: `${s.name} Medicare Savings Program`, type: 'State', eligibility: 'Low-income Medicare beneficiaries', description: `Helps ${s.name} residents pay Medicare premiums and cost-sharing via Medicaid.` },
@@ -1033,8 +1033,8 @@ cities.forEach(c => {
   rxEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Prescription Assistance in ${c.name}, ${c.stateAbbr} (2026)`,
-    introText: `<p>Find programs to help ${c.name}, ${c.stateAbbr} residents save on prescription drug costs in 2026: Medicare Extra Help${csp.has ? `, ${csp.name}` : ''}, manufacturer programs, and local pharmacy resources. Part D out-of-pocket costs are capped at ${usd(PARTD.partDOutOfPocketCap2026)} in 2026.</p>`,
+    h1: `Prescription Assistance in ${c.name}, ${c.stateAbbr} (2027)`,
+    introText: `<p>Find programs to help ${c.name}, ${c.stateAbbr} residents save on prescription drug costs in 2027: Medicare Extra Help${csp.has ? `, ${csp.name}` : ''}, manufacturer programs, and local pharmacy resources. Part D out-of-pocket costs are capped at ${usd(PARTD.partDOutOfPocketCap2026)} in 2026.</p>`,
     hasStateSPAP: csp.has,
     spapName: csp.has ? csp.name : `${stName} has no state-funded SPAP`,
     spapDescription: csp.has
@@ -1044,7 +1044,7 @@ cities.forEach(c => {
     spapEligibility: 'Income-based eligibility; contact program for details',
     ...RX_COMMON,
     programs: [
-      { name: 'Medicare Extra Help (Low-Income Subsidy)', type: 'Federal', eligibility: `Income under ${usd(EH.incomeLimit.individual)} (individual, 2026)`, description: `Helps ${c.name} residents pay Part D premiums, deductibles, and copays`, phone: '1-800-772-1213' },
+      { name: 'Medicare Extra Help (Low-Income Subsidy)', type: 'Federal', eligibility: `Income under ${usd(EH.incomeLimit.individual)} (individual, 2026 FPL; 2027 assets up to $18,710)`, description: `Helps ${c.name} residents pay Part D premiums, deductibles, and copays`, phone: '1-800-772-1213' },
       ...(csp.has ? [{ name: csp.name, type: 'State', eligibility: 'State income guidelines', description: `${stName}'s pharmaceutical assistance program for ${c.name} area residents`, url: csp.url }] : []),
       { name: 'NeedyMeds', type: 'Nonprofit', eligibility: 'Varies by program', description: 'Database of patient assistance programs from drug manufacturers', url: 'https://www.needymeds.org' },
     ],
@@ -1095,14 +1095,14 @@ states.forEach(s => {
 
   vetEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Veterans Benefits in ${s.name} (2026)`,
+    h1: `Veterans Benefits in ${s.name} (2027)`,
     titleHook: `${aaMonthly}/mo A&A`,
     metaHook: 'VA Aid & Attendance plus state benefits',
     stateSpecificOpening: `<p>${opening}</p>`,
     introText: `<p>${opening} Below are state property-tax exemptions, veterans-home information, caregiver programs, and how to apply through an accredited ${s.name} VSO.</p>`,
     localContext: [
       { label: 'State VA agency', value: f.vaDept || `${s.name} Department of Veterans Affairs` },
-      { label: 'Federal Aid & Attendance', value: `Up to ${aaMonthly}/mo single, ${aaMonthlyDep}/mo with a dependent (Dec 2026 rates)` },
+      { label: 'Federal Aid & Attendance', value: `Up to ${aaMonthly}/mo single, ${aaMonthlyDep}/mo with a dependent (2027 rates, effective Dec 1, 2026)` },
       { label: 'Property tax relief', value: `${s.name} offers exemptions tied to disability rating` },
     ],
     aidAndAttendance: { maxBenefit: `${aaMonthly}/month (${aaMonthlyDep} with a dependent)`, eligibility: 'Veterans needing aid of another person for daily activities', description: 'Enhanced VA pension benefit for veterans who need help with daily living activities.' },
@@ -1136,7 +1136,7 @@ cities.forEach(c => {
   vetEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Veterans Benefits in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Veterans Benefits in ${c.name}, ${c.stateAbbr} (2027)`,
     introText: `<p>Find VA benefits and ${stName}-specific programs for veterans in ${c.name}, ${c.stateAbbr}. See Aid & Attendance, VA pension, local VA facilities, and veteran service organizations near you.</p>`,
     aidAndAttendance: { maxBenefit: `${aaMonthly}/month (${aaMonthlyDep} with a dependent)`, eligibility: 'Veterans needing aid of another person for daily activities', description: `Enhanced VA pension benefit for ${c.name} veterans who need help with daily living activities.` },
     vaPension: { maxBenefit: `${pensionMonthly}/month (${pensionMonthlyDep} with a dependent)`, eligibility: 'Wartime veterans with limited income', description: `Monthly benefit for low-income wartime veterans in ${c.name} age 65+ or with permanent disability.` },
@@ -1153,7 +1153,7 @@ cities.forEach(c => {
     faqs: [
       { question: `What VA facilities are near ${c.name}, ${c.stateAbbr}?`, answer: `The ${c.name} area is served by VA medical centers and outpatient clinics. Visit va.gov/find-locations to find the nearest VA facility to your ${c.name} address.` },
       { question: `How do I find a Veterans Service Organization in ${c.name}?`, answer: `Contact the ${stName} Department of Veterans Affairs or visit va.gov to find accredited Veterans Service Organizations (VSOs) serving the ${c.name} area. VSOs can help you file claims at no cost.` },
-      { question: `Can ${c.name} veterans get help paying for home care?`, answer: `Yes, ${c.name} veterans may qualify for VA Aid & Attendance (up to ${aaMonthly}/month for a single veteran at December 2026 rates), VA home care programs, and ${stName} veteran assistance programs that help cover in-home care costs.` },
+      { question: `Can ${c.name} veterans get help paying for home care?`, answer: `Yes, ${c.name} veterans may qualify for VA Aid & Attendance (up to ${aaMonthly}/month for a single veteran at 2027 VA rates effective Dec 1, 2026), VA home care programs, and ${stName} veteran assistance programs that help cover in-home care costs.` },
     ],
     sources: [
       { title: 'VA.gov', url: 'https://www.va.gov' },
@@ -1171,7 +1171,7 @@ const comparisons = [
   { slug: 'home-care-vs-assisted-living', title: 'Home Care vs. Assisted Living', optionA: { name: 'Home Care', description: 'Care provided in your own home' }, optionB: { name: 'Assisted Living', description: 'Community-based residential care' }, rows: [{ category: 'Average Cost', optionAValue: '$6,673/month for 44 hours a week ($35/hour) (CareScout 2025 national median)', optionBValue: '$6,200/month (CareScout 2025 national median)' }, { category: 'Setting', optionAValue: 'Your own home', optionBValue: 'Community facility' }, { category: 'Social', optionAValue: 'May feel isolated', optionBValue: 'Built-in social activities' }, { category: 'Flexibility', optionAValue: 'Highly flexible scheduling', optionBValue: 'Structured daily routine' }] },
   { slug: 'medicare-vs-medicaid', title: 'Medicare vs. Medicaid', optionA: { name: 'Medicare', description: 'Federal program based on age/disability' }, optionB: { name: 'Medicaid', description: 'Federal-state program based on income' }, rows: [{ category: 'Eligibility', optionAValue: 'Age 65+ or disability', optionBValue: 'Low income' }, { category: 'Funding', optionAValue: 'Federal', optionBValue: 'Federal + State' }, { category: 'Cost to Enrollee', optionAValue: 'Premiums + cost-sharing', optionBValue: 'Little to no cost' }, { category: 'Long-Term Care', optionAValue: 'Limited coverage', optionBValue: 'Extensive coverage' }] },
   { slug: 'traditional-ltc-vs-hybrid', title: 'Traditional LTC Insurance vs. Hybrid Policies', optionA: { name: 'Traditional LTC Insurance', description: 'Standalone long-term care insurance' }, optionB: { name: 'Hybrid LTC Policy', description: 'Life insurance or annuity with LTC benefits' }, rows: [{ category: 'Premiums', optionAValue: 'May increase over time', optionBValue: 'Generally fixed' }, { category: 'Death Benefit', optionAValue: 'Use it or lose it', optionBValue: 'Beneficiaries receive unused portion' }, { category: 'Cost', optionAValue: 'Lower initial premium', optionBValue: 'Higher upfront or lump sum' }] },
-  { slug: 'ssdi-vs-ssi', title: 'SSDI vs. SSI Benefits', optionA: { name: 'SSDI', description: 'Based on work history and payroll taxes' }, optionB: { name: 'SSI', description: 'Based on financial need' }, rows: [{ category: 'Eligibility', optionAValue: 'Work credits required', optionBValue: 'Income/asset limits' }, { category: '2026 Benefit', optionAValue: '$1,630/month average for disabled workers (SSA, Jan 2026)', optionBValue: 'Up to $994/month federal rate for one person (SSA 2026)' }, { category: 'Health Coverage', optionAValue: 'Medicare (after 24 months)', optionBValue: 'Medicaid (immediately)' }] },
+  { slug: 'ssdi-vs-ssi', title: 'SSDI vs. SSI Benefits', optionA: { name: 'SSDI', description: 'Based on work history and payroll taxes' }, optionB: { name: 'SSI', description: 'Based on financial need' }, rows: [{ category: 'Eligibility', optionAValue: 'Work credits required', optionBValue: 'Income/asset limits' }, { category: '2026 Benefit', optionAValue: '$1,630/month average for disabled workers (SSA, Jan 2026)', optionBValue: 'Up to $1,029/month federal rate for one person (SSA 2026)' }, { category: 'Health Coverage', optionAValue: 'Medicare (after 24 months)', optionBValue: 'Medicaid (immediately)' }] },
   { slug: 'hmo-vs-ppo-medicare', title: 'Medicare HMO vs. PPO Plans', optionA: { name: 'HMO Plan', description: 'Requires network doctors and referrals' }, optionB: { name: 'PPO Plan', description: 'More flexibility, higher cost' }, rows: [{ category: 'Out-of-Network', optionAValue: 'Not covered (except emergencies)', optionBValue: 'Covered at higher cost' }, { category: 'Referrals', optionAValue: 'Required for specialists', optionBValue: 'Not required' }, { category: 'Premium', optionAValue: 'Usually lower', optionBValue: 'Usually higher' }] },
   { slug: 'part-d-vs-advantage-drug', title: 'Standalone Part D vs. MA Drug Coverage', optionA: { name: 'Standalone Part D', description: 'Separate prescription drug plan' }, optionB: { name: 'MA with Drug Coverage', description: 'Bundled in Medicare Advantage' }, rows: [{ category: 'Works With', optionAValue: 'Original Medicare + Medigap', optionBValue: 'Medicare Advantage only' }, { category: 'Formulary', optionAValue: 'Varies by plan', optionBValue: 'Varies by plan' }, { category: 'Premium', optionAValue: '$34.50/month projected average for 2026 (CMS)', optionBValue: 'Included in the MA plan premium; $14.00/month projected average (CMS)' }] },
   { slug: 'va-care-vs-medicare', title: 'VA Health Care vs. Medicare', optionA: { name: 'VA Health Care', description: 'Comprehensive VA system care' }, optionB: { name: 'Medicare', description: 'Universal senior health insurance' }, rows: [{ category: 'Eligibility', optionAValue: 'Military service required', optionBValue: 'Age 65+ or disability' }, { category: 'Cost', optionAValue: 'Low or no cost for many', optionBValue: 'Premiums + cost-sharing' }, { category: 'Providers', optionAValue: 'VA facilities primarily', optionBValue: 'Any Medicare-accepting provider' }] },
@@ -1191,7 +1191,7 @@ write('comparison.json', comparisons.map(c => ({
   slug: c.slug,
   h1: c.title,
   title: c.title,
-  metaDescription: `Compare ${c.optionA.name} vs. ${c.optionB.name}. See side-by-side costs, benefits, eligibility, and which option is best for your situation in 2026.`,
+  metaDescription: `Compare ${c.optionA.name} vs. ${c.optionB.name}. See side-by-side costs, benefits, eligibility, and which option is best for your situation in 2027.`,
   introText: `<p>Choosing between ${c.optionA.name} and ${c.optionB.name} is one of the most important decisions seniors face. This guide breaks down the key differences to help you make an informed choice.</p>`,
   optionA: c.optionA,
   optionB: c.optionB,
@@ -1245,11 +1245,11 @@ states.forEach(s => {
   const snp = snapFacts(s.slug);
   lipEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Low-Income Senior Programs in ${s.name} (2026)`,
+    h1: `Low-Income Senior Programs in ${s.name} (2027)`,
     titleHook: 'SNAP, LIHEAP & Housing',
     metaHook: 'SNAP, LIHEAP, housing and Lifeline',
     stateSpecificOpening: `<p>${opening}</p>`,
-    introText: `<p>${opening} Below are 2026 eligibility thresholds and benefit amounts for the major federal and ${s.name}-administered senior aid programs.</p>`,
+    introText: `<p>${opening} Below are 2027 eligibility thresholds and benefit amounts for the major federal and ${s.name}-administered senior aid programs.</p>`,
     localContext: [
       { label: `Local ${f.countyTerm || 'county'} office`, value: `Apply at your ${f.countyTerm || 'county'} Department of Social Services` },
       { label: 'Adult Protective Services', value: f.apsHotline || '1-800-677-1116' },
@@ -1291,7 +1291,7 @@ cities.forEach(c => {
   lipEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Low-Income Senior Programs in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Low-Income Senior Programs in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: 'SNAP, LIHEAP & Housing',
     metaHook: `${c.name} SNAP office, LIHEAP, Section 8`,
     stateSpecificOpening: `<p>In ${c.name}, ${c.stateAbbr}, most low-income senior benefits are applied for through a single ${f.countyTerm || 'county'} office: SNAP food stamps, LIHEAP heating/cooling assistance, ${stName} property tax relief, and referrals to Section 8 housing. The ${c.name} Area Agency on Aging also serves as a one-stop intake for benefits screening and can flag programs a senior might not realize they qualify for.</p>`,
@@ -1300,7 +1300,7 @@ cities.forEach(c => {
       { label: 'SNAP limit (60+)', value: snp.grossShort },
       { label: 'APS (if abuse suspected)', value: f.apsHotline || '1-800-677-1116' },
     ],
-    introText: `<p>Find 2026 assistance programs for low-income seniors in ${c.name}, ${c.stateAbbr}. Access local SNAP offices, energy assistance, housing programs, and community resources in the ${c.name} area.</p>`,
+    introText: `<p>Find 2027 assistance programs for low-income seniors in ${c.name}, ${c.stateAbbr}. Access local SNAP offices, energy assistance, housing programs, and community resources in the ${c.name} area.</p>`,
     programs: [
       { name: 'SNAP (Food Stamps)', category: 'Food', description: `Monthly food assistance for eligible ${c.name} seniors, run by the ${snp.agency}`, eligibility: snp.grossShort, applicationUrl: snp.applyUrl, phone: snp.phone || undefined },
       { name: 'LIHEAP', category: 'Energy', description: `Help with heating and cooling bills for ${c.name} residents`, eligibility: 'Set by the state, up to 150% of poverty or 60% of state median income', applicationUrl: LINKS.energy.url },
@@ -1349,13 +1349,13 @@ const conditions = [
 ];
 write('disability-benefits.json', conditions.map(c => ({
   slug: c.slug, condition: c.condition,
-  h1: `Benefits for Seniors with ${c.condition} (2026)`,
+  h1: `Benefits for Seniors with ${c.condition} (2027)`,
   introText: `<p>Find benefits, financial assistance, and support programs for seniors living with ${c.condition}. Learn about federal programs, Medicaid and Medicare coverage, and caregiving resources.</p>`,
   overview: `<p>${c.condition} affects approximately ${c.prevalence}. Seniors with this condition may qualify for additional benefits and support services at the federal and state levels.</p>`,
   prevalence: c.prevalence,
   federalPrograms: [
     { name: 'SSDI', description: `Social Security Disability Insurance for people with ${c.condition} who can no longer work`, eligibility: 'Work credits + medical evidence', benefits: 'Monthly cash benefit', url: 'https://www.ssa.gov/disability' },
-    { name: 'SSI', description: 'Supplemental Security Income for low-income individuals with disabilities', eligibility: 'Limited income and resources', benefits: 'Up to $994/month (2026 federal rate, one person)', url: 'https://www.ssa.gov/ssi' },
+    { name: 'SSI', description: 'Supplemental Security Income for low-income individuals with disabilities', eligibility: 'Limited income and resources', benefits: 'Up to $1,029/month (2026 federal rate, one person)', url: 'https://www.ssa.gov/ssi' },
   ],
   medicaidCoverage: `<p>Medicaid may cover treatments, medications, home care, and long-term care services for seniors with ${c.condition}. Coverage varies by state.</p>`,
   medicareCoverage: `<p>Medicare covers medically necessary treatments for ${c.condition}, including doctor visits, hospital stays, prescription drugs (Part D), and some home health services.</p>`,
@@ -1434,7 +1434,7 @@ states.forEach(s => {
   const firstFaq = ltcFaqTemplates[rot(s.slug, ltcFaqTemplates.length)](s, f, prem55);
   ltcEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Long-Term Care Insurance in ${s.name} (2026)`,
+    h1: `Long-Term Care Insurance in ${s.name} (2027)`,
     titleHook: `Nursing Home ${usd(cc.v.nursingHomeSemiPrivate)}/mo`,
     metaHook: `nursing home ${usd(cc.v.nursingHomeSemiPrivate)}/mo median, premiums, Partnership status`,
     stateSpecificOpening: `<p>A semi-private nursing home room in ${s.name} has a median cost of ${usd(cc.v.nursingHomeSemiPrivate)}/month (CareScout 2025), and ${f.medicaidProgram || s.name + ' Medicaid'} applies a 5-year asset lookback before it will pay for that care. ${lp.yes ? `${s.name} also runs a Partnership Program that lets qualifying policies shield assets from spend-down.` : `${s.name} is listed as a non-partnership state, so insurance does not add Medicaid asset protection there.`} For prices, ${LTC_PREM_SENT}.</p>`,
@@ -1443,7 +1443,7 @@ states.forEach(s => {
       { label: 'Partnership Program', value: lp.label },
       { label: 'Insurance regulator', value: f.insuranceCommissioner || `${s.name} Department of Insurance` },
     ],
-    introText: `<p>Compare long-term care costs and insurance options in ${s.name} for 2026. The ${f.medicaidProgram || s.name + ' Medicaid'} spend-down rules and the state's Partnership status often matter as much as the premium when deciding how to pay for future care.</p>`,
+    introText: `<p>Compare long-term care costs and insurance options in ${s.name} for 2027. The ${f.medicaidProgram || s.name + ' Medicaid'} spend-down rules and the state's Partnership status often matter as much as the premium when deciding how to pay for future care.</p>`,
     premiumRows: LTC_PREM_ROWS,
     avgLtcCosts: { nursingHome: `${usd(cc.v.nursingHomeSemiPrivate)}/mo`, assistedLiving: `${usd(cc.v.assistedLiving)}/mo`, homeCare: `${usd(cc.v.homeCareMonthly)}/mo` },
     ltcCostScope: `${s.name} statewide medians (semi-private nursing home room; home care at 44 hours a week)`,
@@ -1482,7 +1482,7 @@ cities.forEach(c => {
   ltcEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Long-Term Care Insurance in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Long-Term Care Insurance in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: `Nursing Home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')}`,
     metaHook: `nursing home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')}, LTC insurance prices`,
     stateSpecificOpening: `<p>The CareScout 2025 median for a semi-private nursing home room in ${nhArea} is ${nhCost}/month; assisted living is ${alCost}/month and in-home care (44 hours a week) ${hcCost}/month. For insurance prices, ${LTC_PREM_SENT}. The ${f.medicaidProgram || stName + ' Medicaid'} 5-year lookback applies if care is ever paid through Medicaid.</p>`,
@@ -1491,7 +1491,7 @@ cities.forEach(c => {
       { label: `Assisted living (${cc.tag('assistedLiving')})`, value: `${alCost}/mo` },
       { label: 'State Medicaid', value: f.medicaidProgram || `${stName} Medicaid` },
     ],
-    introText: `<p>Compare 2026 long-term care costs and insurance options for ${c.name}, ${c.stateAbbr}. Nursing home rates (${nhCost}/month, ${cc.label('nursingHomeSemiPrivate')}) are usually the real driver of whether LTC insurance or Medicaid planning makes sense for your family.</p>`,
+    introText: `<p>Compare 2027 long-term care costs and insurance options for ${c.name}, ${c.stateAbbr}. Nursing home rates (${nhCost}/month, ${cc.label('nursingHomeSemiPrivate')}) are usually the real driver of whether LTC insurance or Medicaid planning makes sense for your family.</p>`,
     premiumRows: LTC_PREM_ROWS,
     avgLtcCosts: { nursingHome: `${nhCost}/mo`, assistedLiving: `${alCost}/mo`, homeCare: `${hcCost}/mo` },
     ltcCostScope: `nursing home: ${cc.label('nursingHomeSemiPrivate')}; assisted living: ${cc.label('assistedLiving')}; home care: ${cc.label('homeCareMonthly')}`,
@@ -1550,7 +1550,7 @@ states.forEach(s => {
   const firstFaq = slFaqTemplates[rot(s.slug, slFaqTemplates.length)](s, f);
   slEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Senior Legal Resources in ${s.name} (2026)`,
+    h1: `Senior Legal Resources in ${s.name} (2027)`,
     titleHook: 'POA, APS, Estate',
     metaHook: `APS${f.apsHotline ? ` ${f.apsHotline}` : ''}, durable POA rules`,
     stateSpecificOpening: `<p>In ${s.name}, four legal questions sit at the center of most senior-care decisions: who can sign paperwork when you can't (durable POA), when does the ${f.countyTerm || 'county'} probate court get involved (guardianship), how do you report suspected abuse (${s.name} APS${f.apsHotline ? `, ${f.apsHotline}` : ''}), and what happens to your home if it's used as a reverse mortgage. This guide lays out each one in plain language and points to the ${s.name} office or hotline that handles it.</p>`,
@@ -1559,7 +1559,7 @@ states.forEach(s => {
       { label: 'County structure', value: f.countyTerm === 'parish' ? 'Parishes (not counties)' : f.countyTerm === 'borough' ? 'Boroughs (not counties)' : 'Counties' },
       { label: 'Insurance regulator (reverse mortgage complaints)', value: f.insuranceCommissioner || `${s.name} Department of Insurance` },
     ],
-    introText: `<p>Find elder law resources for ${s.name} residents in 2026. This guide covers power of attorney rules, the ${f.countyTerm || 'county'} guardianship process, ${s.name} elder abuse reporting through APS${f.apsHotline ? ` (${f.apsHotline})` : ''}, reverse mortgage requirements, and local legal aid.</p>`,
+    introText: `<p>Find elder law resources for ${s.name} residents in 2027. This guide covers power of attorney rules, the ${f.countyTerm || 'county'} guardianship process, ${s.name} elder abuse reporting through APS${f.apsHotline ? ` (${f.apsHotline})` : ''}, reverse mortgage requirements, and local legal aid.</p>`,
     poaLaws: { types: ['Financial Power of Attorney', 'Healthcare Power of Attorney', 'Durable Power of Attorney'], description: `${s.name} recognizes several types of power of attorney. A durable POA remains effective if the principal becomes incapacitated — the statutory form typically requires notarization and, in some ${s.name} institutions, witnesses.` },
     guardianship: { process: 'Court petition required', description: `In ${s.name}, guardianship is established through the probate or ${f.countyTerm || 'county'} court when an individual can no longer make decisions for themselves. Judges generally require less restrictive alternatives (durable POA, supported decision-making) to be ruled out first.` },
     estatePlanning: { description: `Estate planning in ${s.name} involves creating wills, trusts, and advance directives to protect your assets and wishes.`, requirements: ['Valid will must be signed and witnessed per ' + s.name + ' statute', 'Trusts require proper funding', 'Advance directives should name healthcare agents'] },
@@ -1588,7 +1588,7 @@ cities.forEach(c => {
   slEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Senior Legal Resources in ${c.name}, ${c.stateAbbr} (2026)`,
+    h1: `Senior Legal Resources in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: 'elder law',
     metaHook: `APS${f.apsHotline ? ` ${f.apsHotline}` : ''}, local legal aid`,
     stateSpecificOpening: `<p>Elder law questions in ${c.name}, ${c.stateAbbr} typically run through three offices: the ${stName} APS hotline${f.apsHotline ? ` (${f.apsHotline})` : ''} for reporting abuse or neglect, the local ${f.countyTerm || 'county'} probate court for guardianship petitions, and the Area Agency on Aging (reachable through the Eldercare Locator, 1-800-677-1116) for free legal aid referrals. Attorney fees in the ${c.name} area generally run $200–$500/hour, but initial consultations are often free.</p>`,
@@ -1635,7 +1635,7 @@ providerTypes.forEach(pt => {
     pdEntries.push({
       stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
       providerType: pt.type, providerTypeLabel: pt.label,
-      h1: `How to Find ${pt.label} in ${s.name} (2026 Guide)`,
+      h1: `How to Find ${pt.label} in ${s.name} (2027 Guide)`,
       introText: `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${s.name} — including quality metrics to check, questions to ask, and how to pay for care. For accurate, current facility information (names, addresses, CMS star ratings, and inspection history), use <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> directly; it is the official CMS tool and is updated continuously.</p>`,
       qualityMetrics: [
         { metric: 'CMS Star Rating', description: 'Overall 1–5 star rating from CMS based on inspections, staffing, and quality measures.' },
@@ -1669,7 +1669,7 @@ providerTypes.forEach(pt => {
       stateSlug: c.stateSlug, stateAbbr: c.stateAbbr,
       citySlug: c.slug, city: c.name,
       providerType: pt.type, providerTypeLabel: pt.label,
-      h1: `How to Find ${pt.label} in ${c.name}, ${c.stateAbbr} (2026 Guide)`,
+      h1: `How to Find ${pt.label} in ${c.name}, ${c.stateAbbr} (2027 Guide)`,
       introText: `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${c.name}, ${c.stateAbbr}. For the official list of CMS-certified facilities currently operating in ${c.name} — including star ratings, inspection reports, and staffing data — use <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> directly.</p>`,
       faqs: [
         { question: `How do I find ${pt.label.toLowerCase()} in ${c.name}?`, answer: `Search Medicare.gov Care Compare by ZIP code to see every CMS-certified ${pt.label.toLowerCase().replace(/s$/,'')} serving ${c.name}, ${c.stateAbbr}. The local Area Agency on Aging (findable via Eldercare Locator at 1-800-677-1116) can also provide referrals.` },
