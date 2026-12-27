@@ -1,6 +1,6 @@
 {
- "_readme": "Sourced figures for seniorbenefitscarefinder.com engines. Every figure carries a source id (see sources). Retrieved 2026-11-15. Where no city figure exists the state figure is used and labelled; never invent values.",
- "retrieved": "2026-11-15",
+ "_readme": "Sourced figures for seniorbenefitscarefinder.com engines. Every figure carries a source id (see sources). Refreshed 2026-12-27 for official 2027 federal program rates (HHS 2026 FPL retained until Jan 2027 release; CareScout 2025 and CMS CY2026 landscape retained with true survey/file years).",
+ "retrieved": "2026-12-27",
  "sources": {
   "carescout2025": {
    "title": "CareScout (formerly Genworth) Cost of Care Survey 2025",
@@ -24,7 +24,7 @@
    "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
   },
   "medicare_extrahelp": {
-   "title": "Medicare.gov, Help with drug costs (Extra Help 2026 income and resource limits)",
+   "title": "Medicare.gov, Help with drug costs (Extra Help 2027 copays/resource limits; 2026 FPL income limits pending Jan 2027 HHS release)",
    "url": "https://www.medicare.gov/basics/costs/help/drug-costs"
   },
   "cms_lis_2026": {
@@ -137,59 +137,133 @@
   "va_survivors_pension_rates": {
    "title": "VA, Current Survivors Pension benefit rates (effective Dec 1, 2026)",
    "url": "https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/rates/"
+  },
+  "cms_ab_2027": {
+   "title": "CMS Fact Sheet, 2027 Medicare Parts A & B Premiums and Deductibles (Nov 17, 2026)",
+   "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"
+  },
+  "cms_lis_2027": {
+   "title": "CMS, CY 2027 Resource and Cost-Sharing Limits for Low-Income Subsidy",
+   "url": "https://www.cms.gov/files/document/cy2027-lis-resource-limits-memo-g-pdf.pdf"
+  },
+  "cms_partd_2027_bid": {
+   "title": "CMS Fact Sheet, Medicare Part D 2027 National Average Monthly Bid Amount Information (Jul 28, 2026)",
+   "url": "https://www.cms.gov/newsroom/fact-sheets/medicare-part-d-2027-national-average-monthly-bid-amount-information"
+  },
+  "cms_ma_partd_2027_press": {
+   "title": "CMS Press Release, Medicare Advantage and Medicare Prescription Drug Programs Expected to Remain Stable in 2027 (Sep 28, 2026)",
+   "url": "https://www.cms.gov/newsroom/press-releases/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2027"
+  },
+  "ssa_colafacts2027": {
+   "title": "SSA, 2027 Cost-of-Living Adjustment (COLA) Fact Sheet (3.6% COLA)",
+   "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html"
+  },
+  "ssa_ssi_2027": {
+   "title": "SSA, Understanding SSI: SSI Benefits (2027 federal payment standard $1,029 individual / $1,544 couple)",
+   "url": "https://www.ssa.gov/ssi/text-benefits-ussi.htm"
+  },
+  "medicaid_spousal_2027": {
+   "title": "CMS CMCS Informational Bulletin, 2027 SSI, Spousal Impoverishment, and Medicare Savings Program Resource Standards (Nov 24, 2026)",
+   "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf"
   }
  },
  "federal": {
   "socialSecurity": {
-   "cola2026": "2.8%",
-   "avgRetiredWorkerJan2026": 2071,
-   "avgDisabledWorkerJan2026": 1630,
-   "maxBenefitAtFRA2026": 4152,
+   "cola2026": "3.6%",
+   "avgRetiredWorkerJan2026": 2170,
+   "avgDisabledWorkerJan2026": 1701,
+   "maxBenefitAtFRA2026": 4188,
    "ssiFederalRate2026": {
-    "individual": 994,
-    "couple": 1491
+    "individual": 1029,
+    "couple": 1544
    },
    "source": [
-    "ssa_colafacts2026",
-    "ssa_ssi_2026"
+    "ssa_colafacts2027",
+    "ssa_ssi_2027"
    ],
    "avgRetiredWorkerDec2024National": 1975,
-   "avgDisabledWorkerDec2024National": 1581
+   "avgDisabledWorkerDec2024National": 1581,
+   "cola2027": "3.6%",
+   "avgRetiredWorkerJan2027": 2170,
+   "avgDisabledWorkerJan2027": 1701,
+   "maxBenefitAtFRA2027": 4188,
+   "sga2027": {
+    "nonBlind": 1770,
+    "blind": 2950,
+    "twp": 1270
+   },
+   "earningsTest2027": {
+    "underFRA": 25560,
+    "yearReachingFRA": 67920
+   },
+   "maxTaxableEarnings2027": 192300,
+   "quarterOfCoverage2027": 1970,
+   "ssiFederalRate2027": {
+    "individual": 1029,
+    "couple": 1544
+   },
+   "ssiResourceLimit": {
+    "individual": 2000,
+    "couple": 3000
+   }
   },
   "medicare": {
-   "partBPremium2026": 202.9,
-   "partDDeductible2026": 615,
-   "partDOutOfPocketCap2026": 2100,
+   "partBPremium2026": 209.4,
+   "partDDeductible2026": 700,
+   "partDOutOfPocketCap2026": 2400,
    "partDOutOfPocketCap2027": 2400,
-   "partDBaseBeneficiaryPremium2026": 38.99,
-   "avgMAPremium2026Projected": 14.0,
-   "avgPDPTotalPremium2026Projected": 34.5,
+   "partDBaseBeneficiaryPremium2026": 41.33,
+   "avgMAPremium2026Projected": 12,
+   "avgPDPTotalPremium2026Projected": 36,
    "source": [
-    "cms_ab_2026",
-    "cms_lis_2026",
-    "cms_ma_partd_2026_press",
+    "cms_ab_2027",
+    "cms_lis_2027",
+    "cms_partd_2027_bid",
+    "cms_ma_partd_2027_press",
     "medicare_partd_costs"
    ],
    "note": "Since 2025 there is no Part D coverage gap (\"donut hole\"): after the annual out-of-pocket cap is reached, covered Part D drugs cost $0 for the rest of the year.",
-   "partBDeductible2026": 283,
-   "partADeductible2026": 1736
+   "partBDeductible2026": 292,
+   "partADeductible2026": 1776,
+   "partBPremium2027": 209.4,
+   "partBDeductible2027": 292,
+   "partADeductible2027": 1776,
+   "partACoinsuranceDays61to90_2027": 444,
+   "partACoinsuranceLifetimeReserve_2027": 888,
+   "partASnfCoinsuranceDays21to100_2027": 222,
+   "partAPremium30to39Quarters_2027": 328,
+   "partAPremiumUnder30Quarters_2027": 597,
+   "partDDeductible2027": 700,
+   "partDBaseBeneficiaryPremium2027": 41.33,
+   "avgMAPremium2027Projected": 12,
+   "avgPDPTotalPremium2027Projected": 36,
+   "irmaaThreshold2027": {
+    "individual": 112000,
+    "couple": 224000
+   }
   },
   "extraHelp2026": {
    "incomeLimit": {
     "individual": 23940,
     "couple": 32460
    },
+   "incomeLimitNote": "Based on 2026 HHS Federal Poverty Guidelines (150% FPL); 2027 HHS FPL publishes in January 2027.",
    "resourceLimit": {
-    "individual": 18090,
-    "couple": 36100
+    "individual": 18710,
+    "couple": 37340
    },
    "resourceLimitNoBurial": {
-    "individual": 16590,
-    "couple": 33100
+    "individual": 17210,
+    "couple": 34340
+   },
+   "copays2027": {
+    "genericMax": 5.8,
+    "brandMax": 14.4,
+    "qmbMax": 4.9
    },
    "source": [
     "medicare_extrahelp",
-    "cms_lis_2026"
+    "cms_lis_2027"
    ]
   },
   "vaPension": {
@@ -238,20 +312,25 @@
    ]
   },
   "medicaidSpousal2026": {
-   "csraMin": 32532,
-   "csraMax": 162660,
-   "mmmnaMaxJan2026": 4066.5,
+   "ssiIncomeCap300Pct2027": 3087,
+   "csraMin": 33744,
+   "csraMax": 168720,
+   "mmmnaMaxJan2027": 4218,
+   "mmmnaMaxJan2026": 4218,
    "mmmnaMinJul2026": 2705,
-   "homeEquityMin": 752000,
-   "homeEquityMax": 1130000,
-   "source": [
-    "cms_cib_mmmna_2026",
-    "medicaid_spousal_2026"
-   ],
-   "note": "From CMS bulletins via search summary; medicaid.gov blocked direct fetch - verify before quoting precisely.",
    "mmmnaMinJul2026Alaska": 3381.25,
    "mmmnaMinJul2026Hawaii": 3111.25,
-   "excessShelterStandardJul2026": 811.5
+   "excessShelterStandardJul2026": 811.5,
+   "homeEquityMin": 780000,
+   "homeEquityMax": 1172000,
+   "mspResourceLimits2027": {
+    "individual": 10320,
+    "couple": 15470
+   },
+   "source": [
+    "medicaid_spousal_2027"
+   ],
+   "note": "Effective Jan 1, 2027 per CMS CMCS Informational Bulletin (Nov 24, 2026). Minimum MMMNA and excess shelter standards remain at their July 1, 2026 levels until the July 1, 2027 update."
   },
   "snapFY2027": {
    "grossMonthlyIncome1": 1729,
@@ -365,13 +444,58 @@
     }
    },
    "resourceLimit": {
-    "individual": 9950,
-    "couple": 14910
+    "individual": 10320,
+    "couple": 15470
    },
    "scope": "48 states and DC; Alaska and Hawaii higher; states may be more generous, never stricter",
    "source": [
     "medicare_msp"
    ]
+  },
+  "extraHelp2027": {
+   "incomeLimit": {
+    "individual": 23940,
+    "couple": 32460
+   },
+   "incomeLimitNote": "Based on 2026 HHS Federal Poverty Guidelines (150% FPL); 2027 HHS FPL publishes in January 2027.",
+   "resourceLimit": {
+    "individual": 18710,
+    "couple": 37340
+   },
+   "resourceLimitNoBurial": {
+    "individual": 17210,
+    "couple": 34340
+   },
+   "copays2027": {
+    "genericMax": 5.8,
+    "brandMax": 14.4,
+    "qmbMax": 4.9
+   },
+   "source": [
+    "medicare_extrahelp",
+    "cms_lis_2027"
+   ]
+  },
+  "medicaidSpousal2027": {
+   "ssiIncomeCap300Pct2027": 3087,
+   "csraMin": 33744,
+   "csraMax": 168720,
+   "mmmnaMaxJan2027": 4218,
+   "mmmnaMaxJan2026": 4218,
+   "mmmnaMinJul2026": 2705,
+   "mmmnaMinJul2026Alaska": 3381.25,
+   "mmmnaMinJul2026Hawaii": 3111.25,
+   "excessShelterStandardJul2026": 811.5,
+   "homeEquityMin": 780000,
+   "homeEquityMax": 1172000,
+   "mspResourceLimits2027": {
+    "individual": 10320,
+    "couple": 15470
+   },
+   "source": [
+    "medicaid_spousal_2027"
+   ],
+   "note": "Effective Jan 1, 2027 per CMS CMCS Informational Bulletin (Nov 24, 2026). Minimum MMMNA and excess shelter standards remain at their July 1, 2026 levels until the July 1, 2027 update."
   }
  },
  "states": {
@@ -435,7 +559,7 @@
     "maMedianPremium": null,
     "pdpPlans": 9,
     "pdpMedianPremium": 19.7,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -535,10 +659,10 @@
    "medicare2026": {
     "maPlans": 63,
     "maZeroPremium": 36,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 76.85,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -637,10 +761,10 @@
    "medicare2026": {
     "maPlans": 56,
     "maZeroPremium": 34,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 53.5,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -740,10 +864,10 @@
    "medicare2026": {
     "maPlans": 84,
     "maZeroPremium": 66,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 20.6,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -842,10 +966,10 @@
    "medicare2026": {
     "maPlans": 272,
     "maZeroPremium": 177,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
-    "pdpMedianPremium": 107.0,
-    "pdpLowestPremium": 0.0,
+    "pdpMedianPremium": 107,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -944,10 +1068,10 @@
    "medicare2026": {
     "maPlans": 71,
     "maZeroPremium": 45,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 66.2,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1046,7 +1170,7 @@
    "medicare2026": {
     "maPlans": 31,
     "maZeroPremium": 16,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 38.7,
     "pdpLowestPremium": 8.4,
@@ -1146,10 +1270,10 @@
    "medicare2026": {
     "maPlans": 16,
     "maZeroPremium": 3,
-    "maMedianPremium": 36.0,
+    "maMedianPremium": 36,
     "pdpPlans": 10,
     "pdpMedianPremium": 35.2,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1249,10 +1373,10 @@
    "medicare2026": {
     "maPlans": 24,
     "maZeroPremium": 12,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 35.2,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1351,10 +1475,10 @@
    "medicare2026": {
     "maPlans": 325,
     "maZeroPremium": 272,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 98.45,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1453,10 +1577,10 @@
    "medicare2026": {
     "maPlans": 107,
     "maZeroPremium": 65,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 84.6,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1555,10 +1679,10 @@
    "medicare2026": {
     "maPlans": 35,
     "maZeroPremium": 14,
-    "maMedianPremium": 20.0,
+    "maMedianPremium": 20,
     "pdpPlans": 8,
     "pdpMedianPremium": 21.65,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1657,7 +1781,7 @@
    "medicare2026": {
     "maPlans": 55,
     "maZeroPremium": 20,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,
@@ -1759,10 +1883,10 @@
    "medicare2026": {
     "maPlans": 36,
     "maZeroPremium": 11,
-    "maMedianPremium": 24.0,
+    "maMedianPremium": 24,
     "pdpPlans": 10,
-    "pdpMedianPremium": 42.0,
-    "pdpLowestPremium": 0.0,
+    "pdpMedianPremium": 42,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1853,10 +1977,10 @@
    "medicare2026": {
     "maPlans": 127,
     "maZeroPremium": 82,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 78.15,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -1957,10 +2081,10 @@
    "medicare2026": {
     "maPlans": 94,
     "maZeroPremium": 59,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 53.95,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2055,10 +2179,10 @@
    "medicare2026": {
     "maPlans": 68,
     "maZeroPremium": 43,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 35.55,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2149,10 +2273,10 @@
    "medicare2026": {
     "maPlans": 79,
     "maZeroPremium": 51,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 53.95,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2251,10 +2375,10 @@
    "medicare2026": {
     "maPlans": 71,
     "maZeroPremium": 46,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 40.85,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2355,7 +2479,7 @@
    "medicare2026": {
     "maPlans": 84,
     "maZeroPremium": 24,
-    "maMedianPremium": 60.0,
+    "maMedianPremium": 60,
     "pdpPlans": 11,
     "pdpMedianPremium": 38.7,
     "pdpLowestPremium": 8.4,
@@ -2462,7 +2586,7 @@
     "maMedianPremium": 32.5,
     "pdpPlans": 10,
     "pdpMedianPremium": 35.2,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2563,10 +2687,10 @@
    "medicare2026": {
     "maPlans": 36,
     "maZeroPremium": 12,
-    "maMedianPremium": 28.0,
+    "maMedianPremium": 28,
     "pdpPlans": 9,
     "pdpMedianPremium": 54.4,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2668,7 +2792,7 @@
     "maMedianPremium": 33.5,
     "pdpPlans": 12,
     "pdpMedianPremium": 32.25,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -2767,7 +2891,7 @@
    "medicare2026": {
     "maPlans": 69,
     "maZeroPremium": 13,
-    "maMedianPremium": 60.0,
+    "maMedianPremium": 60,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,
@@ -2871,7 +2995,7 @@
    "medicare2026": {
     "maPlans": 109,
     "maZeroPremium": 77,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 71.3,
     "pdpLowestPremium": 9.6,
@@ -2965,10 +3089,10 @@
    "medicare2026": {
     "maPlans": 49,
     "maZeroPremium": 32,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 68.4,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -3061,7 +3185,7 @@
    "medicare2026": {
     "maPlans": 28,
     "maZeroPremium": 9,
-    "maMedianPremium": 14.0,
+    "maMedianPremium": 14,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,
@@ -3163,7 +3287,7 @@
    "medicare2026": {
     "maPlans": 122,
     "maZeroPremium": 74,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 80.95,
     "pdpLowestPremium": 3.6,
@@ -3265,7 +3389,7 @@
    "medicare2026": {
     "maPlans": 23,
     "maZeroPremium": 4,
-    "maMedianPremium": 69.0,
+    "maMedianPremium": 69,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,
@@ -3367,7 +3491,7 @@
    "medicare2026": {
     "maPlans": 37,
     "maZeroPremium": 18,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,
@@ -3472,7 +3596,7 @@
     "maMedianPremium": 6.95,
     "pdpPlans": 9,
     "pdpMedianPremium": 54.4,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -3573,7 +3697,7 @@
    "medicare2026": {
     "maPlans": 72,
     "maZeroPremium": 31,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 74.85,
     "pdpLowestPremium": 4.4,
@@ -3675,10 +3799,10 @@
    "medicare2026": {
     "maPlans": 50,
     "maZeroPremium": 31,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 69.6,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -3778,10 +3902,10 @@
    "medicare2026": {
     "maPlans": 64,
     "maZeroPremium": 51,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 64.65,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -3882,7 +4006,7 @@
    "medicare2026": {
     "maPlans": 147,
     "maZeroPremium": 42,
-    "maMedianPremium": 49.0,
+    "maMedianPremium": 49,
     "pdpPlans": 10,
     "pdpMedianPremium": 110.9,
     "pdpLowestPremium": 35.7,
@@ -3985,10 +4109,10 @@
    "medicare2026": {
     "maPlans": 155,
     "maZeroPremium": 79,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 69.7,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -4087,10 +4211,10 @@
    "medicare2026": {
     "maPlans": 56,
     "maZeroPremium": 30,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 65.4,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -4189,10 +4313,10 @@
    "medicare2026": {
     "maPlans": 80,
     "maZeroPremium": 35,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 30.25,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -4293,7 +4417,7 @@
    "medicare2026": {
     "maPlans": 273,
     "maZeroPremium": 119,
-    "maMedianPremium": 20.0,
+    "maMedianPremium": 20,
     "pdpPlans": 12,
     "pdpMedianPremium": 53.05,
     "pdpLowestPremium": 6.6,
@@ -4397,7 +4521,7 @@
    "medicare2026": {
     "maPlans": 14,
     "maZeroPremium": 6,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 38.7,
     "pdpLowestPremium": 8.4,
@@ -4499,7 +4623,7 @@
    "medicare2026": {
     "maPlans": 69,
     "maZeroPremium": 37,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 98.4,
     "pdpLowestPremium": 4.8,
@@ -4601,7 +4725,7 @@
    "medicare2026": {
     "maPlans": 21,
     "maZeroPremium": 2,
-    "maMedianPremium": 73.0,
+    "maMedianPremium": 73,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,
@@ -4695,10 +4819,10 @@
    "medicare2026": {
     "maPlans": 93,
     "maZeroPremium": 56,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 76.85,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -4789,10 +4913,10 @@
    "medicare2026": {
     "maPlans": 272,
     "maZeroPremium": 195,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
-    "pdpMedianPremium": 92.0,
-    "pdpLowestPremium": 0.0,
+    "pdpMedianPremium": 92,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -4891,10 +5015,10 @@
    "medicare2026": {
     "maPlans": 38,
     "maZeroPremium": 21,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
-    "pdpMedianPremium": 42.0,
-    "pdpLowestPremium": 0.0,
+    "pdpMedianPremium": 42,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -4985,10 +5109,10 @@
    "medicare2026": {
     "maPlans": 103,
     "maZeroPremium": 56,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 9,
     "pdpMedianPremium": 39.6,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -5089,7 +5213,7 @@
    "medicare2026": {
     "maPlans": 3,
     "maZeroPremium": 2,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 11,
     "pdpMedianPremium": 38.7,
     "pdpLowestPremium": 8.4,
@@ -5191,10 +5315,10 @@
    "medicare2026": {
     "maPlans": 89,
     "maZeroPremium": 44,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 10,
     "pdpMedianPremium": 30.25,
-    "pdpLowestPremium": 0.0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -5297,8 +5421,8 @@
     "maZeroPremium": 31,
     "maMedianPremium": 21.1,
     "pdpPlans": 10,
-    "pdpMedianPremium": 0.0,
-    "pdpLowestPremium": 0.0,
+    "pdpMedianPremium": 0,
+    "pdpLowestPremium": 0,
     "source": [
      "cms_landscape_2026"
     ]
@@ -5399,7 +5523,7 @@
    "medicare2026": {
     "maPlans": 55,
     "maZeroPremium": 26,
-    "maMedianPremium": 0.0,
+    "maMedianPremium": 0,
     "pdpPlans": 12,
     "pdpMedianPremium": 53.05,
     "pdpLowestPremium": 6.6,
@@ -5501,7 +5625,7 @@
    "medicare2026": {
     "maPlans": 13,
     "maZeroPremium": 1,
-    "maMedianPremium": 69.0,
+    "maMedianPremium": 69,
     "pdpPlans": 11,
     "pdpMedianPremium": 29.7,
     "pdpLowestPremium": 4.7,

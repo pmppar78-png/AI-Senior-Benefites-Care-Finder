@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Free 5-input senior benefits screener for all 50 states + DC: check FY2027 SNAP (with AK/HI adjustments &amp; medical deductions), 2026 Medicare Savings Programs, Part D Extra Help, Medicaid Spend-Down, and LIHEAP." />
   <link rel="canonical" href="https://seniorbenefitscarefinder.com/tools/benefits-screener/" />
-  <meta property="og:title" content="Household Benefits &amp; Spend-Down Screener | Senior Benefits Care Finder" />
+  <meta property="og:title" content="Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)" />
   <meta property="og:description" content="Screen a senior household in seconds for FY2027 SNAP, 2026 QMB/SLMB/QI, Part D Extra Help, Medicaid Spend-Down, and LIHEAP—with zero server storage and shareable URL links." />
   <meta property="og:url" content="https://seniorbenefitscarefinder.com/tools/benefits-screener/" />
   <meta property="og:type" content="website" />
@@ -64,8 +64,9 @@
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Household Benefits & Spend-Down Screener","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://seniorbenefitscarefinder.com/tools/benefits-screener/","description":"Zero-storage senior benefits screener evaluating FY2027 SNAP, 2026 Medicare Savings Programs (QMB/SLMB/QI), Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP across all 50 states and DC.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this benefits screener save my income or medical costs?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations happen locally in your browser with zero server storage. If you click Copy Shareable Link, your inputs are encoded only in the URL hash on your device so you can share the scenario with a caregiver or reopen it later."}},{"@type":"Question","name":"Why do monthly out-of-pocket medical costs matter for SNAP and Medicaid?","acceptedAnswer":{"@type":"Answer","text":"For adults age 60+ or disabled, SNAP deducts unreimbursed monthly medical costs over $35 (or grants a flat Standard Medical Deduction in 25 states), which lowers countable net income. High recurring medical costs can also qualify seniors for Medicaid Medically Needy / Spend-Down pathways in participating states."}},{"@type":"Question","name":"Are Alaska and Hawaii SNAP limits higher in this screener?","acceptedAnswer":{"@type":"Answer","text":"Yes. Selecting Alaska or Hawaii automatically switches the screener to USDA FNS FY2027 Alaska and Hawaii income thresholds, standard deductions ($371 AK / $306 HI), and higher island or Urban/Rural maximum allotments."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Household Benefits & Spend-Down Screener","url":"https://seniorbenefitscarefinder.com/tools/benefits-screener/","dateModified":"2026-12-23","author":{"@type":"Person","name":"Paul Paradis","url":"https://seniorbenefitscarefinder.com/author/paul-paradis/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Household Benefits & Spend-Down Screener","url":"https://seniorbenefitscarefinder.com/tools/benefits-screener/","dateModified": "2026-12-23","author":{"@type":"Person","name":"Paul Paradis","url":"https://seniorbenefitscarefinder.com/author/paul-paradis/"}}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
+  <script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTplNGQ1NjZiMS02ODVmLTQ4MGQtOWJmNC02MmM4M2RjNTM0MGM=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>
 </head>
 <body class="site-body">
   <header class="site-header">
@@ -77,7 +78,7 @@
       </a>
     </div>
     <div class="header-right">
-      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income</a></nav>
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools &amp; Calculators</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income Programs</a><a href="/senior-benefits-binder/" class="desktop-nav-binder">$24 Benefits Binder</a></nav>
 
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
@@ -87,15 +88,17 @@
       </button>
     </div>
     <nav class="mobile-menu" id="mobileMenu">
+      <a href="/tools/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Tools &amp; Calculators</a>
+      <a href="/medicare/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Medicare</a>
+      <a href="/medicaid/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Medicaid</a>
+      <a href="/low-income-programs/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Low-Income Programs</a>
+      <a href="/senior-benefits-binder/" class="mobile-menu-link mobile-menu-primary mobile-menu-primary-end" data-nav-primary="1">$24 Benefits Binder</a>
       <a href="/" class="mobile-menu-link">Home</a>
       <a href="/chat" class="mobile-menu-link">Talk to the AI guide</a>
-      <a href="/medicare/" class="mobile-menu-link">Medicare</a>
-      <a href="/medicaid/" class="mobile-menu-link">Medicaid</a>
       <a href="/assisted-living/" class="mobile-menu-link">Assisted Living</a>
       <a href="/social-security/" class="mobile-menu-link">Social Security</a>
       <a href="/home-care/" class="mobile-menu-link">Home Care</a>
       <a href="/veterans-benefits/" class="mobile-menu-link">Veterans Benefits</a>
-      <a href="/tools/" class="mobile-menu-link">Benefits Tools</a>
     </nav>
   </header>
   <script>
@@ -128,9 +131,9 @@
 
     <article class="engine-content">
       <h1>Household Benefits &amp; Spend-Down Screener</h1>
-      <p class="page-byline" style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 1rem;">By <a href="/author/paul-paradis/">Paul Paradis</a> &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+      <p class="page-byline" style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 1rem;">By <a href="/author/paul-paradis/">Paul Paradis</a> &middot; Updated <time datetime="2026-12-23">December 27, 2026</time></p>
       <p class="engine-intro">Enter five household numbers below to see screening signals for FY2027 SNAP (with Alaska/Hawaii tables and medical expense deductions), 2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP utility assistance. Calculations run privately in your browser.</p>
-      <p class="reviewed-line"><em>Calibrated December 23, 2026 to USDA FNS FY2027 SNAP standards, 2026 HHS Federal Poverty Guidelines, and 2026 CMS Medicare Savings Program &amp; Extra Help limits.</em></p>
+      <p class="reviewed-line"><em>Calibrated December 27, 2026 to USDA FNS FY2027 SNAP standards, 2026 HHS Federal Poverty Guidelines, and 2026 CMS Medicare Savings Program &amp; Extra Help limits.</em></p>
 
       <div class="privacy-badge">Private by design: zero server storage, no login required. Share a scenario anytime with the Copy Shareable Link button.</div>
 
@@ -208,12 +211,19 @@
           <li><a href="https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy27-incomeEligibilityStandards.pdf" rel="noopener">USDA FNS — SNAP FY2027 Income Eligibility Standards (48 States, AK, HI)</a></li>
           <li><a href="https://www.fns.usda.gov/snap/broad-based-categorical-eligibility" rel="noopener">USDA FNS — Broad-Based Categorical Eligibility Chart (Nov 2026)</a></li>
           <li><a href="https://www.medicare.gov/basics/costs/help/medicare-savings-programs" rel="noopener">Medicare.gov — 2026 Medicare Savings Programs (QMB, SLMB, QI)</a></li>
-          <li><a href="https://www.medicare.gov/basics/costs/help/drug-costs" rel="noopener">Medicare.gov — 2026 Part D Extra Help (LIS) Limits</a></li>
+          <li><a href="https://www.medicare.gov/basics/costs/help/drug-costs" rel="noopener">Medicare.gov — 2027 Part D Extra Help (LIS) Limits (2026 HHS FPL income; 2027 CMS assets &amp; $2,400 cap)</a></li>
         </ul>
       </section>
     </article>
       <!-- ESG146_TOOL_FAQ -->
-    <section class="section tool-faq-section" id="faq" aria-labelledby="tool-faq-heading" style="margin-top:1.5rem;">
+    <!-- sitewide-care-matching-start -->
+    <aside class="binder-callout sitewide-care-matching" aria-label="Free official care matching options" style="border-left-color:#2a7d5f;">
+      <h3>Compare Facilities Without Getting Flooded by Sales Calls</h3>
+      <p class="binder-copy">Want help interpreting nursing home star ratings, checking assisted living complaints, or lining up in-home care without giving your phone number to lead-generation sites? Start at our Ethical Care Matching hub for free, official federal and state resources.</p>
+      <a class="binder-cta" href="/care-matching/">Use Ethical Care Matching &rarr;</a>
+    </aside>
+<!-- sitewide-care-matching-end -->
+<section class="section tool-faq-section" id="faq" aria-labelledby="tool-faq-heading" style="margin-top:1.5rem;">
       <h2 id="tool-faq-heading">Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="tool-faq-item" style="border:1px solid var(--border-subtle);border-radius:0.9rem;margin-bottom:0.6rem;padding:0.8rem 1rem;">
@@ -230,7 +240,7 @@
         </details>
       </div>
     </section>
-  </main>
+    </main>
   <footer class="site-footer">
     <div class="footer-links">
       <a href="/about/">About</a>
@@ -351,16 +361,16 @@
       if (Number(age) >= 65) {
         if (inc <= m.qmb[mspIdx]) {
           mspStatus = "pill-likely"; mspLabel = "Likely QMB Eligible";
-          mspText = "Income fits inside the 2026 federal QMB baseline (" + fmt(m.qmb[mspIdx]) + "/mo), which pays your $202.90/mo Part B premium plus Medicare deductibles and coinsurance.";
+          mspText = "Income fits inside the 2026 HHS FPL federal QMB baseline (" + fmt(m.qmb[mspIdx]) + "/mo), which pays your $209.40/mo Part B premium plus Medicare deductibles and coinsurance.";
         } else if (inc <= m.slmb[mspIdx]) {
           mspStatus = "pill-likely"; mspLabel = "Likely SLMB Eligible";
-          mspText = "Income fits inside the 2026 SLMB baseline (" + fmt(m.slmb[mspIdx]) + "/mo), which pays your $202.90/mo Medicare Part B premium ($2,435/yr savings).";
+          mspText = "Income fits inside the 2026 HHS FPL SLMB baseline (" + fmt(m.slmb[mspIdx]) + "/mo), which pays your $209.40/mo Medicare Part B premium ($2,513/yr savings).";
         } else if (inc <= m.qi[mspIdx]) {
           mspStatus = "pill-likely"; mspLabel = "Likely QI Eligible";
-          mspText = "Income fits inside the 2026 QI baseline (" + fmt(m.qi[mspIdx]) + "/mo), which pays your $202.90/mo Part B premium (annual application required).";
+          mspText = "Income fits inside the 2026 HHS FPL QI baseline (" + fmt(m.qi[mspIdx]) + "/mo), which pays your $209.40/mo Part B premium (annual application required).";
         } else {
           mspStatus = "pill-check"; mspLabel = "Above Federal MSP Baseline";
-          mspText = "Income exceeds the 2026 federal QI baseline (" + fmt(m.qi[mspIdx]) + "/mo), though several states (including CT, NY, MA, ME, DC, IN) have higher state MSP limits or no asset test.";
+          mspText = "Income exceeds the 2026 HHS FPL federal QI baseline (" + fmt(m.qi[mspIdx]) + "/mo), though several states (including CT, NY, MA, ME, DC, IN) have higher state MSP limits or no asset test.";
         }
       } else {
         mspText = "Medicare Savings Programs apply once you have Medicare Part A (typically age 65 or after 24 months of SSDI). For reference, 2026 federal QI reaches " + fmt(m.qi[mspIdx]) + "/mo.";
@@ -371,8 +381,8 @@
       var lisStatus = Number(age) >= 65 ? (inc <= lisLimit ? "pill-likely" : "pill-info") : "pill-info";
       var lisLabel = Number(age) >= 65 ? (inc <= lisLimit ? "Strong Extra Help Signal" : "Above 2026 LIS Limit") : "Applies with Medicare";
       var lisText = inc <= lisLimit
-        ? "Income is at or below the 2026 Part D Extra Help (LIS) baseline of " + fmt(lisLimit) + "/mo (" + fmt(lisLimit * 12) + "/yr), which eliminates Part D premiums/deductibles and caps generic/brand copays (2026 resource limit: $18,090 single / $36,100 couple with burial)."
-        : "Income exceeds the 2026 federal Extra Help baseline of " + fmt(lisLimit) + "/mo. You still benefit from the 2026 $2,100 Part D annual out-of-pocket cap and the Medicare Prescription Payment Plan.";
+        ? "Income is at or below the 2026 Part D Extra Help (LIS) baseline of " + fmt(lisLimit) + "/mo (" + fmt(lisLimit * 12) + "/yr), which eliminates Part D premiums/deductibles and caps generic/brand copays (2026 resource limit: $18,710 single / $37,340 couple with burial)."
+        : "Income exceeds the 2026 federal Extra Help baseline of " + fmt(lisLimit) + "/mo. You still benefit from the 2027 $2,400 Part D annual out-of-pocket cap and the Medicare Prescription Payment Plan.";
 
       // Medicaid Spend-Down Pathway
       var afterMed = Math.max(0, inc - med);
@@ -601,5 +611,7 @@
     window.__evaluateBenefitsScreener = evaluate;
   })();
   </script>
+<script src="/affiliates.js" defer></script>
+<script src="/sb-events.js" defer></script>
 </body>
 </html>

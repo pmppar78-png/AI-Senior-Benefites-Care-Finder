@@ -25,7 +25,7 @@ const engines = [
     // passive verbs; brand omitted to stay ≤58 chars.
     seoTitle: 'Medicare in [state] ([currentYear]): [advantagePlans] Advantage & [partDPlans] Part D Plans',
     citySeoTitle: 'Medicare in [city], [stateAbbr] ([currentYear]): Plans, Costs & Enrollment',
-    metaDescription: 'CMS lists [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state] for [currentYear]. Part D out-of-pocket costs cap at $2,100; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
+    metaDescription: 'CMS lists [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state] for [currentYear]. Part D out-of-pocket costs cap at $2,400; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
     cityMetaDescription: 'Medicare in [city], [stateAbbr] for [currentYear]: statewide CMS counts ([advantagePlans] Advantage, [partDPlans] Part D plans), Medigap basics and the Oct 15–Dec 7 enrollment window.',
     schemaType: 'Article',
     relatedEngines: ['medicaid', 'prescription-assistance', 'comparison'],
@@ -158,8 +158,8 @@ const engines = [
     // Lead with avg monthly benefit and state tax hook.
     seoTitle: 'Social Security in [state] ([currentYear]): [titleHook]',
     citySeoTitle: 'Social Security in [city], [stateAbbr] ([currentYear]): Offices & Benefits',
-    metaDescription: 'Retired workers in [state] averaged [avgRetirementBenefit]. For [currentYear]: 2.8% COLA, SSI up to $994/mo, SSDI averages, state tax and SSI supplement rules.',
-    cityMetaDescription: 'Social Security for [city], [stateAbbr] in [currentYear]: state average [avgRetirementBenefit], 2.8% COLA, SSI up to $994/mo, how to reach SSA, and claiming-age trade-offs.',
+    metaDescription: 'Retired workers in [state] averaged [avgRetirementBenefit]. For [currentYear]: 3.6% COLA, SSI up to $1,029/mo, SSDI averages, state tax and SSI supplement rules.',
+    cityMetaDescription: 'Social Security for [city], [stateAbbr] in [currentYear]: state average [avgRetirementBenefit], 3.6% COLA, SSI up to $1,029/mo, how to reach SSA, and claiming-age trade-offs.',
     schemaType: 'Article',
     relatedEngines: ['medicaid', 'low-income-programs', 'disability-benefits'],
     dataSchema: {
@@ -281,7 +281,7 @@ const engines = [
     // Lead with the Aid & Attendance max payment, a concrete hook.
     seoTitle: '[state] Veterans Benefits [currentYear]: [titleHook]',
     citySeoTitle: '[city], [stateAbbr] Veterans Benefits ([currentYear])',
-    metaDescription: 'VA pension with Aid & Attendance pays up to $2,512/mo for a single veteran (Dec 2026 rates). [state] [currentYear] veteran benefits, property tax rules and how to apply through a VSO.',
+    metaDescription: 'VA pension with Aid & Attendance pays up to $2,512/mo for a single veteran (2027 rates, effective Dec 1, 2026). [state] [currentYear] veteran benefits, property tax rules and how to apply through a VSO.',
     cityMetaDescription: 'Senior veterans in [city], [stateAbbr] may qualify for VA pension with Aid & Attendance (up to $2,512/mo, single veteran) in [currentYear]. VA locations, state benefits and caregiver support.',
     schemaType: 'Article',
     relatedEngines: ['medicare', 'home-care', 'assisted-living', 'disability-benefits'],

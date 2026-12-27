@@ -29,10 +29,10 @@
         ],
         "paragraphs": [
           "Earning more than {incomeLimit} does not automatically shut the door on {programName} in {state}. In medically needy spend-down programs, caseworkers subtract your documented out-of-pocket medical bills from your countable monthly income until the remainder drops to the state's medically needy threshold. Think of the gap between your income and that limit as a recurring medical deductible that activates coverage once your receipts meet the target.",
-          "Qualifying bills usually go beyond hospital invoices. {agency} generally counts health insurance premiums, Medicare Part B deductions ($202.90/month standard in 2026), prescription copays, dental work, hearing aids, eyeglasses, and unpaid prior medical balances that remain legally owed. Submitting itemized statements with dates of service and patient responsibility amounts keeps the calculation moving instead of stalling on a summary page.",
+          "Qualifying bills usually go beyond hospital invoices. {agency} generally counts health insurance premiums, Medicare Part B deductions ($209.40/month standard in 2027), prescription copays, dental work, hearing aids, eyeglasses, and unpaid prior medical balances that remain legally owed. Submitting itemized statements with dates of service and patient responsibility amounts keeps the calculation moving instead of stalling on a summary page.",
           "Before you pay down a clinic balance just to hit the number, call {agency} at {phone} to confirm whether {state} uses a one-month, three-month, or six-month budget period. Incurred bills often count as soon as you owe them rather than after the check clears, which can save a household from draining rent money while waiting for coverage to switch on."
         ],
-        "worked_example": "Illustrative example: Suppose a single retiree has $1,750 in monthly Social Security and faces a $450 monthly spend-down gap under {programName}. Between a $202.90 Part B premium, $115 in monthly prescription copays, and a $160 dental invoice, documented medical costs total $477.90. That clears the $450 gap and activates Medicaid for the rest of the budget period.",
+        "worked_example": "Illustrative example: Suppose a single retiree has $1,750 in monthly Social Security and faces a $450 monthly spend-down gap under {programName}. Between a $209.40 Part B premium, $115 in monthly prescription copays, and a $160 dental invoice, documented medical costs total $477.90. That clears the $450 gap and activates Medicaid for the rest of the budget period.",
         "faqs": [
           {
             "q": "Do I have to pay every medical bill in full before {programName} counts it?",
@@ -57,11 +57,11 @@
           "{incomeLimit}"
         ],
         "paragraphs": [
-          "In states that enforce a strict long-term care income cap—set at $2,982 per month (300% of the 2026 SSI rate) in most income-cap jurisdictions—medical receipts alone cannot cure excess monthly income. Even one dollar over {incomeLimit} triggers a denial for nursing facility or waiver coverage under {programName} unless the surplus is routed through an irrevocable Qualified Income Trust, often called a Miller Trust.",
+          "In states that enforce a strict long-term care income cap—set at $3,087 per month (300% of the 2027 SSI rate) in most income-cap jurisdictions—medical receipts alone cannot cure excess monthly income. Even one dollar over {incomeLimit} triggers a denial for nursing facility or waiver coverage under {programName} unless the surplus is routed through an irrevocable Qualified Income Trust, often called a Miller Trust.",
           "The mechanics are simpler than the legal name sounds. A trustee opens a dedicated checking account titled as the trust, deposits the applicant's monthly Social Security or pension check into it, and pays out only state-allowed items: the personal needs allowance, spousal support if married, Medicare premiums, and the patient's share of care costs. Every dollar placed into the account stops counting toward the {state} eligibility ceiling.",
           "Mistakes happen when families deposit savings into a Miller Trust or forget to fund it every single month. Only ongoing income belongs inside that account, and any balance left at death must repay {agency} up to the benefits paid. Confirm {state}'s exact trust wording with {agency} at {phone} or an elder law attorney before signing."
         ],
-        "worked_example": "Illustrative example: A widowed veteran receives $3,350 a month in Social Security and pension checks—$368 over the $2,982 income cap. The daughter sets up a Miller Trust, routes the $1,400 pension directly into it each month, and pays the nursing home's patient liability from that account so {programName} covers the remaining facility bill.",
+        "worked_example": "Illustrative example: A widowed veteran receives $3,350 a month in Social Security and pension checks—$263 over the $3,087 income cap. The daughter sets up a Miller Trust, routes the $1,400 pension directly into it each month, and pays the nursing home's patient liability from that account so {programName} covers the remaining facility bill.",
         "faqs": [
           {
             "q": "Can I put checking account savings into a Qualified Income Trust?",
@@ -115,7 +115,7 @@
           "{assetLimit}"
         ],
         "paragraphs": [
-          "Married couples rarely have to empty both partners' savings before one spouse qualifies for nursing home or waiver care through {programName}. Federal spousal impoverishment rules split the couple's finances on the snapshot date—typically the first day of a continuous 30-day hospital or nursing facility stay—and let the at-home spouse keep a protected Community Spouse Resource Allowance (CSRA), up to $162,660 in 2026.",
+          "Married couples rarely have to empty both partners' savings before one spouse qualifies for nursing home or waiver care through {programName}. Federal spousal impoverishment rules split the couple's finances on the snapshot date—typically the first day of a continuous 30-day hospital or nursing facility stay—and let the at-home spouse keep a protected Community Spouse Resource Allowance (CSRA), up to $168,720 in 2027.",
           "Monthly income gets its own shield. Under the name-on-the-check rule, the healthy spouse's own Social Security and pension never count toward the sick spouse's eligibility. If the at-home spouse's personal income falls below {state}'s Minimum Monthly Maintenance Needs Allowance (MMMNA), a portion of the institutionalized spouse's income can shift over to cover rent, utilities, and groceries before anything goes toward care.",
           "Request a formal resource assessment from {agency} as soon as a 30-day care stay begins, even if you are not ready to apply yet. Calling {phone} early locks in the snapshot date and prevents couples from spending down assets that federal law would have let the community spouse keep."
         ],
@@ -206,7 +206,7 @@
           "Each month, the senior deposits surplus income above the {programName} limit into their sub-account. The nonprofit trustee then pays everyday living expenses—rent, utilities, groceries, phone bills, or extra home-aide hours—directly to landlords and vendors. Because the surplus flows into the trust, {agency} excludes it from countable income, letting the senior keep community Medicaid without giving up their apartment.",
           "Rules for beneficiaries age 65 and older vary sharply by state. Some states permit pooled trusts for community home care without a transfer penalty while imposing penalties for nursing home care. Confirm {state}'s current treatment of age-65+ pooled trusts with {agency} at {phone} or a local legal aid office before enrolling."
         ],
-        "worked_example": "Illustrative example: A 72-year-old living alone receives $2,100 monthly Social Security—$400 over her community {programName} cap—and needs a home health aide. By sending that $400 to a {state}-approved nonprofit pooled trust that pays her electric and cable bills directly, she keeps her apartment and qualifies for Medicaid home care.",
+        "worked_example": "Illustrative example: A 72-year-old living alone receives $2,400 monthly Social Security—$400 over her community {programName} cap—and needs a home health aide. By sending that $400 to a {state}-approved nonprofit pooled trust that pays her electric and cable bills directly, she keeps her apartment and qualifies for Medicaid home care.",
         "faqs": [
           {
             "q": "What happens to leftover money in a pooled trust after the beneficiary passes away?",
@@ -267,7 +267,7 @@
           "Knowing which track fits your situation saves months of back-and-forth. {state} actually runs separate doors under the {programName} umbrella: community ABD Medicaid for everyday doctor and prescription help, Medicare Savings Programs (QMB, SLMB, QI) that pay Medicare premiums, and Long-Term Services and Supports (LTSS) for nursing facilities or in-home waivers. Each door carries its own income and resource ceiling.",
           "If an online screener tells you your income is too high for standard Medicaid, stop before walking away. Call {agency} at {phone} and specifically ask to be screened for Aged, Blind, and Disabled coverage, Medicare Savings Programs, and home-care waivers."
         ],
-        "worked_example": "Illustrative example: A 68-year-old retiree in {state} earns $1,550/month and gets denied on the under-65 ACA portal. When she reapplies through {agency}'s Aged, Blind, and Disabled track, she qualifies for a Medicare Savings Program that immediately stops the $202.90/month Part B deduction from her Social Security check.",
+        "worked_example": "Illustrative example: A 68-year-old retiree in {state} earns $1,550/month and gets denied on the under-65 ACA portal. When she reapplies through {agency}'s Aged, Blind, and Disabled track, she qualifies for a Medicare Savings Program that immediately stops the $209.40/month Part B deduction from her Social Security check.",
         "faqs": [
           {
             "q": "Can I have both Medicare and {programName} at the same time?",
@@ -378,11 +378,11 @@
           "{localOffice}"
         ],
         "paragraphs": [
-          "Thousands of older adults in {state} skip applying for {programName} because they think Medicaid is only for nursing homes or extreme poverty. Medicare Savings Programs (MSPs)—administered directly by {agency}—use noticeably higher income and asset limits than full Medicaid and immediately put real cash back into a retiree's monthly budget by paying the $202.90 standard 2026 Part B premium.",
+          "Thousands of older adults in {state} skip applying for {programName} because they think Medicaid is only for nursing homes or extreme poverty. Medicare Savings Programs (MSPs)—administered directly by {agency}—use noticeably higher income and asset limits than full Medicaid and immediately put real cash back into a retiree's monthly budget by paying the $209.40 standard 2027 Part B premium.",
           "Three tiers serve seniors: Qualified Medicare Beneficiary (QMB) pays Part A and Part B premiums plus deductibles and coinsurance (and legally bars providers from balance-billing you); Specified Low-Income Medicare Beneficiary (SLMB) and Qualifying Individual (QI) pay the monthly Part B premium. Enrolling in any of the three also automatically qualifies you for full Medicare Part D Extra Help with low prescription copays.",
           "The application is far shorter than a long-term care filing—no 60-month bank audit is required. Submit a Medicare Savings Program request through {localOffice} or call {agency} at {phone} to ask for the streamlined MSP form."
         ],
-        "worked_example": "Illustrative example: A retired couple on Medicare qualifies for SLMB through {agency}. Stopping two $202.90 Part B deductions returns $405.80/month—nearly $4,870 a year—to their Social Security checks, plus automatic Part D Extra Help that slashes their monthly drug copays.",
+        "worked_example": "Illustrative example: A retired couple on Medicare qualifies for SLMB through {agency}. Stopping two $209.40 Part B deductions returns $418.80/month—over $5,025 a year—to their Social Security checks, plus automatic Part D Extra Help that slashes their monthly drug copays.",
         "faqs": [
           {
             "q": "Will applying for QMB or SLMB trigger a five-year Medicaid look-back?",
@@ -497,7 +497,7 @@
           "{assetLimit}"
         ],
         "paragraphs": [
-          "Older adults facing a disabling condition often confuse Social Security Disability Insurance (SSDI) with Supplemental Security Income (SSI), yet the two programs work very differently. SSDI is earned through past payroll taxes—usually 40 work credits, with 20 earned in the last 10 years—has no asset limit, and leads to Medicare after a 24-month waiting period. SSI is needs-based, paying up to $994/month for an individual or $1,491/month for a couple in 2026, with strict countable resource caps ($2,000 single, $3,000 couple).",
+          "Older adults facing a disabling condition often confuse Social Security Disability Insurance (SSDI) with Supplemental Security Income (SSI), yet the two programs work very differently. SSDI is earned through past payroll taxes—usually 40 work credits, with 20 earned in the last 10 years—has no asset limit, and leads to Medicare after a 24-month waiting period. SSI is needs-based, paying up to $1,029/month for an individual or $1,544/month for a couple in 2027, with strict countable resource caps ($2,000 single, $3,000 couple).",
           "Age actually helps on an SSDI claim. Under Social Security's Medical-Vocational Guidelines (the Grid Rules), applicants age 50, 55, and 60 face progressively lighter standards because SSA recognizes how hard it is to retrain for a completely new line of work late in a career. Once an SSDI recipient reaches Full Retirement Age, their monthly check automatically converts to retirement benefits with zero drop in payment.",
           "In {state}, SSI approval also frequently opens the door to {programName} and state supplements administered through {agency}. Call Social Security at 1-800-772-1213 to check your work credits, and verify {state} disability-linked benefits with {agency} at {phone}."
         ],
@@ -509,7 +509,7 @@
           },
           {
             "q": "Can someone receive both SSDI and SSI at the same time?",
-            "a": "Yes, this is called concurrent benefits. If your SSDI check is lower than the 2026 federal SSI rate ($994/month single) and your countable savings stay under $2,000, SSI can top up your monthly income and link you to {programName}."
+            "a": "Yes, this is called concurrent benefits. If your SSDI check is lower than the 2027 federal SSI rate ($1,029/month single) and your countable savings stay under $2,000, SSI can top up your monthly income and link you to {programName}."
           }
         ]
       },
@@ -582,11 +582,11 @@
           "{assetLimit}"
         ],
         "paragraphs": [
-          "Living on the 2026 federal SSI maximum of $994 per month for an individual ($1,491 for a couple) leaves almost no margin when managing a chronic disability. That is why pairing SSI with {state}-level programs makes such a large difference: many states pay a monthly State Supplementary Payment on top of federal SSI, and SSI eligibility often unlocks {programName}, SNAP food benefits, and utility assistance.",
+          "Living on the 2027 federal SSI maximum of $1,029 per month for an individual ($1,544 for a couple) leaves almost no margin when managing a chronic disability. That is why pairing SSI with {state}-level programs makes such a large difference: many states pay a monthly State Supplementary Payment on top of federal SSI, and SSI eligibility often unlocks {programName}, SNAP food benefits, and utility assistance.",
           "Watch out for the in-kind support and maintenance (ISM) rule. If an adult child lets a parent on SSI live with them rent-free, Social Security can reduce the monthly SSI check by up to one-third. Drawing up a simple, written room-and-board rental agreement where the senior pays a fair share of household rent and utilities from their own check often preserves the full federal benefit.",
           "Verify whether {state} grants automatic {programName} enrollment upon SSI approval or requires a separate filing with {agency}. A quick call to {phone} prevents an avoidable gap in coverage for physical therapy, durable medical equipment, and prescriptions."
         ],
-        "worked_example": "Illustrative example: A 66-year-old on SSI moves into her son's spare bedroom. Without a written rental agreement, SSA cuts her $994 check by $331 for free shelter. Signing a $350/month fair-share lease restores the full $994 check and keeps her {programName} benefits active.",
+        "worked_example": "Illustrative example: A 66-year-old on SSI moves into her son's spare bedroom. Without a written rental agreement, SSA cuts her $1,029 check by $331 for free shelter. Signing a $350/month fair-share lease restores the full $1,029 check and keeps her {programName} benefits active.",
         "faqs": [
           {
             "q": "Does receiving food from a pantry or SNAP reduce my SSI check?",
@@ -667,7 +667,7 @@
           "{assetLimit}"
         ],
         "paragraphs": [
-          "Starting in 2026, federal law expanded ABLE (Achieving a Better Life Experience) account eligibility to individuals whose qualifying disability began before age 46—up from the previous age-26 cutoff. That expansion opens a major savings tool for older adults in {state} who have lived with a lifelong or mid-life disability and want to save beyond the rigid {assetLimit} Medicaid or SSI cap.",
+          "Starting in 2027, federal law expanded ABLE (Achieving a Better Life Experience) account eligibility to individuals whose qualifying disability began before age 46—up from the previous age-26 cutoff. That expansion opens a major savings tool for older adults in {state} who have lived with a lifelong or mid-life disability and want to save beyond the rigid {assetLimit} Medicaid or SSI cap.",
           "Money inside an ABLE account grows tax-free, and the first $100,000 is excluded from SSI's countable resource limit while the entire balance is generally excluded from {programName} asset tests. Funds can pay for qualified disability expenses including housing, transportation, assistive technology, home modifications, personal support services, and health care not covered by insurance.",
           "You do not even have to use a {state}-run ABLE plan if another state's national plan offers lower fees or better investment choices, though checking {state} first is smart in case your state offers an income tax deduction on contributions."
         ],
@@ -977,9 +977,9 @@
           "{phone}"
         ],
         "paragraphs": [
-          "Choosing when to start Social Security retirement checks is one of the few permanent financial decisions in retirement. For anyone born in 1960 or later, Full Retirement Age (FRA) is 67. Claiming at 62 locks in roughly a 30% permanent reduction, while waiting past FRA earns 8% per year in Delayed Retirement Credits up to age 70—boosting the 2026 maximum retirement benefit at FRA ($4,152/month) even further for high earners.",
+          "Choosing when to start Social Security retirement checks is one of the few permanent financial decisions in retirement. For anyone born in 1960 or later, Full Retirement Age (FRA) is 67. Claiming at 62 locks in roughly a 30% permanent reduction, while waiting past FRA earns 8% per year in Delayed Retirement Credits up to age 70—boosting the 2026 maximum retirement benefit at FRA ($4,188/month) even further for high earners.",
           "The break-even math depends on health, cash reserves, and marital status rather than a one-size-fits-all rule. For married couples, the higher earner delaying to age 70 does double duty: it maximizes the couple's check while both spouses live and locks in the highest possible Survivor Benefit for whichever spouse lives longest.",
-          "In 2026, Social Security checks rose by a 2.8% Cost-of-Living Adjustment (COLA), which applies to your future benefit formula even if you have not claimed yet. Create a free account at ssa.gov/myaccount before deciding, and check how {state} treats Social Security on state income taxes via {agency} at {phone}."
+          "In 2027, Social Security checks rose by a 3.6% Cost-of-Living Adjustment (COLA), which applies to your future benefit formula even if you have not claimed yet. Create a free account at ssa.gov/myaccount before deciding, and check how {state} treats Social Security on state income taxes via {agency} at {phone}."
         ],
         "worked_example": "Illustrative example: A retiree born in 1960 has a Full Retirement Age benefit of $2,200/month at age 67. Claiming at 62 cuts that to roughly $1,540/month permanently, whereas waiting until age 70 raises it by 24% to about $2,728/month—plus every annual COLA compounds on the larger base.",
         "faqs": [
@@ -1087,7 +1087,7 @@
           "{assetLimit}"
         ],
         "paragraphs": [
-          "Seniors age 65 and older who worked mainly in cash jobs, raised families, or arrived later in life without 40 Social Security work credits can still receive monthly cash through Supplemental Security Income (SSI) based on age and financial need—no disability determination required. In 2026, the maximum federal SSI payment is $994 per month for an individual and $1,491 for a married couple.",
+          "Seniors age 65 and older who worked mainly in cash jobs, raised families, or arrived later in life without 40 Social Security work credits can still receive monthly cash through Supplemental Security Income (SSI) based on age and financial need—no disability determination required. In 2027, the maximum federal SSI payment is $1,029 per month for an individual and $1,544 for a married couple.",
           "Unlike Social Security retirement, SSI enforces strict countable asset limits ($2,000 single, $3,000 couple) and counts most other monthly income dollar-for-dollar after a small $20 general exclusion. However, your primary home, one vehicle, and burial plots are exempt, and {state} may add a State Supplementary Payment on top of the federal check.",
           "Even a small $20 monthly SSI approval is worth pursuing because in most states it links directly to {programName} and full Medicare Part D Extra Help. Call SSA at 1-800-772-1213 to screen for age-65 SSI, and verify {state} supplements with {agency} at {phone}."
         ],
@@ -1200,7 +1200,7 @@
           "{localOffice}"
         ],
         "paragraphs": [
-          "Medicare Part D Extra Help—officially the Low-Income Subsidy (LIS)—is the single highest-value prescription discount program available to older adults, yet millions who qualify never apply. In 2026, federal Extra Help generally covers single seniors with annual income under $23,940 ($32,460 for a married couple) and countable resources below $18,090 single or $36,100 couple (excluding your home, car, and burial plots).",
+          "Medicare Part D Extra Help—officially the Low-Income Subsidy (LIS)—is the single highest-value prescription discount program available to older adults, yet millions who qualify never apply. In 2027, federal Extra Help generally covers single seniors with annual income under $23,940 ($32,460 for a married couple) and countable resources below $18,710 single or $37,340 couple (excluding your home, car, and burial plots).",
           "Since the recent federal expansion eliminated the old partial-subsidy tier, everyone who qualifies now receives full Extra Help: $0 Part D monthly plan premium on benchmark plans, $0 annual drug deductible, low fixed generic and brand copays, and complete forgiveness of any past Part D late-enrollment penalty. You also gain a Special Enrollment Period to switch drug plans once per calendar quarter if your prescriptions change.",
           "Applying takes about 15 minutes online at ssa.gov/extrahelp or by calling Social Security at 1-800-772-1213. If you want a human to walk through the form with you in {state}, call {agency} at {phone} or {localOffice}."
         ],
@@ -1211,7 +1211,7 @@
             "a": "No. Medicare automatically enrolls anyone on Medicaid, SSI, or a Medicare Savings Program into full Extra Help and mails a purple or yellow confirmation letter."
           },
           {
-            "q": "Does my primary house or retirement home equity count toward Extra Help's $18,090 resource limit?",
+            "q": "Does my primary house or retirement home equity count toward Extra Help's $18,710 resource limit?",
             "a": "No. SSA excludes your primary home, one vehicle, household goods, life insurance policies, and up to $1,500 per person designated for burial expenses when checking Extra Help assets."
           }
         ]
@@ -1255,7 +1255,7 @@
           "{phone}"
         ],
         "paragraphs": [
-          "Some seniors earn slightly too much for federal Extra Help ($23,940 single / $32,460 couple in 2026) yet still struggle with Part D premiums and brand-name tiers. Roughly half of U.S. states operate a State Pharmaceutical Assistance Program (SPAP) with higher income thresholds, while states without a dedicated SPAP rely on targeted disease-specific assistance, Medicaid spend-down, or county prescription vouchers.",
+          "Some seniors earn slightly too much for federal Extra Help ($23,940 single / $32,460 couple in 2027) yet still struggle with Part D premiums and brand-name tiers. Roughly half of U.S. states operate a State Pharmaceutical Assistance Program (SPAP) with higher income thresholds, while states without a dedicated SPAP rely on targeted disease-specific assistance, Medicaid spend-down, or county prescription vouchers.",
           "Where an SPAP operates, it works alongside Medicare Part D—paying part of your monthly drug premium, covering gap copays, and in many cases counting toward your true out-of-pocket (TrOOP) limit so you reach catastrophic $0 coverage faster. Even if {state} does not run a broad SPAP, specific programs for kidney disease, HIV/AIDS (ADAP), or cancer medications often stay open at much higher incomes.",
           "Call {agency} at {phone} to confirm whether {state} currently funds a general or condition-specific SPAP and to verify if enrolling grants an extra Special Enrollment Period to change Part D plans."
         ],
@@ -1593,10 +1593,10 @@
         ],
         "paragraphs": [
           "More than half of eligible older adults skip SNAP food benefits because they assume they will only get the $23 minimum monthly amount. What most seniors—and even some overburdened intake workers—miss is the federal SNAP Elderly/Disabled Medical Expense Deduction: every dollar of out-of-pocket medical costs above $35 per month is subtracted directly from your countable income before SNAP calculates your benefit.",
-          "Allowable medical deductions include your $202.90 Medicare Part B premium, Medigap or Part D premiums, prescription copays, eyeglasses, hearing aids, dentures, over-the-counter items prescribed by a doctor, and mileage to medical appointments. In many states, showing just $35.01 in monthly medical expenses unlocks a flat Standard Medical Deduction (often $100 to $200+ automatically) with minimal receipts.",
+          "Allowable medical deductions include your $209.40 Medicare Part B premium, Medigap or Part D premiums, prescription copays, eyeglasses, hearing aids, dentures, over-the-counter items prescribed by a doctor, and mileage to medical appointments. In many states, showing just $35.01 in monthly medical expenses unlocks a flat Standard Medical Deduction (often $100 to $200+ automatically) with minimal receipts.",
           "Seniors age 60+ also benefit from no gross-income test (only net income matters) and longer 24- to 36-month certification periods under Elderly Simplified Application Projects (ESAP). Submit your medical bills with your SNAP form at {localOffice} or call {agency} at {phone} in {state}."
         ],
-        "worked_example": "Illustrative example: A single retiree on $1,520/month Social Security initially qualifies for just $23/month in SNAP. Once she submits proof of her $202.90 Part B premium, $145 Medigap policy, and $60 in monthly pharmacy copays ($372.90 above the $35 floor), her SNAP benefit jumps to roughly $135/month.",
+        "worked_example": "Illustrative example: A single retiree on $1,520/month Social Security initially qualifies for just $23/month in SNAP. Once she submits proof of her $209.40 Part B premium, $145 Medigap policy, and $60 in monthly pharmacy copays ($372.90 above the $35 floor), her SNAP benefit jumps to roughly $135/month.",
         "faqs": [
           {
             "q": "Does applying for SNAP affect my Social Security, Medicare, or housing subsidy?",
@@ -1650,7 +1650,7 @@
           "{cmsCount}"
         ],
         "paragraphs": [
-          "Every Medicare decision in {state} boils down to two structurally different paths: Original Medicare (Part A hospital + Part B medical, at $202.90/month standard premium and $283 annual deductible in 2026) paired with a stand-alone Part D drug plan and an optional Medigap supplement, OR an all-in-one private Medicare Advantage (Part C) plan from the {cmsCount} options available across {state}.",
+          "Every Medicare decision in {state} boils down to two structurally different paths: Original Medicare (Part A hospital + Part B medical, at $209.40/month standard premium and $292 annual deductible in 2027) paired with a stand-alone Part D drug plan and an optional Medigap supplement, OR an all-in-one private Medicare Advantage (Part C) plan from the {cmsCount} options available across {state}.",
           "Original Medicare plus Medigap carries a higher predictable monthly premium, yet lets you see any doctor or cancer center nationwide that accepts Medicare with zero referrals and minimal prior authorizations. Medicare Advantage plans frequently advertise $0 monthly plan premiums and dental or vision perks, but restrict you to regional HMO or PPO provider networks and require copays up to an annual out-of-pocket maximum.",
           "The timing trap catches thousands of retirees: your six-month Medigap Open Enrollment window begins the month you are 65+ and enrolled in Part B—during which insurers in {state} cannot turn you down for pre-existing conditions. Call {agency} (SHIP) at {phone} before switching so you understand {state}'s Medigap underwriting rules."
         ],
@@ -1661,7 +1661,7 @@
             "a": "In most states, no—outside your initial 6-month Medigap window or a 12-month Medicare Advantage trial right, Medigap insurers can use medical underwriting to charge higher rates or deny coverage, unless {state} offers special guaranteed-issue rules."
           },
           {
-            "q": "Do I still pay the $202.90 Medicare Part B premium if I pick a $0 Medicare Advantage plan?",
+            "q": "Do I still pay the $209.40 Medicare Part B premium if I pick a $0 Medicare Advantage plan?",
             "a": "Yes. Unless you qualify for a Medicare Savings Program or a plan with a Part B giveback benefit, you continue paying your standard Part B premium directly to Medicare alongside any Advantage plan."
           }
         ]
@@ -1732,11 +1732,11 @@
           "{phone}"
         ],
         "paragraphs": [
-          "Higher-earning retirees are often blindsided by an Income-Related Monthly Adjustment Amount (IRMAA)—an extra surcharge added on top of the $202.90 standard 2026 Part B premium and Part D premiums. Social Security bases IRMAA on your IRS tax return from two years earlier, meaning your 2026 Medicare bill looks back at your 2024 Modified Adjusted Gross Income.",
+          "Higher-earning retirees are often blindsided by an Income-Related Monthly Adjustment Amount (IRMAA)—an extra surcharge added on top of the $209.40 standard 2027 Part B premium and Part D premiums. Social Security bases IRMAA on your IRS tax return from two years earlier, meaning your 2027 Medicare bill looks back at your 2024 Modified Adjusted Gross Income.",
           "If you retired, reduced work hours, lost a spouse, or divorced since that two-year-old tax return, you do not have to overpay for two full years. File Form SSA-44 (Medicare Income-Related Monthly Adjustment Amount – Life-Changing Event) with Social Security along with proof of retirement (like an employer separation letter) and your lower current-year income estimate.",
           "One-time capital gains from selling a house or converting a traditional IRA to a Roth IRA do not count as a qualifying life-changing event—though those spikes automatically fall off after one year. Call {agency} at {phone} in {state} if you need help checking an IRMAA determination notice."
         ],
-        "worked_example": "Illustrative example: A newly retired engineer earned $145,000 in 2024 before retiring in December 2025, dropping his 2026 income to $68,000. After receiving an IRMAA surcharge letter, he submits Form SSA-44 with his HR retirement confirmation, and Social Security resets his Part B premium back to the standard $202.90/month.",
+        "worked_example": "Illustrative example: A newly retired engineer earned $145,000 in 2024 before retiring in December 2025, dropping his 2026 income to $68,000. After receiving an IRMAA surcharge letter, he submits Form SSA-44 with his HR retirement confirmation, and Social Security resets his Part B premium back to the standard $209.40/month.",
         "faqs": [
           {
             "q": "How long do I have to appeal an IRMAA notice with Form SSA-44?",
@@ -2582,7 +2582,7 @@
         "paragraphs": [
           "Because private assisted living in {state} averages around {careScoutRate}, most middle-income families eventually ask whether {programName} helps cover the bill. Federal Medicaid law forbids paying room and board (rent and meals) inside assisted living, yet most states run HCBS waivers or Medicaid State Plan programs that pay the personal care and nursing service portion—dramatically lowering what the resident owes.",
           "There is a major practical catch: assisted living communities are not required to accept Medicaid, and many that do require two to three years of private-pay residency before converting a suite to a Medicaid waiver slot (or cap the number of Medicaid beds in the building). Ask the admissions director point-blank in writing whether they currently hold a {programName} waiver contract and how many Medicaid slots are open.",
-          "Low-income residents receiving SSI ($994/month federal rate in 2026) may also qualify for a {state} Optional State Supplement (OSS) specifically designed for residential care room and board. Call {agency} at {phone} to check {state}'s assisted living waiver waitlist."
+          "Low-income residents receiving SSI ($1,029/month federal rate in 2027) may also qualify for a {state} Optional State Supplement (OSS) specifically designed for residential care room and board. Call {agency} at {phone} to check {state}'s assisted living waiver waitlist."
         ],
         "worked_example": "Illustrative example: A widowed retiree enters a {programName}-contracted assisted living community in {state} after spending down savings. Her Social Security covers the capped state room-and-board charge (leaving her a small personal needs allowance), while the {state} HCBS waiver pays the community directly for her daily care services.",
         "faqs": [
@@ -2944,7 +2944,7 @@
           "{phone}"
         ],
         "paragraphs": [
-          "Not every senior recovering from surgery, heart disease, or COPD needs an overnight stay in a rehabilitation facility—especially when hospital-acquired infections and delirium risks run high for older adults. Medicare Part B covers Outpatient Rehabilitation (physical, occupational, and speech therapy) as well as specialized Cardiac Rehabilitation and Pulmonary Rehabilitation programs at 80% after the $283 annual 2026 Part B deductible (with Medigap or Medicaid often covering the remaining 20%).",
+          "Not every senior recovering from surgery, heart disease, or COPD needs an overnight stay in a rehabilitation facility—especially when hospital-acquired infections and delirium risks run high for older adults. Medicare Part B covers Outpatient Rehabilitation (physical, occupational, and speech therapy) as well as specialized Cardiac Rehabilitation and Pulmonary Rehabilitation programs at 80% after the $292 annual 2027 Part B deductible (with Medigap or Medicaid often covering the remaining 20%).",
           "If driving to an outpatient clinic three times a week is too exhausting right after discharge, ask the surgeon about Mobile Outpatient Therapy (Medicare Part B therapists who come directly into the home even if you are not strictly homebound) or Medicare Part A Home Health therapy during the first few weeks.",
           "Check whether {state} hospital outpatient rehab clinics offer warm-water aquatic therapy for severe arthritis or Parkinson's LSVT BIG/LOUD programs, and verify provider licensing through {agency} at {phone}."
         ],

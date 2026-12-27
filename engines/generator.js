@@ -25,7 +25,7 @@ const { getPriorityPage } = require('./priority-pages');
 // Bump this ONLY when page content changes. It drives the on-page "Updated"
 // date, schema dateModified, and sitemap <lastmod> for generated pages, so
 // rebuilding without content changes no longer fakes freshness.
-const CONTENT_DATE = '2026-11-15';
+const CONTENT_DATE = '2026-12-27';
 
 // Per-URL last-modified dates for hand-authored/static pages (from git
 // history). Regenerate with: node scripts/build-lastmod.js
@@ -588,7 +588,7 @@ class PageGenerator {
       : null;
 
     const now = new Date(`${CONTENT_DATE}T12:00:00Z`);
-    const currentYear = now.getUTCFullYear();
+    const currentYear = 2027;
     const lastUpdated = now.toLocaleDateString('en-US', {
       year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
     });
