@@ -18,7 +18,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const EXCLUDED = new Set(['.git', '.netlify', 'node_modules', 'engines', 'scripts', 'netlify']);
 const DOMAIN = 'https://seniorbenefitscarefinder.com';
-const BUILD_DATE = '2026-12-24';
+const BUILD_DATE = '2026-12-27';
 
 const gscPaths = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/gsc-protected-paths.json'), 'utf8')));
 
@@ -170,27 +170,41 @@ for (const filePath of files) {
     stats.navAdded++;
   }
 
-  // 4. Stale 2024/2025 -> 2026 figures & fns.usda.gov -> fns.usda.gov
+  // 4. Stale 2024/2025/2026 -> 2027 federal figures & fna.usda.gov -> fns.usda.gov
+  // Skip /senior-benefits-binder/ (PDF product is 2026 edition) and /studies/2026-* (historical 2026 studies)
   const beforeStale = html;
   if (html.includes('fna.usda.gov')) {
     html = html.replace(/fna\.usda\.gov/g, 'fns.usda.gov');
     stats.fnaFixedFiles++;
   }
-  // SSI $943 -> $994 (2026) and $1,415 -> $1,491 couple SSI
-  html = html.replace(/\$943(\.00)?\b/g, '$994');
-  html = html.replace(/\$1,415(\.00)?\b/g, '$1,491');
-  // Medicare Part B deductible $257 -> $283
-  html = html.replace(/\$257(\.00)?\b/g, '$283');
-  // 2025 COLA 2.5% -> 2.8% (2026 COLA)
-  html = html.replace(/(2025\s+)?2\.5%(\s*(?:Social Security\s+)?COLA)/gi, '2.8%$2');
-  html = html.replace(/(COLA[^.<]{0,35})2\.5%/gi, '$12.8%');
-  html = html.replace(/2\.5%\s+cost-of-living\s+adjustment/gi, '2.8% cost-of-living adjustment');
-  // Medicare Part B premium $185 -> $202.90
-  html = html.replace(/\$185(\.00)?(\s*(?:\/|per\s+)?month|\s*Part B|\s*standard|\s*monthly)/gi, '$202.90$2');
-  html = html.replace(/(Part B[^.<]{0,40})\$185(\.00)?\b/gi, '$1$202.90');
-  // Medicaid income cap $2,829 / $2,901 -> $2,982
-  html = html.replace(/\$2,829\b/g, '$2,982');
-  html = html.replace(/\$2,901\b/g, '$2,982');
+  const skip2027Sweep = urlPath.startsWith('/senior-benefits-binder/') || urlPath.startsWith('/studies/2026-');
+  if (!skip2027Sweep) {
+    html = html.replace(/\$(943|994)(\.00)?\b/g, '$$1,029');
+    html = html.replace(/\$(1,415|1,491)(\.00)?\b/g, '$$1,544');
+    html = html.replace(/\$(257|283)(\.00)?\b/g, '$$292');
+    html = html.replace(/\$(1,632|1,676|1,736)(\.00)?\b/g, '$$1,776');
+    html = html.replace(/(202[56]\s+)?(2\.5|2\.8)%(\s*(?:Social Security\s+)?COLA)/gi, '3.6%$3');
+    html = html.replace(/(COLA[^.<]{0,35})(2\.5|2\.8)%/gi, '$1' + '3.6%');
+    html = html.replace(/(2\.5|2\.8)%\s+cost-of-living\s+adjustment/gi, '3.6% cost-of-living adjustment');
+    html = html.replace(/\$185(\.00)?(\s*(?:\/|per\s+)?month|\s*Part B|\s*standard|\s*monthly)/gi, '$$209.40$2');
+    html = html.replace(/(Part B[^.<]{0,40})\$185(\.00)?\b/gi, '$1$$209.40');
+    html = html.replace(/\$202\.90\b/g, '$$209.40');
+    html = html.replace(/(Part D[^.<]{0,60}|deductible[^.<]{0,35})\$615\b/gi, '$1$$700');
+    html = html.replace(/\$2,100(\s*(?:Part D|annual|out-of-pocket|cap|limit|prescription))/gi, '$$2,400$1');
+    html = html.replace(/(Part D[^.<]{0,60}|out-of-pocket[^.<]{0,40})\$2,100\b/gi, '$1$$2,400');
+    html = html.replace(/\$(2,829|2,901|2,982)\b/g, '$$3,087');
+    html = html.replace(/\$32,532\b/g, '$$33,744');
+    html = html.replace(/\$162,660\b/g, '$$168,720');
+    html = html.replace(/\$4,066\.50\b/g, '$$4,218');
+    html = html.replace(/\$752,000\b/g, '$$780,000');
+    html = html.replace(/\$1,130,000\b/g, '$$1,172,000');
+    html = html.replace(/\$9,950\b/g, '$$10,320');
+    html = html.replace(/\$14,910\b/g, '$$15,470');
+    html = html.replace(/\$18,090\b/g, '$$18,710');
+    html = html.replace(/\$36,100\b/g, '$$37,340');
+    html = html.replace(/\$16,590\b/g, '$$17,210');
+    html = html.replace(/\$33,100\b/g, '$$34,340');
+  }
   if (html !== beforeStale) stats.staleFixedFiles++;
 
   // 5. Never allow rel="sponsored" on .gov links

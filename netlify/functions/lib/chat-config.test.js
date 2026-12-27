@@ -33,7 +33,7 @@ assert.ok(!/evil\.example|override/.test(JSON.stringify(multi.messages.slice(1))
 assert.ok(multi.messages[2].content.includes("https://www.ssa.gov/medicare/part-d-extra-help"));
 
 // Current-figures block: no donut hole as current, 2026/FY2027 figures present.
-assert.ok(/\$2,100/.test(SYSTEM_PROMPT) && /\$615/.test(SYSTEM_PROMPT));
+assert.ok(/\$2,400/.test(SYSTEM_PROMPT) && /\$700/.test(SYSTEM_PROMPT));
 assert.ok(/ended on January 1, 2025/.test(SYSTEM_PROMPT));
 assert.ok(!/\$7,400|\$4,660|\$281|\$291|\$3,500/.test(SYSTEM_PROMPT));
 assert.ok(/\$306/.test(SYSTEM_PROMPT) && /\$1,330/.test(SYSTEM_PROMPT) && /\$4,750/.test(SYSTEM_PROMPT));

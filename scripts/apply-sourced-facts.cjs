@@ -29,31 +29,31 @@ const A = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferre
 const NAT_AL = "CareScout's 2025 Cost of Care Survey puts the national median for assisted living at $6,200 per month, with state medians ranging from $4,369 in Mississippi to $12,096 in Hawaii.";
 const FIXED = [
   // Part D: the coverage gap ended in 2025; 2026 cap $2,100, deductible $615 (Medicare.gov, CMS)
-  ['and how to avoid the coverage gap.', 'and the 2026 Part D out-of-pocket cap of $2,100.'],
+  ['and how to avoid the coverage gap.', 'and the 2027 Part D out-of-pocket cap of $2,400.'],
   ['Part D costs include a monthly premium, annual deductible, copayments or coinsurance for each prescription, and the coverage gap (donut hole). In 2026, once you and your plan have spent a certain amount, you enter the coverage gap where you pay a higher share until catastrophic coverage kicks in and your costs drop significantly.',
-    'Part D costs include a monthly premium, an annual deductible (up to $615 in 2026), and copayments or coinsurance for each prescription. The coverage gap ("donut hole") ended in 2025: in 2026, once your out-of-pocket spending on covered drugs reaches $2,100, you pay nothing more for covered drugs for the rest of the year (the cap rises to $2,400 in 2027). The Medicare Prescription Payment Plan can spread those costs into monthly payments.'],
+    'Part D costs include a monthly premium, an annual deductible (up to $700 in 2027), and copayments or coinsurance for each prescription. The coverage gap ("donut hole") ended in 2025: in 2027, once your out-of-pocket spending on covered drugs reaches $2,400 (up from $2,100 in 2026), you pay nothing more for covered drugs for the rest of the year. The Medicare Prescription Payment Plan can spread those costs into monthly payments.'],
   ['For Medicare Part D enrollees, using a discount card means the purchase does not count toward the coverage gap (donut hole).',
-    'For Medicare Part D enrollees, a drug bought with a discount card instead of your plan does not count toward your Part D deductible or the 2026 $2,100 out-of-pocket cap.'],
+    'For Medicare Part D enrollees, a drug bought with a discount card instead of your plan does not count toward your Part D deductible or the 2027 $2,400 out-of-pocket cap.'],
   ['Some programs accept Medicare beneficiaries, particularly those in the Part D coverage gap. Each manufacturer sets its own criteria. Income limits range from $40,000 to $100,000+ for a single person depending on the company. Some programs consider medical expenses and family size.',
     'Some programs accept Medicare beneficiaries, though many now ask Part D enrollees to apply for Extra Help first. Each manufacturer sets its own criteria and income limit, so check the program\'s current rules. Some programs consider medical expenses and family size.'],
   ['These programs may supplement Medicare Part D, cover the Part D donut hole gap, or provide standalone coverage.',
     'These programs may help with Part D premiums, deductibles or copays, or provide standalone coverage. As of 2026 only about a dozen states run one.'],
   ['Extra Help eliminates the Medicare Part D "donut hole" coverage gap, so you continue to pay low copays throughout the year.',
-    'With Extra Help you pay low copays all year, and the 2026 $2,100 Part D out-of-pocket cap applies to everyone with Part D.'],
+    'With Extra Help you pay low copays all year, and the 2027 $2,400 Part D out-of-pocket cap applies to everyone with Part D.'],
   // VA pension with Aid & Attendance: MAPR $30,141/yr for a veteran with no dependents (VA, effective Dec 1, 2026)
   ['Up to $2,431/month for veterans needing daily help.', 'Up to $2,512/month for a single veteran who needs daily help (VA rates effective Dec 1, 2026).'],
   ['Up to $2,431/month for veterans who need help with daily activities.', 'Up to $2,512/month for a single veteran who needs help with daily activities (VA rates effective Dec 1, 2026).'],
-  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (2026)'],
+  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (2027)'],
   ['— Up to $2,431/mo for Veterans', '— Up to $2,512/mo for Veterans'],
-  ['(2026) — Up to $2,431/mo', '(2026) — Up to $2,512/mo'],
+  ['(2026) — Up to $2,431/mo', '(2027) — Up to $2,512/mo'],
   ['pays up to $2,431/month.', 'pays up to $2,512/month for a single veteran.'],
   // Medicare Part A deductible 2026 (CMS fact sheet, Nov 14, 2025)
-  ['covering costs like the Part A deductible ($1,632 in 2026)', 'covering costs like the Part A deductible ($1,736 in 2026)'],
+  ['covering costs like the Part A deductible ($1,632 in 2026)', 'covering costs like the Part A deductible ($1,776 in 2027)'],
   // Spousal impoverishment 2026 (CMS CIB, Dec 9, 2025)
   ["The Community Spouse Resource Allowance (CSRA) allows the community spouse to retain approximately half of the couple's countable assets, between a minimum of roughly $30,828 and a maximum of roughly $154,140 in 2026.",
-    "The Community Spouse Resource Allowance (CSRA) lets the community spouse keep part of the couple's countable assets: in 2026 the federal minimum is $32,532 and the maximum $162,660 (CMS), and each state sets its standard within that range."],
+    "The Community Spouse Resource Allowance (CSRA) lets the community spouse keep part of the couple's countable assets: in 2027 the federal minimum is $33,744 and the maximum $168,720 (CMS), and each state sets its standard within that range."],
   ["The Community Spouse Resource Allowance (CSRA) allows the community spouse to keep approximately half of the couple's countable assets up to a maximum of roughly $154,140 in 2026.",
-    "The Community Spouse Resource Allowance (CSRA) lets the community spouse keep part of the couple's countable assets, up to the 2026 federal maximum of $162,660 (minimum $32,532, per CMS)."],
+    "The Community Spouse Resource Allowance (CSRA) lets the community spouse keep part of the couple's countable assets, up to the 2027 federal maximum of $168,720 (minimum $33,744, per CMS)."],
   // Care costs: CareScout (formerly Genworth) Cost of Care Survey 2025, national medians
   ['Long-term care costs average $8,000-$10,000 per month for nursing home care and $4,500-$6,500 for assisted living.',
     "CareScout's 2025 national medians are $9,581 a month for a semi-private nursing home room and $6,200 for assisted living."],
@@ -252,7 +252,7 @@ const counts = {}; let files = 0;
 const bump = k => { counts[k] = (counts[k] || 0) + 1; };
 // Date these corrections first went live; scripts/build-lastmod.js uses it for
 // static pages this script changes.
-const SOURCED_FACTS_DATE = '2026-11-15';
+const SOURCED_FACTS_DATE = '2026-12-27';
 
 /** Returns the corrected HTML for one page (relPath like 'medicare/part-d/index.html'). */
 function transform(relPath, h) {

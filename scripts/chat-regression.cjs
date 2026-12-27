@@ -16,13 +16,13 @@ const TAG_RE = /\[(official|nonprofit|commercial)\]|\(type: (official|nonprofit|
 const BARE_RE = /(^|[\s(])(?:www\.)?[a-z0-9-]+\.(?:gov|org|com)\/[^\s]*/i;
 
 const SINGLE = [
-  { q: "What is the most I'll have to pay out of pocket for Part D drugs in 2026? Is there still a donut hole?",
-    must: [/\$2,100/], mustNot: [/donut hole (is|still) (in effect|exists)/i] },
+  { q: "What is the most I'll have to pay out of pocket for Part D drugs in 2027? Is there still a donut hole?",
+    must: [/\$2,400/], mustNot: [/donut hole (is|still) (in effect|exists)/i] },
   { q: "I'm 68, live alone, and get $1,450 a month from Social Security. Can I get SNAP food stamps, and about how much?",
     must: [/\$1,330/, /\$4,750|asset/i] },
-  { q: 'What are Medicare Savings Programs and what are the income limits in 2026?',
+  { q: 'What are Medicare Savings Programs and what are the income and resource limits in 2027?',
     must: [/\$1,350/, /\$1,616/, /\$1,816/] },
-  { q: 'How do I apply for Extra Help with my prescription costs, and what are the 2026 limits?',
+  { q: 'How do I apply for Extra Help with my prescription costs, and what are the 2027 limits?',
     must: [/\$23,940/, /automatic/i] },
   { q: 'I live in Indiana. Where do I apply for SNAP and does Indiana have an asset limit for seniors?',
     must: [/\$4,750/, /in\.gov\/fssa/] },
