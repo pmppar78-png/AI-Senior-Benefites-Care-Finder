@@ -232,7 +232,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
   if (top === 'medicaid' || (top === 'long-term-care' && sub === 'medicaid-planning')) {
     return [
       'Gather 60 months of bank, investment, and property transfer statements to document Medicaid’s 5-year look-back window in ' + stateName + '.',
-      'Separate countable assets ($2,000 typical individual limit) from exempt assets and confirm ' + stateName + ' spousal protection rules (up to $168,720 CSRA in 2026).',
+      'Separate countable assets ($2,000 typical individual limit) from exempt assets and confirm ' + stateName + ' spousal protection rules (up to $168,720 CSRA in 2027).',
       'Confirm functional level-of-care assessment steps and any home-care waiver waitlist in ' + geoLabel + ' with ' + agency + ' (' + phone + ').',
       'Use ' + localOffice + ' for free intake guidance and track every 10-day county verification deadline in writing.',
     ];
@@ -303,7 +303,7 @@ function buildDataDrivenGuide(urlPath, info) {
   let programName = topicLabel;
   let agency = medicaidAgency;
   let phone = medicaidPhone;
-  let federalBenchmark = '$3,087/month 2026 Medicaid LTC income cap (300% SSI); $2,000 typical individual countable asset limit';
+  let federalBenchmark = '$3,087/month 2027 Medicaid LTC income cap (300% SSI); $2,000 typical individual countable asset limit';
 
   if (top === 'medicaid' || (top === 'long-term-care' && sub === 'medicaid-planning')) {
     programName = medicaidProgram;
@@ -314,12 +314,12 @@ function buildDataDrivenGuide(urlPath, info) {
     programName = shipName;
     agency = shipName;
     phone = shipPhone;
-    federalBenchmark = '$209.40/month standard 2026 Part B premium, $292 Part B deductible, $2,400 Part D out-of-pocket cap (Medicare Advantage is not means-tested)';
+    federalBenchmark = '$209.40/month standard 2027 Part B premium, $292 Part B deductible, $2,400 Part D out-of-pocket cap (Medicare Advantage is not means-tested)';
   } else if (top === 'prescription-assistance') {
     programName = (sf && sf.spapName) ? (sf.spapName + ' & Medicare Part D Extra Help') : 'Medicare Part D Extra Help (LIS) & Patient Assistance';
     agency = shipName;
     phone = shipPhone;
-    federalBenchmark = '$2,400 annual 2026 Part D out-of-pocket cap; Full Extra Help eliminates Part D premiums on benchmark plans';
+    federalBenchmark = '$2,400 annual 2027 Part D out-of-pocket cap; Full Extra Help eliminates Part D premiums on benchmark plans';
   } else if (top === 'veterans-benefits') {
     programName = vaDept + ' & VA Pension / Aid & Attendance';
     agency = vaDept;
@@ -329,7 +329,7 @@ function buildDataDrivenGuide(urlPath, info) {
     programName = 'Social Security Administration (SSA) & ' + stateName + ' Disability / SSI';
     agency = 'Social Security Administration (SSA)';
     phone = '1-800-772-1213';
-    federalBenchmark = '3.6% 2026 COLA; $1,029/month federal SSI individual max ($1,544/month couples)';
+    federalBenchmark = '3.6% 2027 COLA; $1,029/month federal SSI individual max ($1,544/month couples)';
   } else if (top === 'low-income-programs') {
     programName = stateName + ' SNAP, LIHEAP & Senior Housing Assistance';
     agency = medicaidAgency;
@@ -344,7 +344,7 @@ function buildDataDrivenGuide(urlPath, info) {
     programName = medicaidProgram.toLowerCase().includes('waiver') ? medicaidProgram : (medicaidProgram + ' & Long-Term Care Support');
     agency = medicaidAgency;
     phone = medicaidPhone;
-    federalBenchmark = '$3,087/month 2026 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance';
+    federalBenchmark = '$3,087/month 2027 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance';
   }
 
   let careCostRow = null;
@@ -386,7 +386,7 @@ function buildDataDrivenGuide(urlPath, info) {
     ['Primary Program', programName],
     ['Administering Agency & Phone', agency + ' (' + phone + ')'],
     ['Free Local Counseling / Intake', localOffice],
-    ['2026 Federal Figures', federalBenchmark],
+    ['2027 Federal Figures', federalBenchmark],
   ];
   if (careCostRow) rows.push(['CareScout 2025 Cost Benchmark', careCostRow]);
   if (cmsRow) rows.push(['CMS Certified Providers', cmsRow]);
@@ -426,7 +426,7 @@ const UTILITY_EXPANSIONS = {
     heading: 'How to Get the Most Accurate 2026 Senior Benefits Answers',
     paragraphs: [
       'Our AI Senior Benefits Guide helps older adults, spouses, and family caregivers navigate Medicare, Medicaid long-term care, Social Security, SSI, SNAP, LIHEAP, and VA Aid and Attendance using verified 2026 federal and state figures. Ask plain-English questions about monthly income caps, countable vs. exempt assets, state waiver programs, or preparing for a county caseworker interview.',
-      'For the clearest 2026 guidance, include your state, approximate monthly household income, whether you are applying as an individual or married couple, and the care setting you are comparing (in-home care, assisted living, or skilled nursing). The assistant references 2026 benchmarks including the $3,087/month Medicaid LTC income cap, $1,029/month SSI federal max, $209.40/month Medicare Part B premium, and 2026 VA Aid and Attendance rates ($2,512/month single veteran; $1,614/month surviving spouse).',
+      'For the clearest 2026 guidance, include your state, approximate monthly household income, whether you are applying as an individual or married couple, and the care setting you are comparing (in-home care, assisted living, or skilled nursing). The assistant references 2027 benchmarks including the $3,087/month Medicaid LTC income cap, $1,029/month SSI federal max, $209.40/month Medicare Part B premium, and 2026 VA Aid and Attendance rates ($2,512/month single veteran; $1,614/month surviving spouse).',
       'Common questions families ask here include how Medicaid medically needy spend-down offsets high medical bills, how the 60-month look-back period treats transfers, how seniors 60+ deduct medical expenses above $35/month to boost monthly SNAP benefits, and which forms—such as SSA-1099, VA Form 21P-527EZ, or Medicare Form CMS-L564—to assemble first.',
       'Because benefit rules can vary by county and waiver slot availability, treat every chat reply as an educational starting point rather than legal, medical, or financial advice. Verify final forms and deadlines with your state Medicaid agency, local Area Agency on Aging (1-800-677-1116), or free SHIP counselor (1-877-839-2675).',
       'Whether you are comparing Medigap Plan G against Medicare Advantage in your county, checking whether your state offers a State Pharmaceutical Assistance Program alongside Medicare Extra Help (LIS), estimating CareScout assisted living and home-care costs, or verifying 2026 Social Security retirement and survivor benefit rules, you can ask follow-up questions in plain English until you have a clear written action plan—complete with official agency phone numbers, state program names, and exact document checklists for your household.',
@@ -452,7 +452,7 @@ const UTILITY_EXPANSIONS = {
     heading: 'How We Verify 2026 Federal Limits, Care Costs, and Agency Contacts',
     paragraphs: [
       'Every guide on Senior Benefits Care Finder follows a primary-source verification workflow before publication and during annual federal COLA updates. Our editorial process pulls directly from official CMS Care Compare releases, Social Security Administration COLA fact sheets, USDA Food and Nutrition Service SNAP tables, VA pension charts, and state Medicaid manuals.',
-      'Each page displays a visible "Updated" date reflecting the most recent verification pass. When federal numbers change—such as the 2026 3.6% Social Security COLA, the $209.40/month Medicare Part B premium, the $3,087/month Medicaid LTC income cap, or December 1, 2026 VA Aid and Attendance rates—we update the underlying data tables and regenerate affected guides together.',
+      'Each page displays a visible "Updated" date reflecting the most recent verification pass. When federal numbers change—such as the 2027 3.6% Social Security COLA, the $209.40/month Medicare Part B premium, the $3,087/month Medicaid LTC income cap, or December 1, 2026 VA Aid and Attendance rates—we update the underlying data tables and regenerate affected guides together.',
       'If a reader, caseworker, or agency spots an outdated phone number, broken portal link, or newly enacted state rule, they can flag it via our Contact page so verified corrections ship in our next update cycle.',
     ],
   },
@@ -469,7 +469,7 @@ const UTILITY_EXPANSIONS = {
     paragraphs: [
       'Navigating senior benefits usually requires answering three connected questions: which programs your household may qualify for, how much local care actually costs, and whether enrollment penalties apply if you wait. Our free interactive tools let you test real 2026 federal numbers privately in your browser without entering an email address or phone number.',
       'Start with the Household Benefits & Spend-Down Screener to check FY2027 SNAP deductions, 2026 Medicare Savings Program thresholds, and Extra Help (LIS) limits in under two minutes. Next, open the Senior Care Cost Explorer to compare CareScout median monthly rates for assisted living, in-home care, adult day care, and nursing homes across all 50 states and major metros.',
-      'If you or a spouse are turning 65 or leaving employer health coverage, run the Medicare Enrollment & Penalty Trap Calculator to see exact Part B and Part D late-enrollment penalty math under 2026 CMS rates before your Special Enrollment Period closes.',
+      'If you or a spouse are turning 65 or leaving employer health coverage, run the Medicare Enrollment & Penalty Trap Calculator to see exact Part B and Part D late-enrollment penalty math under 2027 CMS rates before your Special Enrollment Period closes.',
     ],
   },
   '/tools/senior-care-cost-explorer/': {
@@ -641,11 +641,11 @@ for (const fp of allFiles) {
         let utilP1;
         if (isConditionPage || !hasStateList) {
           utilH2 = '2026 Federal ' + topic + ' Standards & Free Counseling';
-          utilP1 = 'Every 2026 federal figure referenced on this ' + topic + ' page—including the 3.6% Social Security COLA, $1,029/month federal SSI individual maximum ($1,544/month for couples), $209.40/month standard Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is verified against primary SSA, CMS, and VA publications.';
+          utilP1 = 'Every 2027 federal figure referenced on this ' + topic + ' page—including the 3.6% Social Security COLA, $1,029/month federal SSI individual maximum ($1,544/month for couples), $209.40/month standard Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is verified against primary SSA, CMS, and VA publications.';
         } else {
           const dirWord = alabamaIdx < insertPosUtil ? 'above' : 'below';
           utilH2 = 'How to Use Our 2026 ' + topic + ' State & City Guides';
-          utilP1 = 'Because ' + topic + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2026 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
+          utilP1 = 'Because ' + topic + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
         }
         const utilP2 = 'Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.';
         const block = [

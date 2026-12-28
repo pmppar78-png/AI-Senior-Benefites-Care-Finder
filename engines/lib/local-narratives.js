@@ -1,246 +1,4 @@
-'use strict';
-
-const fs = require('fs');
-const path = require('path');
-
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
-
-function loadJsonSafe(rel, fallback = {}) {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
-  } catch (_) {
-    return fallback;
-  }
-}
-
-const STATE_OFFICES_RAW = loadJsonSafe('data/offices/state-offices.json', {});
-const STATE_OFFICES = STATE_OFFICES_RAW.states || {};
-const LOCAL_OFFICES = loadJsonSafe('data/offices/local-offices.json', {});
-const STATE_FACTS = loadJsonSafe('engines/data/state-facts.json', {});
-const SOURCED = loadJsonSafe('engines/data/sources/senior-benefits-sourced-2026.json', {});
-const MA_LANDSCAPE = loadJsonSafe('engines/data/sources/cms-ma-landscape-2026-states.json', {}).states || {};
-const WAIVERS = loadJsonSafe('engines/data/sources/senior-waivers-2026.json', {}).states || {};
-const ALR_LIST = loadJsonSafe('data/offices/assisted-living-registries.json', {}).states || [];
-const HOSPICE_CAHPS = loadJsonSafe('data/cms/hospice-cahps.json', {}).states || {};
-
-const NAT_COSTS = (SOURCED.federal && SOURCED.federal.careCostsNational2025 && SOURCED.federal.careCostsNational2025.monthly) || {};
-const NAT_HOURLY = (SOURCED.federal && SOURCED.federal.careCostsNational2025 && SOURCED.federal.careCostsNational2025.hourly) || {};
-
-const STATE_BY_SLUG = {};
-const ABBR_BY_SLUG = {};
-for (const abbr of Object.keys(STATE_OFFICES)) {
-  const rec = STATE_OFFICES[abbr];
-  if (rec && rec.slug) {
-    STATE_BY_SLUG[rec.slug] = rec;
-    ABBR_BY_SLUG[rec.slug] = abbr.toUpperCase();
-  }
-}
-if (!STATE_BY_SLUG['district-of-columbia'] && STATE_OFFICES.DC) {
-  STATE_BY_SLUG['district-of-columbia'] = STATE_OFFICES.DC;
-  ABBR_BY_SLUG['district-of-columbia'] = 'DC';
-}
-
-const ALR_BY_ABBR = {};
-for (const rec of (Array.isArray(ALR_LIST) ? ALR_LIST : Object.values(ALR_LIST))) {
-  if (rec && rec.state_abbr) ALR_BY_ABBR[String(rec.state_abbr).toUpperCase()] = rec;
-}
-
-const METRO_AAA = {};
-for (const m of (LOCAL_OFFICES.top_50_metro_aaas || [])) {
-  const slug = String(m.metro || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  if (slug && m.state) METRO_AAA[m.state.toUpperCase() + '/' + slug] = m;
-}
-
-const AUDITED_BY_CITY = {};
-for (const a of (LOCAL_OFFICES.audited_local_offices || [])) {
-  if (a.state_slug && a.city_slug) {
-    const k = a.state_slug + '/' + a.city_slug;
-    if (!AUDITED_BY_CITY[k]) AUDITED_BY_CITY[k] = [];
-    AUDITED_BY_CITY[k].push(a);
-  }
-}
-
-// Lazy cache of CMS JSONs per stateSlug
-const cmsCache = {};
-function getCmsForState(stateSlug) {
-  if (!stateSlug) return { nh: null, hh: null, hospice: null };
-  if (cmsCache[stateSlug]) return cmsCache[stateSlug];
-  const res = { nh: null, hh: null, hospice: null };
-  for (const kind of ['nh', 'hh', 'hospice']) {
-    const fp = path.join(REPO_ROOT, 'data/cms', kind + '-' + stateSlug + '.json');
-    if (fs.existsSync(fp)) {
-      try {
-        res[kind] = JSON.parse(fs.readFileSync(fp, 'utf8'));
-      } catch (_) {}
-    }
-  }
-  cmsCache[stateSlug] = res;
-  return res;
-}
-
-function normCityName(s) {
-  return String(s || '')
-    .toLowerCase()
-    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-function titleCaseSlug(slug) {
-  const SPECIAL = {
-    'dc': 'DC', 'va': 'VA', 'ssi': 'SSI', 'ssdi': 'SSDI', 'snap': 'SNAP', 'liheap': 'LIHEAP',
-    'cms': 'CMS', 'ship': 'SHIP', 'ltc': 'LTC', 'alzheimers': "Alzheimer's", 'parkinsons': "Parkinson's",
-    'st': 'St.', 'ft': 'Ft.',
-  };
-  return String(slug || '')
-    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
-    .split('-')
-    .filter(Boolean)
-    .map(w => SPECIAL[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)))
-    .join(' ');
-}
-
-function escHtml(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function fmtUsd(n) {
-  if (typeof n !== 'number' || !Number.isFinite(n)) return null;
-  return '$' + Math.round(n).toLocaleString('en-US');
-}
-
-function fmtPctDiff(val, nat) {
-  if (!val || !nat) return '';
-  const diff = ((val - nat) / nat) * 100;
-  if (Math.abs(diff) < 1) return 'roughly in line with the ' + fmtUsd(nat) + '/month national median';
-  const dir = diff > 0 ? 'above' : 'below';
-  return Math.abs(diff).toFixed(1) + '% ' + dir + ' the ' + fmtUsd(nat) + '/month national median';
-}
-
-function cleanPhone(raw, fallback) {
-  if (!raw) return fallback;
-  const m = String(raw).match(/\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
-  return m ? m[0].trim() : fallback;
-}
-
-function aOrAn(word) {
-  const s = String(word || '').trim();
-  if (!s) return 'a';
-  if (/^(utah|united|univ|one\b|once\b|euro)/i.test(s)) return 'a';
-  if (/^(SSI|AAA|ADRC|ALF|HMO|LTC|LPN|MRI|RN|FPL|MSA)\b/.test(s)) return 'an';
-  return /^[aeiou]/i.test(s) ? 'an' : 'a';
-}
-
-function isSnapOffice(o) {
-  const kind = String((o && o.kind) || '').toLowerCase();
-  const name = String((o && o.name) || '').toLowerCase();
-  return kind.includes('snap') || kind.includes('food') || /\b(snap|dta|ebt|food\s+stamps|transitional\s+assistance)\b/.test(name);
-}
-
-function resolveLocalOffice(top, sub, stateSlug, citySlug, stateName, cityName, fallbackPhone) {
-  const isSnapPage = (top === 'low-income-programs' && sub === 'snap');
-  const so = stateSlug ? STATE_BY_SLUG[stateSlug] : null;
-  if (stateSlug && citySlug) {
-    const cleanCitySlug = citySlug.replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '');
-    const stateList = (so && Array.isArray(so.localOffices)) ? so.localOffices : [];
-    const matching = stateList.filter(o => (o.citySlug === citySlug || o.citySlug === cleanCitySlug) && (isSnapPage || !isSnapOffice(o)));
-    const aaa = matching.find(o => String(o.kind || '').toUpperCase() === 'AAA') || matching[0];
-    if (aaa && aaa.name) {
-      const nm = aaa.name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging').replace(/\s*\(([^)]+)\)$/, ' — $1');
-      return nm + (aaa.phone ? ' (' + cleanPhone(aaa.phone, fallbackPhone) + ')' : '');
-    }
-    const audited = (AUDITED_BY_CITY[stateSlug + '/' + citySlug] || AUDITED_BY_CITY[stateSlug + '/' + cleanCitySlug] || []).filter(o => isSnapPage || !isSnapOffice(o));
-    const aaaAud = audited.find(o => String(o.kind || '').toUpperCase() === 'AAA') || audited[0];
-    if (aaaAud && aaaAud.name) {
-      const nm = aaaAud.name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging').replace(/\s*\(([^)]+)\)$/, ' — $1');
-      return nm + (aaaAud.phones ? ' (' + cleanPhone(aaaAud.phones, fallbackPhone) + ')' : '');
-    }
-    const fromMetro = so && so.abbr ? (METRO_AAA[so.abbr + '/' + citySlug] || METRO_AAA[so.abbr + '/' + cleanCitySlug]) : null;
-    if (fromMetro && fromMetro.aaa_name) {
-      const nm = fromMetro.aaa_name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging');
-      return nm + (fromMetro.phone ? ' (' + cleanPhone(fromMetro.phone, fallbackPhone) + ')' : '');
-    }
-    return 'the ' + (cityName || titleCaseSlug(citySlug)) + ' Area Agency on Aging via the Eldercare Locator (1-800-677-1116)';
-  }
-  const stateAaa = so && so.aging && so.aging.agency ? so.aging.agency : (stateName + ' Area Agency on Aging network');
-  const stateAaaPhone = cleanPhone(so && so.aging && so.aging.phones, '1-800-677-1116');
-  return stateAaa + ' (' + stateAaaPhone + ')';
-}
-
-function summarizeCmsScope(stateSlug, cityName) {
-  const cms = getCmsForState(stateSlug);
-  const out = { nh: null, hh: null, hospice: null };
-  const targetNorm = cityName ? normCityName(cityName) : null;
-
-  if (cms.nh) {
-    const all = cms.nh.facilities || cms.nh.providers || [];
-    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
-    const list = scoped.length > 0 ? scoped : all;
-    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
-    const rated = list.filter(f => typeof f.o === 'number' && f.o > 0);
-    const hi = rated.filter(f => f.o >= 4).length;
-    const lo = rated.filter(f => f.o <= 2).length;
-    const avg = rated.length ? (rated.reduce((s, f) => s + f.o, 0) / rated.length) : null;
-    const fines = list.reduce((s, f) => s + (Number(f.fn) || 0), 0);
-    const medCert = list.filter(f => f.mc === 1).length;
-    const topFac = [...rated].sort((a, b) => (b.o - a.o) || ((a.fn || 0) - (b.fn || 0)) || ((b.b || 0) - (a.b || 0)))[0] || list[0] || null;
-    out.nh = {
-      stateCount: all.length,
-      scopeCount: list.length,
-      isCityMatch,
-      hi,
-      lo,
-      medCert,
-      ratedCount: rated.length,
-      avg: avg ? Number(avg.toFixed(1)) : null,
-      fines: Math.round(fines),
-      topName: topFac ? topFac.n : null,
-      topRating: topFac ? topFac.o : null,
-    };
-  }
-
-  if (cms.hh) {
-    const all = cms.hh.agencies || cms.hh.providers || cms.hh.facilities || [];
-    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
-    const list = scoped.length > 0 ? scoped : all;
-    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
-    const rated = list.filter(f => typeof f.q === 'number' && f.q > 0);
-    const hi = rated.filter(f => f.q >= 4).length;
-    const avg = rated.length ? (rated.reduce((s, f) => s + f.q, 0) / rated.length) : null;
-    const topAg = [...rated].sort((a, b) => b.q - a.q)[0] || list[0] || null;
-    out.hh = {
-      stateCount: all.length,
-      scopeCount: list.length,
-      isCityMatch,
-      hi,
-      ratedCount: rated.length,
-      avg: avg ? Number(avg.toFixed(1)) : null,
-      topName: topAg ? topAg.n : null,
-      topRating: topAg ? topAg.q : null,
-    };
-  }
-
-  if (cms.hospice) {
-    const all = cms.hospice.providers || cms.hospice.facilities || [];
-    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
-    const list = scoped.length > 0 ? scoped : all;
-    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
-    const nonprofit = list.filter(f => /non-?profit/i.test(String(f.ow || ''))).length;
-    out.hospice = {
-      stateCount: all.length,
-      scopeCount: list.length,
-      isCityMatch,
-      nonprofit,
-      topName: list[0] ? list[0].n : null,
-    };
-  }
-
-  return out;
-}
-
-function getLocationContext(stateSlug, citySlug, top, sub) {
-  const so = STATE_BY_SLUG[stateSlug] || null;
-  const abbr = ABBR_BY_SLUG[stateSlug] || (so && so.abbr ? so.abbr.toUpperCase() : null);
+[... earlier output omitted: 243 lines, 10734 characters dropped from the start ...]
   const sf = STATE_FACTS[stateSlug] || null;
   const sbState = abbr && SOURCED.states ? SOURCED.states[abbr] : null;
   const cleanCitySlug = citySlug ? citySlug.replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '') : null;
@@ -338,7 +96,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     } else {
       paras.push(
         'For ' + topicLabel + ' in ' + geoLabel + ', CMS CY2026 landscape filings show no private Medicare Advantage HMO/PPO plans statewide, making Original Medicare paired with Medigap and standalone Part D drug coverage the standard path.' +
-        ' Because Original Medicare is not means-tested, ' + geoLabel + ' residents reviewing ' + topicLabel + ' can confirm 2026 Part B ($209.40/month, $292 deductible) and Part D ($2,400 cap) details free through ' + shipName + ' (' + shipPhone + ').'
+        ' Because Original Medicare is not means-tested, ' + geoLabel + ' residents reviewing ' + topicLabel + ' can confirm 2027 Part B ($209.40/month, $292 deductible) and Part D ($2,400 cap) details free through ' + shipName + ' (' + shipPhone + ').'
       );
     }
   } else if (top === 'medicaid' || (top === 'long-term-care' && sub === 'medicaid-planning')) {
@@ -358,7 +116,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
     const taxNote = (sf && sf.taxesSsNote) ? sf.taxesSsNote : (stateName + ' follows federal Social Security benefit schedules.');
-    const ssiNote = (sf && sf.ssiSupplement) ? ssiSupplementSentence(sf.ssiSupplement, stateName) : (stateName + ' uses the $1,029/month federal SSI individual base rate ($1,544/month couples) in 2026.');
+    const ssiNote = (sf && sf.ssiSupplement) ? ssiSupplementSentence(sf.ssiSupplement, stateName) : (stateName + ' uses the $1,029/month federal SSI individual base rate ($1,544/month couples) in 2027.');
     paras.push(
       'For ' + topicLabel + ' in ' + geoLabel + ', the 3.6% Social Security COLA takes effect in 2027 alongside the $1,029/month federal SSI maximum ($1,544/month for eligible couples).' +
       ' Households planning ' + topicLabel + ' in ' + geoLabel + ' should factor in two state rules: ' + taxNote + ' ' + ssiNote.replace(/\.$/, '') + ', which matters when budgeting for ' + topicLabel + ' in ' + geoLabel + '.' +
@@ -539,10 +297,10 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       (nhAnnual
         ? ('At CareScout 2025 medians for ' + costArea + ', semi-private nursing home care totals ' + nhAnnual + '/year' + (alAnnual ? (' and assisted living totals ' + alAnnual + '/year') : '') + ' — ' + (aboveNat ? 'above' : 'below') + ' the $9,555/month national median, underscoring why ' + geoLabel + ' families plan ' + topicLabel + ' under ' + medicaidProgram + ' well before savings run out.')
         : ('Long-term care bills in ' + geoLabel + ' can deplete retirement savings rapidly, making early ' + topicLabel + ' planning under ' + medicaidProgram + ' essential before a hospital discharge.')) +
-      ' Confirm ' + stateName + '\'s current ' + topicLabel + ' income cap for eligible ' + (cityName ? (cityName.toLowerCase().indexOf(stateName.toLowerCase()) !== -1 ? '' : cityName + ' ') : '') + 'applicants (anchored to the 2026 federal 300% SSI benchmark of $3,087/month) and any Qualified Income Trust or medically needy spend-down pathway directly with ' + medicaidAgency + ' (' + medicaidPhone + ').'
+      ' Confirm ' + stateName + '\'s current ' + topicLabel + ' income cap for eligible ' + (cityName ? (cityName.toLowerCase().indexOf(stateName.toLowerCase()) !== -1 ? '' : cityName + ' ') : '') + 'applicants (anchored to the 2027 federal 300% SSI benchmark of $3,087/month) and any Qualified Income Trust or medically needy spend-down pathway directly with ' + medicaidAgency + ' (' + medicaidPhone + ').'
     );
     paras.push(
-      'When one spouse needs nursing home or waiver care while the other stays home in ' + geoLabel + ', federal spousal impoverishment rules for ' + topicLabel + ' allow the community spouse to retain up to $168,720 in countable resources in 2026 under the Community Spouse Resource Allowance (CSRA), subject to ' + stateName + ' minimums. ' +
+      'When one spouse needs nursing home or waiver care while the other stays home in ' + geoLabel + ', federal spousal impoverishment rules for ' + topicLabel + ' allow the community spouse to retain up to $168,720 in countable resources in 2027 under the Community Spouse Resource Allowance (CSRA), subject to ' + stateName + ' minimums. ' +
       'Assembling 60 months of bank statements, deeds, and life-insurance cash-value records (30 months in California) before filing ' + topicLabel + ' paperwork with ' + medicaidAgency + ' helps ' + geoLabel + ' applicants avoid look-back penalties.'
     );
     paras.push(
@@ -571,7 +329,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
     const ssiDetail = (sf && sf.ssiSupplement)
       ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ' for ' + topicLabel + ' applicants in ' + geoLabel + '.'
-      : (stateName + ' follows the 2026 federal SSI base rate of $1,029/month individual and $1,544/month couple for ' + topicLabel + ' in ' + geoLabel + '.');
+      : (stateName + ' follows the 2027 federal SSI base rate of $1,029/month individual and $1,544/month couple for ' + topicLabel + ' in ' + geoLabel + '.');
     paras.push(
       'For ' + topicLabel + ' claims in ' + geoLabel + ', keep your my Social Security earnings record, treating-physician contacts, medication lists, and SSI countable-resource totals ($2,000 individual / $3,000 couple) ready before calling SSA at 1-800-772-1213. ' +
       ssiDetail + ' Free benefit counselors at ' + localOffice + ' can also screen ' + geoLabel + ' applicants for Medicare Savings Programs alongside ' + topicLabel + '.'
@@ -581,7 +339,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       'Keeping dated copies of every SSA letter and medical submission helps ' + geoLabel + ' applicants and accredited representatives build a complete ' + topicLabel + ' appeal record.'
     );
     paras.push(
-      'Each autumn after SSA announces the annual COLA (3.6% in 2026), ' + geoLabel + ' households should review how higher ' + topicLabel + ' payments interact with Medicare Part B ($209.40/month), IRMAA brackets, and ' + medicaidProgram + ' income thresholds via ' + localOffice + '.'
+      'Each autumn after SSA announces the annual COLA (3.6% in 2027), ' + geoLabel + ' households should review how higher ' + topicLabel + ' payments interact with Medicare Part B ($209.40/month), IRMAA brackets, and ' + medicaidProgram + ' income thresholds via ' + localOffice + '.'
     );
     paras.push(
       'Married, divorced (after a 10+ year marriage), and widowed seniors in ' + geoLabel + ' reviewing ' + topicLabel + ' should ask SSA (1-800-772-1213) to calculate spousal and survivor benefit scenarios side by side before locking in a claiming date. ' +
@@ -623,7 +381,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       ? ('In addition to federal Medicare Part D protection, eligible ' + geoLabel + ' seniors comparing ' + topicLabel + ' should ask ' + shipName + ' (' + shipPhone + ') how ' + sf.spapName + ' wraps around Part D copays and deductibles.')
       : ('Because ' + stateName + ' does not operate a statewide SPAP, ' + geoLabel + ' seniors navigating ' + topicLabel + ' combine Part D formulary shopping, Social Security Extra Help (LIS), and brand-name manufacturer Patient Assistance Programs.');
     paras.push(
-      'The 2026 Medicare Part D $2,400 annual out-of-pocket cap limits what ' + geoLabel + ' beneficiaries pay for covered formulary drugs under ' + topicLabel + ', and the Medicare Prescription Payment Plan splits high early-year copays into predictable monthly bills. ' + spapGuidance
+      'The 2027 Medicare Part D $2,400 annual out-of-pocket cap limits what ' + geoLabel + ' beneficiaries pay for covered formulary drugs under ' + topicLabel + ', and the Medicare Prescription Payment Plan splits high early-year copays into predictable monthly bills. ' + spapGuidance
     );
     paras.push(
       'Because Part D formularies, preferred pharmacy networks, and prior-authorization rules reset every January 1, ' + geoLabel + ' residents should bring a current medication and dosage list to ' + shipName + ' (' + shipPhone + ') during October 15–December 7 for free ' + topicLabel + ' reviews. ' +
@@ -736,24 +494,24 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
 
   if (engineId === 'social-security') {
     return [
-      { q: 'Does ' + stateName + ' tax Social Security benefits in 2026?', a: (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security tax guidelines.')) + ' Residents in ' + geoLabel + ' reviewing ' + tag + ' also received the 3.6% federal COLA in 2026 and can verify local SSA appointments via ' + localOffice + '.' },
-      { q: 'Does ' + stateName + ' pay an SSI state supplement on top of the $1,029 federal rate?', a: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which older adults in ' + geoLabel + ' should know when reviewing ' + tag + '.' : (stateName + ' uses the $1,029/month federal SSI individual base rate ($1,544/month couples) in 2026.')) + ' Older adults in ' + geoLabel + ' pairing ' + tag + ' with ' + medicaidProgram + ' can confirm asset limits through ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+      { q: 'Does ' + stateName + ' tax Social Security benefits in 2026?', a: (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security tax guidelines.')) + ' Residents in ' + geoLabel + ' reviewing ' + tag + ' also received the 3.6% federal COLA in 2027 and can verify local SSA appointments via ' + localOffice + '.' },
+      { q: 'Does ' + stateName + ' pay an SSI state supplement on top of the $1,029 federal rate?', a: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which older adults in ' + geoLabel + ' should know when reviewing ' + tag + '.' : (stateName + ' uses the $1,029/month federal SSI individual base rate ($1,544/month couples) in 2027.')) + ' Older adults in ' + geoLabel + ' pairing ' + tag + ' with ' + medicaidProgram + ' can confirm asset limits through ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { q: 'How far does Social Security go toward senior care costs in ' + geoLabel + '?', a: (alM && nhM ? ('For ' + tag + ' households in ' + geoLabel + ', CareScout 2025 medians in ' + costArea + ' stand at ' + alM + '/month for assisted living and ' + nhM + '/month for semi-private nursing care, making ' + medicaidProgram + ' (' + waiverName + ') or VA pension benefits vital supplements.') : ('Because local senior care costs in ' + geoLabel + ' often exceed monthly Social Security checks, ' + tag + ' households should review ' + medicaidProgram + ' (' + medicaidPhone + ') via ' + localOffice + '.')) },
-      { q: 'Where can ' + geoLabel + ' seniors get free help coordinating Social Security and Medicare?', a: 'Call ' + shipName + ' at ' + shipPhone + ' for unbiased counseling on enrolling in Medicare Part B ($209.40/month in 2026) alongside ' + tag + ' in ' + geoLabel + ', or reach ' + localOffice + ' for broader screening.' },
+      { q: 'Where can ' + geoLabel + ' seniors get free help coordinating Social Security and Medicare?', a: 'Call ' + shipName + ' at ' + shipPhone + ' for unbiased counseling on enrolling in Medicare Part B ($209.40/month in 2027) alongside ' + tag + ' in ' + geoLabel + ', or reach ' + localOffice + ' for broader screening.' },
     ];
   }
   if (engineId === 'medicare') {
     return [
       { q: 'How many Medicare Advantage plans are available in ' + geoLabel + ' for 2026?', a: (ma && ma.maPlans > 0 ? ('For ' + tag + ' in ' + geoLabel + ', CMS CY2026 landscape data lists ' + ma.maPlans + ' Medicare Advantage plan segments in ' + stateName + ' (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, including ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median MOOP') : '') + '.') : ('For ' + tag + ' in ' + geoLabel + ', CMS CY2026 landscape data shows no private Medicare Advantage HMO/PPO plans in ' + stateName + ', so residents typically pair Original Medicare with Medigap and standalone Part D.')) + ' Medicare Advantage is not means-tested.' },
       { q: 'Who provides free, unbiased Medicare counseling in ' + geoLabel + '?', a: shipName + ' (' + shipPhone + ') offers free, non-commissioned ' + tag + ' plan comparisons in ' + geoLabel + ', while ' + localOffice + ' screens eligible seniors for Medicare Savings Programs under ' + medicaidProgram + ' (' + medicaidPhone + ').' },
-      { q: 'What are the 2026 Medicare Part B and Part D costs in ' + geoLabel + '?', a: 'For ' + tag + ' enrollees in ' + geoLabel + ', standard 2026 Medicare Part B is $209.40/month ($292 deductible) and Part D out-of-pocket drug spending is capped at $2,400. ' + (sf && sf.spapName ? (stateName + ' also offers ' + sf.spapName + ' to lower eligible residents\' drug copays.') : ('Low-income ' + geoLabel + ' residents can apply for federal Extra Help (LIS) through SSA or ' + shipName + '.')) },
+      { q: 'What are the 2027 Medicare Part B and Part D costs in ' + geoLabel + '?', a: 'For ' + tag + ' enrollees in ' + geoLabel + ', standard 2027 Medicare Part B is $209.40/month ($292 deductible) and Part D out-of-pocket drug spending is capped at $2,400. ' + (sf && sf.spapName ? (stateName + ' also offers ' + sf.spapName + ' to lower eligible residents\' drug copays.') : ('Low-income ' + geoLabel + ' residents can apply for federal Extra Help (LIS) through SSA or ' + shipName + '.')) },
       { q: 'Can ' + geoLabel + ' residents get help paying Medicare premiums through Medicaid?', a: 'Yes — ' + medicaidAgency + ' (' + medicaidPhone + ') administers QMB and SLMB programs under ' + medicaidProgram + ' that cover Part B premiums and cost-sharing for qualifying ' + geoLabel + ' seniors comparing ' + tag + '.' },
     ];
   }
   if (engineId === 'medicaid') {
     return [
       { q: 'What is the Medicaid long-term care program name and agency in ' + geoLabel + '?', a: 'For ' + tag + ' in ' + geoLabel + ', senior Medicaid operates under ' + medicaidProgram + ' through ' + medicaidAgency + ' (' + medicaidPhone + '), with home- and community-based services coordinated via ' + waiverName + '.' },
-      { q: 'What are the 2026 income and asset limits for ' + medicaidProgram + ' in ' + geoLabel + '?', a: 'Most ' + tag + ' nursing-home and waiver pathways in ' + geoLabel + ' use the 2026 federal 300% SSI cap ($3,087/month individual), typical $2,000 countable asset limit, up to $168,720 CSRA, and 60-month look-back; confirm ' + stateName + ' specifics with ' + medicaidAgency + '.' },
+      { q: 'What are the 2027 income and asset limits for ' + medicaidProgram + ' in ' + geoLabel + '?', a: 'Most ' + tag + ' nursing-home and waiver pathways in ' + geoLabel + ' use the 2027 federal 300% SSI cap ($3,087/month individual), typical $2,000 countable asset limit, up to $168,720 CSRA, and 60-month look-back; confirm ' + stateName + ' specifics with ' + medicaidAgency + '.' },
       { q: 'How does ' + medicaidProgram + ' compare to private-pay nursing home rates in ' + geoLabel + '?', a: (nhM ? ('For ' + tag + ' planning in ' + geoLabel + ', CareScout 2025 puts semi-private nursing home care in ' + costArea + ' at ' + nhM + '/month (' + fmtPctDiff(cc.nursingHomeSemiPrivate, NAT_COSTS.nursing_home_semi_private) + '), making ' + medicaidProgram + ' essential once private savings run low.') : ('Private-pay nursing home care in ' + geoLabel + ' quickly depletes retirement savings, making early ' + medicaidProgram + ' documentation vital for ' + tag + '.')) + (cms.nh ? (' CMS certifies ' + cms.nh.scopeCount.toLocaleString('en-US') + ' nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + ' for ' + tag + ' families to compare.') : '') },
       { q: 'Where can ' + geoLabel + ' families get free help applying for ' + medicaidProgram + '?', a: 'Start with ' + localOffice + ' for free ' + tag + ' intake help in ' + geoLabel + ', or call ' + ombName + ' (' + ombPhone + ') if a nursing home discharge or care dispute arises.' },
     ];
@@ -762,7 +520,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
     return [
       { q: 'How much does ' + tag.toLowerCase() + ' cost in ' + geoLabel + ' in 2026?', a: (hcM && hcH ? ('For ' + tag + ' in ' + geoLabel + ', CareScout 2025 benchmarks for ' + costArea + ' place non-medical in-home care at ' + hcM + '/month (' + hcH + ' for 44 hours/week — ' + fmtPctDiff(cc.homeCareMonthly, NAT_COSTS.home_care_services) + ').') : ('Hourly rates for ' + tag + ' in ' + geoLabel + ' vary by care level and weekly minimums; request written quotes from three licensed agencies.')) },
       { q: 'How many CMS-certified home health agencies serve ' + geoLabel + '?', a: (cms.hh ? ('For ' + tag + ' in ' + geoLabel + ', CMS Care Compare lists ' + cms.hh.scopeCount.toLocaleString('en-US') + ' certified home health agencies in ' + (cms.hh.isCityMatch ? cityName : stateName) + (cms.hh.ratedCount ? (', including ' + cms.hh.hi + ' rated 4+ stars (average ' + cms.hh.avg + '/5)') : '') + '.') : ('Use Medicare.gov Care Compare or call ' + localOffice + ' to verify licensed ' + tag + ' agencies serving ' + geoLabel + '.')) },
-      { q: 'Will ' + medicaidProgram + ' pay for ' + tag.toLowerCase() + ' in ' + geoLabel + '?', a: 'Eligible ' + geoLabel + ' seniors meeting nursing-facility-level care criteria and the 2026 $3,087/month income cap can apply for ' + tag + ' support through ' + waiverName + ' via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+      { q: 'Will ' + medicaidProgram + ' pay for ' + tag.toLowerCase() + ' in ' + geoLabel + '?', a: 'Eligible ' + geoLabel + ' seniors meeting nursing-facility-level care criteria and the 2027 $3,087/month income cap can apply for ' + tag + ' support through ' + waiverName + ' via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { q: 'Where can ' + geoLabel + ' families get free caregiver support and agency vetting?', a: 'Contact ' + localOffice + ' for free Title III-E caregiver respite grants and ' + tag + ' referrals in ' + geoLabel + ', and check ' + stateName + ' licensing records via ' + (alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health regulators')) + '.' },
     ];
   }
@@ -788,14 +546,14 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
       return [
         { q: 'What monthly price should families budget when comparing assisted living facilities in ' + geoLabel + '?', a: (alM ? ('Use the CareScout 2025 assisted living median of ' + alM + '/month in ' + costArea + ' as a starting budget, then ask each assisted living facility in ' + geoLabel + ' for an itemized schedule of base rent, care-level fees, and medication charges.') : ('Ask each assisted living facility in ' + geoLabel + ' for an itemized written fee schedule before comparing communities.')) },
         { q: 'Where can families check inspection records for assisted living facilities in ' + stateName + '?', a: (alr && alr.licensing_agency ? ('Look up survey and licensing records for assisted living facilities in ' + geoLabel + ' through ' + alr.licensing_agency + ', and contact ' + ombName + ' (' + ombPhone + ') if a resident complaint needs independent review.') : ('Check ' + stateName + ' licensing records for assisted living facilities in ' + geoLabel + ', and contact ' + ombName + ' (' + ombPhone + ') for free advocacy.')) },
-        { q: 'Can ' + medicaidProgram + ' help cover care inside assisted living facilities in ' + geoLabel + '?', a: 'Assisted living facilities in ' + geoLabel + ' usually bill room and board privately, while ' + medicaidProgram + ' may pay for personal-care services through ' + waiverName + ' when a resident meets the 2026 income cap of $3,087/month and the care-need rules; confirm with ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+        { q: 'Can ' + medicaidProgram + ' help cover care inside assisted living facilities in ' + geoLabel + '?', a: 'Assisted living facilities in ' + geoLabel + ' usually bill room and board privately, while ' + medicaidProgram + ' may pay for personal-care services through ' + waiverName + ' when a resident meets the 2027 income cap of $3,087/month and the care-need rules; confirm with ' + medicaidAgency + ' (' + medicaidPhone + ').' },
         { q: 'How can families use CMS Care Compare while reviewing assisted living facilities near ' + geoLabel + '?', a: (cms.nh ? ('Assisted living itself is licensed by ' + stateName + ', but CMS Care Compare lists ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (' (' + cms.nh.hi + ' rated 4-5 stars, average ' + cms.nh.avg + '/5)') : '') + ', which helps ' + geoLabel + ' families compare nearby skilled nursing options if care needs increase. Call ' + localOffice + ' for free local referrals.') : ('Assisted living licensing is handled by ' + stateName + '. Call ' + localOffice + ' for free help comparing assisted living facilities near ' + geoLabel + '.')) },
       ];
     }
     return [
       { q: 'What is the median cost of ' + careNoun + ' in ' + geoLabel + '?', a: (alM && nhM ? ('CareScout 2025 data for ' + costArea + ' reports ' + alM + '/month for assisted living (' + fmtPctDiff(cc.assistedLiving, NAT_COSTS.assisted_living) + ') and ' + nhM + '/month for semi-private nursing home care when comparing ' + (isProvFaq ? careFacilityNoun : careNoun) + ' in ' + geoLabel + '.') : ('Monthly ' + careNoun + ' rates in ' + geoLabel + ' depend on room type and tiered personal-care add-ons; always request an itemized written fee schedule.')) },
       { q: 'Who licenses ' + careFacilityNoun + ' and investigates complaints in ' + stateName + '?', a: (alr && alr.licensing_agency ? (alr.licensing_agency + ' oversees ' + (isProvFaq ? 'provider ' : '') + 'licensing and inspection records for ' + careFacilityNoun + ' serving ' + geoLabel + ', while ' + ombName + ' (' + ombPhone + ') investigates resident complaints.') : (stateName + ' health regulators publish inspection reports for ' + careFacilityNoun + ' in ' + geoLabel + ', and ' + ombName + ' (' + ombPhone + ') provides free advocacy.')) },
-      { q: 'Does ' + medicaidProgram + ' help pay for ' + careNoun + ' in ' + geoLabel + '?', a: 'In ' + geoLabel + ', ' + medicaidProgram + ' covers skilled nursing and funds home- or community-based services via ' + waiverName + ' for residents meeting 2026 income ($3,087/month cap) and asset rules; call ' + medicaidAgency + ' (' + medicaidPhone + ') to confirm coverage for ' + (isProvFaq ? careFacilityNoun : careNoun) + '.' },
+      { q: 'Does ' + medicaidProgram + ' help pay for ' + careNoun + ' in ' + geoLabel + '?', a: 'In ' + geoLabel + ', ' + medicaidProgram + ' covers skilled nursing and funds home- or community-based services via ' + waiverName + ' for residents meeting 2027 income ($3,087/month cap) and asset rules; call ' + medicaidAgency + ' (' + medicaidPhone + ') to confirm coverage for ' + (isProvFaq ? careFacilityNoun : careNoun) + '.' },
       { q: 'How many CMS-certified skilled nursing facilities operate near ' + geoLabel + '?', a: (cms.nh ? ('For ' + careNoun + ' comparisons in ' + geoLabel + ', CMS Care Compare lists ' + cms.nh.scopeCount.toLocaleString('en-US') + ' certified nursing homes in ' + (cms.nh.isCityMatch ? cityName : stateName) + (cms.nh.ratedCount ? (', with ' + cms.nh.hi + ' rated 4–5 stars (average ' + cms.nh.avg + '/5)') : '') + '; call ' + localOffice + ' for free guidance.') : ('Contact ' + localOffice + ' for free, commission-free ' + careNoun + ' comparison help in ' + geoLabel + '.')) },
     ];
   }
@@ -809,9 +567,9 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
   }
   if (engineId === 'prescription-assistance') {
     return [
-      { q: 'Does ' + stateName + ' have a State Pharmaceutical Assistance Program (SPAP) in 2026?', a: (sf && sf.spapName ? ('For ' + tag + ' in ' + geoLabel + ', ' + stateName + ' operates ' + sf.spapName + ' to help eligible seniors lower prescription copays alongside Medicare Part D.') : ('For ' + tag + ' in ' + geoLabel + ', ' + stateName + ' has no statewide SPAP, so seniors prioritize Medicare Part D Extra Help (LIS), manufacturer programs, and the 2026 $2,400 Part D cap.')) },
+      { q: 'Does ' + stateName + ' have a State Pharmaceutical Assistance Program (SPAP) in 2026?', a: (sf && sf.spapName ? ('For ' + tag + ' in ' + geoLabel + ', ' + stateName + ' operates ' + sf.spapName + ' to help eligible seniors lower prescription copays alongside Medicare Part D.') : ('For ' + tag + ' in ' + geoLabel + ', ' + stateName + ' has no statewide SPAP, so seniors prioritize Medicare Part D Extra Help (LIS), manufacturer programs, and the 2027 $2,400 Part D cap.')) },
       { q: 'Where can ' + geoLabel + ' seniors get free help comparing 2026 Part D formularies?', a: 'Call ' + shipName + ' at ' + shipPhone + ' for free, unbiased ' + tag + ' formulary comparisons in ' + geoLabel + ', or reach ' + localOffice + ' for Extra Help screening.' },
-      { q: 'How does the 2026 Medicare Part D $2,400 cap help ' + geoLabel + ' seniors?', a: 'In 2026, covered Part D prescriptions for ' + geoLabel + ' seniors using ' + tag + ' are capped at $2,400 annually out of pocket, and the Medicare Prescription Payment Plan spreads pharmacy bills into monthly installments.' },
+      { q: 'How does the 2027 Medicare Part D $2,400 cap help ' + geoLabel + ' seniors?', a: 'In 2027, covered Part D prescriptions for ' + geoLabel + ' seniors using ' + tag + ' are capped at $2,400 annually out of pocket, and the Medicare Prescription Payment Plan spreads pharmacy bills into monthly installments.' },
       { q: 'Can ' + medicaidProgram + ' lower prescription costs for ' + geoLabel + ' seniors?', a: 'Yes — ' + geoLabel + ' seniors enrolled in both Medicare and ' + medicaidProgram + ' (' + medicaidPhone + ') automatically receive Full Extra Help (LIS) for ' + tag + ', eliminating benchmark Part D premiums.' },
     ];
   }
@@ -820,7 +578,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
       { q: 'Which agency handles ' + tag + ' for seniors in ' + geoLabel + '?', a: medicaidAgency + ' (' + medicaidPhone + ') oversees state benefit filings for ' + tag + ', and ' + localOffice + ' provides free local intake for ' + geoLabel + ' adults age 60 and older.' },
       { q: 'How does the SNAP senior medical deduction help ' + geoLabel + ' households?', a: 'Adults age 60+ or disabled in ' + geoLabel + ' applying for ' + tag + ' can deduct verified monthly medical expenses above $35 — including Medicare Part B ($209.40/month), prescriptions, and dental care — to increase monthly SNAP benefits.' },
       { q: 'What energy and housing relief programs serve low-income seniors in ' + geoLabel + '?', a: 'Eligible ' + geoLabel + ' seniors exploring ' + tag + ' can combine LIHEAP utility grants, HUD Section 202 senior housing, and ' + medicaidProgram + ' Medicare Savings Programs; call ' + localOffice + ' for open ' + stateName + ' windows.' },
-      { q: 'Does ' + stateName + ' offer an SSI state supplement for low-income seniors?', a: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which matters for low-income seniors applying for ' + tag + ' in ' + geoLabel + '.' : (stateName + ' provides the $1,029/month federal SSI individual max ($1,544/month couples) in 2026.')) + ' Screen for combined ' + tag + ' eligibility in ' + geoLabel + ' via ' + localOffice + '.' },
+      { q: 'Does ' + stateName + ' offer an SSI state supplement for low-income seniors?', a: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which matters for low-income seniors applying for ' + tag + ' in ' + geoLabel + '.' : (stateName + ' provides the $1,029/month federal SSI individual max ($1,544/month couples) in 2027.')) + ' Screen for combined ' + tag + ' eligibility in ' + geoLabel + ' via ' + localOffice + '.' },
     ];
   }
   // senior-legal default
@@ -904,14 +662,14 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   if (engineId === 'social-security') {
     return [
       { method: 'Create your my Social Security account in ' + geoLabel, title: 'Create your my Social Security account in ' + geoLabel, description: 'Review your 2026 earnings record and 3.6% COLA benefit estimate at ssa.gov before claiming retirement or SSDI in ' + geoLabel + ', noting that ' + (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security rules.')) },
-      { method: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', title: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', description: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which affects SSI applicants in ' + geoLabel + '.' : (stateName + ' uses the $1,029/month federal SSI individual max ($1,544/month couples) in 2026.')) + ' Confirm combined SSI and ' + medicaidProgram + ' eligibility for ' + geoLabel + ' residents via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+      { method: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', title: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', description: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which affects SSI applicants in ' + geoLabel + '.' : (stateName + ' uses the $1,029/month federal SSI individual max ($1,544/month couples) in 2027.')) + ' Confirm combined SSI and ' + medicaidProgram + ' eligibility for ' + geoLabel + ' residents via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { method: 'Coordinate Part B ($209.40/mo) with ' + shipName, title: 'Coordinate Part B ($209.40/mo) with ' + shipName, description: 'Call ' + shipName + ' (' + shipPhone + ') three months before turning 65 in ' + geoLabel + ' to align Medicare Part B enrollment with Social Security and avoid late-enrollment penalties.' },
       { method: 'Book free local screening with ' + geoLabel + ' aging counselors', title: 'Book free local screening with ' + geoLabel + ' aging counselors', description: 'Reach ' + localOffice + ' or call SSA (1-800-772-1213) to schedule a free ' + geoLabel + ' appointment covering Social Security, SNAP medical deductions, and Medicare Savings Programs.' },
     ];
   }
   if (engineId === 'medicaid') {
     return [
-      { method: 'Verify 2026 ' + medicaidProgram + ' limits for ' + geoLabel, title: 'Verify 2026 ' + medicaidProgram + ' limits for ' + geoLabel, description: 'Check monthly income against the 2027 federal 300% SSI cap ($3,087/month) and confirm ' + stateName + ' countable asset and spousal CSRA rules (up to $168,720) with ' + medicaidAgency + ' (' + medicaidPhone + ').' },
+      { method: 'Verify 2027 ' + medicaidProgram + ' limits for ' + geoLabel, title: 'Verify 2027 ' + medicaidProgram + ' limits for ' + geoLabel, description: 'Check monthly income against the 2027 federal 300% SSI cap ($3,087/month) and confirm ' + stateName + ' countable asset and spousal CSRA rules (up to $168,720) with ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { method: 'Assemble 60-month look-back & clinical records', title: 'Assemble 60-month look-back & clinical records', description: 'Gather five years of bank statements, deeds, and physician level-of-care forms for ' + geoLabel + ' ' + medicaidProgram + ' applications' + (nhM ? (' — critical where ' + costArea + ' semi-private nursing care averages ' + nhM + '/month.') : '.') },
       { method: 'Screen for ' + waiverName, title: 'Screen for ' + waiverName, description: 'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current intake steps and any waitlist for ' + waiverName + ' so eligible ' + geoLabel + ' seniors can receive care at home or in assisted living.' },
       { method: 'Get free local intake help in ' + geoLabel, title: 'Get free local intake help in ' + geoLabel, description: 'Contact ' + localOffice + ' for no-cost ' + medicaidProgram + ' application assistance in ' + geoLabel + ', or call ' + ombName + ' (' + ombPhone + ') if a facility billing or discharge issue arises.' },
@@ -928,7 +686,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   if (engineId === 'prescription-assistance') {
     return [
       { title: 'Check 2026 Medicare Part D Extra Help (LIS) in ' + geoLabel, description: 'Screen through SSA (1-800-772-1213) or ' + localOffice + ' to see if your ' + geoLabel + ' household qualifies for Full Extra Help, which eliminates benchmark Part D premiums and caps copays.' },
-      { title: 'Review ' + stateName + ' SPAP & $2,400 Part D cap options', description: (sf && sf.spapName ? ('Apply for ' + sf.spapName + ' alongside Medicare Part D in ' + geoLabel + ' to wrap around drug copays under the 2026 $2,400 annual out-of-pocket cap.') : ('Because ' + stateName + ' has no statewide SPAP, combine the 2026 $2,400 Medicare Part D cap and the Medicare Prescription Payment Plan with manufacturer assistance in ' + geoLabel + '.')) },
+      { title: 'Review ' + stateName + ' SPAP & $2,400 Part D cap options', description: (sf && sf.spapName ? ('Apply for ' + sf.spapName + ' alongside Medicare Part D in ' + geoLabel + ' to wrap around drug copays under the 2027 $2,400 annual out-of-pocket cap.') : ('Because ' + stateName + ' has no statewide SPAP, combine the 2027 $2,400 Medicare Part D cap and the Medicare Prescription Payment Plan with manufacturer assistance in ' + geoLabel + '.')) },
       { title: 'Run a free ' + geoLabel + ' formulary check with ' + shipName, description: 'Bring your exact medication list and dosages to ' + shipName + ' (' + shipPhone + ') for an unbiased 2026 Part D formulary comparison tailored to pharmacies in ' + geoLabel + '.' },
       { title: 'Pair dual-eligible ' + medicaidProgram + ' & manufacturer PAPs', description: 'Confirm ' + medicaidProgram + ' Medicare Savings Program eligibility via ' + medicaidAgency + ' (' + medicaidPhone + ') and ask your ' + geoLabel + ' prescriber to sign manufacturer PAP forms for brand-name drugs.' },
     ];
@@ -945,7 +703,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   return [
     { title: 'Map 3-to-5-year ' + costArea + ' care costs', description: (alM && nhM ? ('Use CareScout 2025 medians for ' + costArea + ' (' + alM + '/month assisted living; ' + nhM + '/month semi-private nursing home) to project realistic private-pay needs in ' + geoLabel + '.') : ('Request written 2026 rate schedules from local ' + geoLabel + ' home care, assisted living, and skilled nursing providers to map multi-year costs.')) },
     { title: 'Verify LTC insurance rules with ' + stateName + ' regulators', description: 'Review policy inflation riders, elimination periods, and Partnership asset protection with the ' + (sf && sf.insuranceCommissioner ? sf.insuranceCommissioner : (stateName + ' Department of Insurance')) + ' (' + cleanPhone(sf && sf.insuranceCommissionerPhone, '1-800-677-1116') + ') for ' + geoLabel + ' residents.' },
-    { title: 'Compare ' + medicaidProgram + ' & CMS facility ratings in ' + geoLabel, description: 'Confirm 2026 ' + medicaidProgram + ' ($3,087/month cap) and ' + waiverName + ' rules via ' + medicaidAgency + ' (' + medicaidPhone + ')' + (cms.nh ? (' alongside ' + cms.nh.scopeCount + ' CMS-certified nursing facilities in ' + (cms.nh.isCityMatch ? cityName : stateName) + '.') : '.') },
+    { title: 'Compare ' + medicaidProgram + ' & CMS facility ratings in ' + geoLabel, description: 'Confirm 2027 ' + medicaidProgram + ' ($3,087/month cap) and ' + waiverName + ' rules via ' + medicaidAgency + ' (' + medicaidPhone + ')' + (cms.nh ? (' alongside ' + cms.nh.scopeCount + ' CMS-certified nursing facilities in ' + (cms.nh.isCityMatch ? cityName : stateName) + '.') : '.') },
     { title: 'Consult ' + geoLabel + ' Ombudsman & local AAA before signing', description: 'Contact ' + localOffice + ' for free long-term care options counseling and ' + ombName + ' (' + ombPhone + ') to check facility complaint histories in ' + geoLabel + '.' },
   ];
 }
@@ -967,7 +725,7 @@ function buildMedicareChooseSteps(stateSlug, citySlug) {
     },
     {
       title: 'Screen for ' + medicaidProgram + ' Medicare Savings Programs',
-      description: 'Call ' + medicaidAgency + ' (' + medicaidPhone + ') or ' + localOffice + ' to verify whether your ' + geoLabel + ' household qualifies for QMB or SLMB assistance paying the $209.40/month 2026 Part B premium.',
+      description: 'Call ' + medicaidAgency + ' (' + medicaidPhone + ') or ' + localOffice + ' to verify whether your ' + geoLabel + ' household qualifies for QMB or SLMB assistance paying the $209.40/month 2027 Part B premium.',
     },
     {
       title: 'Schedule a free unbiased review with ' + shipName,
@@ -985,7 +743,7 @@ function buildHomeCareCostSteps(stateSlug, citySlug) {
   return [
     {
       title: 'Apply for ' + waiverName + ' in ' + geoLabel,
-      description: 'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether ' + geoLabel + ' seniors needing nursing-facility-level support qualify for ' + medicaidProgram + ' in-home personal care hours under the $3,087/month 2026 income cap.',
+      description: 'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether ' + geoLabel + ' seniors needing nursing-facility-level support qualify for ' + medicaidProgram + ' in-home personal care hours under the $3,087/month 2027 income cap.',
     },
     {
       title: 'Use VA Aid and Attendance for wartime veterans in ' + geoLabel,
@@ -1201,7 +959,7 @@ function buildProviderPaymentHtml(providerType, stateSlug, citySlug) {
   } else {
     // nursing-homes, rehabilitation-centers
     items.push('<li><strong>Medicare Part A Short-Term Rehab (' + escHtml(geoLabel) + '):</strong> Covers up to 100 days of skilled nursing or rehab per benefit period after a qualifying inpatient stay (days 1–20 covered in full; daily coinsurance applies days 21–100).</li>');
-    items.push('<li><strong>' + escHtml(medicaidProgram) + ' (' + escHtml(medicaidPhone) + '):</strong> Primary payer for long-term custodial nursing home stays for income- and asset-eligible ' + escHtml(stateName) + ' seniors (2026 federal 300% SSI cap: $3,087/month).</li>');
+    items.push('<li><strong>' + escHtml(medicaidProgram) + ' (' + escHtml(medicaidPhone) + '):</strong> Primary payer for long-term custodial nursing home stays for income- and asset-eligible ' + escHtml(stateName) + ' seniors (2027 federal 300% SSI cap: $3,087/month).</li>');
     items.push('<li><strong>VA Nursing Home &amp; Aid and Attendance:</strong> Contact ' + escHtml(vaDept) + ' regarding ' + escHtml(stateName) + ' state veterans homes, VA Community Nursing Homes, and up to $2,512/$2,978/month Aid and Attendance.</li>');
     items.push('<li><strong>Private Pay &amp; LTC Insurance:</strong> Semi-private nursing home care in ' + escHtml(costArea) + (nhM ? (' averages ' + escHtml(nhM) + '/month (CareScout 2025)') : ' requires written daily rate verification') + '; review LTC policy elimination periods early.</li>');
   }
