@@ -396,8 +396,8 @@
     ]
   },
   "/disability-benefits/ssi/": {
-    "answer": "Supplemental Security Income (SSI) provides monthly federal cash assistance to adults age 65 or older—and blind or disabled individuals of any age—who have very limited income and resources. Following the 3.6% 2026 Social Security COLA, the maximum federal SSI payment is $1,029 per month for an eligible individual and $1,544 per month for an eligible married couple, with countable asset limits frozen at $2,000 individual and $3,000 couple.",
-    "tableCaption": "2026 Federal Supplemental Security Income (SSI) Standards",
+    "answer": "Supplemental Security Income (SSI) provides monthly federal cash assistance to adults age 65 or older—and blind or disabled individuals of any age—who have very limited income and resources. Following the 3.6% 2027 Social Security COLA, the maximum federal SSI payment is $1,029 per month for an eligible individual and $1,544 per month for an eligible married couple, with countable asset limits frozen at $2,000 individual and $3,000 couple.",
+    "tableCaption": "2027 Federal Supplemental Security Income (SSI) Standards",
     "headers": [
       "2027 SSI Parameter",
       "Individual",
@@ -478,7 +478,7 @@
       [
         "High-Cost Brand or Specialty Medication",
         "Use Medicare Part D insurance",
-        "Every dollar counts toward the 2026 $2,400 cap"
+        "Every dollar counts toward the 2027 $2,400 cap"
       ],
       [
         "Drug Excluded from Your Plan's Formulary",
@@ -502,7 +502,7 @@
       {
         "h2": "Protecting Your 2027 Part D Out-of-Pocket Maximum",
         "p": [
-          "If you take expensive brand-name medications for diabetes, blood thinners, inhalers, or rheumatoid arthritis, running prescriptions outside Part D slows your progress toward the 2026 $2,400 annual cap. Reserve cash discount cards for uncovered medications or for low-utilization years when you will not come close to hitting the annual ceiling."
+          "If you take expensive brand-name medications for diabetes, blood thinners, inhalers, or rheumatoid arthritis, running prescriptions outside Part D slows your progress toward the 2027 $2,400 annual cap. Reserve cash discount cards for uncovered medications or for low-utilization years when you will not come close to hitting the annual ceiling."
         ]
       }
     ],
@@ -594,7 +594,7 @@
     ]
   },
   "/prescription-assistance/programs/": {
-    "answer": "Seniors struggling with prescription bills in 2027 can layer four distinct safety nets: federal Medicare Part D Extra Help (Low-Income Subsidy), State Pharmaceutical Assistance Programs (SPAPs), the 2026 $2,400 Part D annual out-of-pocket cap with $35 insulin, and community 340B sliding-scale health center pharmacies. Starting with federal Extra Help and state SPAPs delivers the largest permanent annual savings.",
+    "answer": "Seniors struggling with prescription bills in 2027 can layer four distinct safety nets: federal Medicare Part D Extra Help (Low-Income Subsidy), State Pharmaceutical Assistance Programs (SPAPs), the 2027 $2,400 Part D annual out-of-pocket cap with $35 insulin, and community 340B sliding-scale health center pharmacies. Starting with federal Extra Help and state SPAPs delivers the largest permanent annual savings.",
     "tableCaption": "2026 Senior Prescription Savings Hierarchy (Start at Top)",
     "headers": [
       "Step",
@@ -793,17 +793,17 @@
   },
   "/social-security/retirement/": {
     "answer": "Social Security retirement benefits received a 3.6% Cost-of-Living Adjustment (COLA) in 2027, raising the average retired worker's benefit above $2,000 per month while lifting the maximum taxable earnings cap to $192,300. Claiming early at age 62 permanently reduces monthly benefits by up to 30% compared with Full Retirement Age (67 for everyone born in 1960 or later), whereas delaying up to age 70 earns 8% annual delayed retirement credits.",
-    "tableCaption": "2026 Social Security Retirement Key Figures & Claiming Impact",
+    "tableCaption": "2027 Social Security Retirement Key Figures & Claiming Impact",
     "headers": [
-      "2026 Rule / Milestone",
-      "2026 Figure",
+      "2027 Rule / Milestone",
+      "2027 Figure",
       "Practical Takeaway"
     ],
     "rows": [
       [
-        "2026 Cost-of-Living Adjustment (COLA)",
+        "2027 Cost-of-Living Adjustment (COLA)",
         "3.6%",
-        "Applied automatically starting January 2026"
+        "Applied automatically starting January 2027"
       ],
       [
         "Full Retirement Age (Born 1960+)",
@@ -823,7 +823,7 @@
     ],
     "sections": [
       {
-        "h2": "Understanding the 2026 Retirement Earnings Test If You Still Work",
+        "h2": "Understanding the 2027 Retirement Earnings Test If You Still Work",
         "p": [
           "Retirees who claim Social Security before reaching Full Retirement Age while continuing to earn wages face the annual Retirement Earnings Test. In 2027, Social Security withholds $1 in benefits for every $2 earned above $25,560 (or $1 for every $3 above $67,920 during the calendar year you reach Full Retirement Age). Importantly, withheld benefits are not lost forever—SSA recalculates your monthly check upward at Full Retirement Age to credit back withheld months.",
           "Once you reach Full Retirement Age, the earnings test disappears completely: you can earn any amount from work with zero reduction to your monthly Social Security check."
@@ -925,9 +925,9 @@
   },
   "/social-security/disability/": {
     "answer": "Social Security Disability Insurance (SSDI) pays monthly earned benefits to adults with sufficient work credits whose medically documented physical or mental condition prevents Substantial Gainful Activity ($1,770/month for non-blind applicants in 2027) for at least 12 months or is terminal. Unlike SSI, SSDI has no asset limit, automatically grants Medicare after 24 months of entitlement, and converts seamlessly to retirement benefits at Full Retirement Age.",
-    "tableCaption": "2026 SSDI Core Eligibility & Medicare Transition Rules",
+    "tableCaption": "2027 SSDI Core Eligibility & Medicare Transition Rules",
     "headers": [
-      "2026 SSDI Standard",
+      "2027 SSDI Standard",
       "Rule / Amount",
       "Important Note"
     ],
@@ -1041,7 +1041,7 @@
       },
       {
         "q": "Are survivor benefits affected if the surviving spouse still works?",
-        "a": "Yes, if you claim survivor benefits before your survivor Full Retirement Age, the 2026 Retirement Earnings Test ($25,560 threshold) applies until you reach Full Retirement Age."
+        "a": "Yes, if you claim survivor benefits before your survivor Full Retirement Age, the 2027 Retirement Earnings Test ($25,560 threshold) applies until you reach Full Retirement Age."
       }
     ],
     "sources": [

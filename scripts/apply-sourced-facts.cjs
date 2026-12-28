@@ -71,7 +71,7 @@ const FIXED = [
   ['Memory care costs vary by location and level of care, but typically range from $4,000 to $8,000 per month.',
     "Memory care usually costs more than standard assisted living (CareScout's 2025 national median for assisted living is $6,200 per month) because of extra staffing and secured units; ask each community for its memory care rate."],
   // Medicare Part B deductible 2026: $283 (CMS fact sheet)
-  ['except the Part B annual deductible ($257 in 2026)', 'except the Part B annual deductible ($283 in 2026)'],
+  ['except the Part B annual deductible ($257 in 2026)', 'except the Part B annual deductible ($292 in 2027)'],
 ];
 
 // ---- 1b. VA pension and Aid & Attendance body text (rates effective Dec 1, 2026) ----
@@ -180,8 +180,8 @@ const INTROS = {
     `In ${loc}, as everywhere, Medicare Advantage plans are run by private insurers under contract with Medicare, so the choices depend on your county and change every year. Below are the plan types, extras, costs and star ratings worth comparing. ${L_PF} lists the plans at your ZIP code, and your state's ${L_SHIP} program offers free, unbiased counseling.`,
   ],
   'Medicare Part D': loc => [
-    `Medicare Part D plans help pay for prescription drugs. In 2026 the deductible is at most ${usd(MED.partDDeductible2026)}, and once you have paid ${usd(MED.partDOutOfPocketCap2026)} out of pocket for covered drugs you pay nothing more that year (${L_PD}). This page explains what to compare in ${loc}: premiums, each plan's drug list, preferred pharmacies, and help such as Extra Help.`,
-    `Part D is Medicare's prescription drug coverage. For 2026, plans can charge a deductible of up to ${usd(MED.partDDeductible2026)}, and out-of-pocket spending on covered drugs is capped at ${usd(MED.partDOutOfPocketCap2026)} a year (${L_PD}). For ${loc}, the sections below cover premiums, drug lists, pharmacy networks and the programs that lower costs.`,
+    `Medicare Part D plans help pay for prescription drugs. In 2027 the deductible is at most ${usd(MED.partDDeductible2026)}, and once you have paid ${usd(MED.partDOutOfPocketCap2026)} out of pocket for covered drugs you pay nothing more that year (${L_PD}). This page explains what to compare in ${loc}: premiums, each plan's drug list, preferred pharmacies, and help such as Extra Help.`,
+    `Part D is Medicare's prescription drug coverage. For 2027, plans can charge a deductible of up to ${usd(MED.partDDeductible2026)}, and out-of-pocket spending on covered drugs is capped at ${usd(MED.partDOutOfPocketCap2026)} a year (${L_PD}). For ${loc}, the sections below cover premiums, drug lists, pharmacy networks and the programs that lower costs.`,
   ],
   'VA Aid and Attendance': loc => [
     `Aid and Attendance is an added amount on a VA pension for wartime veterans and surviving spouses who need help with daily activities. At rates effective December 1, 2026, a veteran with no dependents can receive up to ${mo(M.aidAttendance)} a month, minus countable income (${L_AA}). This page covers eligibility, amounts and how to apply from ${loc}.`,

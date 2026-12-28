@@ -336,7 +336,7 @@
     ]
   },
   "/medicare/eligibility/": {
-    "answer": "Most U.S. citizens and lawful permanent residents with at least five continuous years of residency qualify for Medicare at age 65 in 2027. If you or your spouse earned 40 Social Security work credits (roughly 10 years of Medicare-taxed work), Part A hospital coverage is premium-free, while Part B carries a standard 2026 premium of $209.40 per month.",
+    "answer": "Most U.S. citizens and lawful permanent residents with at least five continuous years of residency qualify for Medicare at age 65 in 2027. If you or your spouse earned 40 Social Security work credits (roughly 10 years of Medicare-taxed work), Part A hospital coverage is premium-free, while Part B carries a standard 2027 premium of $209.40 per month.",
     "tableCaption": "2027 Medicare Core Eligibility & Standard Cost Reference",
     "headers": [
       "Medicare Part",
@@ -402,7 +402,7 @@
     ]
   },
   "/medicare/enrollment/": {
-    "answer": "Your Initial Enrollment Period (IEP) for Medicare spans seven months—starting three months before your 65th birthday month, including your birthday month, and ending three months afterward. Enrolling on time or maintaining creditable employer coverage for a company with 20+ employees avoids permanent 2026 late penalties of 10% per year on Part B and 1% per month on Part D.",
+    "answer": "Your Initial Enrollment Period (IEP) for Medicare spans seven months—starting three months before your 65th birthday month, including your birthday month, and ending three months afterward. Enrolling on time or maintaining creditable employer coverage for a company with 20+ employees avoids permanent 2027 late penalties of 10% per year on Part B and 1% per month on Part D.",
     "tableCaption": "2027 Medicare Enrollment Windows & Coverage Start Dates",
     "headers": [
       "Enrollment Period",
@@ -453,7 +453,7 @@
       },
       {
         "q": "How can I calculate my exact Part B or Part D penalty risk?",
-        "a": "Use our free Medicare Penalty Calculator under /tools/medicare-penalty-calculator/ to estimate your IEP dates and 2026 CMS penalty figures."
+        "a": "Use our free Medicare Penalty Calculator under /tools/medicare-penalty-calculator/ to estimate your IEP dates and 2027 CMS penalty figures."
       }
     ],
     "sources": [
@@ -1215,7 +1215,7 @@
       [
         "Medicare Part B Physical Therapy",
         "Leg weakness, gait instability, fear of falling",
-        "Medicare Part B (after $292 2026 deductible)"
+        "Medicare Part B (after $292 2027 deductible)"
       ],
       [
         "Pharmacist Polypharmacy Review",

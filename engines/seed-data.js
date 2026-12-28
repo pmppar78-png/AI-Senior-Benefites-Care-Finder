@@ -447,7 +447,7 @@ cities.forEach(c => {
     ],
     faqs: [
       { question: `How many Medicare Advantage plans are available in ${c.name}, ${c.stateAbbr}?`, answer: `CMS's 2026 plan data lists ${maPlans} Medicare Advantage plans (excluding Special Needs Plans) offered somewhere in ${stName}; only some of them serve ${c.name}. Availability varies by ${f.countyTerm || 'county'} within the ${c.metro || c.name} metro area, so use Medicare.gov's Plan Finder to see the plans at your ZIP code.` },
-      { question: `What does a Medicare Advantage plan cost in ${c.name}?`, answer: `${mc.premFaq(stName)} CMS projected the national average Medicare Advantage premium at ${usd2(PARTD.avgMAPremium2026Projected)}/month for 2026. $0-premium plans may have higher copays and narrower networks, and you still pay the Part B premium (${usd2(PARTD.partBPremium2026)}/month in 2026).` },
+      { question: `What does a Medicare Advantage plan cost in ${c.name}?`, answer: `${mc.premFaq(stName)} CMS projected the national average Medicare Advantage premium at ${usd2(PARTD.avgMAPremium2026Projected)}/month for 2026. $0-premium plans may have higher copays and narrower networks, and you still pay the Part B premium (${usd2(PARTD.partBPremium2026)}/month in 2027).` },
       { question: `Where can I get free Medicare help in ${c.name}?`, answer: `Contact the ${f.shipName || stName + ' SHIP'}${f.shipPhone ? ` at ${f.shipPhone}` : ''} for free, unbiased Medicare counseling. You can also call 1-800-MEDICARE or visit your local ${c.name} Area Agency on Aging.` },
     ],
     sources: [
@@ -499,8 +499,8 @@ function medicaidIncome(stateSlug) {
   return {
     expansionStatus: expanded ? 'expanded' : 'not expanded',
     incomeLimit: expanded
-      ? { individual: `${one}/month (adults under 65)`, couple: `${two}/month (adults under 65)`, fpl: `138% of the 2026 federal poverty guideline applies to adults under 65. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2026).` }
-      : { individual: 'No expansion group', couple: 'No expansion group', fpl: `This state has not adopted the ACA expansion. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2026).` },
+      ? { individual: `${one}/month (adults under 65)`, couple: `${two}/month (adults under 65)`, fpl: `138% of the 2026 federal poverty guideline applies to adults under 65. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2027).` }
+      : { individual: 'No expansion group', couple: 'No expansion group', fpl: `This state has not adopted the ACA expansion. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2027).` },
     assetLimit: { individual: 'Set by state (often $2,000)', couple: 'Set by state (often $3,000)', exemptions: ['Primary home', 'One vehicle', 'Personal belongings', 'Burial plot'] },
   };
 }
@@ -726,7 +726,7 @@ write('assisted-living.json', alEntries);
 function ssiSupText(stName, slug) {
   const sup = stData(slug).ssiStateSupplement;
   return sup.pays
-    ? `${stName} pays a state supplement on top of federal SSI (administered by ${sup.administeredBy}, per SSA). The amount depends on your living arrangement, so ask ${sup.administeredBy === 'the state' ? 'the state agency' : 'Social Security'} what applies to you. The 2026 federal SSI rate is ${usd(SS.ssiFederalRate2026.individual)} (individual) or ${usd(SS.ssiFederalRate2026.couple)} (couple) per month.`
+    ? `${stName} pays a state supplement on top of federal SSI (administered by ${sup.administeredBy}, per SSA). The amount depends on your living arrangement, so ask ${sup.administeredBy === 'the state' ? 'the state agency' : 'Social Security'} what applies to you. The 2027 federal SSI rate is ${usd(SS.ssiFederalRate2026.individual)} (individual) or ${usd(SS.ssiFederalRate2026.couple)} (couple) per month.`
     : `${stName} does not pay a state supplement on top of federal SSI (SSA). SSI recipients receive up to the 2027 federal rate of ${usd(SS.ssiFederalRate2026.individual)} (individual) or ${usd(SS.ssiFederalRate2026.couple)} (couple) per month.`;
 }
 // Short FAQ answer, worded differently from the body paragraph so nothing prints twice.
@@ -734,7 +734,7 @@ function ssiSupFaq(stName, slug) {
   const sup = stData(slug).ssiStateSupplement;
   return sup.pays
     ? `Yes. ${stName} adds its own payment to federal SSI, and ${sup.administeredBy === 'the state' ? 'the state' : 'Social Security'} handles it. Supplement amounts vary with where and how you live, so confirm yours with ${sup.administeredBy === 'the state' ? 'the state agency' : 'Social Security'}.`
-    : `No. In ${stName}, SSI is the federal payment alone: at most ${usd(SS.ssiFederalRate2026.individual)} a month for one person or ${usd(SS.ssiFederalRate2026.couple)} for a couple in 2026.`;
+    : `No. In ${stName}, SSI is the federal payment alone: at most ${usd(SS.ssiFederalRate2026.individual)} a month for one person or ${usd(SS.ssiFederalRate2026.couple)} for a couple in 2027.`;
 }
 const SS_COMMON = {
   maxRetirementBenefit: `${usd(SS.maxBenefitAtFRA2026)}/mo`,
@@ -1034,7 +1034,7 @@ cities.forEach(c => {
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
     h1: `Prescription Assistance in ${c.name}, ${c.stateAbbr} (2027)`,
-    introText: `<p>Find programs to help ${c.name}, ${c.stateAbbr} residents save on prescription drug costs in 2027: Medicare Extra Help${csp.has ? `, ${csp.name}` : ''}, manufacturer programs, and local pharmacy resources. Part D out-of-pocket costs are capped at ${usd(PARTD.partDOutOfPocketCap2026)} in 2026.</p>`,
+    introText: `<p>Find programs to help ${c.name}, ${c.stateAbbr} residents save on prescription drug costs in 2027: Medicare Extra Help${csp.has ? `, ${csp.name}` : ''}, manufacturer programs, and local pharmacy resources. Part D out-of-pocket costs are capped at ${usd(PARTD.partDOutOfPocketCap2026)} in 2027.</p>`,
     hasStateSPAP: csp.has,
     spapName: csp.has ? csp.name : `${stName} has no state-funded SPAP`,
     spapDescription: csp.has
@@ -1171,7 +1171,7 @@ const comparisons = [
   { slug: 'home-care-vs-assisted-living', title: 'Home Care vs. Assisted Living', optionA: { name: 'Home Care', description: 'Care provided in your own home' }, optionB: { name: 'Assisted Living', description: 'Community-based residential care' }, rows: [{ category: 'Average Cost', optionAValue: '$6,673/month for 44 hours a week ($35/hour) (CareScout 2025 national median)', optionBValue: '$6,200/month (CareScout 2025 national median)' }, { category: 'Setting', optionAValue: 'Your own home', optionBValue: 'Community facility' }, { category: 'Social', optionAValue: 'May feel isolated', optionBValue: 'Built-in social activities' }, { category: 'Flexibility', optionAValue: 'Highly flexible scheduling', optionBValue: 'Structured daily routine' }] },
   { slug: 'medicare-vs-medicaid', title: 'Medicare vs. Medicaid', optionA: { name: 'Medicare', description: 'Federal program based on age/disability' }, optionB: { name: 'Medicaid', description: 'Federal-state program based on income' }, rows: [{ category: 'Eligibility', optionAValue: 'Age 65+ or disability', optionBValue: 'Low income' }, { category: 'Funding', optionAValue: 'Federal', optionBValue: 'Federal + State' }, { category: 'Cost to Enrollee', optionAValue: 'Premiums + cost-sharing', optionBValue: 'Little to no cost' }, { category: 'Long-Term Care', optionAValue: 'Limited coverage', optionBValue: 'Extensive coverage' }] },
   { slug: 'traditional-ltc-vs-hybrid', title: 'Traditional LTC Insurance vs. Hybrid Policies', optionA: { name: 'Traditional LTC Insurance', description: 'Standalone long-term care insurance' }, optionB: { name: 'Hybrid LTC Policy', description: 'Life insurance or annuity with LTC benefits' }, rows: [{ category: 'Premiums', optionAValue: 'May increase over time', optionBValue: 'Generally fixed' }, { category: 'Death Benefit', optionAValue: 'Use it or lose it', optionBValue: 'Beneficiaries receive unused portion' }, { category: 'Cost', optionAValue: 'Lower initial premium', optionBValue: 'Higher upfront or lump sum' }] },
-  { slug: 'ssdi-vs-ssi', title: 'SSDI vs. SSI Benefits', optionA: { name: 'SSDI', description: 'Based on work history and payroll taxes' }, optionB: { name: 'SSI', description: 'Based on financial need' }, rows: [{ category: 'Eligibility', optionAValue: 'Work credits required', optionBValue: 'Income/asset limits' }, { category: '2026 Benefit', optionAValue: '$1,630/month average for disabled workers (SSA, Jan 2026)', optionBValue: 'Up to $1,029/month federal rate for one person (SSA 2026)' }, { category: 'Health Coverage', optionAValue: 'Medicare (after 24 months)', optionBValue: 'Medicaid (immediately)' }] },
+  { slug: 'ssdi-vs-ssi', title: 'SSDI vs. SSI Benefits', optionA: { name: 'SSDI', description: 'Based on work history and payroll taxes' }, optionB: { name: 'SSI', description: 'Based on financial need' }, rows: [{ category: 'Eligibility', optionAValue: 'Work credits required', optionBValue: 'Income/asset limits' }, { category: '2026 Benefit', optionAValue: '$1,630/month average for disabled workers (SSA, Jan 2026)', optionBValue: 'Up to $1,029/month federal rate for one person (SSA 2027)' }, { category: 'Health Coverage', optionAValue: 'Medicare (after 24 months)', optionBValue: 'Medicaid (immediately)' }] },
   { slug: 'hmo-vs-ppo-medicare', title: 'Medicare HMO vs. PPO Plans', optionA: { name: 'HMO Plan', description: 'Requires network doctors and referrals' }, optionB: { name: 'PPO Plan', description: 'More flexibility, higher cost' }, rows: [{ category: 'Out-of-Network', optionAValue: 'Not covered (except emergencies)', optionBValue: 'Covered at higher cost' }, { category: 'Referrals', optionAValue: 'Required for specialists', optionBValue: 'Not required' }, { category: 'Premium', optionAValue: 'Usually lower', optionBValue: 'Usually higher' }] },
   { slug: 'part-d-vs-advantage-drug', title: 'Standalone Part D vs. MA Drug Coverage', optionA: { name: 'Standalone Part D', description: 'Separate prescription drug plan' }, optionB: { name: 'MA with Drug Coverage', description: 'Bundled in Medicare Advantage' }, rows: [{ category: 'Works With', optionAValue: 'Original Medicare + Medigap', optionBValue: 'Medicare Advantage only' }, { category: 'Formulary', optionAValue: 'Varies by plan', optionBValue: 'Varies by plan' }, { category: 'Premium', optionAValue: '$34.50/month projected average for 2026 (CMS)', optionBValue: 'Included in the MA plan premium; $14.00/month projected average (CMS)' }] },
   { slug: 'va-care-vs-medicare', title: 'VA Health Care vs. Medicare', optionA: { name: 'VA Health Care', description: 'Comprehensive VA system care' }, optionB: { name: 'Medicare', description: 'Universal senior health insurance' }, rows: [{ category: 'Eligibility', optionAValue: 'Military service required', optionBValue: 'Age 65+ or disability' }, { category: 'Cost', optionAValue: 'Low or no cost for many', optionBValue: 'Premiums + cost-sharing' }, { category: 'Providers', optionAValue: 'VA facilities primarily', optionBValue: 'Any Medicare-accepting provider' }] },
@@ -1355,7 +1355,7 @@ write('disability-benefits.json', conditions.map(c => ({
   prevalence: c.prevalence,
   federalPrograms: [
     { name: 'SSDI', description: `Social Security Disability Insurance for people with ${c.condition} who can no longer work`, eligibility: 'Work credits + medical evidence', benefits: 'Monthly cash benefit', url: 'https://www.ssa.gov/disability' },
-    { name: 'SSI', description: 'Supplemental Security Income for low-income individuals with disabilities', eligibility: 'Limited income and resources', benefits: 'Up to $1,029/month (2026 federal rate, one person)', url: 'https://www.ssa.gov/ssi' },
+    { name: 'SSI', description: 'Supplemental Security Income for low-income individuals with disabilities', eligibility: 'Limited income and resources', benefits: 'Up to $1,029/month (2027 federal rate, one person)', url: 'https://www.ssa.gov/ssi' },
   ],
   medicaidCoverage: `<p>Medicaid may cover treatments, medications, home care, and long-term care services for seniors with ${c.condition}. Coverage varies by state.</p>`,
   medicareCoverage: `<p>Medicare covers medically necessary treatments for ${c.condition}, including doctor visits, hospital stays, prescription drugs (Part D), and some home health services.</p>`,
