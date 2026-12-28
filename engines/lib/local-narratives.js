@@ -1,4 +1,246 @@
-[... earlier output omitted: 243 lines, 10734 characters dropped from the start ...]
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+function loadJsonSafe(rel, fallback = {}) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
+  } catch (_) {
+    return fallback;
+  }
+}
+
+const STATE_OFFICES_RAW = loadJsonSafe('data/offices/state-offices.json', {});
+const STATE_OFFICES = STATE_OFFICES_RAW.states || {};
+const LOCAL_OFFICES = loadJsonSafe('data/offices/local-offices.json', {});
+const STATE_FACTS = loadJsonSafe('engines/data/state-facts.json', {});
+const SOURCED = loadJsonSafe('engines/data/sources/senior-benefits-sourced-2026.json', {});
+const MA_LANDSCAPE = loadJsonSafe('engines/data/sources/cms-ma-landscape-2026-states.json', {}).states || {};
+const WAIVERS = loadJsonSafe('engines/data/sources/senior-waivers-2026.json', {}).states || {};
+const ALR_LIST = loadJsonSafe('data/offices/assisted-living-registries.json', {}).states || [];
+const HOSPICE_CAHPS = loadJsonSafe('data/cms/hospice-cahps.json', {}).states || {};
+
+const NAT_COSTS = (SOURCED.federal && SOURCED.federal.careCostsNational2025 && SOURCED.federal.careCostsNational2025.monthly) || {};
+const NAT_HOURLY = (SOURCED.federal && SOURCED.federal.careCostsNational2025 && SOURCED.federal.careCostsNational2025.hourly) || {};
+
+const STATE_BY_SLUG = {};
+const ABBR_BY_SLUG = {};
+for (const abbr of Object.keys(STATE_OFFICES)) {
+  const rec = STATE_OFFICES[abbr];
+  if (rec && rec.slug) {
+    STATE_BY_SLUG[rec.slug] = rec;
+    ABBR_BY_SLUG[rec.slug] = abbr.toUpperCase();
+  }
+}
+if (!STATE_BY_SLUG['district-of-columbia'] && STATE_OFFICES.DC) {
+  STATE_BY_SLUG['district-of-columbia'] = STATE_OFFICES.DC;
+  ABBR_BY_SLUG['district-of-columbia'] = 'DC';
+}
+
+const ALR_BY_ABBR = {};
+for (const rec of (Array.isArray(ALR_LIST) ? ALR_LIST : Object.values(ALR_LIST))) {
+  if (rec && rec.state_abbr) ALR_BY_ABBR[String(rec.state_abbr).toUpperCase()] = rec;
+}
+
+const METRO_AAA = {};
+for (const m of (LOCAL_OFFICES.top_50_metro_aaas || [])) {
+  const slug = String(m.metro || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (slug && m.state) METRO_AAA[m.state.toUpperCase() + '/' + slug] = m;
+}
+
+const AUDITED_BY_CITY = {};
+for (const a of (LOCAL_OFFICES.audited_local_offices || [])) {
+  if (a.state_slug && a.city_slug) {
+    const k = a.state_slug + '/' + a.city_slug;
+    if (!AUDITED_BY_CITY[k]) AUDITED_BY_CITY[k] = [];
+    AUDITED_BY_CITY[k].push(a);
+  }
+}
+
+// Lazy cache of CMS JSONs per stateSlug
+const cmsCache = {};
+function getCmsForState(stateSlug) {
+  if (!stateSlug) return { nh: null, hh: null, hospice: null };
+  if (cmsCache[stateSlug]) return cmsCache[stateSlug];
+  const res = { nh: null, hh: null, hospice: null };
+  for (const kind of ['nh', 'hh', 'hospice']) {
+    const fp = path.join(REPO_ROOT, 'data/cms', kind + '-' + stateSlug + '.json');
+    if (fs.existsSync(fp)) {
+      try {
+        res[kind] = JSON.parse(fs.readFileSync(fp, 'utf8'));
+      } catch (_) {}
+    }
+  }
+  cmsCache[stateSlug] = res;
+  return res;
+}
+
+function normCityName(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function titleCaseSlug(slug) {
+  const SPECIAL = {
+    'dc': 'DC', 'va': 'VA', 'ssi': 'SSI', 'ssdi': 'SSDI', 'snap': 'SNAP', 'liheap': 'LIHEAP',
+    'cms': 'CMS', 'ship': 'SHIP', 'ltc': 'LTC', 'alzheimers': "Alzheimer's", 'parkinsons': "Parkinson's",
+    'st': 'St.', 'ft': 'Ft.',
+  };
+  return String(slug || '')
+    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
+    .split('-')
+    .filter(Boolean)
+    .map(w => SPECIAL[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function fmtUsd(n) {
+  if (typeof n !== 'number' || !Number.isFinite(n)) return null;
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+function fmtPctDiff(val, nat) {
+  if (!val || !nat) return '';
+  const diff = ((val - nat) / nat) * 100;
+  if (Math.abs(diff) < 1) return 'roughly in line with the ' + fmtUsd(nat) + '/month national median';
+  const dir = diff > 0 ? 'above' : 'below';
+  return Math.abs(diff).toFixed(1) + '% ' + dir + ' the ' + fmtUsd(nat) + '/month national median';
+}
+
+function cleanPhone(raw, fallback) {
+  if (!raw) return fallback;
+  const m = String(raw).match(/\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
+  return m ? m[0].trim() : fallback;
+}
+
+function aOrAn(word) {
+  const s = String(word || '').trim();
+  if (!s) return 'a';
+  if (/^(utah|united|univ|one\b|once\b|euro)/i.test(s)) return 'a';
+  if (/^(SSI|AAA|ADRC|ALF|HMO|LTC|LPN|MRI|RN|FPL|MSA)\b/.test(s)) return 'an';
+  return /^[aeiou]/i.test(s) ? 'an' : 'a';
+}
+
+function isSnapOffice(o) {
+  const kind = String((o && o.kind) || '').toLowerCase();
+  const name = String((o && o.name) || '').toLowerCase();
+  return kind.includes('snap') || kind.includes('food') || /\b(snap|dta|ebt|food\s+stamps|transitional\s+assistance)\b/.test(name);
+}
+
+function resolveLocalOffice(top, sub, stateSlug, citySlug, stateName, cityName, fallbackPhone) {
+  const isSnapPage = (top === 'low-income-programs' && sub === 'snap');
+  const so = stateSlug ? STATE_BY_SLUG[stateSlug] : null;
+  if (stateSlug && citySlug) {
+    const cleanCitySlug = citySlug.replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '');
+    const stateList = (so && Array.isArray(so.localOffices)) ? so.localOffices : [];
+    const matching = stateList.filter(o => (o.citySlug === citySlug || o.citySlug === cleanCitySlug) && (isSnapPage || !isSnapOffice(o)));
+    const aaa = matching.find(o => String(o.kind || '').toUpperCase() === 'AAA') || matching[0];
+    if (aaa && aaa.name) {
+      const nm = aaa.name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging').replace(/\s*\(([^)]+)\)$/, ' — $1');
+      return nm + (aaa.phone ? ' (' + cleanPhone(aaa.phone, fallbackPhone) + ')' : '');
+    }
+    const audited = (AUDITED_BY_CITY[stateSlug + '/' + citySlug] || AUDITED_BY_CITY[stateSlug + '/' + cleanCitySlug] || []).filter(o => isSnapPage || !isSnapOffice(o));
+    const aaaAud = audited.find(o => String(o.kind || '').toUpperCase() === 'AAA') || audited[0];
+    if (aaaAud && aaaAud.name) {
+      const nm = aaaAud.name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging').replace(/\s*\(([^)]+)\)$/, ' — $1');
+      return nm + (aaaAud.phones ? ' (' + cleanPhone(aaaAud.phones, fallbackPhone) + ')' : '');
+    }
+    const fromMetro = so && so.abbr ? (METRO_AAA[so.abbr + '/' + citySlug] || METRO_AAA[so.abbr + '/' + cleanCitySlug]) : null;
+    if (fromMetro && fromMetro.aaa_name) {
+      const nm = fromMetro.aaa_name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging');
+      return nm + (fromMetro.phone ? ' (' + cleanPhone(fromMetro.phone, fallbackPhone) + ')' : '');
+    }
+    return 'the ' + (cityName || titleCaseSlug(citySlug)) + ' Area Agency on Aging via the Eldercare Locator (1-800-677-1116)';
+  }
+  const stateAaa = so && so.aging && so.aging.agency ? so.aging.agency : (stateName + ' Area Agency on Aging network');
+  const stateAaaPhone = cleanPhone(so && so.aging && so.aging.phones, '1-800-677-1116');
+  return stateAaa + ' (' + stateAaaPhone + ')';
+}
+
+function summarizeCmsScope(stateSlug, cityName) {
+  const cms = getCmsForState(stateSlug);
+  const out = { nh: null, hh: null, hospice: null };
+  const targetNorm = cityName ? normCityName(cityName) : null;
+
+  if (cms.nh) {
+    const all = cms.nh.facilities || cms.nh.providers || [];
+    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
+    const list = scoped.length > 0 ? scoped : all;
+    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
+    const rated = list.filter(f => typeof f.o === 'number' && f.o > 0);
+    const hi = rated.filter(f => f.o >= 4).length;
+    const lo = rated.filter(f => f.o <= 2).length;
+    const avg = rated.length ? (rated.reduce((s, f) => s + f.o, 0) / rated.length) : null;
+    const fines = list.reduce((s, f) => s + (Number(f.fn) || 0), 0);
+    const medCert = list.filter(f => f.mc === 1).length;
+    const topFac = [...rated].sort((a, b) => (b.o - a.o) || ((a.fn || 0) - (b.fn || 0)) || ((b.b || 0) - (a.b || 0)))[0] || list[0] || null;
+    out.nh = {
+      stateCount: all.length,
+      scopeCount: list.length,
+      isCityMatch,
+      hi,
+      lo,
+      medCert,
+      ratedCount: rated.length,
+      avg: avg ? Number(avg.toFixed(1)) : null,
+      fines: Math.round(fines),
+      topName: topFac ? topFac.n : null,
+      topRating: topFac ? topFac.o : null,
+    };
+  }
+
+  if (cms.hh) {
+    const all = cms.hh.agencies || cms.hh.providers || cms.hh.facilities || [];
+    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
+    const list = scoped.length > 0 ? scoped : all;
+    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
+    const rated = list.filter(f => typeof f.q === 'number' && f.q > 0);
+    const hi = rated.filter(f => f.q >= 4).length;
+    const avg = rated.length ? (rated.reduce((s, f) => s + f.q, 0) / rated.length) : null;
+    const topAg = [...rated].sort((a, b) => b.q - a.q)[0] || list[0] || null;
+    out.hh = {
+      stateCount: all.length,
+      scopeCount: list.length,
+      isCityMatch,
+      hi,
+      ratedCount: rated.length,
+      avg: avg ? Number(avg.toFixed(1)) : null,
+      topName: topAg ? topAg.n : null,
+      topRating: topAg ? topAg.q : null,
+    };
+  }
+
+  if (cms.hospice) {
+    const all = cms.hospice.providers || cms.hospice.facilities || [];
+    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
+    const list = scoped.length > 0 ? scoped : all;
+    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
+    const nonprofit = list.filter(f => /non-?profit/i.test(String(f.ow || ''))).length;
+    out.hospice = {
+      stateCount: all.length,
+      scopeCount: list.length,
+      isCityMatch,
+      nonprofit,
+      topName: list[0] ? list[0].n : null,
+    };
+  }
+
+  return out;
+}
+
+function getLocationContext(stateSlug, citySlug, top, sub) {
+  const so = STATE_BY_SLUG[stateSlug] || null;
+  const abbr = ABBR_BY_SLUG[stateSlug] || (so && so.abbr ? so.abbr.toUpperCase() : null);
   const sf = STATE_FACTS[stateSlug] || null;
   const sbState = abbr && SOURCED.states ? SOURCED.states[abbr] : null;
   const cleanCitySlug = citySlug ? citySlug.replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '') : null;
