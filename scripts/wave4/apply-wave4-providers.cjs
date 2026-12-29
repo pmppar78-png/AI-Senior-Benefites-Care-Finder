@@ -322,7 +322,7 @@ function buildJsonLd(datasetName, datasetDesc, canonicalUrl, itemListName, items
     description: datasetDesc,
     url: canonicalUrl,
     creator: {
-      '@type': 'GovernmentOrganization',
+      '@type': 'Organization',
       name: 'Centers for Medicare & Medicaid Services (CMS)',
       url: 'https://www.medicare.gov/care-compare/',
     },
