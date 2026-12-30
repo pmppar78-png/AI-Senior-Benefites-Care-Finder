@@ -165,6 +165,8 @@
   ]
 }
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VPTSD1B3P0"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};document.addEventListener('DOMContentLoaded',function(){if(!window.dataLayer.some(function(e){return e&&e[0]==='config'&&e[1]==='G-VPTSD1B3P0';})){gtag('js',new Date());gtag('config','G-VPTSD1B3P0');}});</script>
+  <script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTplNGQ1NjZiMS02ODVmLTQ4MGQtOWJmNC02MmM4M2RjNTM0MGM=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>
 </head>
 <body class="site-body">
   <header class="site-header">
@@ -176,6 +178,8 @@
       </a>
     </div>
     <div class="header-right">
+      <nav class="desktop-nav" aria-label="Primary navigation"><a href="/tools/">Tools &amp; Calculators</a><a href="/medicare/">Medicare</a><a href="/medicaid/">Medicaid</a><a href="/low-income-programs/">Low-Income Programs</a><a href="/senior-benefits-binder/" class="desktop-nav-binder">$24 Benefits Binder</a></nav>
+
       <a href="/chat" class="btn-ai-pill">Try our AI</a>
       <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -184,6 +188,12 @@
       </button>
     </div>
     <nav class="mobile-menu" id="mobileMenu">
+      <a href="/tools/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Tools &amp; Calculators</a>
+      <a href="/medicare/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Medicare</a>
+      <a href="/medicaid/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Medicaid</a>
+      <a href="/medicaid/2027-changes/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">2027 Medicaid Changes</a>
+      <a href="/low-income-programs/" class="mobile-menu-link mobile-menu-primary" data-nav-primary="1">Low-Income Programs</a>
+      <a href="/senior-benefits-binder/" class="mobile-menu-link mobile-menu-primary mobile-menu-primary-end" data-nav-primary="1">$24 Benefits Binder</a>
       <a href="/" class="mobile-menu-link">Home</a>
       <a href="/chat" class="mobile-menu-link">Talk to the AI guide</a>
       <a href="/about/" class="mobile-menu-link">About Us</a>
@@ -257,6 +267,7 @@
         <li><a href="#retro-calculator">Retroactive Calculator</a></li>
         <li><a href="#old-vs-new">Old vs. 2027 Rules</a></li>
         <li><a href="#nursing-home-examples">Nursing Home Examples</a></li>
+        <li><a href="#state-restrictions">State Waiver Restrictions</a></li>
         <li><a href="#retro-limits">3 Rules to Qualify</a></li>
         <li><a href="#sources">Official Sources</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -306,6 +317,10 @@
             <option value="expansion">Expansion Adult (ages 19&ndash;64, MAGI up to 138% FPL)</option>
             <option value="chip">CHIP (where state elects retroactive CHIP coverage)</option>
           </select>
+        </div>
+        <div class="m27-field">
+          <label for="retroState">State (Optional &mdash; checks state waiver restrictions)</label>
+          <select id="retroState"><option value="">All states — Federal baseline rule</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona (State restriction)</option><option value="AR">Arkansas (Category exclusions)</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida (Adult 21+ waiver restriction)</option><option value="GA">Georgia (Pathways waiver)</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa (State restriction)</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma (OHCA 2027 rules)</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island (State restriction)</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee (TennCare III restriction)</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
         </div>
       </div>
 
@@ -376,9 +391,68 @@
       <h2>Three Rules You Must Still Meet for Retroactive Medicaid</h2>
       <ol>
         <li><strong>Eligible in each retroactive month:</strong> You must have met your state&rsquo;s income, asset (for ABD/LTC), and residency eligibility rules during each retroactive calendar month you want covered (<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">SSA &sect;1902(a)(34)</a>).</li>
-        <li><strong>Medicaid-covered service:</strong> The unpaid medical or nursing home bill must be for a service covered by your state&rsquo;s Medicaid plan, furnished by a Medicaid-participating provider.</li>
+        <li><strong>Medicaid-covered service:</strong> The unpaid medical or nursing home bill must be for a service covered by your state&rsquo;s Medicaid plan, furnished by a Medicaid-participating provider (or one willing to enroll and bill Medicaid).</li>
         <li><strong>State Section 1115 waivers may limit retroactive coverage further:</strong> Some states already waive or restrict retroactive coverage for certain eligibility groups under CMS-approved &sect;1115 demonstrations. Federal law sets the maximum window&mdash;never assume more coverage than your state actually offers. Always confirm with your state Medicaid agency.</li>
       </ol>
+    </section>
+
+
+    <section class="content-section" id="state-restrictions">
+      <h2>States With Documented Retroactive Coverage Restrictions (Section 1115 Waivers &amp; State Rules)</h2>
+      <p>Federal law sets the <em>maximum</em> retroactive coverage window, not a guarantee in states with CMS-approved Section 1115 waivers. Seniors and families in the states below face stricter state rules:</p>
+      <div class="m27-table-wrap">
+        <table class="m27-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Documented State Rule</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Florida</strong></td>
+              <td>Retroactive Medicaid eligibility ended February 1, 2019 for non-pregnant adults age 21 and older (including seniors 65+ and nursing home applicants). Coverage starts the 1st day of the application month. Pregnant women and children under age 21 retain retroactive eligibility.</td>
+              <td><a href="https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html" target="_blank" rel="noopener" class="m27-link">Florida AHCA</a></td>
+            </tr>
+            <tr>
+              <td><strong>Tennessee</strong></td>
+              <td>Under Tennessee&rsquo;s TennCare III Section 1115 waiver, retroactive eligibility is generally limited to pregnant women and children under age 19. For other applicants, eligibility does not extend prior to the application date.</td>
+              <td><a href="https://www.tn.gov/content/dam/tn/tenncare/documents/EligibilityDetermination.pdf" target="_blank" rel="noopener" class="m27-link">TennCare Policy Manual (PDF)</a></td>
+            </tr>
+            <tr>
+              <td><strong>Arizona</strong></td>
+              <td>Limits retroactive coverage for most newly eligible members to the 1st day of the application month; pregnant women and children up to age 19 are exempt from that restriction.</td>
+              <td><a href="https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/priorqtrcoverage.html" target="_blank" rel="noopener" class="m27-link">Arizona AHCCCS</a></td>
+            </tr>
+            <tr>
+              <td><strong>Iowa</strong></td>
+              <td>Retroactive Medicaid is available for a month in which the person was pregnant, an infant, a child under age 19, or a nursing facility resident.</td>
+              <td><a href="https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf" target="_blank" rel="noopener" class="m27-link">Iowa Admin. Code r. 441-76.13</a></td>
+            </tr>
+            <tr>
+              <td><strong>Rhode Island</strong></td>
+              <td>Retroactive coverage is available only for most people with disabilities, adults age 65 and older, most long-term services and supports applicants, pregnant people, and infants under age 1.</td>
+              <td><a href="https://staycovered.ri.gov/updates-news/medicaid-updates/changes-retroactive-medicaid-coverage-past-medical-bills" target="_blank" rel="noopener" class="m27-link">Stay Covered RI</a></td>
+            </tr>
+            <tr>
+              <td><strong>Georgia (Pathways)</strong></td>
+              <td>Georgia Pathways to Coverage is a separate Section 1115 waiver; starting January 1, 2027, Pathways applicants may request 2 months of eligibility before the application month if they show community engagement for the month before applying.</td>
+              <td><a href="https://pathways.georgia.gov/hr-1-changes-pathways" target="_blank" rel="noopener" class="m27-link">Georgia Pathways</a></td>
+            </tr>
+            <tr>
+              <td><strong>Arkansas</strong></td>
+              <td>Arkansas DHS Policy A-210 excludes certain categories (including ALF, ARChoices, Autism, DDS Waiver, QMB, and PACE) from automatic retroactive determinations and applies a separate 30-day rule to adult expansion; confirm current policy with Arkansas DHS.</td>
+              <td><a href="https://humanservices.arkansas.gov/wp-content/uploads/Recent-Final-Rule-AR-Home-Integration.pdf" target="_blank" rel="noopener" class="m27-link">Arkansas DHS Policy A-210</a></td>
+            </tr>
+            <tr>
+              <td><strong>Oklahoma</strong></td>
+              <td>OHCA approved emergency rules implementing the federal January 1, 2027 limits (up to 1 calendar month for expansion adults and up to 2 calendar months for non-expansion populations).</td>
+              <td><a href="https://oklahoma.gov/ohca/policies-and-rules/proposed-changes/2026/apa-wf-26-04-perm.html" target="_blank" rel="noopener" class="m27-link">Oklahoma OHCA APA WF 26-04</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="content-section" id="sources">
@@ -398,10 +472,83 @@
           var m = ((idx % 12) + 12) % 12;
           return MONTHS[m] + ' ' + y;
         }
+        var STATE_RETRO = {
+          FL: {
+            kind: 'restrict',
+            title: 'Florida State Waiver Restriction (Adults 21+)',
+            note: 'Florida ended retroactive Medicaid eligibility on February 1, 2019 for non-pregnant adults age 21 and older (including seniors 65+ and nursing home applicants). Coverage begins the 1st day of the application month. Pregnant women and children under age 21 retain retroactive eligibility.',
+            srcLabel: 'Florida AHCA',
+            srcUrl: 'https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html'
+          },
+          TN: {
+            kind: 'restrict',
+            title: 'Tennessee TennCare III Waiver Restriction',
+            note: 'Under Tennessee\'s TennCare III Section 1115 waiver, retroactive eligibility is generally limited to pregnant women and children under age 19. For other applicants, eligibility does not extend prior to the application date.',
+            srcLabel: 'TennCare Policy Manual (PDF)',
+            srcUrl: 'https://www.tn.gov/content/dam/tn/tenncare/documents/EligibilityDetermination.pdf'
+          },
+          AZ: {
+            kind: 'restrict',
+            title: 'Arizona AHCCCS State Restriction',
+            note: 'Arizona limits retroactive coverage for most newly eligible members to the 1st day of the application month; pregnant women and children up to age 19 are exempt.',
+            srcLabel: 'Arizona AHCCCS',
+            srcUrl: 'https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/priorqtrcoverage.html'
+          },
+          IA: {
+            kind: 'restrict',
+            title: 'Iowa State Restriction',
+            note: 'Iowa makes retroactive Medicaid available for a month in which the person was pregnant, an infant, a child under age 19, or a nursing facility resident.',
+            srcLabel: 'Iowa Admin. Code r. 441-76.13',
+            srcUrl: 'https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf'
+          },
+          RI: {
+            kind: 'restrict',
+            title: 'Rhode Island State Restriction',
+            note: 'Rhode Island limits retroactive coverage to most people with disabilities, adults age 65+, most LTSS applicants, pregnant people, and infants under age 1 (most expansion adults do not get retroactive coverage).',
+            srcLabel: 'Stay Covered RI',
+            srcUrl: 'https://staycovered.ri.gov/updates-news/medicaid-updates/changes-retroactive-medicaid-coverage-past-medical-bills'
+          },
+          GA: {
+            kind: 'info',
+            title: 'Georgia Pathways Section 1115 Waiver',
+            note: 'Georgia Pathways to Coverage is a separate Section 1115 waiver. Starting January 1, 2027, Pathways applicants may request 2 months before the application month if they show community engagement for the prior month.',
+            srcLabel: 'Georgia Pathways',
+            srcUrl: 'https://pathways.georgia.gov/hr-1-changes-pathways'
+          },
+          AR: {
+            kind: 'restrict',
+            title: 'Arkansas DHS Category Exclusions',
+            note: 'Arkansas DHS Policy A-210 excludes ALF, ARChoices, Autism, DDS Waiver, QMB, and PACE from automatic retroactive determinations and applies a separate 30-day rule to adult expansion. Confirm current policy with Arkansas DHS.',
+            srcLabel: 'Arkansas DHS Policy A-210',
+            srcUrl: 'https://humanservices.arkansas.gov/wp-content/uploads/Recent-Final-Rule-AR-Home-Integration.pdf'
+          },
+          OK: {
+            kind: 'info',
+            title: 'Oklahoma OHCA 2027 Implementation',
+            note: 'Oklahoma OHCA approved emergency rules implementing the federal January 1, 2027 retroactive limits (1 calendar month for expansion adults; 2 calendar months for non-expansion populations).',
+            srcLabel: 'Oklahoma OHCA APA WF 26-04',
+            srcUrl: 'https://oklahoma.gov/ohca/policies-and-rules/proposed-changes/2026/apa-wf-26-04-perm.html'
+          }
+        };
+
+        function stateBannerHtml(st) {
+          if (!st) return '';
+          var info = STATE_RETRO[st];
+          if (info) {
+            return '<div style="margin-top:0.65rem;padding:0.65rem 0.85rem;border-radius:8px;border:1px solid ' + (info.kind === 'restrict' ? '#f59e0b' : '#38bdf8') + ';background:rgba(15,23,42,0.75);font-size:0.9rem;">' +
+              '<strong>' + info.title + ':</strong> ' + info.note +
+              ' (<a href="' + info.srcUrl + '" target="_blank" rel="noopener" class="m27-link">' + info.srcLabel + '</a>)</div>';
+          }
+          return '<div style="margin-top:0.65rem;padding:0.55rem 0.85rem;border-radius:8px;border:1px solid #334155;background:rgba(15,23,42,0.55);font-size:0.88rem;">' +
+            '<strong>State check (' + st + '):</strong> No major statewide Section 1115 retroactive waiver elimination is flagged for ' + st + '; the federal baseline window above generally applies. Always confirm with your state Medicaid agency.</div>';
+        }
+
         function updateCalc() {
           var m = parseInt(document.getElementById('retroMonth').value, 10);
           var y = parseInt(document.getElementById('retroYear').value, 10);
           var g = document.getElementById('retroGroup').value;
+          var st = document.getElementById('retroState') ? document.getElementById('retroState').value : '';
+          var stHtml = stateBannerHtml(st);
           var isNew = y >= 2027;
           var appLabel = MONTHS[m - 1] + ' ' + y;
           var box = document.getElementById('retroResult');
@@ -418,7 +565,7 @@
                 '<div class="m27-stat"><div class="m27-stat-label">Lookback Window</div><div class="m27-stat-value">State-Specific</div></div>' +
               '</div>' +
               '<p style="margin:0.4rem 0 0;"><strong>2027 comparison:</strong> Starting January 1, 2027 (PL 119-21 &sect;71112(c)), if a state elects retroactive CHIP coverage, federal law caps it at no earlier than the <strong>2nd calendar month before</strong> the application month (which would cap a ' + appLabel + ' filing at ' + earliest2027Cap + ').</p>' +
-              '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> Confirm your state&rsquo;s current CHIP retroactive policy directly with your state Medicaid/CHIP agency.</p>';
+              '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> Confirm your state&rsquo;s current CHIP retroactive policy directly with your state Medicaid/CHIP agency.</p>' + stHtml;
             return;
           }
 
@@ -460,12 +607,13 @@
               '<div class="m27-stat"><div class="m27-stat-label">Lookback Window</div><div class="m27-stat-value">' + activeDelta + ' Calendar Month' + (activeDelta === 1 ? '' : 's') + '</div></div>' +
             '</div>' +
             '<p style="margin:0.4rem 0 0;">' + compareText + '</p>' +
-            '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> You must have been Medicaid-eligible in each retroactive month, the care must be a Medicaid-covered service, and some states already limit or waive retroactive coverage under Section 1115 waivers. Confirm with your state Medicaid agency.</p>';
+            '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> You must have been Medicaid-eligible in each retroactive month, the care must be a Medicaid-covered service, and some states already limit or waive retroactive coverage under Section 1115 waivers. Confirm with your state Medicaid agency.</p>' + stHtml;
         }
 
         document.getElementById('retroMonth').addEventListener('change', updateCalc);
         document.getElementById('retroYear').addEventListener('change', updateCalc);
         document.getElementById('retroGroup').addEventListener('change', updateCalc);
+        if (document.getElementById('retroState')) document.getElementById('retroState').addEventListener('change', updateCalc);
         document.querySelectorAll('.retro-preset').forEach(function(btn) {
           btn.addEventListener('click', function() {
             document.getElementById('retroYear').value = btn.getAttribute('data-year');
@@ -477,25 +625,6 @@
         updateCalc();
       })();
     </script>
-
-    <section class="content-section" id="faq">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        
-        <div class="faq-item">
-          <button type="button" class="faq-question">Is Medicaid retroactive coverage 90 days or 3 calendar months?</button>
-          <div class="faq-answer"><p>Federal law counts calendar months, not 90 days. Through December 31, 2026, Medicaid can cover care furnished in or after the third calendar month before the application month. Starting January 1, 2027 (<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">PL 119-21 &sect;71112</a>), it covers the month before the application month for expansion adults and the second calendar month before the application month for everyone else.</p></div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-question">If my parent entered a nursing home in December 2026, which retroactive rule applies?</button>
-          <div class="faq-answer"><p>It depends on when the Medicaid application is filed, not when nursing home care started (<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">PL 119-21 &sect;71112(d)</a>). An application filed on or before December 31, 2026 gets the old 3-calendar-month window (back to September 2026). An application filed in January 2027 gets the new 2-calendar-month window (back to November 2026).</p></div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-question">Does every state offer the full federal retroactive Medicaid window?</button>
-          <div class="faq-answer"><p>No. Federal law sets the maximum retroactive window, but some states have CMS-approved Section 1115 waivers that already restrict or waive retroactive coverage for certain eligibility groups. Always verify your state's current retroactive policy with your state Medicaid agency.</p></div>
-        </div>
-      </div>
-    </section>
 
     <section class="content-section">
       <h2>Related 2027 Medicaid Guides &amp; Tools</h2>
@@ -522,7 +651,25 @@
     <div class="page-disclaimer">
       <strong>Important:</strong> This guide is for educational purposes only and is not legal, financial, or medical advice. Medicaid rules vary by state and waiver. Always confirm your specific eligibility, deadlines, and documentation requirements with your state Medicaid agency.
     </div>
-  </main>
+
+    <section class="content-section" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <button type="button" class="faq-question">Is Medicaid retroactive coverage 90 days or 3 calendar months?</button>
+          <div class="faq-answer"><p>Federal law counts calendar months, not 90 days. Through December 31, 2026, Medicaid can cover care furnished in or after the third calendar month before the application month. Starting January 1, 2027 (<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">PL 119-21 &sect;71112</a>), it covers the month before the application month for expansion adults and the second calendar month before the application month for everyone else.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">If my parent entered a nursing home in December 2026, which retroactive rule applies?</button>
+          <div class="faq-answer"><p>It depends on when the Medicaid application is filed, not when nursing home care started (<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">PL 119-21 &sect;71112(d)</a>). An application filed on or before December 31, 2026 gets the old 3-calendar-month window (back to September 2026). An application filed in January 2027 gets the new 2-calendar-month window (back to November 2026).</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does every state offer the full federal retroactive Medicaid window?</button>
+          <div class="faq-answer"><p>No. Federal law sets the maximum retroactive window, but some states have CMS-approved Section 1115 waivers that already restrict or waive retroactive coverage for certain eligibility groups. Always verify your state's current retroactive policy with your state Medicaid agency.</p></div>
+        </div>
+      </div>
+    </section></main>
 
   <footer class="site-footer">
     <div style="max-width:960px;margin:0 auto;">
@@ -573,5 +720,6 @@
     });
   </script>
   <script src="/affiliates.js" defer></script>
+<script src="/sb-events.js" defer></script>
 </body>
 </html>

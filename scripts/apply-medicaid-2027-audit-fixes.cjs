@@ -112,6 +112,23 @@ for (const rel of ['medicaid/application/index.html', 'long-term-care/medicaid-p
 }
 console.log('[audit] hub source links added', linkedHubs);
 
+const R2_DATE = '2026-12-30';
+const R2_LABEL = 'December 30, 2026';
+function isRound2ChangedPage(rel, html) {
+  if (rel === 'index.html' || rel === 'tools/index.html') return true;
+  if (rel === 'medicaid/2027-changes/index.html' || rel === 'medicaid/work-requirements/index.html' || rel === 'medicaid/retroactive-coverage/index.html') return true;
+  if (rel === 'long-term-care/medicaid-planning/index.html') return true;
+  if (html.includes('data-medicaid-2027-callout="ltc-general"')) return true;
+  if (html.includes('retroactive coverage calculator') && /(florida|tennessee|arkansas|oklahoma)/.test(rel)) return true;
+  return false;
+}
+function stampDateVal(html, dateStr, labelStr) {
+  html = html.replace(/("dateModified"\s*:\s*")\d{4}-\d{2}-\d{2}(")/g, '$1' + dateStr + '$2');
+  html = html.replace(/(<time\s+datetime=")[^"]+("[^>]*>)[^<]*(<\/time>)/g, '$1' + dateStr + '$2' + labelStr + '$3');
+  html = html.replace(/Updated:?\s*December\s+\d{1,2},\s+2026/g, (m) => m.replace(/December\s+\d{1,2},\s+2026/, labelStr));
+  html = html.replace(/Updated:?\s*May\s+\d{1,2},\s+2026/g, (m) => m.replace(/May\s+\d{1,2},\s+2026/, labelStr));
+  return html;
+}
 function isChangedPage(rel, html) {
   if (html.includes('data-medicaid-2027-callout')) return true;
   if (html.includes('retroactive coverage calculator') && html.includes('Public Law 119-21')) return true;
@@ -133,7 +150,7 @@ function stampDate(html) {
 
 function unescapeRules(html) {
   if (!html.includes('&lt;p&gt;Retroactive Medicaid depends on the application date.&lt;/p&gt;')) return html;
-  return html.replace(/&lt;\/p&gt;&lt;p&gt;Retroactive Medicaid depends on the application date\.&lt;\/p&gt;[\s\S]*?retroactive coverage calculator&lt;\/a&gt;\./g, (chunk) => {
+  return html.replace(/&lt;\/p&gt;&lt;p&gt;Retroactive Medicaid depends on the application date\.&lt;\/p&gt;[\s\S]*?retroactive coverage calculator&lt;\/a&gt;\.(?:&lt;\/p&gt;&lt;p&gt;)?/g, (chunk) => {
     return chunk
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
@@ -161,6 +178,15 @@ const changedUrls = new Set();
 for (const file of files) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
   let html = fs.readFileSync(file, 'utf8');
+  if (isRound2ChangedPage(rel, html)) {
+    const next = stampDateVal(html, R2_DATE, R2_LABEL);
+    if (next !== html) {
+      fs.writeFileSync(file, next);
+      stamped++;
+    }
+    changedUrls.add(urlOf(file));
+    continue;
+  }
   if (!isChangedPage(rel, html)) continue;
   const next = stampDate(html);
   if (next !== html) {
@@ -187,17 +213,22 @@ function pageDate(urlPath) {
 let lastmodUpdated = 0;
 const dateCounts = {};
 for (const name of fs.readdirSync(ROOT)) {
-  if (!/^sitemap.*\.xml$/.test(name)) continue;
+  if (!/^sitemap-.*\.xml$/.test(name)) continue;
   const fp = path.join(ROOT, name);
   let xml = fs.readFileSync(fp, 'utf8');
-  xml = xml.replace(/<loc>(https:\/\/seniorbenefitscarefinder\.com([^<]*))<\/loc>\s*<lastmod>[^<]*<\/lastmod>/g, (all, loc, urlPath) => {
-    const d = pageDate(urlPath || '/') || '2026-12-27';
-    dateCounts[d] = (dateCounts[d] || 0) + 1;
-    lastmodUpdated++;
-    return '<loc>' + loc + '</loc><lastmod>' + d + '</lastmod>';
+  let touched = false;
+  xml = xml.replace(/<loc>(https:\/\/seniorbenefitscarefinder\.com([^<]*))<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g, (all, loc, urlPath, curDate) => {
+    const d = pageDate(urlPath || '/');
+    if (d && (d === '2026-12-29' || d === '2026-12-30')) {
+      dateCounts[d] = (dateCounts[d] || 0) + 1;
+      lastmodUpdated++;
+      touched = true;
+      return '<loc>' + loc + '</loc><lastmod>' + d + '</lastmod>';
+    }
+    dateCounts[curDate] = (dateCounts[curDate] || 0) + 1;
+    return all;
   });
-  // sitemap index entries: use max lastmod of that sitemap if present later
-  fs.writeFileSync(fp, xml);
+  if (touched) fs.writeFileSync(fp, xml);
 }
 console.log('[audit] sitemap url lastmods rewritten', lastmodUpdated, JSON.stringify(dateCounts));
 

@@ -27,6 +27,8 @@ const CALLOUTS = {
     'If a nursing home stay may need Medicaid, apply promptly. Applications filed through December 31, 2026 can reach back up to 3 calendar months before the application month. Applications filed on or after January 1, 2027 can reach back 2 calendar months for seniors and nursing home applicants. The work requirement does not apply to seniors 65+ or nursing home Medicaid. Check your dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.',
   'medicaid-planning':
     'Long-term care Medicaid planning should account for the shorter retroactive window starting January 1, 2027. Applications filed through December 31, 2026 can reach back up to 3 calendar months before the application month; later applications can reach back 2 calendar months for seniors, people who are blind or disabled, and nursing home applicants. The work rule is for expansion adults ages 19–64, not seniors 65+. Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> guide.',
+  'ltc-general':
+    'Planning for long-term care? Medicaid retroactive coverage gets shorter for applications filed on or after January 1, 2027 (up to 2 calendar months before the application month for seniors and nursing home applicants, and some states like Florida and Tennessee restrict it further). The 2027 work requirement does not apply to seniors 65+ or nursing home Medicaid. See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.',
   'ltc-index':
     'Families comparing long-term care should know that Medicaid retroactive coverage gets shorter for applications filed on or after January 1, 2027: up to 2 calendar months before the application month for seniors and nursing home applicants, instead of up to 3. The work requirement applies to expansion adults ages 19–64, not to seniors 65+. See the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a>.',
 };
@@ -46,6 +48,7 @@ function classify(rel) {
   if (p === 'long-term-care/index.html') return 'ltc-index';
   if (p.startsWith('long-term-care/nursing-homes/')) return 'nursing-homes';
   if (p.startsWith('long-term-care/medicaid-planning/')) return 'medicaid-planning';
+  if (p.startsWith('long-term-care/')) return 'ltc-general';
   if (p === 'medicaid/index.html') return null; // hub already links to all three guides
   if (p.startsWith('medicaid/2027-changes/') || p.startsWith('medicaid/work-requirements/') || p.startsWith('medicaid/retroactive-coverage/')) return null;
   const m = p.match(/^medicaid\/(application|eligibility|spend-down|home-care-waivers|waiver-programs)\//);
@@ -93,6 +96,7 @@ for (const file of files) {
   const kind = classify(rel);
   if (!kind) continue;
   let html = fs.readFileSync(file, 'utf8');
+  if (kind === 'ltc-general' && /<meta[^>]+noindex/i.test(html)) { skipped++; continue; }
   if (html.includes(MARK)) { skipped++; continue; }
   const next = insertCallout(html, kind);
   if (!next || next === html) { failed++; console.error('Could not insert callout:', rel); continue; }
