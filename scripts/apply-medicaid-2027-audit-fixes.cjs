@@ -1194,3 +1194,6 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
   }
   console.log('[audit] DC phone and nursing labels corrected on', count, 'pages');
 })();
+
+// PR 3: improve search snippets and opening answers on selected home-care and respite pages.
+require('./apply-pr3-homecare-ctr.cjs');
