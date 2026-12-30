@@ -1167,7 +1167,7 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
       'Assembling 60 months of bank statements, deeds, and life-insurance cash-value records (30 months in California) before submitting ' + filing + ' to ' + medicaidAgency + ' helps ' + geoLabel + ' applicants avoid look-back penalties.'
     );
     paras.push(
-      'Beyond institutional nursing coverage, ' + geoLabel + ' residents who are ' + action + ' and prefer care at home or in residential settings should ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current enrollment slots for the ' + waiverName + '. ' +
+      'Beyond institutional nursing coverage, ' + geoLabel + ' residents who are ' + action + ' and prefer care at home or in residential settings should ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current enrollment slots for' + (waiverName === 'CHOICES' ? ' ' : ' the ') + waiverName + '. ' +
       'If your application or waiver request in ' + geoLabel + ' is delayed or denied, request a written determination notice and contact ' + localOffice + ' to learn how to file a Medicaid Fair Hearing in ' + (stateName === 'District of Columbia' ? 'the District of Columbia' : stateName) + '.'
     );
     paras.push(
@@ -1766,7 +1766,7 @@ function buildProviderQuestionsToAsk(providerType, stateSlug, citySlug) {
   if (providerType === 'hospice-providers') {
     return [
       'What is your average on-call nurse response time for urgent nighttime or weekend symptoms in ' + geoLabel + '?',
-      'How do your agency\'s CMS CAHPS family-satisfaction scores compare with the ' + stateName + ' statewide hospice average?',
+      'How do your agency\'s CMS CAHPS family-satisfaction scores compare with the ' + (stateName === 'District of Columbia' ? 'District of Columbia hospice average' : stateName + ' statewide hospice average') + '?',
       'How many routine RN, aide, social worker, and chaplain visits per week are included in our ' + geoLabel + ' care plan?',
       'Which local hospitals or inpatient units in ' + geoLabel + ' do you contract with for short-term General Inpatient (GIP) symptom control or 5-day caregiver respite?',
       'Are comfort medications, hospital beds, oxygen, and supplies delivered to ' + geoLabel + ' homes at zero additional charge under the Medicare Hospice Benefit?',

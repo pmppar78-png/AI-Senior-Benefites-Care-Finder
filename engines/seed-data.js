@@ -1487,7 +1487,7 @@ cities.forEach(c => {
   const f = sf(c.stateSlug);
   const cc = careCosts(c.stateSlug, c), lp = ltcPartner(c.stateSlug);
   const nhCost = usd(cc.v.nursingHomeSemiPrivate), alCost = usd(cc.v.assistedLiving), hcCost = usd(cc.v.homeCareMonthly);
-  const nhArea = cc.scope.nursingHomeSemiPrivate === 'metro' ? `the ${cc.area} area` : cc.scope.nursingHomeSemiPrivate === 'same' ? `${stName} (statewide)` : `${stName} (statewide; no separate ${c.name} figure)`;
+  const nhArea = cc.scope.nursingHomeSemiPrivate === 'metro' ? `the ${cc.area} area` : cc.scope.nursingHomeSemiPrivate === 'same' ? `${stName} (statewide)` : `${stName} (statewide; no separate ${c.slug === 'washington-dc' ? 'Washington, DC' : c.name} figure)`;
   ltcEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,

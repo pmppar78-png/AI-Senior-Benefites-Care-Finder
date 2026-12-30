@@ -235,7 +235,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
       'Gather 60 months of bank, investment, and property transfer statements to document Medicaid’s 5-year look-back window in ' + stateName + '.',
       'Separate countable assets ($2,000 typical individual limit) from exempt assets and confirm ' + stateName + ' spousal protection rules (up to $168,720 CSRA in 2027).',
       'Confirm functional level-of-care assessment steps and any home-care waiver waitlist in ' + geoLabel + ' with ' + agency + ' (' + phone + ').',
-      'Use ' + localOffice + ' for free intake guidance. Write down the document deadline shown on your agency notice.',
+      'Use ' + localOffice + ' for free intake guidance.',
     ];
   }
   if (top === 'disability-benefits') {

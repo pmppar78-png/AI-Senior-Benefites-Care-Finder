@@ -187,16 +187,6 @@ function buildLocalHelpSection(stOffice, citySlug, cityName) {
           ${href ? `<div class="cms-card-meta" style="margin:0.35rem 0;"><a href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">Official office page &rarr;</a></div>` : ''}
         </div>`;
   }
-  if (citySlug === 'st-petersburg' && stOffice.abbr === 'FL') {
-    matchedMetroAaas = [];
-    localCards += `
-        <div class="local-help-card">
-          <h3>Area Agency on Aging of Pasco-Pinellas</h3>
-          <div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Service Area:</strong> Pinellas County</div>
-          <div class="cms-card-meta" style="margin:0.35rem 0;"><strong>Phone:</strong> Call the Eldercare Locator at 1-800-677-1116 to find the Area Agency on Aging of Pasco-Pinellas.</div>
-          <div class="cms-card-meta" style="margin:0.35rem 0;"><a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer">Eldercare Locator &rarr;</a></div>
-        </div>`;
-  }
   for (const ma of matchedMetroAaas.slice(0, 2)) {
     const nm = (ma.aaa_name || '').trim();
     if (!nm || seenNames.has(nm.toLowerCase())) continue;

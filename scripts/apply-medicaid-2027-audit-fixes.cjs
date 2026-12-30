@@ -679,6 +679,14 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
         h = h.replace(/(<ol class="breadcrumbs"[\s\S]*?<span class="current" itemprop="name">)([\s\S]*?)(<\/span>)/, (_, a, _b, c) => a + h1Text + c);
       }
     }
+    // Preserve the destination page's own indexing directives.
+    const robotsRe = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot|bingbot)["'][^>]*>/gi;
+    const destRobots = destBefore.match(robotsRe) || [];
+    let robotIndex = 0;
+    h = h.replace(robotsRe, () => robotIndex < destRobots.length ? destRobots[robotIndex++] : '');
+    if (robotIndex < destRobots.length) {
+      h = h.replace(/<\/head>/i, () => destRobots.slice(robotIndex).join('\n') + '\n</head>');
+    }
     fs.writeFileSync(dest, h);
   }
   const sourcedCosts = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/sources/senior-benefits-sourced-2026.json'), 'utf8'));
@@ -739,7 +747,7 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
     if (rel === 'medicare/virginia/washington-dc/index.html') {
       h = h.replace('Special Medicare Programs in Washington, DC', 'Special Medicare Programs in the District of Columbia');
     }
-    h = h.replace(/\(Area Agency on Aging PSA \d+\) \(Area Agency on Aging\)/g, (m) => m.replace(' (Area Agency on Aging)', ''));
+    if (!rel.endsWith('/florida/st-petersburg/index.html')) h = h.replace(/\(Area Agency on Aging PSA \d+\) \(Area Agency on Aging\)/g, (m) => m.replace(' (Area Agency on Aging)', ''));
     h = h.replace(/<strong>Phone:<\/strong> Toll-free:/g, '<strong>Toll-free phone:</strong>');
     h = h.replace(/Before signing an in-home care residency agreement or agency contract/g, 'Before signing a home care agency contract');
     h = h.replace(/Before signing an In-Home Senior Care residency agreement or agency contract/g, 'Before signing a home care agency contract');
@@ -1166,4 +1174,23 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
     if (n !== h) { fs.writeFileSync(file, n); changed++; }
   }
   console.log('[audit] late District of Columbia articles corrected on', changed, 'pages');
+})();
+
+(function finishDistrictPhoneAndNursingLabels() {
+  const files = [];
+  walk(ROOT, files);
+  let count = 0;
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    if (!(rel.includes('washington-dc') || rel.includes('/district-of-columbia/'))) continue;
+    const h = fs.readFileSync(file, 'utf8');
+    let n = h.split('<strong>Phone:</strong> Customer Service: 855-532-5465')
+      .join('<strong>Customer Service:</strong> 855-532-5465');
+    if (rel === 'providers/nursing-homes/virginia/washington-dc/index.html' ||
+        rel === 'providers/nursing-homes/district-of-columbia/index.html') {
+      n = n.replace(/(<div class="cms-filter-status">Showing \d+ of \d+ )Washington nursing homes\./g, '$1Washington, DC nursing homes.');
+    }
+    if (n !== h) { fs.writeFileSync(file, n); count++; }
+  }
+  console.log('[audit] DC phone and nursing labels corrected on', count, 'pages');
 })();
