@@ -310,8 +310,30 @@ function ssiSupplementSentence(raw, stateName) {
   return subj + ' offers ' + body + (/supplement/i.test(body) ? '' : ' as a state supplement to federal SSI') + (/\bfor\b/.test(body) ? '' : ' to eligible residents') + '.';
 }
 
+function retroactiveRulesHtml(stateSlug) {
+  const law = '<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm">Public Law 119-21, Section 71112</a>';
+  const cib = '<a href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf">CMS guidance</a>';
+  const calc = '<a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>';
+  let stateNote = ' Some states limit retroactive coverage under a Section 1115 waiver, so confirm the rule with the state Medicaid agency.';
+  if (stateSlug === 'arizona') {
+    stateNote = ' Arizona limits retroactive coverage for most newly eligible members to the first day of the month in which the application is received. Pregnant women and children up to age 19 are exempt from that Arizona limit. Source: <a href="https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/priorqtrcoverage.html">AHCCCS retroactive coverage</a>.';
+  } else if (stateSlug === 'rhode-island') {
+    stateNote = ' In Rhode Island, retroactive coverage is currently available only for most people with disabilities, adults age 65 and older, most people applying for long-term services and supports, pregnant people, and infants under age 1. Source: <a href="https://staycovered.ri.gov/updates-news/medicaid-updates/changes-retroactive-medicaid-coverage-past-medical-bills">Rhode Island Medicaid retroactive coverage</a>.';
+  } else if (stateSlug === 'georgia') {
+    stateNote = ' Georgia Pathways to Coverage is a separate Section 1115 waiver. Georgia says that beginning January 1, 2027, a Pathways applicant may request two months of eligibility before the application month, and must show community engagement for the month before the application month. Source: <a href="https://pathways.georgia.gov/hr-1-changes-pathways">Georgia Pathways changes</a>.';
+  } else if (stateSlug === 'iowa') {
+    stateNote = ' Iowa makes retroactive Medicaid available for a month in which the person was pregnant, an infant, a child under 19, or a nursing facility resident. Source: <a href="https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf">Iowa Admin. Code r. 441-76.13</a>.';
+  }
+  return '</p><p>Retroactive Medicaid depends on the application date.</p>' +
+    '<ul><li>Applications filed through Dec 31, 2026: up to 3 calendar months before the application month.</li>' +
+    '<li>Filed on or after Jan 1, 2027: 2 calendar months before the application month, or 1 calendar month before for expansion adults ages 19-64.</li></ul>' +
+    'The person must have been eligible in each earlier month, and the care must be covered by Medicaid.' +
+    stateNote +
+    '<p>Sources: ' + law + ' and ' + cib + '. Check dates with the ' + calc + '.';
+}
+
 function buildTopicNarratives(top, sub, topicLabel, ctx) {
-  const { geoLabel, stateName, cityName, cc, costArea, cms, ma, alr, cahps, sf, medicaidProgram, medicaidAgency, medicaidPhone, shipName, shipPhone, vaDept, localOffice } = ctx;
+  const { geoLabel, stateName, stateSlug, cityName, cc, costArea, cms, ma, alr, cahps, sf, medicaidProgram, medicaidAgency, medicaidPhone, shipName, shipPhone, vaDept, localOffice } = ctx;
   const paras = [];
   const waiverName = getWaiverName(ctx);
   const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health facility licensing division');
@@ -559,7 +581,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'Seniors in ' + geoLabel + ' who qualify for both Medicare and ' + medicaidProgram + ' while managing ' + topicLabel + ' gain dual-eligible protections: Medicare pays first for hospital and doctor care, while ' + medicaidProgram + ' covers premiums, cost-sharing, and long-term custodial services Medicare excludes. ' +
-      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full ' + topicLabel + ' waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Checking whether ' + stateName + ' offers presumptive or retroactive coverage for ' + topicLabel + ' can also help ' + geoLabel + ' families cover unpaid Medicaid-covered bills from earlier months — under federal law (Public Law 119-21, Section 71112), applications filed through December 31, 2026 can reach back up to 3 calendar months before the application month, while applications filed on or after January 1, 2027 reach back to the second calendar month before the application month for adults 65+, blind or disabled individuals, nursing home applicants, children, and pregnant individuals (or 1 calendar month before for ACA expansion adults ages 19–64), provided the applicant was eligible in those months and subject to any state Section 1115 waiver limits. Apply promptly, because the retroactive window is shorter starting January 1, 2027. Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
+      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full ' + topicLabel + ' waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Checking whether ' + stateName + ' offers presumptive or retroactive coverage for ' + topicLabel + ' can also help ' + geoLabel + ' families cover unpaid Medicaid-covered bills from earlier months. ' + retroactiveRulesHtml(stateSlug) + ' Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
     const taxesSs = sf && sf.taxesSsNote && !/does not tax|no state income tax|not taxed/i.test(sf.taxesSsNote);
