@@ -1194,3 +1194,6 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
   }
   console.log('[audit] DC phone and nursing labels corrected on', count, 'pages');
 })();
+
+// PR 4: targeted SNAP search and content improvements.
+require("./apply-pr4-snap.cjs");

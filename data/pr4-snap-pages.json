@@ -1,0 +1,78 @@
+{
+  "note": "PR 4: SNAP state pages selected from the December 30, 2026 traffic and revenue audit and Search Console. Dollar amounts are read at build time from engines/data/sources/senior-benefits-sourced-2026.json. Tokens: {net}, {net2}, {gross}, {gross2}, {max}, {max2}.",
+  "date": "2026-12-30",
+  "dateLabel": "December 30, 2026",
+  "pages": [
+    {
+      "state": "wisconsin",
+      "program": "FoodShare",
+      "preserveMetadata": true
+    },
+    {
+      "state": "michigan",
+      "program": "Food Assistance Program",
+      "title": "SNAP for Seniors in Michigan: {gross} FY2027 Limit",
+      "description": "Michigan SNAP for seniors in FY2027: {gross} monthly gross income limit for one person, up to {max} a month. See Food Assistance Program rules and MI Bridges."
+    },
+    {
+      "state": "florida",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Florida: {gross} FY2027 Limit",
+      "description": "Florida SNAP for seniors in FY2027: {gross} gross monthly income limit for one person and up to {max} in benefits. See how to apply through MyACCESS after SUNCAP."
+    },
+    {
+      "state": "new-jersey",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in New Jersey: {gross} FY2027 Limit",
+      "description": "New Jersey SNAP for seniors in FY2027: {gross} monthly gross income limit for one person and up to {max} in benefits. Learn about the state minimum and MyNJHelps."
+    },
+    {
+      "state": "south-carolina",
+      "program": "SNAP",
+      "title": "South Carolina SNAP for Seniors: FY2027 {net} Limit",
+      "description": "South Carolina SNAP for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} monthly. See DSS deductions and application steps."
+    },
+    {
+      "state": "north-carolina",
+      "program": "Food and Nutrition Services",
+      "title": "SNAP for North Carolina Seniors: FY2027 {gross} Limit",
+      "description": "North Carolina SNAP for seniors in FY2027: {gross} monthly gross income limit for one person and up to {max} a month. See Food and Nutrition Services rules."
+    },
+    {
+      "state": "california",
+      "program": "CalFresh",
+      "title": "CalFresh for California Seniors: {gross} FY2027 Limit",
+      "description": "CalFresh for California seniors in FY2027: {gross} gross monthly income limit for one person and up to {max} a month. See county applications and deductions."
+    },
+    {
+      "state": "pennsylvania",
+      "program": "SNAP",
+      "title": "SNAP for Pennsylvania Seniors: {gross} FY2027 Limit",
+      "description": "Pennsylvania SNAP for seniors in FY2027: {gross} gross monthly income limit for one person, up to {max} a month. See Simple SNAP and COMPASS application steps."
+    },
+    {
+      "state": "oklahoma",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Oklahoma: FY2027 {net} Net Limit",
+      "description": "Oklahoma SNAP for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} a month. See deductions and apply through OKDHSLive."
+    },
+    {
+      "state": "illinois",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Illinois: {gross} FY2027 Limit",
+      "description": "Illinois SNAP for seniors in FY2027: {gross} monthly gross income limit for one person and up to {max} monthly. See state eligibility rules and how to apply."
+    },
+    {
+      "state": "idaho",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Idaho: {net} FY2027 Net Limit",
+      "description": "Idaho SNAP for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} a month. See asset rules and medical deductions."
+    },
+    {
+      "state": "kansas",
+      "program": "Food Assistance",
+      "title": "Kansas Food Assistance for Seniors: Up to {max}",
+      "description": "Kansas Food Assistance (SNAP) for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} monthly. See asset rules and DCF filing."
+    }
+  ]
+}
