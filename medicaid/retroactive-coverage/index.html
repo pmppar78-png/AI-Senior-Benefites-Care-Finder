@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples." />
+  <meta name="author" content="Paul Paradis" />
+  <link rel="canonical" href="https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/" />
+  <meta property="og:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules" />
+  <meta property="og:description" content="Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples." />
+  <meta property="og:url" content="https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Senior Benefits Care Finder" />
+  <meta property="article:author" content="https://seniorbenefitscarefinder.com/author/paul-paradis/" />
+  <meta property="article:modified_time" content="2026-12-29" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules" />
+  <meta name="twitter:description" content="Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples." />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/engine.css" />
+
+  <style>
+    .m27-answer-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 5px solid #fbbf24;
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 1.5rem;
+      color: #f1f5f9;
+      line-height: 1.6;
+    }
+    .m27-answer-box strong { color: #fde68a; }
+    .m27-answer-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #020617;
+      background: #fbbf24;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+    .m27-tool-card {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-top: 4px solid #fbbf24;
+      border-radius: 1rem;
+      padding: 1.35rem 1.25rem;
+      margin: 1.25rem 0 2rem;
+    }
+    .m27-tool-card h2 { margin-top: 0; font-size: 1.35rem; color: #f8fafc; }
+    .m27-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.95rem;
+      margin: 1rem 0;
+    }
+    .m27-field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 0.35rem;
+    }
+    .m27-field select,
+    .m27-field input[type="text"] {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.55rem;
+      border: 1px solid #475569;
+      background: #020617;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+    .m27-field select:focus,
+    .m27-field input:focus {
+      outline: 2px solid #fbbf24;
+      outline-offset: 1px;
+    }
+    .m27-check-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.55rem;
+      margin: 0.6rem 0 1rem;
+    }
+    .m27-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      cursor: pointer;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    .m27-check-item input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 1.05rem;
+      height: 1.05rem;
+      flex-shrink: 0;
+      accent-color: #fbbf24;
+    }
+    .m27-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+    .m27-btn-primary {
+      background: #fbbf24;
+      color: #020617;
+      border: none;
+      border-radius: 0.6rem;
+      padding: 0.7rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .m27-btn-primary:hover { background: #fde047; }
+    .m27-btn-secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 0.6rem;
+      padding: 0.55rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .m27-btn-secondary:hover { border-color: #fbbf24; color: #fde68a; }
+    .m27-result-box {
+      margin-top: 1.15rem;
+      background: #020617;
+      border: 1px solid #475569;
+      border-left: 5px solid #38bdf8;
+      border-radius: 0.75rem;
+      padding: 1.1rem 1.2rem;
+      color: #f1f5f9;
+      line-height: 1.55;
+    }
+    .m27-result-box.exempt { border-left-color: #22c55e; }
+    .m27-result-box.warn { border-left-color: #fbbf24; }
+    .m27-result-box.action { border-left-color: #f97316; }
+    .m27-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin: 0.85rem 0;
+    }
+    .m27-stat {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 0.65rem;
+      padding: 0.8rem 0.9rem;
+    }
+    .m27-stat-label { font-size: 0.78rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em; }
+    .m27-stat-value { font-size: 1.2rem; font-weight: 700; color: #fde68a; margin-top: 0.25rem; }
+    .m27-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.4rem;
+      border: 1px solid #1e293b;
+      border-radius: 0.75rem;
+    }
+    .m27-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+    }
+    .m27-table th, .m27-table td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid #1e293b;
+      text-align: left;
+      vertical-align: top;
+    }
+    .m27-table th {
+      background: #0f172a;
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .m27-table tr:nth-child(even) td { background: rgba(15, 23, 42, 0.45); }
+    .m27-table a { color: #7dd3fc; text-decoration: underline; }
+    .m27-table a:hover { color: #fde68a; }
+    .m27-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.35rem;
+      white-space: nowrap;
+    }
+    .m27-badge.na { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .m27-badge.enforcing { background: #451a03; color: #fde68a; border: 1px solid #f59e0b; }
+    .m27-badge.hold { background: #0c4a6e; color: #e0f2fe; border: 1px solid #38bdf8; }
+    .m27-badge.check { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+    .m27-callout-warn {
+      background: #1c1917;
+      border: 1px solid #b45309;
+      border-left: 5px solid #f59e0b;
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0 1.4rem;
+      color: #fef3c7;
+      line-height: 1.55;
+    }
+    .m27-callout-warn strong { color: #fde68a; }
+    .m27-checklist { list-style: none; padding: 0; margin: 0.8rem 0; }
+    .m27-checklist li {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.6rem;
+      color: #f1f5f9;
+    }
+    .m27-checklist li strong { color: #fde68a; }
+    .m27-step-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin: 1.1rem 0 0.4rem;
+    }
+    .m27-muted { color: #cbd5e1; font-size: 0.88rem; }
+    .m27-link { color: #7dd3fc; text-decoration: underline; }
+    .m27-link:hover { color: #fde68a; }
+    .m27-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin: 0.9rem 0;
+    }
+    .m27-filter-bar input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.55rem;
+      border: 1px solid #475569;
+      background: #020617;
+      color: #f8fafc;
+      font-size: 0.92rem;
+    }
+    .m27-filter-bar select {
+      flex: 0 1 220px;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.55rem;
+      border: 1px solid #475569;
+      background: #020617;
+      color: #f8fafc;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 600px) {
+      .m27-tool-card { padding: 1rem 0.9rem; }
+      .m27-table th, .m27-table td { padding: 0.55rem 0.5rem; font-size: 0.83rem; }
+      .m27-badge { white-space: normal; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://seniorbenefitscarefinder.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Medicaid",
+      "item": "https://seniorbenefitscarefinder.com/medicaid/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Retroactive Coverage Calculator",
+      "item": "https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Medicaid Retroactive Coverage 2027: Calculator & New Calendar-Month Rules",
+  "description": "Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "author": {
+    "@type": "Person",
+    "name": "Paul Paradis",
+    "url": "https://seniorbenefitscarefinder.com/author/paul-paradis/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Senior Benefits Care Finder",
+    "url": "https://seniorbenefitscarefinder.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Medicaid retroactive coverage 90 days or 3 calendar months?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Federal law counts calendar months, not 90 days. Through December 31, 2026, Medicaid can cover care furnished in or after the third calendar month before the application month. Starting January 1, 2027, it covers the month before the application month for expansion adults and the second calendar month before the application month for everyone else (including seniors 65+ and nursing home applicants)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If my parent entered a nursing home in December 2026, which retroactive rule applies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on when the Medicaid application is filed, not when nursing home care started. An application filed on or before December 31, 2026 gets the old 3-calendar-month window (back to September 2026). An application filed in January 2027 gets the new 2-calendar-month window (back to November 2026)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does every state offer the full federal retroactive Medicaid window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Federal law sets the maximum retroactive window, but some states have CMS-approved Section 1115 waivers that already restrict or waive retroactive coverage for certain eligibility groups. Always verify your state's current retroactive policy with your state Medicaid agency."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <div class="logo-block">
+      <div class="logo-icon">✦</div>
+      <a href="/" class="logo-text" style="text-decoration:none;color:inherit;">
+        <span class="logo-title">Senior Benefits Care Finder</span>
+        <span class="logo-subtitle">Trust-first guide for seniors &amp; caregivers</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <a href="/chat" class="btn-ai-pill">Try our AI</a>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="/" class="mobile-menu-link">Home</a>
+      <a href="/chat" class="mobile-menu-link">Talk to the AI guide</a>
+      <a href="/about/" class="mobile-menu-link">About Us</a>
+      <a href="/author/paul-paradis/" class="mobile-menu-link">Our Author</a>
+      <a href="/editorial-policy/" class="mobile-menu-link">Editorial Standards</a>
+      <a href="/how-we-research/" class="mobile-menu-link">How We Research</a>
+      <a href="/fact-checking/" class="mobile-menu-link">Fact-Checking Policy</a>
+      <a href="/privacy-policy/" class="mobile-menu-link">Privacy Policy</a>
+      <a href="/terms-of-use/" class="mobile-menu-link">Terms of Use</a>
+      <a href="/contact/" class="mobile-menu-link">Contact</a>
+    </nav>
+  </header>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function() {
+        var open = menu.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', function(e) {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+          menu.classList.remove('open');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+
+  <main class="engine-page">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
+          <meta itemprop="position" content="1" />
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/medicaid/"><span itemprop="name">Medicaid</span></a>
+          <meta itemprop="position" content="2" />
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <span class="current" itemprop="name">Retroactive Coverage Calculator</span>
+          <meta itemprop="position" content="3" />
+        </li>
+      </ol>
+    </nav>
+
+
+    <section class="engine-hero">
+      <h1>Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules</h1>
+      <div class="intro-text">
+        <p>Under <strong>Public Law 119-21 &sect;71112</strong> (amending SSA &sect;1902(a)(34) and &sect;1905(a)), Medicaid retroactive coverage shrinks for applications filed <strong>on or after January 1, 2027</strong>. Use the calculator below to see the exact earliest calendar month Medicaid can cover under the old rule vs. the 2027 rule.</p>
+      </div>
+      <div class="hero-meta">
+        <span>Last updated: December 29, 2026</span>
+        <span>Primary source: PL 119-21 &sect;71112 (139 Stat. 298&ndash;300)</span>
+      </div>
+    </section>
+
+    <div class="m27-answer-box">
+      <div class="m27-answer-label">Direct Answer</div>
+      <p style="margin:0;">Medicaid retroactive coverage is counted in <strong>calendar months</strong>, not &ldquo;90 days,&rdquo; and is triggered by your <strong>application date</strong>, not the date care began. For applications filed <strong>through December 31, 2026</strong>, federal law allows up to <strong>3 calendar months</strong> before the application month. For applications filed <strong>on or after January 1, 2027</strong>, coverage reaches back to the <strong>month before</strong> the application month for expansion adults (19&ndash;64), and to the <strong>second month before</strong> the application month for everyone else&mdash;including seniors 65+, blind/disabled adults, nursing home applicants, children, and pregnant people.</p>
+    </div>
+
+    <section class="m27-tool-card" id="retro-calculator" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Interactive Medicaid Retroactive Coverage Calculator</h2>
+      <p class="m27-muted" style="margin-top:0;">Choose the month you file (or plan to file) your Medicaid application and your eligibility group. No personal data is stored.</p>
+
+      <div class="m27-btn-row" style="margin-top:0;margin-bottom:0.8rem;">
+        <button type="button" class="m27-btn-secondary retro-preset" data-year="2026" data-month="12" data-group="other">Preset: Dec 2026 Senior</button>
+        <button type="button" class="m27-btn-secondary retro-preset" data-year="2027" data-month="1" data-group="other">Preset: Jan 2027 Senior / Nursing Home</button>
+        <button type="button" class="m27-btn-secondary retro-preset" data-year="2027" data-month="1" data-group="expansion">Preset: Jan 2027 Expansion Adult</button>
+      </div>
+
+      <div class="m27-form-grid">
+        <div class="m27-field">
+          <label for="retroMonth">Application Month</label>
+          <select id="retroMonth">
+            <option value="1" selected>January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+        <div class="m27-field">
+          <label for="retroYear">Application Year</label>
+          <select id="retroYear">
+            <option value="2026">2026 (Old Rule)</option>
+            <option value="2027" selected>2027 (New Rule)</option>
+            <option value="2028">2028 (New Rule)</option>
+          </select>
+        </div>
+        <div class="m27-field">
+          <label for="retroGroup">Eligibility Group</label>
+          <select id="retroGroup">
+            <option value="other" selected>Senior (65+), Blind/Disabled (ABD), Nursing Home, Child, or Pregnant</option>
+            <option value="expansion">Expansion Adult (ages 19&ndash;64, MAGI up to 138% FPL)</option>
+            <option value="chip">CHIP (where state elects retroactive CHIP coverage)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="retroResult" class="m27-result-box" aria-live="polite"></div>
+    </section>
+
+
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:0.75rem;margin:1rem 0;">
+      <div>
+        <span style="font-size:0.82rem;color:#cbd5e1;">Written &amp; researched by</span>
+        <a href="/author/paul-paradis/" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:0.94rem;display:block;margin-top:0.15rem;">Paul Paradis</a>
+        <span style="font-size:0.8rem;color:#cbd5e1;">Founder &amp; Independent Researcher &middot; Last updated December 29, 2026 &middot; Verified against Public Law 119-21 &amp; CMS guidance</span>
+      </div>
+    </div>
+    <div class="sbcf-trust-block" role="note" aria-label="Article trust information">
+      <p style="font-size:0.82rem;color:#cbd5e1;margin:0.5rem 0 1rem;">Reviewed against our <a href="/editorial-policy/" class="m27-link">editorial policy</a>, <a href="/sources-methodology/" class="m27-link">sources &amp; methodology</a>, and <a href="/fact-checking/" class="m27-link">fact-checking</a> standards.</p>
+    </div>
+
+    <section class="content-section" id="old-vs-new">
+      <h2>Old Rule vs. 2027 Rule: Side-by-Side Comparison</h2>
+      <div class="m27-table-wrap">
+        <table class="m27-table">
+          <thead>
+            <tr>
+              <th>Eligibility Group</th>
+              <th>Applications Through Dec 31, 2026</th>
+              <th>Applications On or After Jan 1, 2027</th>
+              <th>Statutory Citation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Seniors (65+), Blind/Disabled (ABD), Nursing Home / Long-Term Care, Children, Pregnant</strong></td>
+              <td>Up to <strong>3 calendar months</strong> before the application month (e.g., Dec 2026 app &rarr; Sept 2026)</td>
+              <td>Up to <strong>2 calendar months</strong> before the application month (e.g., Jan 2027 app &rarr; Nov 2026)</td>
+              <td>SSA &sect;1902(a)(34)(B), &sect;1905(a) (PL 119-21 &sect;71112)</td>
+            </tr>
+            <tr>
+              <td><strong>Expansion Adults (Ages 19&ndash;64, &sect;1902(a)(10)(A)(i)(VIII))</strong></td>
+              <td>Up to <strong>3 calendar months</strong> before the application month</td>
+              <td><strong>1 calendar month</strong> before the application month (e.g., Jan 2027 app &rarr; Dec 2026)</td>
+              <td>SSA &sect;1902(a)(34)(A), &sect;1905(a) (PL 119-21 &sect;71112)</td>
+            </tr>
+            <tr>
+              <td><strong>CHIP (State-Optional Retroactive Coverage)</strong></td>
+              <td>Set by state CHIP plan / waiver</td>
+              <td>Cannot go back earlier than the <strong>2nd calendar month</strong> before the application month</td>
+              <td>SSA &sect;2102(b)(1)(B)(vi) (PL 119-21 &sect;71112(c))</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" id="nursing-home-examples">
+      <h2>Nursing Home &amp; Long-Term Care Examples (Why the Filing Month Matters)</h2>
+      <div class="m27-callout-warn">
+        <strong>Apply Before the Month Closes:</strong> The trigger under PL 119-21 &sect;71112(d) is the <strong>application date</strong>, not the date you entered the hospital or nursing home. Waiting until the next calendar month can permanently eliminate an entire month of Medicaid coverage&mdash;often $8,000 to $12,000+ in nursing home charges.
+      </div>
+      <ul>
+        <li><strong>Example 1 &mdash; December 2026 vs. January 2027 filing:</strong> A senior enters a nursing home in October 2026 and meets financial eligibility. If the family files the Medicaid application on <strong>December 31, 2026</strong>, the old 3-calendar-month rule reaches back to <strong>September 2026</strong>, covering October, November, and December. If the family waits until <strong>January 2, 2027</strong>, the new 2-calendar-month rule reaches back only to <strong>November 2026</strong>&mdash;leaving October 2026 permanently uncovered.</li>
+        <li><strong>Example 2 &mdash; Mid-2027 nursing home admission:</strong> A senior is admitted to a skilled nursing facility in February 2027 and spends down assets by February 28, 2027. To cover February 2027 under the 2027 rule, the Medicaid application must be filed no later than <strong>April 30, 2027</strong> (two calendar months after February). Filing on May 1, 2027 reaches back only to March 2027.</li>
+        <li><strong>Example 3 &mdash; Deceased applicant:</strong> Federal law (&sect;1902(a)(34)) still allows an application to be filed on behalf of a deceased individual, subject to the same 1-month or 2-month calendar lookback from the application month.</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="retro-limits">
+      <h2>Three Rules You Must Still Meet for Retroactive Medicaid</h2>
+      <ol>
+        <li><strong>Eligible in each retroactive month:</strong> You must have met your state&rsquo;s income, asset (for ABD/LTC), and residency eligibility rules during each retroactive calendar month you want covered.</li>
+        <li><strong>Medicaid-covered service:</strong> The unpaid medical or nursing home bill must be for a service covered by your state&rsquo;s Medicaid plan, furnished by a Medicaid-participating provider (or one willing to enroll/bill Medicaid).</li>
+        <li><strong>State Section 1115 waivers may limit retroactive coverage further:</strong> Some states already waive or restrict retroactive coverage for certain eligibility groups under CMS-approved &sect;1115 demonstrations. Federal law sets the maximum window&mdash;never assume more coverage than your state actually offers. Always confirm with your state Medicaid agency.</li>
+      </ol>
+    </section>
+
+    <script>
+      (function() {
+        var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        function subMonths(year, month1, delta) {
+          var idx = (year * 12 + (month1 - 1)) - delta;
+          var y = Math.floor(idx / 12);
+          var m = ((idx % 12) + 12) % 12;
+          return MONTHS[m] + ' ' + y;
+        }
+        function updateCalc() {
+          var m = parseInt(document.getElementById('retroMonth').value, 10);
+          var y = parseInt(document.getElementById('retroYear').value, 10);
+          var g = document.getElementById('retroGroup').value;
+          var isNew = y >= 2027;
+          var appLabel = MONTHS[m - 1] + ' ' + y;
+
+          var oldDelta = (g === 'chip') ? 3 : 3;
+          var newDelta = (g === 'expansion') ? 1 : 2;
+          var activeDelta = isNew ? newDelta : oldDelta;
+
+          var earliestActive = subMonths(y, m, activeDelta);
+          var earliestOld = subMonths(y, m, oldDelta);
+          var earliestNew = subMonths(y, m, newDelta);
+
+          var ruleTitle = isNew
+            ? 'New 2027 Federal Rule Applies (PL 119-21 &sect;71112)'
+            : 'Old Federal Rule Applies (Through Dec 31, 2026)';
+          var groupLabel = g === 'expansion'
+            ? 'Expansion Adult (19&ndash;64) &mdash; 1 calendar month before application month under 2027 rule'
+            : (g === 'chip'
+              ? 'CHIP (state-optional) &mdash; capped at 2nd calendar month before application month under 2027 rule'
+              : 'Senior (65+), Blind/Disabled, Nursing Home, Child, or Pregnant &mdash; 2 calendar months before application month under 2027 rule');
+
+          var box = document.getElementById('retroResult');
+          box.className = 'm27-result-box ' + (isNew ? 'warn' : 'exempt');
+          box.innerHTML =
+            '<strong>' + ruleTitle + '</strong>' +
+            '<p style="margin:0.35rem 0 0;" class="m27-muted">' + groupLabel + '</p>' +
+            '<div class="m27-result-grid">' +
+              '<div class="m27-stat"><div class="m27-stat-label">Application Month</div><div class="m27-stat-value">' + appLabel + '</div></div>' +
+              '<div class="m27-stat"><div class="m27-stat-label">Earliest Covered Month</div><div class="m27-stat-value">' + earliestActive + '</div></div>' +
+              '<div class="m27-stat"><div class="m27-stat-label">Lookback Window</div><div class="m27-stat-value">' + activeDelta + ' Calendar Month' + (activeDelta === 1 ? '' : 's') + '</div></div>' +
+            '</div>' +
+            '<p style="margin:0.4rem 0 0;"><strong>Comparison for a ' + appLabel + ' filing:</strong> Under the old rule (through Dec 31, 2026), earliest coverage would be <strong>' + earliestOld + '</strong>. Under the 2027 rule (on/after Jan 1, 2027), earliest coverage is <strong>' + earliestNew + '</strong>.</p>' +
+            '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> You must have been Medicaid-eligible in each retroactive month, the care must be a Medicaid-covered service, and some states already limit or waive retroactive coverage under Section 1115 waivers. Confirm with your state Medicaid agency.</p>';
+        }
+
+        document.getElementById('retroMonth').addEventListener('change', updateCalc);
+        document.getElementById('retroYear').addEventListener('change', updateCalc);
+        document.getElementById('retroGroup').addEventListener('change', updateCalc);
+        document.querySelectorAll('.retro-preset').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            document.getElementById('retroYear').value = btn.getAttribute('data-year');
+            document.getElementById('retroMonth').value = btn.getAttribute('data-month');
+            document.getElementById('retroGroup').value = btn.getAttribute('data-group');
+            updateCalc();
+          });
+        });
+        updateCalc();
+      })();
+    </script>
+
+    <section class="content-section" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        
+        <div class="faq-item">
+          <button type="button" class="faq-question">Is Medicaid retroactive coverage 90 days or 3 calendar months?</button>
+          <div class="faq-answer"><p>Federal law counts calendar months, not 90 days. Through December 31, 2026, Medicaid can cover care furnished in or after the third calendar month before the application month. Starting January 1, 2027, it covers the month before the application month for expansion adults and the second calendar month before the application month for everyone else (including seniors 65+ and nursing home applicants).</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">If my parent entered a nursing home in December 2026, which retroactive rule applies?</button>
+          <div class="faq-answer"><p>It depends on when the Medicaid application is filed, not when nursing home care started. An application filed on or before December 31, 2026 gets the old 3-calendar-month window (back to September 2026). An application filed in January 2027 gets the new 2-calendar-month window (back to November 2026).</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Does every state offer the full federal retroactive Medicaid window?</button>
+          <div class="faq-answer"><p>No. Federal law sets the maximum retroactive window, but some states have CMS-approved Section 1115 waivers that already restrict or waive retroactive coverage for certain eligibility groups. Always verify your state's current retroactive policy with your state Medicaid agency.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Related 2027 Medicaid Guides &amp; Tools</h2>
+      <div class="cluster-grid">
+        <a class="cluster-card" href="/medicaid/2027-changes/">
+          <h3>2027 Medicaid Law Changes Overview</h3>
+          <p>All three federal changes taking effect January 1, 2027 under Public Law 119-21</p>
+        </a>
+        <a class="cluster-card" href="/medicaid/work-requirements/">
+          <h3>Work Requirements &amp; Exemption Checker</h3>
+          <p>Interactive &ldquo;Am I exempt?&rdquo; tool, every exclusion, and 50-state + DC status table</p>
+        </a>
+        <a class="cluster-card" href="/medicaid/retroactive-coverage/">
+          <h3>Retroactive Coverage Calculator</h3>
+          <p>Check the earliest covered calendar month under old vs. 2027 rules</p>
+        </a>
+        <a class="cluster-card" href="/medicaid/">
+          <h3>Medicaid Eligibility by State</h3>
+          <p>State income limits, HCBS waivers, spend-down rules, and application guides</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="page-disclaimer">
+      <strong>Important:</strong> This guide is for educational purposes only and is not legal, financial, or medical advice. Medicaid rules vary by state and waiver. Always confirm your specific eligibility, deadlines, and documentation requirements with your state Medicaid agency.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width:960px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem 1.2rem;margin-bottom:0.8rem;font-size:0.82rem;">
+        <a href="/medicare/" style="color:var(--text-muted);text-decoration:none;">Medicare</a>
+        <a href="/medicaid/" style="color:var(--text-muted);text-decoration:none;">Medicaid</a>
+        <a href="/assisted-living/" style="color:var(--text-muted);text-decoration:none;">Assisted Living</a>
+        <a href="/social-security/" style="color:var(--text-muted);text-decoration:none;">Social Security</a>
+        <a href="/home-care/" style="color:var(--text-muted);text-decoration:none;">Home Care</a>
+        <a href="/veterans-benefits/" style="color:var(--text-muted);text-decoration:none;">Veterans Benefits</a>
+        <a href="/prescription-assistance/" style="color:var(--text-muted);text-decoration:none;">Rx Assistance</a>
+        <a href="/low-income-programs/" style="color:var(--text-muted);text-decoration:none;">Low-Income Programs</a>
+        <a href="/long-term-care/" style="color:var(--text-muted);text-decoration:none;">Long-Term Care</a>
+        <a href="/disability-benefits/" style="color:var(--text-muted);text-decoration:none;">Disability Benefits</a>
+        <a href="/senior-legal/" style="color:var(--text-muted);text-decoration:none;">Senior Legal</a>
+        <a href="/dental-vision-hearing/" style="color:var(--text-muted);text-decoration:none;">Dental, Vision &amp; Hearing</a>
+        <a href="/dual-eligible/" style="color:var(--text-muted);text-decoration:none;">Dual Eligible</a>
+        <a href="/senior-life-insurance/" style="color:var(--text-muted);text-decoration:none;">Life Insurance</a>
+        <a href="/senior-financial-assistance/" style="color:var(--text-muted);text-decoration:none;">Financial Assistance</a>
+        <a href="/medical-alert-systems/" style="color:var(--text-muted);text-decoration:none;">Medical Alerts</a>
+        <a href="/caregiver-resources/" style="color:var(--text-muted);text-decoration:none;">Caregiver Resources</a>
+        <a href="/senior-discounts/" style="color:var(--text-muted);text-decoration:none;">Senior Discounts</a>
+        <a href="/providers/" style="color:var(--text-muted);text-decoration:none;">Find Providers</a>
+        <a href="/compare/" style="color:var(--text-muted);text-decoration:none;">Compare Options</a>
+        <a href="/tools/senior-care-cost-explorer/" style="color:var(--text-muted);text-decoration:none;">Care Cost Explorer</a>
+      </div>
+      <p class="footer-text">
+        Information only &middot; Not financial, legal, tax, medical, or insurance advice &middot; Always speak with licensed professionals before making decisions.
+      </p>
+      <p class="footer-text small" style="margin-top:0.3rem;">
+        This site may earn commissions from certain recommended services. Some links on this site may be affiliate or sponsored links. We may receive compensation when you click through or make a purchase. This does not affect our editorial independence or the accuracy of our information.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem 1rem;margin-top:0.5rem;font-size:0.78rem;">
+        <a href="/about/" style="color:var(--text-muted);text-decoration:none;">About Us</a>
+        <a href="/author/paul-paradis/" style="color:var(--text-muted);text-decoration:none;">Our Author</a>
+        <a href="/editorial-policy/" style="color:var(--text-muted);text-decoration:none;">Editorial Standards</a>
+        <a href="/how-we-research/" style="color:var(--text-muted);text-decoration:none;">How We Research</a>
+        <a href="/fact-checking/" style="color:var(--text-muted);text-decoration:none;">Fact-Checking</a>
+        <a href="/privacy-policy/" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
+        <a href="/terms-of-use/" style="color:var(--text-muted);text-decoration:none;">Terms of Use</a>
+        <a href="/disclaimer/" style="color:var(--text-muted);text-decoration:none;">Disclaimer</a>
+        <a href="/contact/" style="color:var(--text-muted);text-decoration:none;">Contact</a>
+      </div>
+      <p class="footer-text small" style="margin-top:0.6rem;">
+        &copy; 2026 Senior Benefits Care Finder. For advertising and partnership inquiries only, email <a href="mailto:advertise@seniorbenefitscarefinder.com" style="color:var(--text-muted);">advertise@seniorbenefitscarefinder.com</a>.
+      </p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        this.closest('.faq-item').classList.toggle('open');
+      });
+    });
+  </script>
+  <script src="/affiliates.js" defer></script>
+</body>
+</html>
