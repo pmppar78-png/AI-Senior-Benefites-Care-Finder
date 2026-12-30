@@ -109,6 +109,64 @@ function costBasis(f) {
   return f.useCity ? 'median for the ' + f.area : f.state + ' statewide median';
 }
 
+// Each local page has its own direct answer; placeholders read the current sourced figures.
+const LOCAL_ANSWERS = {
+  "/home-care/services/idaho/": "Idaho residents who qualify for the Aged and Disabled Waiver can receive attendant care, homemaker help and respite; non-medical home care in Idaho has a median cost of {hr} an hour (CareScout 2025).",
+  "/home-care/services/illinois/": "CareScout 2025 reports Illinois median hourly rates of {hr} for non-medical care and {sk} for skilled nursing at home, while the Persons who are Elderly Waiver provides in-home service and emergency home response to eligible residents.",
+  "/home-care/services/delaware/": "Delaware residents who are elderly or physically disabled may receive personal care, home-delivered meals and respite through Diamond State Health Plan Plus; non-medical home care in Delaware has a median cost of {hr} per hour (CareScout 2025).",
+  "/home-care/services/kentucky/": "Kentucky's Home and Community Based Waiver provides attendant care, specialized respite and minor home adaptations for eligible people who need a nursing facility level of care, and skilled nursing at home in Kentucky costs a median {sk} an hour (CareScout 2025).",
+  "/home-care/services/arizona/tempe/": "Tempe families can compare non-medical home care at a Phoenix-area median of {hr} an hour with skilled nursing at {sk} an hour (CareScout 2025); eligible Arizonans may also receive home or community-based long-term care through ALTCS.",
+  "/home-care/services/wyoming/": "Wyoming's Community Choices Waiver offers eligible residents home health aide, homemaker and personal support services; non-medical home care in Wyoming has a median cost of {hr} per hour (CareScout 2025).",
+  "/home-care/services/utah/": "Utah residents aged 65 or older who need nursing-facility-level care may get companion, chore and homemaker services through the state's Waiver for Individuals Age 65 or Older; CareScout 2025 puts Utah's median for non-medical home care at {hr} an hour.",
+  "/home-care/services/kansas/": "Kansas home care includes personal care, adult day care and medication reminders through the KanCare Frail Elderly waiver for eligible residents aged 65 and older, and CareScout 2025 reports a statewide median of {hr} an hour for non-medical home care.",
+  "/home-care/services/missouri/": "Missouri's Aged and Disabled Waiver covers homemaker and chore services as well as basic and advanced respite for eligible participants; skilled nursing at home costs a median {sk} per hour in Missouri (CareScout 2025).",
+  "/home-care/services/north-dakota/": "North Dakota's Medicaid Waiver for Home and Community Based Services lists homemaker help, personal care and respite care for eligible residents; the statewide median cost of non-medical home care is {hr} an hour (CareScout 2025).",
+  "/home-care/services/illinois/naperville/": "Naperville is part of the Chicago-Naperville-Elgin area, where CareScout 2025 reports medians of {hr} an hour for non-medical home care and {sk} an hour for skilled nursing; Illinois's Persons who are Elderly Waiver also provides eligible residents with in-home service and automated medication dispensers.",
+  "/home-care/services/mississippi/": "Mississippi's Elderly and Disabled Waiver provides eligible participants with personal care, in-home respite and extended home health services; non-medical home care in Mississippi has a median cost of {hr} per hour (CareScout 2025).",
+  "/home-care/services/washington/": "Washington's COPES Waiver can provide eligible residents with home delivered meals, environmental modifications and adult day health; for medical needs at home, skilled nursing in Washington has a median cost of {sk} an hour (CareScout 2025).",
+  "/home-care/agencies/california/sacramento/": "Sacramento has {count} CMS-certified home health agencies, {nursing} of which offer nursing, and California's Multipurpose Senior Services Program Waiver provides care management and supplemental personal care to eligible adults aged 60 or older.",
+  "/home-care/agencies/colorado/denver/": "Denver families needing medical care at home can compare {count} CMS-certified home health agencies, with skilled nursing at a Denver-area median of {sk} an hour (CareScout 2025); Colorado's Elderly, Blind, and Disabled Waiver also offers eligible residents respite and home modifications.",
+  "/home-care/agencies/alabama/birmingham/": "Birmingham has {count} CMS-certified home health agencies listed on Care Compare, and Alabama's Elderly and Disabled Waiver offers another route for eligible residents, covering homemaker, personal care, skilled respite and adult companion services.",
+  "/home-care/agencies/california/san-diego/": "Of the {count} CMS-certified home health agencies in San Diego, {five} have five-star quality ratings and {nursing} offer nursing; California's MSSP Waiver separately provides care management and supplemental homemaker services to eligible adults.",
+  "/home-care/agencies/connecticut/hartford/": "Hartford has {count} CMS-certified home health agencies, all offering nursing, while Connecticut residents aged 65 and older who meet the criteria for the Connecticut Home Care Program for Elders can receive homemaker and companion services through that state program.",
+  "/home-care/agencies/ohio/toledo/": "Toledo families needing nurses can compare {nursing} certified home health agencies that offer nursing, out of {count} in the city; Ohio's PASSPORT waiver, run by the Ohio Department of Aging, pays for personal care and home-delivered meals for eligible older residents.",
+  "/home-care/agencies/alaska/anchorage/": "Anchorage has {count} CMS-certified home health agencies, and non-medical home care across Alaska has a median cost of {hr} an hour (CareScout 2025); Medicaid's Alaskans Living Independently Waiver covers host home care and respite for eligible residents.",
+  "/home-care/agencies/michigan/": "Michigan has {count} CMS-certified home health agencies, {five} of them rated five stars; non-medical help such as coordinated caregiving and adult day health may be available through the MI Choice Waiver for eligible Michigan residents.",
+  "/home-care/agencies/utah/": "Utah's {count} CMS-certified home health agencies include {nursing} that offer nursing, with skilled nursing at home costing a statewide median of {sk} an hour (CareScout 2025); eligible Utahans aged 65 or older may also receive chore and companion services through the state's senior Medicaid waiver.",
+  "/home-care/agencies/indiana/": "Indiana residents can compare {count} CMS-certified home health agencies, {five} with five-star quality ratings, and those who qualify for the PathWays for Aging Waiver may receive attendant care or adult family care through Medicaid.",
+  "/home-care/agencies/new-york/yonkers/": "Yonkers families can compare {count} CMS-certified home health agencies across New York, {five} with five-star quality ratings, while non-medical home care in the New York metro area costs a median {hr} an hour (CareScout 2025); for help with assistive technology, environmental modifications and transportation, eligible residents can turn to New York's Nursing Home Transition and Diversion Waiver.",
+  "/home-care/agencies/california/escondido/": "Escondido has {count} CMS-certified home health agencies, {nursing} of which provide nursing, and skilled nursing in the San Diego metro area costs a median {sk} per hour (CareScout 2025); California's MSSP Waiver may cover care management for eligible adults aged 60 or older.",
+  "/home-care/agencies/iowa/": "Iowa has {count} CMS-certified home health agencies offering medical home health, including {five} rated five stars, while Iowa's HCBS Elderly Waiver covers home health aide, homemaker and nursing care for eligible residents aged 65 or older.",
+  "/home-care/cost/hawaii/honolulu/": "Non-medical home care in Urban Honolulu costs a median {hr} an hour, or {mo} a month for 44 hours a week (CareScout 2025); skilled nursing there is {sk} an hour, and Hawaii Medicaid delivers long-term services and supports through QUEST Integration.",
+  "/home-care/cost/florida/": "Florida families paying {hr} an hour, the statewide median for non-medical home care, would spend {mo} monthly for 44 hours a week (CareScout 2025); Florida Medicaid's SMMC LTC program can cover home and community-based long-term care but has a waitlist.",
+  "/home-care/cost/oregon/portland/": "Portland-area home care costs a median {hr} per hour, or {mo} a month for 44 hours weekly (CareScout 2025), against {ad} a month for adult day care; Oregon Medicaid's Aged and Physically Disabled Waiver serves eligible people who need a nursing facility level of care.",
+  "/home-care/cost/kansas/wichita/": "In the Wichita area, 44 hours of weekly non-medical home care costs a median {mo} per month at {hr} an hour (CareScout 2025); financially eligible Kansas residents can apply through an Aging and Disability Resource Center for the Frail Elderly waiver, which covers personal care and adult day care.",
+  "/home-care/cost/texas/san-antonio/": "San Antonio-area home care has a median cost of {hr} an hour and {mo} a month for 44 hours a week (CareScout 2025); Texans with full Medicaid eligibility can be placed on the STAR+PLUS HCBS interest list for personal assistance and home-delivered meals.",
+  "/home-care/cost/wisconsin/": "Wisconsin's median non-medical home care rate is {hr} per hour, bringing 44 hours of weekly care to {mo} a month (CareScout 2025), while the Family Care Waiver covers adult day care, respite and assistive technology for eligible Medicaid members.",
+  "/home-care/cost/kentucky/": "Kentucky residents pay a median {hr} an hour for non-medical home care, or {mo} monthly at 44 hours a week, compared with {sk} an hour for skilled nursing at home (CareScout 2025); the state's Home and Community Based Waiver covers attendant care for eligible people.",
+  "/home-care/cost/california/long-beach/": "Long Beach families can use the Los Angeles metro median of {hr} an hour to budget for non-medical home care, or {mo} per month for 44 hours a week (CareScout 2025); eligible Californians aged 60 or older may receive care management through the MSSP Waiver.",
+  "/home-care/cost/illinois/": "Home care in Illinois costs a median {mo} a month for 44 hours of non-medical help each week, compared with {ad} a month for adult day care (CareScout 2025); the hourly home care median is {hr}.",
+  "/home-care/cost/texas/austin/": "Austin-area non-medical home care has a median rate of {hr} an hour, equivalent to {mo} a month for 44 hours weekly (CareScout 2025); Texas STAR+PLUS HCBS covers personal assistance, home-delivered meals and minor home modifications for eligible adults with full Medicaid.",
+  "/home-care/cost/new-jersey/": "In New Jersey, non-medical home care costs a median {hr} per hour, or {mo} a month for 44 hours a week, and skilled nursing costs {sk} per hour (CareScout 2025); NJ FamilyCare's MLTSS program provides long-term care at home or in residential settings.",
+  "/home-care/cost/new-mexico/albuquerque/": "Albuquerque families would pay a median {mo} monthly for 44 hours of non-medical home care each week at {hr} an hour (CareScout 2025); New Mexico Health Care Authority members may instead receive in-home supports through Turquoise Care's Community Benefit.",
+  "/home-care/cost/arizona/tucson/": "Tucson-area non-medical home care costs a median {hr} an hour, or {mo} a month for 44 hours a week, while skilled nursing at home has a median of {sk} an hour (CareScout 2025); ALTCS covers home and community-based care for eligible Arizonans with age-related or physical disabilities.",
+  "/home-care/cost/kentucky/louisville/": "Louisville-area home care costs a median {hr} per hour for non-medical help, totaling {mo} a month for 44 hours weekly (CareScout 2025); Kentucky's Home and Community Based Waiver may pay for attendant care and specialized respite for people who need nursing-facility-level care.",
+  "/home-care/cost/iowa/": "Iowa families pay a median {hr} an hour for non-medical home care, or {mo} per month for 44 hours a week (CareScout 2025), whereas adult day care has a median monthly cost of {ad}; the HCBS Elderly Waiver also covers homemaker and home health aide services for eligible Iowans.",
+  "/assisted-living/respite-care/idaho/boise/": "Respite care gives Boise caregivers a temporary break, and eligible Idaho residents can receive respite, adult day health or adult residential care through the Aged and Disabled Waiver.",
+  "/assisted-living/respite-care/indiana/": "Indiana caregivers can take a break by using adult day care, which costs a median {ad} a month statewide (CareScout 2025); the PathWays for Aging Waiver also lists adult day service and adult family care for eligible participants.",
+  "/assisted-living/respite-care/kentucky/louisville/": "Louisville caregivers can get temporary relief through respite care; Kentucky's Home and Community Based Waiver includes specialized respite and adult day health for eligible participants.",
+  "/assisted-living/respite-care/michigan/grand-rapids/": "Grand Rapids caregivers can take time off while a senior receives temporary care, including respite or coordinated caregiving through Michigan's MI Choice Waiver for people who qualify.",
+  "/assisted-living/respite-care/indiana/indianapolis/": "Indianapolis caregivers can use adult day care for a daytime break at a metro median of {ad} per month (CareScout 2025), and Indiana's PathWays for Aging Waiver also lists adult day service for eligible participants.",
+  "/assisted-living/respite-care/ohio/columbus/": "Columbus caregivers can arrange temporary help through adult day programs, which have a local median cost of {ad} a month (CareScout 2025); Ohio's PASSPORT waiver also pays for in-home personal care for eligible older adults.",
+  "/assisted-living/respite-care/north-carolina/raleigh/": "Raleigh caregivers can use respite care for a temporary break, with options including adult day health and CAP in-home aide services for eligible members of North Carolina's Community Alternatives Program for Disabled Adults.",
+  "/assisted-living/respite-care/texas/dallas/": "Dallas caregivers can get short-term relief through respite care, which Texas STAR+PLUS HCBS covers for eligible adults; people join the program's interest list through Texas Health and Human Services or a STAR+PLUS health plan.",
+  "/assisted-living/respite-care/tennessee/knoxville/": "Knoxville caregivers can take a temporary break while the senior attends adult day care, at a Knoxville-area median of {ad} a month (CareScout 2025); longer-term support at home or in the community is available to eligible adults through TennCare CHOICES.",
+  "/assisted-living/respite-care/ohio/": "Ohio family caregivers can take a break with respite care; PASSPORT, run by the Ohio Department of Aging, pays for personal care and homemaker services for eligible older Ohioans, and adult day care in the state costs a median {ad} a month (CareScout 2025).",
+  "/assisted-living/respite-care/arizona/scottsdale/": "Scottsdale caregivers can use Phoenix-area adult day care for daytime relief at a median {ad} per month (CareScout 2025), and eligible Arizonans who need nursing-facility-level care may receive community-based services through ALTCS.",
+  "/assisted-living/respite-care/ohio/cleveland/": "Cleveland caregivers can take a break with respite care; PASSPORT covers home-delivered meals and homemaker services for eligible older Ohioans, and adult day care in the Cleveland area costs a median {ad} a month (CareScout 2025).",
+  "/assisted-living/respite-care/texas/houston/": "Houston family caregivers can take a temporary break using respite care, and Houston-area adult day care costs a median {ad} a month (CareScout 2025); eligible Texans can also seek respite through STAR+PLUS HCBS."
+};
+
 function content(url, index) {
   const f = facts(url);
   const v = index % 3;
@@ -290,6 +348,26 @@ function content(url, index) {
     throw new Error('Unsupported type ' + url);
   }
 
+  if (LOCAL_ANSWERS[url]) {
+    const values = { hr, mo, sk: has(f.skilled) ? usd(f.skilled) : null, ad: has(f.adultDay) ? usd(f.adultDay) : null };
+    if (f.type === 'agencies') {
+      const cms = readJSON('data/cms/hh-' + f.slug + '.json');
+      let list = f.city ? cms.agencies.filter(a => String(a.c || '').toLowerCase() === f.city.toLowerCase()) : [];
+      if (!list.length) list = cms.agencies;
+      values.count = num(list.length);
+      values.five = num(list.filter(a => a.q === 5).length);
+      values.nursing = num(list.filter(a => a.nu === 1).length);
+      if (url === '/home-care/agencies/connecticut/hartford/' && !list.every(a => a.nu === 1)) throw new Error(url + ': Hartford nursing data changed');
+    }
+    const direct = LOCAL_ANSWERS[url].replace(/\{(\w+)\}/g, (_, key) => {
+      if (values[key] === undefined || values[key] === null) throw new Error(url + ': missing value ' + key);
+      return values[key];
+    });
+    const benchmark = f.type === 'respite' ? ' As a cost benchmark, non-medical in-home care in ' + (f.useCity ? 'the ' + f.area : f.state) + ' has a median cost of ' + hr + ' per hour (CareScout 2025).' : '';
+    answer = direct + benchmark;
+    if (f.type === 'respite') waiverText = '';
+  }
+
   // Show the geographic basis only where rows differ, keeping the snippet compact.
   const areas = new Set(rows.filter(r => !r[3] && r[2]).map(r => r[2]));
   const cell = 'padding:0.4rem 0.6rem;border-bottom:1px solid rgba(128,128,128,0.35);text-align:left;vertical-align:top;white-space:normal;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;';
@@ -305,15 +383,28 @@ function content(url, index) {
   if (!f.hub) {
     const hub = '/' + url.split('/').filter(Boolean).slice(0, 2).join('/') + '/';
     const labels = {
-      services: 'Compare in-home care services and personal care options across the US',
-      agencies: 'See how to choose home care agencies in any state',
+      services: 'National in-home care guide',
+      agencies: 'National guide to care agencies',
       cost: 'Compare in-home care costs by state',
-      respite: 'Read the national guide to respite care and compare states'
+      respite: 'National respite care guide'
     };
     link = '<p style="margin:0.5rem 0 0;font-size:0.92rem;"><a href="' + hub + '">' + labels[f.type] + '</a></p>';
   }
-  const note = '<p style="margin:0.6rem 0 0;font-size:0.86rem;">Cost figures: ' + esc(costBasis(f)) + ' unless marked otherwise. Sources: ' +
+  let note = '<p style="margin:0.6rem 0 0;font-size:0.86rem;">Cost figures: ' + esc(costBasis(f)) + ' unless marked otherwise. Sources: ' +
     cites.map(c => A(c[0], c[1])).join('; ') + '.</p>';
+  if (!f.hub || f.type !== 'respite') {
+    const geography = f.hub ? 'United States' : f.area;
+    const localCites = cites.map(c => {
+      if (c[0] === careCompare && !f.hub) {
+        const released = readJSON('data/cms/hh-' + f.slug + '.json').released;
+        return A(c[0], 'Medicare Care Compare, released ' + released);
+      }
+      return A(c[0], c[1]);
+    });
+    note = '<div style="margin:0.6rem 0 0;font-size:0.86rem;"><p style="margin:0;">Cost medians: ' + esc(geography) + '.</p>' +
+      '<p style="margin:0.4rem 0 0;">Sources:</p><ul style="margin:0;padding-left:1.2rem;">' +
+      localCites.map(c => '<li>' + c + '</li>').join('') + '</ul></div>';
+  }
   // On national pages the same median is labeled national everywhere.
   const html = '<!-- pr3-ctr-start --><p class="engine-intro" style="font-size:1.02rem;line-height:1.6;margin:0.5rem 0 0.85rem;">' + esc(answer) + '</p>' +
     '<div class="pr3-quick-facts" style="border:1px solid rgba(128,128,128,0.45);border-radius:0.75rem;padding:0.75rem 0.9rem;margin:0 0 1.25rem;">' +
@@ -374,7 +465,11 @@ function transform(html, url, index) {
   let after = out.slice(h1End + 5);
   const parts = url.split('/').filter(Boolean);
 
-  if (parts.length === 2) {
+  if (parts.length === 2 && parts[0] === 'home-care') {
+    const byline = /^(\s*<p class="page-byline"[\s\S]*?<\/p>)/.exec(after);
+    if (!byline) throw new Error(url + ': missing hub byline');
+    after = byline[1] + '\n    ' + c.html + after.slice(byline[1].length);
+  } else if (parts.length === 2) {
     const lead = /^(\s*<p class="page-byline"[\s\S]*?<\/p>)\s*<p>Select your state to explore[\s\S]*?<\/p>\s*(<!-- WAVE1_HUB_GUIDE_START -->)\s*<section class="section hub-direct-answer"[^>]*>[\s\S]*?<\/section>/.exec(after);
     if (!lead) throw new Error(url + ': unexpected hub introduction');
     after = after.replace(lead[0], () => lead[1] + '\n    ' + c.html + '\n    ' + lead[2]);
