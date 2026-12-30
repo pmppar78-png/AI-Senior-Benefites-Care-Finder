@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules</title>
+  <title>Medicaid Retroactive Coverage 2027: Calculator &amp; New Rules</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples." />
   <meta name="author" content="Paul Paradis" />
   <link rel="canonical" href="https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/" />
-  <meta property="og:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules" />
+  <meta property="og:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Rules" />
   <meta property="og:description" content="Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples." />
   <meta property="og:url" content="https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/" />
   <meta property="og:type" content="article" />
@@ -15,7 +15,7 @@
   <meta property="article:author" content="https://seniorbenefitscarefinder.com/author/paul-paradis/" />
   <meta property="article:modified_time" content="2026-12-29" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Calendar-Month Rules" />
+  <meta name="twitter:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Rules" />
   <meta name="twitter:description" content="Calculate the earliest calendar month Medicaid can cover under old vs. 2027 federal rules (PL 119-21 §71112). Includes senior, nursing home, and expansion adult examples." />
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/engine.css" />
@@ -260,6 +260,32 @@
       color: #f8fafc;
       font-size: 0.92rem;
     }
+    .m27-toc {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 0.8rem;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1.4rem;
+    }
+    .m27-toc-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fde68a;
+      margin: 0 0 0.5rem;
+    }
+    .m27-toc ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+    }
+    .m27-toc a { color: #7dd3fc; text-decoration: none; }
+    .m27-toc a:hover { color: #fde68a; text-decoration: underline; }
     @media (max-width: 600px) {
       .m27-tool-card { padding: 1rem 0.9rem; }
       .m27-table th, .m27-table td { padding: 0.55rem 0.5rem; font-size: 0.83rem; }
@@ -433,6 +459,17 @@
       <div class="m27-answer-label">Direct Answer</div>
       <p style="margin:0;">Medicaid retroactive coverage is counted in <strong>calendar months</strong>, not &ldquo;90 days,&rdquo; and is triggered by your <strong>application date</strong>, not the date care began. For applications filed <strong>through December 31, 2026</strong>, federal law allows up to <strong>3 calendar months</strong> before the application month. For applications filed <strong>on or after January 1, 2027</strong>, coverage reaches back to the <strong>month before</strong> the application month for expansion adults (19&ndash;64), and to the <strong>second month before</strong> the application month for everyone else&mdash;including seniors 65+, blind/disabled adults, nursing home applicants, children, and pregnant people.</p>
     </div>
+
+    <nav class="m27-toc" aria-label="On this page">
+      <div class="m27-toc-title">On This Page</div>
+      <ul>
+        <li><a href="#retro-calculator">Retroactive Calculator</a></li>
+        <li><a href="#old-vs-new">Old vs. 2027 Rules</a></li>
+        <li><a href="#nursing-home-examples">Nursing Home Examples</a></li>
+        <li><a href="#retro-limits">3 Rules to Qualify</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
 
     <section class="m27-tool-card" id="retro-calculator" aria-labelledby="calc-heading">
       <h2 id="calc-heading">Interactive Medicaid Retroactive Coverage Calculator</h2>
