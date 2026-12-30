@@ -185,6 +185,48 @@ function run() {
         money(senior.otherHouseholdGrossLimit['1']) + ' for one person and ' + money(senior.otherHouseholdGrossLimit['2']) +
         ' for two.</p>';
       html = html.replace(paras[0], () => updated);
+      const cola = src('usda_snap_fy27_cola').url;
+      if (!html.includes('href="' + esc(cola) + '"')) fail('USDA COLA source missing on Illinois page');
+      const usdaLabel = cite('usda_snap_fy27_cola', 'USDA FY2027 federal standard deduction');
+      const federalDeduction = money(fed.standardDeduction1to3);
+      const once = (a, b) => {
+        if (html.split(a).length !== 2) fail('Expected one Illinois text match: ' + a);
+        html = html.replace(a, () => b);
+      };
+      once('<td>Deduction IDHS takes for households up to three</td><td>' + federalDeduction + '</td>',
+        '<td>' + usdaLabel + ' (households up to three)</td><td>' + federalDeduction + '</td>');
+      once('<td>IDHS uses the federal ' + federalDeduction + ' allowance here</td>',
+        '<td>' + usdaLabel + ' (' + federalDeduction + ')</td>');
+      const deductionTable = html.indexOf('<td>' + usdaLabel + ' (households up to three)');
+      const tableEnd = html.indexOf('</table></div>', deductionTable);
+      if (deductionTable < 0 || tableEnd < 0) fail('Illinois deduction table missing');
+      const insertAt = tableEnd + '</table></div>'.length;
+      const note = '<p>IDHS\'s ' + cite('idhs_snap_mr_26_26', 'Manual Release #26.26') +
+        ' lists ' + money(senior.idhsStandardDeduction1to3) + ' as the standard deduction for households of one to three people.</p>';
+      html = html.slice(0, insertAt) + note + html.slice(insertAt);
+
+      const oldFaq = 'USDA lists 165% of poverty for Illinois BBCE, and IDHS also publishes a 200% table for households with a member 60 or older or disabled. A household above both can still be evaluated on net income under federal rules.';
+      const newFaq = 'The ' + senior.grossLimitPct + '% FPL gross income limit (' + v.gross +
+        ' for one person) applies to households with a member age 60 or older or with a disability. The ' +
+        senior.otherHouseholdGrossLimitPct + '% FPL gross income limit (' + money(senior.otherHouseholdGrossLimit['1']) +
+        ' for one person) applies to other households. A household above both can still be evaluated on net income under federal rules.';
+      // One visible answer and one FAQPage JSON-LD answer.
+      if (html.split(oldFaq).length !== 3 || !html.includes('<p>' + oldFaq + '</p>') ||
+          !html.includes(JSON.stringify(oldFaq))) fail('Illinois FAQ text or JSON-LD missing');
+      html = html.split('<p>' + oldFaq + '</p>').join('<p>' + esc(newFaq) + '</p>');
+      html = html.split('"text": ' + JSON.stringify(oldFaq)).join('"text": ' + JSON.stringify(newFaq));
+      if (html.includes(oldFaq)) fail('Illinois FAQ JSON-LD was not updated');
+      once("lists Illinois as extending broad-based categorical eligibility to all households at 165% of poverty with no asset limit. For FY2027 that works out to ",
+        "lists Illinois broad-based categorical eligibility at 165% of poverty with no asset limit. Under IDHS rules, 165% applies only to households without an older or disabled member. For FY2027 that is ");
+
+      const oldSources = cite('usda_snap_fy27_allot', 'USDA FY2027 maximum allotments') + ' and ' +
+        cite('idhs_snap_mr_26_26', 'IDHS Manual Release #26.26') + ', ' +
+        cite('idhs_snap_dhs_124_1026', 'IDHS DHS 124 SNAP card (October 2026)') + '.</p>';
+      const newSources = cite('usda_snap_fy27_allot', 'USDA FY2027 maximum allotments') + ', ' +
+        cite('idhs_snap_mr_26_26', 'IDHS Manual Release #26.26') + ', ' +
+        cite('idhs_snap_dhs_124_1026', 'IDHS DHS 124 SNAP card (October 2026)') + ' and ' +
+        '<a href="' + esc(sn.agencyUrl) + '" rel="noopener">IDHS SNAP page</a>.</p>';
+      once(oldSources, newSources);
     }
 
     if (binder) {
@@ -215,6 +257,65 @@ function run() {
       backlinks.map(b => '<li><a href="' + b.url + '">' + esc(b.label) + '</a></li>').join('') +
       '</ul></section>\n<!-- pr4-snap-screener-end -->\n      ';
     screener = screener.slice(0, at) + section + screener.slice(at);
+    {
+      const il = data.states.IL.snap.elderlyDisabledIncome || fail('Missing Illinois screener data');
+      const chart = {
+        senior: { pct: il.grossLimitPct, limits: [0] },
+        other: { pct: il.otherHouseholdGrossLimitPct, limits: [0] },
+        source: src('idhs_snap_mr_26_26').url
+      };
+      for (let n = 1; n <= 4; n++) {
+        money(il.grossLimit[String(n)]);
+        money(il.otherHouseholdGrossLimit[String(n)]);
+        chart.senior.limits.push(il.grossLimit[String(n)]);
+        chart.other.limits.push(il.otherHouseholdGrossLimit[String(n)]);
+      }
+      const screenerChanges = [
+              [
+                      "              <option value=\"60\">60–64 (SNAP senior rules)</option>\n              </select>\n            </div>\n",
+                      "              <option value=\"60\">60–64 (SNAP senior rules)</option>\n              </select>\n            </div>\n            <div class=\"tool-field\" id=\"scIllinoisField\" style=\"display:none;\">\n              <label for=\"scIllinois\">Illinois SNAP household type</label>\n              <select id=\"scIllinois\" name=\"illinoisHousehold\">\n                <option value=\"senior\">Has a member age 60+ or with a disability (200% FPL)</option>\n                <option value=\"other\">No member age 60+ or with a disability (165% FPL)</option>\n              </select>\n            </div>\n"
+              ],
+              [
+                      "    function evaluate(stateCode, age, hh, inc, med) {",
+                      "    var ILLINOIS_SNAP = __ILLINOIS_DATA__;\n    function evaluate(stateCode, age, hh, inc, med, illinoisHousehold) {"
+              ],
+              [
+                      "      var bbceGross = bbcePct > 0 ? Math.round(netLimit * (bbcePct / 100)) : 0;",
+                      "      var bbceGross = bbcePct > 0 ? Math.round(netLimit * (bbcePct / 100)) : 0;\n      var illinois = null;\n      if (st[0] === \"IL\") {\n        var illinoisSenior = illinoisHousehold === \"senior\" ? true : illinoisHousehold === \"other\" ? false : Number(age) >= 60;\n        illinois = illinoisSenior ? ILLINOIS_SNAP.senior : ILLINOIS_SNAP.other;\n        bbcePct = illinois.pct;\n        bbceGross = illinois.limits[hhIdx];\n      }"
+              ],
+              [
+                      "      var estNetSnap = Math.max(0, inc - stdDed - medDed);",
+                      "      if (illinois && illinois === ILLINOIS_SNAP.other) {\n        medDed = 0;\n        medNote = \"Medical expenses are not deducted because this household has no member age 60+ or with a disability.\";\n      }\n      var estNetSnap = Math.max(0, inc - stdDed - medDed);"
+              ],
+              [
+                      "      snapText += (bbcePct > 0 ?",
+                      "      if (illinois) {\n        if (illinois === ILLINOIS_SNAP.other) {\n          if (inc > bbceGross) {\n            snapStatus = \"pill-info\";\n            snapLabel = \"Above Illinois Gross Income Limit\";\n            snapText = \"Gross income of \" + fmt(inc) + \"/mo is above the Illinois limit of \" + fmt(bbceGross) + \"/mo for this household. \";\n          } else if (snapLabel === \"Possible with Shelter Costs\") {\n            snapText = \"Gross income is at or below the Illinois limit. Estimated net income is \" + fmt(estNetSnap) + \"/mo vs. the \" + fmt(netLimit) + \"/mo net ceiling; check with IDHS about other allowable deductions. \";\n          }\n          snapText += \"Illinois uses \" + bbcePct + \"% FPL for households without a member age 60+ or with a disability: gross income limit \" + fmt(bbceGross) + \"/mo. \";\n        } else {\n          snapText += \"Illinois uses \" + bbcePct + \"% FPL for households with a member age 60+ or with a disability: gross income limit \" + fmt(bbceGross) + \"/mo. \";\n        }\n        snapText += '<a href=\"' + ILLINOIS_SNAP.source + '\" rel=\"noopener\">IDHS Manual Release #26.26</a>. ' + medNote;\n      } else snapText += (bbcePct > 0 ?"
+              ],
+              [
+                      "      var res = evaluate(stateCode, age, hh, inc, med);",
+                      "      var illinoisField = document.getElementById('scIllinoisField');\n      var illinoisSelect = document.getElementById('scIllinois');\n      illinoisField.style.display = stateCode === 'IL' ? '' : 'none';\n      var res = evaluate(stateCode, age, hh, inc, med, stateCode === 'IL' ? illinoisSelect.value : undefined);"
+              ],
+              [
+                      "(locVal ? \"&loc=\" + encodeURIComponent(locVal) : \"\");",
+                      "(locVal ? \"&loc=\" + encodeURIComponent(locVal) : \"\") + (stateCode === \"IL\" && illinoisSelect.value === \"other\" ? \"&ilhh=other\" : \"\");"
+              ],
+              [
+                      "      if (params.get(\"loc\") && document.getElementById('scLoc')) {",
+                      "      document.getElementById('scIllinois').value = params.get('state') === 'IL' && params.get('ilhh') === 'other' ? 'other' : 'senior';\n      if (params.get(\"loc\") && document.getElementById('scLoc')) {"
+              ],
+              [
+                      "['scState','scAge','scHh','scInc','scMed','scLoc']",
+                      "['scState','scAge','scIllinois','scHh','scInc','scMed','scLoc']"
+              ]
+      ];
+      for (const [before, replacement] of screenerChanges) {
+        if (screener.split(before).length !== 2) fail('Expected one screener text match: ' + before);
+        const after = replacement.replace('__ILLINOIS_DATA__', () => JSON.stringify(chart))
+          .replace('(200% FPL)</option>', '(' + il.grossLimitPct + '% FPL)</option>')
+          .replace('(165% FPL)</option>', '(' + il.otherHouseholdGrossLimitPct + '% FPL)</option>');
+        screener = screener.replace(before, () => after);
+      }
+    }
     writes.set(screenerFile, updateDates(screener, '/tools/benefits-screener/'));
   }
 
