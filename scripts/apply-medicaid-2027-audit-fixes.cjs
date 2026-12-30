@@ -1197,3 +1197,6 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
 
 // PR 3: improve search snippets and opening answers on selected home-care and respite pages.
 require('./apply-pr3-homecare-ctr.cjs');
+
+// PR 4: targeted SNAP search and content improvements.
+require("./apply-pr4-snap.cjs");

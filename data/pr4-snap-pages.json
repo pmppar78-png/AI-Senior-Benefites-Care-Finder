@@ -1,0 +1,102 @@
+{
+  "note": "PR 4: SNAP state pages selected from the December 30, 2026 traffic and revenue audit and Search Console. Dollar amounts are read at build time from engines/data/sources/senior-benefits-sourced-2026.json. Tokens: {net}, {net2}, {gross}, {gross2}, {max}, {max2}.",
+  "date": "2026-12-30",
+  "dateLabel": "December 30, 2026",
+  "pages": [
+    {
+      "state": "wisconsin",
+      "program": "FoodShare",
+      "preserveMetadata": true,
+      "netIncomeRule": "For FoodShare applicants in Wisconsin, the state BBCE limit is 200% of poverty; separately, regular federal rules exempt a household with an older or disabled member from the federal gross income test but still require its income after deductions to meet this net income limit.",
+      "screenerText": "Before applying through ACCESS Wisconsin, [[screen your FoodShare eligibility]] by comparing your household income after deductions with the {net} one-person or {net2} two-person net limit."
+    },
+    {
+      "state": "michigan",
+      "program": "Food Assistance Program",
+      "title": "SNAP for Seniors in Michigan: {gross} FY2027 Limit",
+      "description": "Michigan SNAP for seniors in FY2027: {gross} monthly gross income limit for one person, up to {max} a month. See Food Assistance Program rules and MI Bridges.",
+      "netIncomeRule": "For an MDHHS Food Assistance Program case decided under regular federal rules, having a household member who is elderly or disabled removes the federal gross income test, leaving the net income limit above as the income requirement.",
+      "screenerText": "If you plan to apply on MI Bridges, first [[check your likely benefits with the household screener]] using your income and medical expenses; an eligible one-person Michigan household can receive at most {max} a month."
+    },
+    {
+      "state": "florida",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Florida: {gross} FY2027 Limit",
+      "description": "Florida SNAP for seniors in FY2027: {gross} gross monthly income limit for one person and up to {max} in benefits. See how to apply through MyACCESS after SUNCAP.",
+      "netIncomeRule": "Florida DCF now takes regular SNAP applications, including from people formerly enrolled in SUNCAP, and under regular federal rules a household with someone age 60 or older or disabled meets the income requirement through this net income test alone, without the federal gross income test.",
+      "screenerText": "Gather your income and expense figures and [[try the benefits screener]] before filing through MyACCESS for regular Florida SNAP."
+    },
+    {
+      "state": "new-jersey",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in New Jersey: {gross} FY2027 Limit",
+      "description": "New Jersey SNAP for seniors in FY2027: {gross} monthly gross income limit for one person and up to {max} in benefits. Learn about the state minimum and MyNJHelps.",
+      "netIncomeRule": "New Jersey county welfare agencies administer SNAP with a 185% BBCE gross limit; if they use regular federal rules, income deductions matter because households with an older or disabled member are tested on this net income limit rather than under the federal gross income test.",
+      "screenerText": "To help decide whether to apply in MyNJHelps, [[review your household eligibility in the benefits screener]], including whether your income is within New Jersey's {pct}% BBCE limit of {gross} for one person."
+    },
+    {
+      "state": "south-carolina",
+      "program": "SNAP",
+      "title": "South Carolina SNAP for Seniors: FY2027 {net} Limit",
+      "description": "South Carolina SNAP for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} monthly. See DSS deductions and application steps.",
+      "netIncomeRule": "South Carolina DSS uses a 130% BBCE gross limit, distinct from the regular federal pathway where a household with someone age 60 or older or disabled is exempt from the federal gross income test but must pass this net income test.",
+      "screenerText": "If your gross income exceeds South Carolina's {pct}% BBCE limit of {gross} for one person, [[use the benefits screener]] before applying on the SC DSS Benefits Portal to see whether deductions could bring your net income within the federal limit."
+    },
+    {
+      "state": "north-carolina",
+      "program": "Food and Nutrition Services",
+      "title": "SNAP for North Carolina Seniors: FY2027 {gross} Limit",
+      "description": "North Carolina SNAP for seniors in FY2027: {gross} monthly gross income limit for one person and up to {max} a month. See Food and Nutrition Services rules.",
+      "netIncomeRule": "When a North Carolina county DSS uses regular federal rules for Food and Nutrition Services, the federal gross income test is skipped if anyone in the household is 60 or older or disabled, whereas this net income test still applies.",
+      "screenerText": "Use [[the benefits screener]] to estimate your eligibility for Food and Nutrition Services before submitting an ePASS application to your North Carolina county."
+    },
+    {
+      "state": "california",
+      "program": "CalFresh",
+      "title": "CalFresh for California Seniors: {gross} FY2027 Limit",
+      "description": "CalFresh for California seniors in FY2027: {gross} gross monthly income limit for one person and up to {max} a month. See county applications and deductions.",
+      "netIncomeRule": "A California county processing CalFresh under regular federal rules will not apply the federal gross income test to households with an older or disabled member, but those households still need to meet this net income limit.",
+      "screenerText": "[[Compare your household income in the benefits screener]] with California's CalFresh limits before filing through BenefitsCal for your county to process the application."
+    },
+    {
+      "state": "pennsylvania",
+      "program": "SNAP",
+      "title": "SNAP for Pennsylvania Seniors: {gross} FY2027 Limit",
+      "description": "Pennsylvania SNAP for seniors in FY2027: {gross} gross monthly income limit for one person, up to {max} a month. See Simple SNAP and COMPASS application steps.",
+      "netIncomeRule": "Pennsylvania's Simple SNAP application is for households where everyone is 60 or older or disabled; regular federal rules do not impose the federal gross income test on households with an older or disabled member, but they do require compliance with this net income limit.",
+      "screenerText": "If everyone in your household is 60 or older or disabled, [[check your eligibility with the benefits screener]] before preparing Pennsylvania's Simple SNAP application or filing in COMPASS."
+    },
+    {
+      "state": "oklahoma",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Oklahoma: FY2027 {net} Net Limit",
+      "description": "Oklahoma SNAP for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} a month. See deductions and apply through OKDHSLive.",
+      "netIncomeRule": "Earning more than the {gross} OKDHS BBCE limit for one person does not automatically rule out an Oklahoma household with an older or disabled member, because regular federal rules exempt such households from the federal gross income test and instead use this net income limit.",
+      "screenerText": "Oklahoma retirees whose Social Security or pension is above the {gross} one-person BBCE limit can [[check their net income and deductions in the benefits screener]] before applying through OKDHSLive."
+    },
+    {
+      "state": "illinois",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Illinois: {gross} FY2027 Limit",
+      "description": "Illinois SNAP for seniors in FY2027: IDHS sets a {gross} monthly gross income limit for one person, with benefits up to {max}. See senior rules and how to apply.",
+      "netIncomeRule": "IDHS's 200% limit is a state categorical eligibility standard; under regular federal rules, an Illinois household with someone age 60 or older or disabled avoids the federal gross income test but must meet this net income limit.",
+      "screenerText": "Before starting an application in ABE, [[run the benefits screener]] and compare the result with IDHS's senior and disabled household gross limits of {gross} for one person and {gross2} for two."
+    },
+    {
+      "state": "idaho",
+      "program": "SNAP",
+      "title": "SNAP for Seniors in Idaho: {net} FY2027 Net Limit",
+      "description": "Idaho SNAP for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} a month. See asset rules and medical deductions.",
+      "netIncomeRule": "IDHW uses regular federal rules because Idaho has no BBCE program: households with an older or disabled member must satisfy this net income test, without also having to pass the federal gross income test.",
+      "screenerText": "[[Screen your household income]] before contacting IDHW, which applies regular federal rules and the {assets} countable asset limit to Idaho households with an older or disabled member."
+    },
+    {
+      "state": "kansas",
+      "program": "Food Assistance",
+      "title": "Kansas Food Assistance for Seniors: Up to {max}",
+      "description": "Kansas Food Assistance (SNAP) for seniors in FY2027: {net} federal net monthly income limit for one person, up to {max} monthly. See asset rules and DCF filing.",
+      "netIncomeRule": "Kansas DCF waives the federal gross income test for Food Assistance households that include an older or disabled person, as regular federal rules require, while keeping this limit on those households' net income.",
+      "screenerText": "Prepare for a DCF Food Assistance application by [[entering your income in the benefits screener]], keeping in mind that Kansas counts assets against a {assets} federal limit for households with an older or disabled member."
+    }
+  ]
+}

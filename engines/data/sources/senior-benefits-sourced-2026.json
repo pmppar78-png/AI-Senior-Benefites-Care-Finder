@@ -102,6 +102,18 @@
    "title": "USDA FNA, SNAP FY2027 Maximum Allotments and Deductions",
    "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-fy27maximumAllotments-deductions.pdf"
   },
+  "idhs_snap_mr_26_26": {
+   "title": "Illinois Department of Human Services, Manual Release #26.26: October 2026 SNAP Adjustments due to COLA",
+   "url": "https://www.dhs.state.il.us/page.aspx?item=180098"
+  },
+  "idhs_snap_dhs_124_1026": {
+   "title": "Illinois Department of Human Services, DHS 124 SNAP Program (effective October 2026)",
+   "url": "https://www.dhs.state.il.us/page.aspx?item=33412"
+  },
+  "usda_snap_fy27_cola": {
+   "title": "USDA FNA, SNAP Cost-of-Living Adjustment (COLA) Information, Fiscal Year 2027",
+   "url": "https://www.fns.usda.gov/snap/allotment/cola"
+  },
   "usda_snap_directory": {
    "title": "USDA FNA, SNAP State Directory of Resources",
    "url": "https://www.fns.usda.gov/snap/state-directory"
@@ -2017,6 +2029,28 @@
      "noAssetLimit": true,
      "source": [
       "usda_bbce_nov2026"
+     ]
+    },
+    "elderlyDisabledIncome": {
+     "grossLimitPct": 200,
+     "grossLimit": {
+      "1": 2660,
+      "2": 3607,
+       "3": 4554,
+       "4": 5500
+     },
+     "otherHouseholdGrossLimitPct": 165,
+     "otherHouseholdGrossLimit": {
+      "1": 2195,
+      "2": 2976,
+       "3": 3757,
+       "4": 4538
+     },
+     "effective": "2026-10-01",
+     "idhsStandardDeduction1to3": 213,
+     "source": [
+      "idhs_snap_mr_26_26",
+      "idhs_snap_dhs_124_1026"
      ]
     }
    },
