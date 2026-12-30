@@ -54,11 +54,76 @@ function collapseNamedLinks(text, labels) {
   return out;
 }
 
+function escapeHtml(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// Safe Markdown: the text is escaped before any tags are added.
+// Allows bold, headings, lists, paragraphs, and http(s) Markdown links.
+function renderMarkdown(escaped) {
+  const lines = String(escaped).split(String.fromCharCode(10));
+  const out = [];
+  let list = null;
+  let para = [];
+  function flushPara() {
+    if (!para.length) return;
+    out.push("<p>" + para.join("<br>") + "</p>");
+    para = [];
+  }
+  function closeList() {
+    if (!list) return;
+    out.push("</" + list + ">");
+    list = null;
+  }
+  function inline(line) {
+    line = line.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, function (_, label, url) {
+      return url;
+    });
+    line = line.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    line = line.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    return line;
+  }
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      flushPara();
+      closeList();
+      continue;
+    }
+    const heading = line.match(/^(#{1,4})\s+(.*)$/);
+    if (heading) {
+      flushPara();
+      closeList();
+      const level = Math.min(4, heading[1].length + 1);
+      out.push("<h" + level + ">" + inline(heading[2]) + "</h" + level + ">");
+      continue;
+    }
+    const bullet = line.match(/^[-*]\s+(.*)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    if (bullet || numbered) {
+      flushPara();
+      const kind = bullet ? "ul" : "ol";
+      if (list !== kind) {
+        closeList();
+        out.push("<" + kind + ">");
+        list = kind;
+      }
+      out.push("<li>" + inline((bullet || numbered)[1]) + "</li>");
+      continue;
+    }
+    closeList();
+    para.push(inline(line));
+  }
+  flushPara();
+  closeList();
+  return out.join("");
+}
+
 function linkify(text, labels) {
   if (!text) return "";
   text = collapseNamedLinks(text, labels);
   // First escape HTML entities in the text
-  const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escaped = renderMarkdown(escapeHtml(text));
   const urlRegex = /(https?:\/\/[^\s<>&]+)/g;
   return escaped.replace(urlRegex, (match) => {
     // Keep trailing punctuation and an unbalanced closing bracket out of the link.

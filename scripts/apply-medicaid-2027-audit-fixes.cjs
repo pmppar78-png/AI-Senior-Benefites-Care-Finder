@@ -365,32 +365,70 @@ if (fs.existsSync(indexPath)) {
   console.log('[audit] application hub binder and source links restored');
 })();
 
-// Round 4: lowercase capitalized topic labels in paragraph and list text.
-(function lowercaseTopicLabels() {
+// Decode &amp; stored inside JSON-LD strings. Visible HTML text is unchanged.
+(function decodeJsonLdAmp() {
   const files = [];
   walk(ROOT, files);
-  const labels = [
-    ['Medicaid Application', 'Medicaid application'],
-    ['Medicaid Eligibility', 'Medicaid eligibility'],
-    ['Medicaid Spend-Down', 'Medicaid spend-down'],
-    ['Home-Care Waivers', 'home-care waivers'],
-    ['Waiver Programs', 'waiver programs'],
-  ];
   let pages = 0;
   for (const file of files) {
-    let html = fs.readFileSync(file, 'utf8');
-    const orig = html;
-    html = html.replace(/<(p|li|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, (block) => {
-      return block.replace(/>([^<]*)</g, (m, text) => {
-        let next = text;
-        for (const [a, b] of labels) next = next.split(a).join(b);
-        return '>' + next + '<';
-      });
+    const html = fs.readFileSync(file, 'utf8');
+    const next = html.replace(/<script([^>]*type=["']application\/ld\+json["'][^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs, body) => {
+      if (!body.includes('&amp;')) return all;
+      return '<script' + attrs + '>' + body.split('&amp;').join('&') + '</script>';
     });
-    if (html !== orig) {
-      fs.writeFileSync(file, html);
+    if (next !== html) {
+      fs.writeFileSync(file, next);
       pages++;
     }
   }
-  console.log('[audit] mid-sentence topic labels lowercased on', pages, 'pages');
+  console.log('[audit] JSON-LD ampersands decoded on', pages, 'pages');
+})();
+
+
+(function addApplicationHubBreadcrumb() {
+  const fp = path.join(ROOT, 'medicaid/application/index.html');
+  if (!fs.existsSync(fp)) return;
+  let html = fs.readFileSync(fp, 'utf8');
+  if (html.includes('"@type": "BreadcrumbList"') || html.includes('"@type":"BreadcrumbList"')) {
+    console.log('[audit] application hub breadcrumb already present');
+    return;
+  }
+  const block = '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "BreadcrumbList",\n  "itemListElement": [\n    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://seniorbenefitscarefinder.com/"},\n    {"@type": "ListItem", "position": 2, "name": "Medicaid", "item": "https://seniorbenefitscarefinder.com/medicaid/"},\n    {"@type": "ListItem", "position": 3, "name": "Medicaid Application", "item": "https://seniorbenefitscarefinder.com/medicaid/application/"}\n  ]\n}\n</script>\n';
+  html = html.replace('</head>', block + '</head>');
+  fs.writeFileSync(fp, html);
+  console.log('[audit] application hub BreadcrumbList added');
+})();
+
+(function canonicalizeVancouverDuplicates() {
+  const pairs = [
+    ['medicaid/eligibility/washington/vancouver/index.html', 'https://seniorbenefitscarefinder.com/medicaid/eligibility/washington/vancouver-wa/'],
+    ['assisted-living/cost/washington/vancouver/index.html', 'https://seniorbenefitscarefinder.com/assisted-living/cost/washington/vancouver-wa/'],
+  ];
+  for (const [rel, canon] of pairs) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) continue;
+    let html = fs.readFileSync(fp, 'utf8');
+    html = html.replace(/<link rel="canonical" href="[^"]+"\s*\/?>/i, '<link rel="canonical" href="' + canon + '">');
+    fs.writeFileSync(fp, html);
+  }
+  const drops = [
+    'https://seniorbenefitscarefinder.com/medicaid/eligibility/washington/vancouver/',
+    'https://seniorbenefitscarefinder.com/assisted-living/cost/washington/vancouver/',
+  ];
+  const maps = [];
+  walk(ROOT, maps);
+  // walk collects html only; handle sitemaps separately
+  for (const name of fs.readdirSync(ROOT)) {
+    if (!name.startsWith('sitemap') || !name.endsWith('.xml')) continue;
+    const fp = path.join(ROOT, name);
+    let xml = fs.readFileSync(fp, 'utf8');
+    let changed = false;
+    for (const url of drops) {
+      const re = new RegExp('\\s*<url><loc>' + url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc>[\\s\\S]*?</url>', 'g');
+      const next = xml.replace(re, '');
+      if (next !== xml) { xml = next; changed = true; }
+    }
+    if (changed) fs.writeFileSync(fp, xml);
+  }
+  console.log('[audit] Vancouver duplicate canonicals set');
 })();

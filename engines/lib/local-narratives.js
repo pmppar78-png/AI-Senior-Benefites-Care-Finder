@@ -331,7 +331,7 @@ function retroactiveRulesHtml(stateSlug, loc) {
   } else if (stateSlug === 'iowa') {
     stateNote = ' Under Iowa rules affecting ' + geo + ' ' + topic + ' cases, retroactive Medicaid applies only for months in which the person was pregnant, an infant, a child under 19, or a nursing facility resident (<a href="https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf">Iowa Admin. Code r. 441-76.13</a>).';
   } else if (stateSlug === 'florida') {
-    stateNote = ' In ' + geo + ', Florida AHCA ended retroactive ' + topic + ' eligibility on February 1, 2019 for non-pregnant adults age 21+, so coverage starts on the 1st of the application month while pregnant women and children under 21 retain retroactive months (<a href="https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html">Florida AHCA Medicaid Retroactive Eligibility</a>).';
+    stateNote = ' In ' + geo + ', Florida AHCA ended retroactive Medicaid eligibility on February 1, 2019 for non-pregnant adults age 21+, so coverage starts on the 1st of the application month while pregnant women and children under 21 retain retroactive months (<a href="https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html">Florida AHCA Medicaid Retroactive Eligibility</a>).';
   } else if (stateSlug === 'tennessee') {
     stateNote = ' For ' + geo + ' families filing for ' + topic + ' under Tennessee\'s TennCare III Section 1115 waiver, retroactive eligibility is generally limited to pregnant women and children under age 19, with no pre-application coverage for other adults (<a href="https://www.tn.gov/content/dam/tn/tenncare/documents/EligibilityDetermination.pdf">TennCare Eligibility Determination Policy</a>).';
   } else if (stateSlug === 'arkansas') {
@@ -386,11 +386,11 @@ function retroactiveRulesHtml(stateSlug, loc) {
 
   if (stateSlug === 'florida') {
     oldLi = 'For ' + geo + ' ' + topicKey + ', federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
-    newLi = 'For ' + geo + ' ' + topicKey + ' applications filed on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
+    newLi = 'For applications filed in ' + geo + ' on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
     lead = 'In ' + geo + ', ' + topicKey + ' coverage before the application month is controlled by Florida\'s own retroactive-eligibility rule, not only by the federal maximum.';
   } else if (stateSlug === 'tennessee') {
     oldLi = 'For ' + geo + ' ' + topicKey + ', federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but TennCare III generally limits retroactive eligibility to pregnant women and children under age 19.';
-    newLi = 'For ' + geo + ' ' + topicKey + ' applications filed on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other applicants in ' + geo + ', TennCare eligibility is not extended to a date before the application is received.';
+    newLi = 'For applications filed in ' + geo + ' on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other applicants in ' + geo + ', TennCare eligibility is not extended to a date before the application is received.';
     lead = 'In ' + geo + ', ' + topicKey + ' retroactive coverage is generally available only for pregnant women and children under age 19 under TennCare III.';
   }
 
@@ -490,7 +490,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     if (nhMonthly) rateParts.push('semi-private nursing home care at ' + nhMonthly + '/month');
     if (adcMonthly && sub === 'adult-day-care') rateParts.push('adult day health care at ' + adcMonthly + '/month');
     const rateSentence = rateParts.length
-      ? ('For ' + topicLabel + ' planning in ' + geoLabel + ', CareScout 2025 benchmarks for ' + costArea + ' put ' + rateParts.join(' and ') + '.')
+      ? ('For planning in ' + geoLabel + ', CareScout 2025 benchmarks for ' + costArea + ' put ' + rateParts.join(' and ') + '.')
       : ('Families evaluating ' + topicLabel + ' in ' + geoLabel + ' should request itemized monthly care-level fee schedules in writing.');
     paras.push(
       rateSentence + ' Local counselors at ' + localOffice + ' help ' + geoLabel + ' families weigh ' + topicLabel + ' alongside ' + medicaidProgram + ' (' + medicaidPhone + ') without taking facility commissions.'
@@ -579,7 +579,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       'Enrollment timing directly shapes lifetime ' + topicLabel + ' costs in ' + geoLabel + ': the 7-month Initial Enrollment Period surrounds age 65, Annual Enrollment runs October 15 through December 7, and the Medicare Advantage Open Enrollment Period runs January 1 through March 31. ' + planTierNote
     );
     paras.push(
-      'Standard ' + topicLabel + ' coverage under Medicare Part A, Part B ($209.40/month standard premium and $292 deductible in 2027), and Part D is not means-tested in ' + geoLabel + ' and requires no financial asset screening. ' +
+      'Standard coverage under Medicare Part A, Part B ($209.40/month standard premium and $292 deductible in 2027), and Part D is not means-tested in ' + geoLabel + ' and requires no financial asset screening. ' +
       'For free, non-commissioned ' + topicLabel + ' plan comparisons in ' + geoLabel + ', contact ' + shipName + ' (' + shipPhone + '), or check Medigap rate filings and consumer protections through ' + insComm + ' (' + insPhone + ').'
     );
     paras.push(
@@ -587,7 +587,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       'Households in ' + geoLabel + ' with modest incomes can separately check Social Security Extra Help (LIS) at ssa.gov or call ' + shipName + ' (' + shipPhone + ') to screen for Medicare Savings Programs that pay Part B premiums alongside ' + topicLabel + '.'
     );
     paras.push(
-      'Before locking in ' + topicLabel + ' coverage for the upcoming plan year in ' + geoLabel + ', verify every primary-care doctor, specialist, and prescription tier directly on Medicare.gov Plan Finder and request your Summary of Benefits in writing. ' +
+      'Before locking in coverage for the upcoming plan year in ' + geoLabel + ', verify every primary-care doctor, specialist, and prescription tier directly on Medicare.gov Plan Finder and request your Summary of Benefits in writing. ' +
       'If a Medicare plan denies a ' + topicLabel + ' service or prescription in ' + geoLabel + ', request a written Coverage Determination and ask ' + shipName + ' (' + shipPhone + ') how to file a timely Medicare Redetermination appeal.'
     );
     paras.push(
@@ -630,7 +630,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     paras.push(
       (nhAnnual
         ? ('At CareScout 2025 medians for ' + costArea + ', semi-private nursing home care totals ' + nhAnnual + '/year' + (alAnnual ? (' and assisted living totals ' + alAnnual + '/year') : '') + ' — ' + (aboveNat ? 'above' : 'below') + ' the $9,555/month national median, underscoring why ' + geoLabel + ' families plan ' + topicLabel + ' under ' + medicaidProgram + ' well before savings run out.')
-        : ('Long-term care bills in ' + geoLabel + ' can deplete retirement savings rapidly, making early ' + topicLabel + ' planning under ' + medicaidProgram + ' essential before a hospital discharge.')) +
+        : ('Long-term care bills in ' + geoLabel + ' can deplete retirement savings rapidly, making early planning under ' + medicaidProgram + ' essential before a hospital discharge.')) +
       ' Confirm ' + stateName + '\'s current ' + topicLabel + ' income cap for eligible ' + (cityName ? (cityName.toLowerCase().indexOf(stateName.toLowerCase()) !== -1 ? '' : cityName + ' ') : '') + 'applicants (anchored to the 2027 federal 300% SSI benchmark of $3,087/month) and any Qualified Income Trust or medically needy spend-down pathway directly with ' + medicaidAgency + ' (' + medicaidPhone + ').'
     );
     paras.push(
@@ -639,7 +639,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'Beyond institutional nursing coverage, ' + geoLabel + ' applicants reviewing ' + topicLabel + ' who prefer care at home or in residential settings should ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current enrollment slots for ' + waiverName + '. ' +
-      'If your ' + topicLabel + ' application or waiver request in ' + geoLabel + ' is delayed or denied, request a written determination notice and contact ' + localOffice + ' to learn how to file a Medicaid Fair Hearing in ' + stateName + '.'
+      'If your application or waiver request in ' + geoLabel + ' is delayed or denied, request a written determination notice and contact ' + localOffice + ' to learn how to file a Medicaid Fair Hearing in ' + stateName + '.'
     );
     paras.push(
       'Because ' + medicaidProgram + ' caseworkers often allow only 10 to 30 days to return missing ' + topicLabel + ' verification documents in ' + geoLabel + ', keeping a dated call log with representative names and confirmation numbers protects your filing date. ' +
@@ -650,8 +650,8 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       'Confirm ' + stateName + '\'s home-equity cap and estate-recovery hardship waivers for ' + topicLabel + ' in ' + geoLabel + ' with ' + medicaidAgency + ' (' + medicaidPhone + ') or a Title III-B elder law attorney via ' + localOffice + '.'
     );
     paras.push(
-      'Seniors in ' + geoLabel + ' who qualify for both Medicare and ' + medicaidProgram + ' while managing ' + topicLabel + ' gain dual-eligible protections: Medicare pays first for hospital and doctor care, while ' + medicaidProgram + ' covers premiums, cost-sharing, and long-term custodial services Medicare excludes. ' +
-      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full ' + topicLabel + ' waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Because ' + stateName + ' rules and federal 2027 limits govern whether earlier unpaid medical bills can be covered, families applying for ' + topicLabel + ' in ' + geoLabel + ' should verify retroactive eligibility before filing. ' + retroactiveRulesHtml(stateSlug, { geoLabel, stateName, topicLabel, medicaidProgram, medicaidAgency, medicaidPhone }) + '<p>Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
+      'Seniors in ' + geoLabel + ' who qualify for both Medicare and ' + medicaidProgram + ' gain dual-eligible protections while they manage their Medicaid case: Medicare pays first for hospital and doctor care, while ' + medicaidProgram + ' covers premiums, cost-sharing, and long-term custodial services Medicare excludes. ' +
+      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full Medicaid waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Because ' + stateName + ' rules and federal 2027 limits govern whether earlier unpaid medical bills can be covered, families applying for Medicaid in ' + geoLabel + ' should verify retroactive eligibility before filing. ' + retroactiveRulesHtml(stateSlug, { geoLabel, stateName, topicLabel, medicaidProgram, medicaidAgency, medicaidPhone }) + '<p>Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
     const taxesSs = sf && sf.taxesSsNote && !/does not tax|no state income tax|not taxed/i.test(sf.taxesSsNote);
@@ -756,7 +756,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
       'If a facility in ' + geoLabel + ' threatens an improper discharge, call ' + ombName + ' (' + ombPhone + ') and ' + localOffice + ' immediately for free ' + topicLabel + ' discharge-appeal help.'
     );
     paras.push(
-      'Families in ' + geoLabel + ' concerned about cognitive decline should explore less restrictive alternatives to full court guardianship — such as supported decision-making, representative payees for SSA benefits, and limited powers of attorney — as part of ' + topicLabel + ' planning with Title III-B legal aid via ' + localOffice + '.'
+      'Families in ' + geoLabel + ' concerned about cognitive decline should explore less restrictive alternatives to full court guardianship — such as supported decision-making, representative payees for SSA benefits, and limited powers of attorney — as part of planning with Title III-B legal aid via ' + localOffice + '.'
     );
   } else {
     // assisted-living, home-care, long-term-care, providers
@@ -776,14 +776,14 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'For commission-free local guidance on ' + topicLabel + ' transitions in ' + geoLabel + ', contact ' + localOffice + ' to screen for ' + medicaidProgram + '\'s ' + waiverName + ' (' + medicaidAgency + ', ' + medicaidPhone + '), caregiver respite grants, and local aging services. ' +
-      'If your ' + topicLabel + ' care-plan or Medicaid waiver decision in ' + geoLabel + ' is delayed or denied, ask for a written notice and verify ' + stateName + ' appeal timelines right away.'
+      'If your care plan or Medicaid waiver decision in ' + geoLabel + ' is delayed or denied, ask for a written notice and verify ' + stateName + ' appeal timelines right away.'
     );
     paras.push(
-      'Re-evaluating ' + topicLabel + ' care plans and monthly fee schedules each autumn in ' + geoLabel + ' — alongside updated CareScout regional medians, ' + stateName + ' inspection reports, and ' + medicaidProgram + ' eligibility rules — helps families catch rate increases early and adjust support before a crisis.'
+      'Re-evaluating care plans and monthly fee schedules each autumn in ' + geoLabel + ' — alongside updated CareScout regional medians, ' + stateName + ' inspection reports, and ' + medicaidProgram + ' eligibility rules — helps families catch rate increases early and adjust support before a crisis.'
     );
     paras.push(
-      'When a hospital discharge planner in ' + geoLabel + ' hands families a short list of ' + topicLabel + ' options under time pressure, remember that Medicare law protects your right to choose any participating provider with an available opening. ' +
-      'Verify inspection scores on Care Compare or via ' + licAgency + ' and call ' + localOffice + ' before committing to ' + topicLabel + ' care in ' + geoLabel + '.'
+      'When a hospital discharge planner in ' + geoLabel + ' hands families a short list of options under time pressure, remember that Medicare law protects your right to choose any participating provider with an available opening. ' +
+      'Verify inspection scores on Care Compare or via ' + licAgency + ' and call ' + localOffice + ' before committing to care in ' + geoLabel + '.'
     );
     paras.push(
       'Unpaid family caregivers coordinating ' + topicLabel + ' in ' + geoLabel + ' should ask ' + localOffice + ' about Older Americans Act Title III-E respite vouchers, caregiver training workshops, and ' + medicaidProgram + ' consumer-directed care options in ' + stateName + ' that can pay eligible family helpers. ' +
@@ -1004,7 +1004,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   if (engineId === 'medicaid') {
     return [
       { method: 'Verify 2027 ' + medicaidProgram + ' limits for ' + geoLabel, title: 'Verify 2027 ' + medicaidProgram + ' limits for ' + geoLabel, description: 'Check monthly income against the 2027 federal 300% SSI cap ($3,087/month) and confirm ' + stateName + ' countable asset and spousal CSRA rules (up to $168,720) with ' + medicaidAgency + ' (' + medicaidPhone + ').' },
-      { method: 'Assemble 60-month look-back & clinical records', title: 'Assemble 60-month look-back & clinical records', description: 'Gather five years of bank statements, deeds, and physician level-of-care forms for ' + geoLabel + ' ' + medicaidProgram + ' applications' + (nhM ? (' — critical where ' + costArea + ' semi-private nursing care averages ' + nhM + '/month.') : '.') },
+      { method: 'Assemble 60-month look-back & clinical records', title: 'Assemble 60-month look-back & clinical records', description: 'Gather five years of bank statements, deeds, and physician level-of-care forms for ' + geoLabel + ' ' + (String(medicaidProgram).toLowerCase().startsWith(String(stateName).toLowerCase() + ' ') || String(medicaidProgram).toLowerCase() === String(stateName).toLowerCase() ? String(medicaidProgram).slice(String(stateName).length).trim() : medicaidProgram) + ' applications' + (nhM ? (' — critical where ' + costArea + ' semi-private nursing care averages ' + nhM + '/month.') : '.') },
       { method: 'Screen for ' + waiverName, title: 'Screen for ' + waiverName, description: 'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current intake steps and any waitlist for ' + waiverName + ' so eligible ' + geoLabel + ' seniors can receive care at home or in assisted living.' },
       { method: 'Get free local intake help in ' + geoLabel, title: 'Get free local intake help in ' + geoLabel, description: 'Contact ' + localOffice + ' for no-cost ' + medicaidProgram + ' application assistance in ' + geoLabel + ', or call ' + ombName + ' (' + ombPhone + ') if a facility billing or discharge issue arises.' },
     ];
@@ -1128,7 +1128,7 @@ function buildProviderOverviewHtml(providerType, stateSlug, citySlug) {
     const cahpsPart = cahps && cahps.RATING_TBV
       ? (' As context for ' + geoLabel + ' families, ' + cahps.RATING_TBV + '% of surveyed ' + stateName + ' families gave their hospice the highest overall rating in CMS CAHPS surveys.')
       : '';
-    return '<p>' + escHtml(countPart + cahpsPart + ' Because Medicare Part A covers hospice care with minimal copays, ' + geoLabel + ' families can focus on on-call response times and caregiver support.') + '</p>';
+    return '<p>' + escHtml(countPart + cahpsPart + ' Because Medicare Part A covers hospice care with minimal copays, ' + geoLabel + ' families can focus on response times for on-call care and caregiver support.') + '</p>';
   }
   if (providerType === 'assisted-living-facilities') {
     return '<p>' + escHtml('Assisted living communities in ' + geoLabel + ' are licensed at the state level by ' + licAgency + ' rather than rated by federal CMS star systems' + (alM ? (', and CareScout 2025 benchmarks for ' + costArea + ' place assisted living at ' + alM + '/month') : '') + '. Review ' + geoLabel + ' state inspection records, written care-tier schedules, and ' + medicaidProgram + ' waiver acceptance before paying a community fee.') + '</p>';
