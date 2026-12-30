@@ -156,7 +156,7 @@ function insuranceRegulatorClause(sf, stateName, kind) {
   if (phone) return prefixes[kind] + agency + ' (' + phone + ')';
   // The regulator itself oversees insurance; its website is only a contact channel.
   if (kind === 'regulated') return 'regulated by the ' + agency;
-  const website = 'through the ' + agency + "'s website";
+  const website = 'through the ' + agency + (agency.endsWith('s') ? "' website" : "'s website");
   if (kind === 'contact') return 'Get help ' + website;
   return website;
 }
