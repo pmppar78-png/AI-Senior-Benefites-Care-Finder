@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Medicaid Retroactive Coverage 2027: Calculator &amp; New Rules</title>
+  <title>Medicaid Retroactive Coverage 2027 Calculator</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Calculate the earliest calendar month Medicaid covers under old vs. 2027 rules (PL 119-21 §71112). Includes senior, nursing home, and expansion examples." />
   <meta name="author" content="Paul Paradis" />
   <link rel="canonical" href="https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/" />
-  <meta property="og:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Rules" />
+  <meta property="og:title" content="Medicaid Retroactive Coverage 2027 Calculator" />
   <meta property="og:description" content="Calculate the earliest calendar month Medicaid covers under old vs. 2027 rules (PL 119-21 §71112). Includes senior, nursing home, and expansion examples." />
   <meta property="og:url" content="https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/" />
   <meta property="og:type" content="article" />
@@ -15,7 +15,7 @@
   <meta property="article:author" content="https://seniorbenefitscarefinder.com/author/paul-paradis/" />
   <meta property="article:modified_time" content="2026-12-30" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Medicaid Retroactive Coverage 2027: Calculator &amp; New Rules" />
+  <meta name="twitter:title" content="Medicaid Retroactive Coverage 2027 Calculator" />
   <meta name="twitter:description" content="Calculate the earliest calendar month Medicaid covers under old vs. 2027 rules (PL 119-21 §71112). Includes senior, nursing home, and expansion examples." />
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/engine.css" />
@@ -257,11 +257,19 @@
         <p>Under <strong><a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">Public Law 119-21 &sect;71112</a></strong> (amending SSA &sect;1902(a)(34), &sect;1905(a), and &sect;2102(b)(1)(B)(vi)), Medicaid retroactive coverage shrinks for applications filed <strong>on or after January 1, 2027</strong>. Use the calculator below to see the exact earliest calendar month Medicaid can cover under the old rule vs. the 2027 rule.</p>
       </div>
       <div class="hero-meta">
-        <span>Last updated: December 30, 2026</span>
+        <span>Updated Dec 30, 2026</span>
         <span>Primary source: <a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">PL 119-21 &sect;71112 (139 Stat. 298&ndash;300)</a></span>
       </div>
     </section>
 
+    <div class="m27-answer-box" data-quotable-answers="retro">
+      <p style="margin:0 0 0.55rem;"><strong>Short answers on Medicaid retroactive coverage 2027</strong></p>
+      <ul style="margin:0;padding-left:1.2rem;">
+        <li><strong>Who:</strong> Retroactive coverage can pay earlier covered bills if the person was eligible in those earlier months. Some states, including Florida and Tennessee, limit it for non-pregnant adults.</li>
+        <li><strong>When:</strong> Applications filed through December 31, 2026 can reach up to 3 calendar months before the application month. Applications filed on or after January 1, 2027 are federally capped at 1 earlier month for expansion adults and 2 earlier months for everyone else.</li>
+        <li><strong>How it is counted:</strong> The window is counted in calendar months from the application month, not as 90 days, and not from the date care began.</li>
+      </ul>
+    </div>
     <div class="m27-answer-box">
       <div class="m27-answer-label">Direct Answer</div>
       <p style="margin:0;">Medicaid retroactive coverage is counted in <strong>calendar months</strong>, not &ldquo;90 days,&rdquo; and is triggered by your <strong>application date</strong>, not the date care began (<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">PL 119-21 &sect;71112(d)</a>). For Medicaid applications filed <strong>through December 31, 2026</strong>, federal law allows up to <strong>3 calendar months</strong> before the application month. For applications filed <strong>on or after January 1, 2027</strong>, coverage reaches back to the <strong>month before</strong> the application month for expansion adults (19&ndash;64), and to the <strong>second month before</strong> the application month for everyone else&mdash;including seniors 65+, blind/disabled adults, nursing home applicants, children, and pregnant people. For <strong>CHIP</strong>, pre-2027 retroactive coverage depends on each state&rsquo;s CHIP plan (no federal 3-month right), and from Jan 1, 2027 retroactive CHIP is capped at the 2nd month before the application month.</p>
@@ -320,6 +328,9 @@
           <label for="retroGroup">Eligibility Group</label>
           <select id="retroGroup">
             <option value="other" selected>Senior (65+), Blind/Disabled (ABD), Nursing Home, Child, or Pregnant</option>
+            <option value="senior">Senior (65+), blind or disabled, or nursing home applicant who is not pregnant</option>
+            <option value="pregnant">Pregnant</option>
+            <option value="child">Child</option>
             <option value="expansion">Expansion Adult (ages 19&ndash;64, MAGI up to 138% FPL)</option>
             <option value="chip">CHIP (where state elects retroactive CHIP coverage)</option>
           </select>
@@ -333,12 +344,22 @@
       <div id="retroResult" class="m27-result-box" aria-live="polite"></div>
     </section>
 
+    <aside class="m27-binder-card" data-binder-after-result="calculator" aria-label="Printable Medicaid retroactive application checklist binder">
+      <strong>Save the dates from this calculator.</strong> Keep the application receipt, unpaid bills, and filing month together in the <a href="/senior-benefits-binder/" class="m27-link">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</a>.
+      <div class="m27-binder-actions">
+        <a href="https://mournwise.gumroad.com/l/senior-benefits-binder" target="_blank" rel="noopener" class="m27-binder-btn">Get the $24 Binder via Our Secure Checkout</a>
+        <a href="/senior-benefits-binder/" class="m27-binder-link">See What&rsquo;s Inside the Binder</a>
+      </div>
+    </aside>
+
+
+
 
     <div style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:0.75rem;margin:1rem 0;">
       <div>
         <span style="font-size:0.82rem;color:#cbd5e1;">Written &amp; researched by</span>
         <a href="/author/paul-paradis/" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:0.94rem;display:block;margin-top:0.15rem;">Paul Paradis</a>
-        <span style="font-size:0.8rem;color:#cbd5e1;">Founder &amp; Independent Researcher &middot; Last updated December 30, 2026 &middot; Verified against <a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">Public Law 119-21</a> &amp; CMS guidance</span>
+        <span style="font-size:0.8rem;color:#cbd5e1;">Founder &amp; Independent Researcher &middot; Updated Dec 30, 2026 &middot; Verified against <a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" target="_blank" rel="noopener" class="m27-link">Public Law 119-21</a> &amp; CMS guidance</span>
       </div>
     </div>
     <div class="sbcf-trust-block" role="note" aria-label="Article trust information">
@@ -405,7 +426,7 @@
 
 
       <aside class="m27-binder-card" aria-label="Printable Medicaid retroactive application checklist binder">
-        <strong>Preparing a Time-Sensitive Nursing Home or Medicaid Filing?</strong> Keep bank statements, unpaid medical bills, application receipts, and monthly filing logs organized with the <a href="/senior-benefits-binder/" class="m27-link">2027 Senior Benefits &amp; Care Organizer Binder ($24 printable PDF)</a>.
+        <strong>Preparing a Time-Sensitive Nursing Home or Medicaid Filing?</strong> Keep bank statements, unpaid medical bills, application receipts, and monthly filing logs organized with the <a href="/senior-benefits-binder/" class="m27-link">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</a>.
         <div class="m27-binder-actions">
           <a href="https://mournwise.gumroad.com/l/senior-benefits-binder" target="_blank" rel="noopener" class="m27-binder-btn">Get the $24 Binder via Our Secure Checkout</a>
           <a href="/senior-benefits-binder/" class="m27-binder-link">Preview Binder Pages</a>
@@ -612,6 +633,83 @@
             ? '<strong>Comparison:</strong> Before 2027, retroactive CHIP was set by each state&rsquo;s CHIP plan with no federal 3-month right. Starting January 1, 2027, if your state elects retroactive CHIP, earliest coverage is capped at <strong>' + earliestNew + '</strong>.'
             : '<strong>Comparison for a ' + appLabel + ' filing:</strong> Under the old rule (through Dec 31, 2026), earliest coverage would be <strong>' + earliestOld + '</strong>. Under the 2027 rule (on/after Jan 1, 2027), earliest coverage is <strong>' + earliestNew + '</strong>.';
 
+          var stateHeadline = null;
+          var stateGroupNote = '';
+          if (st === 'FL' && g !== 'chip') {
+            if (g === 'pregnant' || g === 'child') {
+              stateGroupNote = ' Florida keeps retroactive eligibility for pregnant women and for children under age 21, within the federal window shown above.';
+            } else if (g === 'other') {
+              stateHeadline = {
+                title: 'Florida result depends on pregnancy and age',
+                earliest: 'No earlier months for non-pregnant adults 21+',
+                lookback: 'Pregnant women and children under 21 may qualify',
+                note: 'Florida ended retroactive Medicaid on February 1, 2019 for non-pregnant adults age 21 and older, including seniors. Their coverage begins the first day of the application month. Pregnant women and children under 21 keep retroactive eligibility. Choose Pregnant or Child to see the federal window that can still apply to them.'
+              };
+            } else {
+              stateHeadline = {
+                title: 'Florida: no retroactive coverage for this non-pregnant adult group',
+                earliest: 'First day of ' + appLabel,
+                lookback: 'No prior months',
+                note: 'Florida ended retroactive Medicaid eligibility on February 1, 2019 for non-pregnant adults age 21 and older, including seniors and nursing home applicants. Coverage begins the first day of the application month. The federal window is only a maximum and does not restore earlier Florida coverage for this group.'
+              };
+            }
+          } else if (st === 'TN' && g !== 'chip') {
+            if (g === 'pregnant' || g === 'child') {
+              stateGroupNote = ' TennCare III generally keeps retroactive eligibility for pregnant women and children under age 19, within the federal window shown above.';
+            } else if (g === 'other') {
+              stateHeadline = {
+                title: 'Tennessee result depends on whether the applicant is pregnant or a child under 19',
+                earliest: 'No earlier coverage for other applicants',
+                lookback: 'Generally limited to pregnant women and children under 19',
+                note: 'Under TennCare III, retroactive eligibility is generally limited to pregnant women and children under age 19. For other applicants, eligibility is not extended to a date before the application is received. Choose Pregnant or Child if that describes the applicant.'
+              };
+            } else {
+              stateHeadline = {
+                title: 'Tennessee: generally no retroactive coverage for this adult group',
+                earliest: 'Application date',
+                lookback: 'No prior coverage',
+                note: 'Under Tennessee\'s TennCare III waiver, retroactive eligibility is generally limited to pregnant women and children under age 19. For other applicants, eligibility is not extended to a date before the application is received.'
+              };
+            }
+          } else if (st === 'AR' && g !== 'chip') {
+            if (g === 'expansion') {
+              stateHeadline = {
+                title: 'Arkansas adult expansion: up to 30 days before the application date',
+                earliest: '30 days before the application date',
+                lookback: '30 days, not a full prior calendar month',
+                note: 'Arkansas DHS Policy A-210 says that beginning May 1, 2018, Adult Expansion Group recipients may be eligible for retroactive coverage 30 days before the application date, and that this coverage is date-specific. From January 1, 2027, federal law also caps expansion adults at 1 calendar month before the application month. The shorter applicable limit controls.'
+              };
+            } else if (g === 'pregnant' || g === 'child') {
+              stateGroupNote = ' Arkansas has separate retroactive rules for pregnant women and children; confirm the category with Arkansas DHS.';
+            } else {
+              stateHeadline = {
+                title: 'Arkansas result depends on the eligibility category',
+                earliest: 'Depends on Arkansas category',
+                lookback: 'Not automatic for every category',
+                note: 'Arkansas DHS Policy A-210 requires retroactive determinations for most categories, but excepts ALF, ARChoices, Autism, DDS Waiver, QMB, and PACE. Nursing facility cases have separate LTSS rules. Do not treat the federal month count as the Arkansas result for every senior or long-term care applicant.'
+              };
+            }
+          } else if (st === 'OK' && g !== 'chip') {
+            stateGroupNote = isNew
+              ? ' Oklahoma OHCA emergency rules implement these federal January 1, 2027 limits: 1 calendar month for expansion adults and 2 calendar months for non-expansion groups.'
+              : ' Oklahoma existing retroactive period is three months before the application date, matching the pre-2027 federal window shown here. OHCA emergency rules apply the shorter federal limits to applications governed by the January 1, 2027 change.';
+          }
+
+          if (stateHeadline) {
+            box.className = 'm27-result-box warn';
+            box.innerHTML =
+              '<strong>' + stateHeadline.title + '</strong>' +
+              '<p style="margin:0.35rem 0 0;" class="m27-muted">' + stateHeadline.note + '</p>' +
+              '<div class="m27-result-grid">' +
+                '<div class="m27-stat"><div class="m27-stat-label">Application Month</div><div class="m27-stat-value">' + appLabel + '</div></div>' +
+                '<div class="m27-stat"><div class="m27-stat-label">Earliest Covered Month</div><div class="m27-stat-value">' + stateHeadline.earliest + '</div></div>' +
+                '<div class="m27-stat"><div class="m27-stat-label">Lookback Window</div><div class="m27-stat-value">' + stateHeadline.lookback + '</div></div>' +
+              '</div>' +
+              '<p style="margin:0.4rem 0 0;"><strong>Federal baseline only:</strong> Without the state rule, the federal window for a ' + appLabel + ' filing would reach <strong>' + earliestActive + '</strong> (' + activeDelta + ' calendar month' + (activeDelta === 1 ? '' : 's') + '). That federal maximum does not override the state rule above.</p>' +
+              stHtml;
+            return;
+          }
+
           box.className = 'm27-result-box ' + (isNew ? 'warn' : 'exempt');
           box.innerHTML =
             '<strong>' + ruleTitle + '</strong>' +
@@ -622,7 +720,7 @@
               '<div class="m27-stat"><div class="m27-stat-label">Lookback Window</div><div class="m27-stat-value">' + activeDelta + ' Calendar Month' + (activeDelta === 1 ? '' : 's') + '</div></div>' +
             '</div>' +
             '<p style="margin:0.4rem 0 0;">' + compareText + '</p>' +
-            '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> You must have been Medicaid-eligible in each retroactive month, the care must be a Medicaid-covered service, and some states already limit or waive retroactive coverage under Section 1115 waivers. Confirm with your state Medicaid agency.</p>' + stHtml;
+            '<p style="margin:0.5rem 0 0;font-size:0.86rem;color:#cbd5e1;"><strong>Important:</strong> You must have been Medicaid-eligible in each retroactive month, the care must be a Medicaid-covered service, and some states already limit or waive retroactive coverage under Section 1115 waivers. Confirm with your state Medicaid agency.</p>' + (stateGroupNote ? '<p style="margin:0.45rem 0 0;">' + stateGroupNote + '</p>' : '') + stHtml;
         }
 
         document.getElementById('retroMonth').addEventListener('change', updateCalc);

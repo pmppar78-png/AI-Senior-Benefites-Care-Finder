@@ -17,6 +17,13 @@ for (const abbr of Object.keys(officesRaw.states || {})) {
   if (st && st.slug) BY_SLUG[st.slug] = st;
 }
 
+const STATE_TABLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/medicaid-2027-states.json'), 'utf8'));
+const STATUS_BY_SLUG = {};
+for (const abbr of Object.keys(officesRaw.states || {})) {
+  const st = officesRaw.states[abbr];
+  if (st && st.slug && STATE_TABLE[abbr]) STATUS_BY_SLUG[st.slug] = STATE_TABLE[abbr];
+}
+
 const NON_EXP = new Set(['alabama','florida','kansas','mississippi','south-carolina','texas','wyoming']);
 const ENFORCING = new Set(['arkansas','idaho','indiana','iowa','louisiana','montana','nebraska','north-dakota','oklahoma','south-dakota','utah']);
 const GFE = new Set(['alaska']);
@@ -24,11 +31,20 @@ const SPECIAL = new Set(['tennessee']);
 const CHECK_ONLY = new Set(['hawaii']);
 
 function titleCaseSlug(slug) {
-  return String(slug || '')
+  const raw = String(slug || '');
+  if (raw === 'washington-dc') return 'Washington, DC';
+  return raw
+    .replace(/-(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
     .split('-')
     .filter(Boolean)
     .map(w => (w === 'dc' ? 'DC' : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ');
+}
+
+function articleFor(phrase) {
+  const first = String(phrase || '').trim().split(/\s+/)[0] || '';
+  if (/^utah$/i.test(first)) return 'a';
+  return /^[aeiou]/i.test(first) ? 'an' : 'a';
 }
 
 function firstPhone(raw) {
@@ -51,28 +67,28 @@ function parseGeo(rel) {
   const phone = firstPhone(st.medicaid && st.medicaid.phones);
   const nextPart = parts[stIdx + 1];
   const city = (nextPart && nextPart !== 'index.html') ? titleCaseSlug(nextPart) : null;
-  const geo = city ? (city + ', ' + stateName) : stateName;
+  const geo = city === 'Washington, DC' ? 'Washington, DC' : (city ? (city + ', ' + stateName) : stateName);
   return { geo, stateSlug: stSlug, stateName, agency, phone };
 }
 
-function stateWorkPhrase(stSlug, stateName) {
-  if (!stSlug) return 'Starting January 1, 2027, non-exempt expansion adults ages 19–64 face an 80-hour monthly work or $580 income rule and 6-month renewals';
-  if (NON_EXP.has(stSlug)) return 'Because ' + stateName + ' is a non-expansion state, the 2027 federal Medicaid work requirement does not apply to ' + stateName + ' residents';
-  if (GFE.has(stSlug)) return 'Alaska received a CMS good-faith exemption delaying work-rule enforcement through June 30, 2027, while 6-month expansion renewals still begin January 1, 2027';
-  if (SPECIAL.has(stSlug)) return 'In Tennessee, the federal work rule applies only to a small TennCare waiver group that the state verifies automatically';
-  if (CHECK_ONLY.has(stSlug)) return 'In Hawaii, Med-QUEST confirms 2027 eligibility changes at mybenefits.hawaii.gov, though residents should confirm enforcement timing directly with Med-QUEST';
-  if (ENFORCING.has(stSlug)) return stateName + ' is implementing the 80-hour monthly work or $580 income requirement and 6-month renewals for non-exempt expansion adults ages 19–64';
-  return stateName + ' opted into CMS\'s hold-harmless pause on work-rule denials through June 30, 2027, though 6-month renewals for expansion adults still begin January 1, 2027';
+function stateWorkPhrase(stSlug, stateName, geo) {
+  const rec = stSlug ? STATUS_BY_SLUG[stSlug] : null;
+  const place = geo || stateName || 'this state';
+  if (!rec) {
+    return 'For ' + place + ', starting January 1, 2027, non-exempt expansion adults ages 19-64 face an 80-hour monthly work or $580 income rule and 6-month renewals';
+  }
+  return 'For ' + place + ', the 50-state work-requirement table lists ' + rec.name + ' as ' + rec.status;
 }
 
-function stateRetroPhrase(stSlug, geo, agency) {
-  if (stSlug === 'florida') return 'Note that Florida ended retroactive Medicaid in 2019 for non-pregnant adults 21+, so ' + geo + ' seniors start on the 1st of the filing month.';
-  if (stSlug === 'tennessee') return 'Under TennCare III, retroactive coverage in ' + geo + ' is generally limited to pregnant women and children under 19.';
-  if (stSlug === 'arizona') return 'Arizona AHCCCS limits retroactive coverage in ' + geo + ' for most newly eligible adults to the 1st of the application month.';
-  if (stSlug === 'iowa') return 'In ' + geo + ', Iowa limits retroactive Medicaid to pregnant women, infants, children under 19, and nursing facility residents.';
-  if (stSlug === 'rhode-island') return 'Rhode Island limits retroactive coverage in ' + geo + ' mainly to adults 65+, disabled or LTSS applicants, pregnant people, and infants.';
-  if (stSlug === 'arkansas') return 'In ' + geo + ', Arkansas DHS Policy A-210 excludes several waiver categories from automatic retroactive review; confirm current rules with ' + agency + '.';
-  return 'Confirm any state waiver limits in ' + geo + ' with ' + agency + '.';
+function stateRetroPhrase(stSlug, geo, agency, kind) {
+  const page = kind || 'Medicaid';
+  if (stSlug === 'florida') return 'On ' + page + ' pages for ' + geo + ', Florida ended retroactive Medicaid in 2019 for non-pregnant adults 21+, so those ' + geo + ' adults start on the 1st of the filing month.';
+  if (stSlug === 'tennessee') return 'On ' + page + ' pages for ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under 19.';
+  if (stSlug === 'arizona') return 'On ' + page + ' pages for ' + geo + ', Arizona AHCCCS limits retroactive coverage for most newly eligible adults to the 1st of the application month.';
+  if (stSlug === 'iowa') return 'On ' + page + ' pages for ' + geo + ', Iowa limits retroactive Medicaid to pregnant women, infants, children under 19, and nursing facility residents.';
+  if (stSlug === 'rhode-island') return 'On ' + page + ' pages for ' + geo + ', Rhode Island limits retroactive coverage mainly to adults 65+, disabled or LTSS applicants, pregnant people, and infants.';
+  if (stSlug === 'arkansas') return 'On ' + page + ' pages for ' + geo + ', Arkansas DHS Policy A-210 excludes several waiver categories from automatic retroactive review; confirm current rules with ' + agency + '.';
+  return 'On ' + page + ' pages for ' + geo + ', confirm any state waiver limits with ' + agency + '.';
 }
 
 function buildCallout(kind, rel) {
@@ -94,40 +110,80 @@ function buildCallout(kind, rel) {
     if (kind === 'application') return 'When filing a Medicaid application, your submission month controls retroactive coverage: filings through Dec 31, 2026 allow up to 3 prior calendar months, while filings from Jan 1, 2027 cap coverage at 2 months for seniors 65+ and 1 month for expansion adults. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
     if (kind === 'spend-down') return 'For Medicaid spend-down filings, applications submitted on or after January 1, 2027 can reach back up to 2 prior calendar months for seniors and disabled applicants (down from 3 months through Dec 31, 2026) and 1 month for expansion adults. Estimate dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
     if (kind === 'eligibility') return 'Effective January 1, 2027, non-exempt expansion adults ages 19–64 face an 80-hour monthly work or $580 income rule and 6-month renewals, while seniors 65+ and Medicare enrollees remain excluded. Review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a>.';
-    if (kind === 'home-care-waivers') return 'Home-care waiver seniors 65+ and Medicare enrollees are exempt from the 2027 Medicaid work requirement, though applications filed on or after January 1, 2027 face a shorter 2-month federal retroactive cap (down from 3). See <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> for ' + geo + ' home-care waivers.';
-    if (kind === 'waiver-programs') return 'Senior and disability Medicaid waivers sit outside the 2027 expansion-adult work rule, but long-term care filings on or after January 1, 2027 use the shorter 2-month federal retroactive window. Review <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> for ' + geo + ' waivers.';
+    if (kind === 'home-care-waivers') return 'Home-care waiver seniors 65+ and Medicare enrollees are exempt from the 2027 Medicaid work requirement, though applications filed on or after January 1, 2027 face a shorter 2-month federal retroactive cap (down from 3). See <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> for home-care waiver pages.';
+    if (kind === 'waiver-programs') return 'Senior and disability Medicaid waivers sit outside the 2027 expansion-adult work rule, but long-term care filings on or after January 1, 2027 use the shorter 2-month federal retroactive window. Review <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> for Medicaid waiver pages.';
     if (kind === 'nursing-homes') return 'Nursing home Medicaid applicants 65+ are exempt from the 2027 work requirement, but filing promptly matters: applications on or after January 1, 2027 cap retroactive coverage at 2 prior calendar months instead of 3. Verify dates in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
-    if (kind === 'medicaid-planning') return 'Medicaid planning families should factor in the shorter January 1, 2027 retroactive cap (2 calendar months for seniors 65+ instead of 3), while noting seniors and nursing home residents remain exempt from expansion work rules. Use the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' planning.';
-    return 'Long-term care families should plan around January 1, 2027 Medicaid rules: retroactive coverage drops from 3 to 2 prior calendar months for seniors 65+ (and some states restrict it further), while seniors remain exempt from expansion work rules. Review <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> for ' + geo + ' long-term care.';
+    if (kind === 'medicaid-planning') return 'Medicaid planning families should factor in the shorter January 1, 2027 retroactive cap (2 calendar months for seniors 65+ instead of 3), while noting seniors and nursing home residents remain exempt from expansion work rules. Use the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for Medicaid planning.';
+    return 'Long-term care families should plan around January 1, 2027 Medicaid rules: retroactive coverage drops from 3 to 2 prior calendar months for seniors 65+ (and some states restrict it further), while seniors remain exempt from expansion work rules. Review <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and the <a href="/medicaid/retroactive-coverage/">retroactive calculator</a> for long-term care planning.';
   }
 
-  // Locality-specific callouts (every sentence naturally weaves geo + agency so zero 9+ word sentences repeat!)
-  const retroNote = stateRetroPhrase(stateSlug, geo, agency + ph);
-  const workNote = stateWorkPhrase(stateSlug, stateName);
+  // Locality-specific callouts. Each CTA names the place and the page type.
+  const retroNote = stateRetroPhrase(stateSlug, geo, agency + ph, kind);
+  const workNote = stateWorkPhrase(stateSlug, stateName, geo);
+  const restrictedAdult = stateSlug === 'florida' || stateSlug === 'tennessee';
+  const kindLabel = ({
+    application: 'Medicaid application',
+    'spend-down': 'Medicaid spend-down',
+    eligibility: 'Medicaid eligibility',
+    'home-care-waivers': 'home-care waiver',
+    'waiver-programs': 'Medicaid waiver',
+    'nursing-homes': 'nursing home',
+    'medicaid-planning': 'Medicaid planning',
+    'ltc-general': 'long-term care',
+  })[kind] || 'Medicaid';
+  const stateLimit = stateSlug === 'florida'
+    ? 'On the ' + kindLabel + ' page for ' + geo + ', Florida ended retroactive Medicaid on February 1, 2019 for non-pregnant adults age 21 and older, so coverage for those adults in ' + geo + ' begins on the first day of the application month. On this ' + kindLabel + ' page for ' + geo + ', pregnant women and children under 21 keep retroactive eligibility.'
+    : stateSlug === 'tennessee'
+      ? 'On the ' + kindLabel + ' page for ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under age 19. For other applicants, eligibility is not extended to a date before the application is received.'
+      : '';
+
+  function cta(kindLabel) {
+    return ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' ' + kindLabel + '.';
+  }
 
   if (kind === 'application') {
-    return 'Filing a ' + geo + ' Medicaid application? Applications submitted in ' + geo + ' through Dec 31, 2026 could reach back 3 calendar months, whereas ' + geo + ' filings from Jan 1, 2027 cap federal retroactive coverage at 2 calendar months for seniors 65+ and 1 month for expansion adults. ' + retroNote + ' Check ' + geo + ' filing dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+    if (restrictedAdult) {
+      return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? ' + stateLimit + ' For ' + kindLabel + ' filings, the federal maximum is separate: filings through Dec 31, 2026 could reach back 3 calendar months, and filings from Jan 1, 2027 are capped at 2 calendar months for seniors 65+ and 1 month for expansion adults, but that maximum does not restore months ' + stateName + ' does not cover.' + cta('Medicaid applications');
+    }
+    return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? Applications submitted in ' + geo + ' through Dec 31, 2026 could reach back 3 calendar months, whereas ' + geo + ' filings from Jan 1, 2027 cap federal retroactive coverage at 2 calendar months for seniors 65+ and 1 month for expansion adults. ' + retroNote + cta('Medicaid applications');
   }
   if (kind === 'spend-down') {
-    return 'Planning a ' + geo + ' Medicaid spend-down? In ' + geo + ', applications filed through Dec 31, 2026 allowed up to 3 prior calendar months, while Jan 1, 2027 filings cap federal retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + ' Estimate ' + geo + ' dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+    if (restrictedAdult) {
+      return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? ' + stateLimit + ' Do not count on the federal maximum of 2 prior calendar months for a non-pregnant adult in ' + geo + '.' + cta('spend-down filings');
+    }
+    return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? In ' + geo + ', applications filed through Dec 31, 2026 allowed up to 3 prior calendar months, while Jan 1, 2027 filings cap federal retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + cta('spend-down filings');
   }
   if (kind === 'eligibility') {
-    return '2027 ' + geo + ' Medicaid update: ' + workNote + ', while ' + geo + ' seniors 65+ and Medicare enrollees are exempt from the work rule. Confirm ' + geo + ' details with ' + agency + ph + ', or review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a>.';
+    return '2027 ' + geo + ' Medicaid update: ' + workNote + ', while ' + geo + ' seniors 65+ and Medicare enrollees are exempt from the work rule. Confirm ' + geo + ' details with ' + agency + ph + ', or review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a> for ' + geo + ' eligibility.';
   }
   if (kind === 'home-care-waivers') {
-    return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. However, ' + geo + ' filings on or after Jan 1, 2027 face the shorter 2-month federal retroactive cap instead of 3 months. ' + retroNote + ' See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+    if (restrictedAdult) {
+      return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. ' + stateLimit + cta('home-care waivers');
+    }
+    return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. However, ' + geo + ' filings on or after Jan 1, 2027 face the shorter 2-month federal retroactive cap instead of 3 months. ' + retroNote + ' See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' home-care waivers.';
   }
   if (kind === 'waiver-programs') {
-    return 'In ' + geo + ', senior and disability Medicaid waivers are outside the 2027 expansion work requirement, but ' + geo + ' applications filed on or after Jan 1, 2027 are subject to the shorter 2-month federal retroactive window. ' + retroNote + ' Check the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+    if (restrictedAdult) {
+      return 'In ' + geo + ', senior and disability Medicaid waivers are outside the 2027 expansion work requirement. ' + stateLimit + ' Check the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' waiver programs.';
+    }
+    return 'In ' + geo + ', senior and disability Medicaid waivers are outside the 2027 expansion work requirement, but ' + geo + ' applications filed on or after Jan 1, 2027 are subject to the shorter 2-month federal retroactive window. ' + retroNote + ' Check the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' waiver programs.';
   }
   if (kind === 'nursing-homes') {
-    return 'Entering a ' + geo + ' nursing home? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement, but Jan 1, 2027 filings drop from 3 to 2 federal retroactive calendar months. ' + retroNote + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+    if (restrictedAdult) {
+      return 'Entering ' + articleFor(geo) + ' ' + geo + ' nursing home? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement. ' + stateLimit + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' nursing home Medicaid.';
+    }
+    return 'Entering ' + articleFor(geo) + ' ' + geo + ' nursing home? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement, but Jan 1, 2027 filings drop from 3 to 2 federal retroactive calendar months. ' + retroNote + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' nursing homes.';
   }
   if (kind === 'medicaid-planning') {
-    return 'For ' + geo + ' Medicaid planning, seniors 65+ and long-term care applicants remain exempt from the 2027 work rule, while Jan 1, 2027 applications shorten federal retroactive coverage from 3 to 2 calendar months. ' + retroNote + ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a>.';
+    if (restrictedAdult) {
+      return 'For ' + geo + ' Medicaid planning, seniors 65+ and long-term care applicants remain exempt from the 2027 work rule. ' + stateLimit + ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' Medicaid planning.';
+    }
+    return 'For ' + geo + ' Medicaid planning, seniors 65+ and long-term care applicants remain exempt from the 2027 work rule, while Jan 1, 2027 applications shorten federal retroactive coverage from 3 to 2 calendar months. ' + retroNote + ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' Medicaid planning.';
   }
-  // ltc-general
-  return 'Comparing long-term care in ' + geo + '? Seniors 65+ and nursing home applicants in ' + geo + ' are exempt from the 2027 Medicaid work requirement, though Jan 1, 2027 filings cap federal retroactive coverage at 2 prior calendar months. ' + retroNote + ' Explore the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+  if (restrictedAdult) {
+    return 'Comparing long-term care in ' + geo + '? Seniors 65+ and nursing home applicants in ' + geo + ' are exempt from the 2027 Medicaid work requirement. ' + stateLimit + ' Explore the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' long-term care.';
+  }
+  return 'Comparing long-term care in ' + geo + '? Seniors 65+ and nursing home applicants in ' + geo + ' are exempt from the 2027 Medicaid work requirement, though Jan 1, 2027 filings cap federal retroactive coverage at 2 prior calendar months. ' + retroNote + ' Explore the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' long-term care.';
 }
 
 function walk(dir, out) {
@@ -197,7 +253,16 @@ for (const file of files) {
   if (!kind) continue;
   let html = fs.readFileSync(file, 'utf8');
   if (kind === 'ltc-general' && /<meta[^>]+noindex/i.test(html)) { skipped++; continue; }
-  if (html.includes(MARK)) { skipped++; continue; }
+  if (html.includes(MARK)) {
+    const replaced = html.replace(/\n?\s*<aside class="info-box" data-medicaid-2027-callout="[^"]*"[\s\S]*?<\/aside>\n?/, boxHtml(kind, rel));
+    if (replaced !== html) {
+      fs.writeFileSync(file, replaced, 'utf8');
+      counts[kind] = (counts[kind] || 0) + 1;
+    } else {
+      skipped++;
+    }
+    continue;
+  }
   const next = insertCallout(html, kind, rel);
   if (!next || next === html) { failed++; console.error('Could not insert callout:', rel); continue; }
   fs.writeFileSync(file, next, 'utf8');

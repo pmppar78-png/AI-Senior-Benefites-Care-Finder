@@ -340,12 +340,66 @@ function retroactiveRulesHtml(stateSlug, loc) {
     stateNote = ' For ' + geo + ' ' + topic + ' filings, Oklahoma OHCA approved emergency rules enforcing the federal January 1, 2027 caps of 1 calendar month for expansion adults and 2 calendar months for non-expansion groups (<a href="https://oklahoma.gov/ohca/policies-and-rules/proposed-changes/2026/apa-wf-26-04-perm.html">Oklahoma OHCA APA WF 26-04</a>).';
   }
 
-  return '</p><p>In ' + geo + ', retroactive ' + prog + ' coverage for ' + topic + ' depends on the calendar month the application is filed.</p>' +
-    '<ul><li>' + geo + ' ' + topic + ' filings submitted through Dec 31, 2026: federal law permitted up to 3 calendar months before the application month.</li>' +
-    '<li>' + geo + ' ' + topic + ' applications filed on or after Jan 1, 2027: federal limits cap coverage at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.</li></ul>' +
-    '<p>For ' + geo + ' bills to be reimbursed under ' + prog + ', the applicant must have qualified in each prior month and received Medicaid-covered care.' +
+  const topicKey = String(topic || '');
+  let lead;
+  let oldLi;
+  let newLi;
+  let paid;
+  let sourceLine;
+  if (/Application/i.test(topicKey)) {
+    lead = 'When a ' + topicKey + ' is filed in ' + geo + ', ' + prog + ' uses that filing month to decide whether earlier covered care can be paid.';
+    oldLi = geo + ' ' + topicKey + ' filings submitted through Dec 31, 2026: federal law permits up to 3 calendar months before the application month.';
+    newLi = 'For a ' + topicKey + ' filed in ' + geo + ' on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'A ' + geo + ' ' + topicKey + ' can cover an earlier bill under ' + prog + ' only if the applicant qualified in that earlier month and the service is covered by Medicaid.';
+    sourceLine = 'Sources for a ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check the filing month for a ' + geo + ' ' + topicKey + ' with the ' + calc + '.';
+  } else if (/Spend-Down/i.test(topicKey)) {
+    lead = geo + ' families using ' + topicKey + ' should treat the application month as the start of any retroactive ' + prog + ' review.';
+    oldLi = 'Through Dec 31, 2026, a ' + topicKey + ' case in ' + geo + ' could reach unpaid covered bills up to 3 calendar months before the application month.';
+    newLi = 'A ' + topicKey + ' application in ' + geo + ' filed on or after Jan 1, 2027 is federally limited to 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'Spend-down approval in ' + geo + ' does not pay an earlier ' + topicKey + ' bill unless the person was eligible then and Medicaid covers that care.';
+    sourceLine = 'Sources for ' + topicKey + ' in ' + geo + ': ' + law + ' and ' + cib + '. Estimate ' + geo + ' spend-down filing dates with the ' + calc + '.';
+  } else if (/Home-Care/i.test(topicKey)) {
+    lead = 'For ' + topicKey + ' in ' + geo + ', retroactive ' + prog + ' coverage turns on the calendar month the application is filed.';
+    oldLi = geo + ' ' + topicKey + ' filings through Dec 31, 2026 could include up to 3 calendar months before the application month under the old federal rule.';
+    newLi = 'On or after Jan 1, 2027, federal law caps retroactive coverage for ' + topicKey + ' in ' + geo + ' at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'Earlier home-care bills in ' + geo + ' are payable under ' + prog + ' only when the applicant was eligible in each of those months and the care is a Medicaid-covered service.';
+    sourceLine = 'Sources for ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check ' + geo + ' home-care filing dates with the ' + calc + '.';
+  } else if (/Waiver Programs/i.test(topicKey)) {
+    lead = 'Applicants for ' + topicKey + ' in ' + geo + ' should know that retroactive ' + prog + ' coverage is tied to the application month.';
+    oldLi = 'For ' + topicKey + ' in ' + geo + ', applications filed through Dec 31, 2026 could reach back up to 3 calendar months before the application month.';
+    newLi = 'For ' + topicKey + ' in ' + geo + ', applications filed on or after Jan 1, 2027 face a federal maximum of 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'A waiver applicant in ' + geo + ' must have met eligibility rules in each earlier month, and the service must be covered, before ' + prog + ' pays that earlier bill.';
+    sourceLine = 'Sources for ' + topicKey + ' applicants in ' + geo + ': ' + law + ' and ' + cib + '. Review ' + geo + ' waiver filing dates with the ' + calc + '.';
+  } else if (/Long-Term Care/i.test(topicKey)) {
+    lead = 'For ' + topicKey + ' in ' + geo + ', whether ' + prog + ' can pay earlier bills depends on the calendar month of the application.';
+    oldLi = geo + ' ' + topicKey + ' applications filed through Dec 31, 2026: federal law permits up to 3 calendar months before the application month.';
+    newLi = 'If a ' + geo + ' ' + topicKey + ' application is filed on or after Jan 1, 2027, federal limits allow 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'Long-term care bills from before the filing month in ' + geo + ' can be covered by ' + prog + ' only if the person was eligible then and Medicaid covers the care.';
+    sourceLine = 'Sources for ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check ' + geo + ' long-term care filing dates with the ' + calc + '.';
+  } else {
+    lead = 'In ' + geo + ', retroactive ' + prog + ' coverage for ' + topicKey + ' depends on the calendar month the application is filed.';
+    oldLi = 'For ' + topicKey + ' in ' + geo + ', filings submitted through Dec 31, 2026 could use up to 3 calendar months before the application month under federal law.';
+    newLi = 'For ' + topicKey + ' in ' + geo + ', applications filed on or after Jan 1, 2027 are federally capped at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'For ' + topicKey + ' bills in ' + geo + ' to be reimbursed under ' + prog + ', the applicant must have qualified in each prior month and received Medicaid-covered care.';
+    sourceLine = 'Sources for ' + topicKey + ' in ' + geo + ': ' + law + ' and ' + cib + '. Check ' + geo + ' filing dates for ' + topicKey + ' with the ' + calc + '.';
+  }
+
+  if (stateSlug === 'florida') {
+    oldLi = 'Federal law allowed up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida had already ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
+    newLi = 'The federal maximum for applications filed on or after Jan 1, 2027 is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
+    lead = 'In ' + geo + ', ' + topicKey + ' coverage before the application month is controlled by Florida\'s own retroactive-eligibility rule, not only by the federal maximum.';
+  } else if (stateSlug === 'tennessee') {
+    oldLi = 'Federal law allowed up to 3 calendar months before the application month for filings through Dec 31, 2026, but TennCare III generally limits retroactive eligibility to pregnant women and children under age 19.';
+    newLi = 'The federal maximum for applications filed on or after Jan 1, 2027 is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other ' + geo + ' applicants, TennCare eligibility is not extended to a date before the application is received.';
+    lead = 'In ' + geo + ', ' + topicKey + ' retroactive coverage is generally available only for pregnant women and children under age 19 under TennCare III.';
+  }
+
+  return '</p><p>' + lead + '</p>' +
+    '<ul><li>' + oldLi + '</li>' +
+    '<li>' + newLi + '</li></ul>' +
+    '<p>' + paid +
     stateNote + '</p>' +
-    '<p>Sources for ' + geo + ': ' + law + ' and ' + cib + '. Check ' + geo + ' filing dates with the ' + calc + '.</p>';
+    '<p>' + sourceLine + '</p>';
 }
 
 function buildTopicNarratives(top, sub, topicLabel, ctx) {
