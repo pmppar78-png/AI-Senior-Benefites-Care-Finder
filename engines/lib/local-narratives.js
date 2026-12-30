@@ -313,7 +313,7 @@ function ssiSupplementSentence(raw, stateName) {
 function retroactiveRulesHtml(stateSlug, loc) {
   const geo = (loc && loc.geoLabel) || 'your area';
   const stName = (loc && loc.stateName) || 'your state';
-  const topic = (loc && loc.topicLabel) || 'Medicaid';
+  const topic = String((loc && loc.topicLabel) || 'Medicaid').replace(/\bApplication\b/g, 'application').replace(/\bEligibility\b/g, 'eligibility').replace(/Spend-Down/g, 'spend-down').replace(/Home-Care Waivers/g, 'home-care waivers').replace(/Waiver Programs/g, 'waiver programs').replace(/Long-Term Care/g, 'long-term care');
   const prog = (loc && loc.medicaidProgram) || (stName + ' Medicaid');
   const agency = (loc && loc.medicaidAgency) || (stName + ' Medicaid agency');
   const phone = (loc && loc.medicaidPhone) ? (' (' + loc.medicaidPhone + ')') : '';
@@ -354,19 +354,19 @@ function retroactiveRulesHtml(stateSlug, loc) {
     sourceLine = 'Sources for a ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check the filing month for a ' + geo + ' ' + topicKey + ' with the ' + calc + '.';
   } else if (/Spend-Down/i.test(topicKey)) {
     lead = geo + ' families using ' + topicKey + ' should treat the application month as the start of any retroactive ' + prog + ' review.';
-    oldLi = 'Through Dec 31, 2026, a ' + topicKey + ' case in ' + geo + ' could reach unpaid covered bills up to 3 calendar months before the application month.';
+    oldLi = 'Through Dec 31, 2026, a ' + topicKey + ' case in ' + geo + ' can reach unpaid covered bills up to 3 calendar months before the application month.';
     newLi = 'A ' + topicKey + ' application in ' + geo + ' filed on or after Jan 1, 2027 is federally limited to 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
     paid = 'Spend-down approval in ' + geo + ' does not pay an earlier ' + topicKey + ' bill unless the person was eligible then and Medicaid covers that care.';
     sourceLine = 'Sources for ' + topicKey + ' in ' + geo + ': ' + law + ' and ' + cib + '. Estimate ' + geo + ' spend-down filing dates with the ' + calc + '.';
   } else if (/Home-Care/i.test(topicKey)) {
     lead = 'For ' + topicKey + ' in ' + geo + ', retroactive ' + prog + ' coverage turns on the calendar month the application is filed.';
-    oldLi = geo + ' ' + topicKey + ' filings through Dec 31, 2026 could include up to 3 calendar months before the application month under the old federal rule.';
+    oldLi = geo + ' ' + topicKey + ' filings through Dec 31, 2026 can include up to 3 calendar months before the application month under the federal rule that still applies through that date.';
     newLi = 'On or after Jan 1, 2027, federal law caps retroactive coverage for ' + topicKey + ' in ' + geo + ' at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
     paid = 'Earlier home-care bills in ' + geo + ' are payable under ' + prog + ' only when the applicant was eligible in each of those months and the care is a Medicaid-covered service.';
     sourceLine = 'Sources for ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check ' + geo + ' home-care filing dates with the ' + calc + '.';
   } else if (/Waiver Programs/i.test(topicKey)) {
     lead = 'Applicants for ' + topicKey + ' in ' + geo + ' should know that retroactive ' + prog + ' coverage is tied to the application month.';
-    oldLi = 'For ' + topicKey + ' in ' + geo + ', applications filed through Dec 31, 2026 could reach back up to 3 calendar months before the application month.';
+    oldLi = 'For ' + topicKey + ' in ' + geo + ', applications filed through Dec 31, 2026 can reach back up to 3 calendar months before the application month.';
     newLi = 'For ' + topicKey + ' in ' + geo + ', applications filed on or after Jan 1, 2027 face a federal maximum of 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
     paid = 'A waiver applicant in ' + geo + ' must have met eligibility rules in each earlier month, and the service must be covered, before ' + prog + ' pays that earlier bill.';
     sourceLine = 'Sources for ' + topicKey + ' applicants in ' + geo + ': ' + law + ' and ' + cib + '. Review ' + geo + ' waiver filing dates with the ' + calc + '.';
@@ -378,19 +378,19 @@ function retroactiveRulesHtml(stateSlug, loc) {
     sourceLine = 'Sources for ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check ' + geo + ' long-term care filing dates with the ' + calc + '.';
   } else {
     lead = 'In ' + geo + ', retroactive ' + prog + ' coverage for ' + topicKey + ' depends on the calendar month the application is filed.';
-    oldLi = 'For ' + topicKey + ' in ' + geo + ', filings submitted through Dec 31, 2026 could use up to 3 calendar months before the application month under federal law.';
+    oldLi = 'For ' + topicKey + ' in ' + geo + ', filings submitted through Dec 31, 2026 can use up to 3 calendar months before the application month under federal law.';
     newLi = 'For ' + topicKey + ' in ' + geo + ', applications filed on or after Jan 1, 2027 are federally capped at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
     paid = 'For ' + topicKey + ' bills in ' + geo + ' to be reimbursed under ' + prog + ', the applicant must have qualified in each prior month and received Medicaid-covered care.';
     sourceLine = 'Sources for ' + topicKey + ' in ' + geo + ': ' + law + ' and ' + cib + '. Check ' + geo + ' filing dates for ' + topicKey + ' with the ' + calc + '.';
   }
 
   if (stateSlug === 'florida') {
-    oldLi = 'Federal law allowed up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida had already ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
-    newLi = 'The federal maximum for applications filed on or after Jan 1, 2027 is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
+    oldLi = 'For ' + geo + ' ' + topicKey + ', federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
+    newLi = 'For ' + geo + ' ' + topicKey + ' applications filed on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
     lead = 'In ' + geo + ', ' + topicKey + ' coverage before the application month is controlled by Florida\'s own retroactive-eligibility rule, not only by the federal maximum.';
   } else if (stateSlug === 'tennessee') {
-    oldLi = 'Federal law allowed up to 3 calendar months before the application month for filings through Dec 31, 2026, but TennCare III generally limits retroactive eligibility to pregnant women and children under age 19.';
-    newLi = 'The federal maximum for applications filed on or after Jan 1, 2027 is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other ' + geo + ' applicants, TennCare eligibility is not extended to a date before the application is received.';
+    oldLi = 'For ' + geo + ' ' + topicKey + ', federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but TennCare III generally limits retroactive eligibility to pregnant women and children under age 19.';
+    newLi = 'For ' + geo + ' ' + topicKey + ' applications filed on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other applicants in ' + geo + ', TennCare eligibility is not extended to a date before the application is received.';
     lead = 'In ' + geo + ', ' + topicKey + ' retroactive coverage is generally available only for pregnant women and children under age 19 under TennCare III.';
   }
 
