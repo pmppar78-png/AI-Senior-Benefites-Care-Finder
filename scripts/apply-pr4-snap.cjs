@@ -77,13 +77,20 @@ function run() {
     if (html.includes('<!-- pr4-snap-start -->')) continue;
     const sn = data.states[st.abbr] && data.states[st.abbr].snap;
     if (!sn || !Array.isArray(sn.source) || !sn.source.includes('usda_snap_fy27_ies')) fail('Missing sourced SNAP data for ' + st.name);
-    const bb = sn.bbce || {};
+    let bb = sn.bbce || {};
+    const senior = sn.elderlyDisabledIncome || null;
+    if (senior) {
+      // Use the state's published limit for older or disabled households.
+      bb = Object.assign({}, bb, { grossLimitPct: senior.grossLimitPct, grossLimit: senior.grossLimit });
+    }
     const hasGross = bb.uses && bb.grossLimit && typeof bb.grossLimit['1'] === 'number';
     const v = {
       net: money(sn.netIncomeLimit['1']), net2: money(sn.netIncomeLimit['2']),
       max: money(sn.maxAllotment['1']), max2: money(sn.maxAllotment['2'])
     };
     if (hasGross) { v.gross = money(bb.grossLimit['1']); v.gross2 = money(bb.grossLimit['2']); }
+    v.pct = bb.grossLimitPct ? String(bb.grossLimitPct) : '0';
+    v.assets = money(fed.assetLimitElderlyDisabled);
     const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => v[k] || fail('Unknown token ' + k));
 
     if (!p.preserveMetadata) {
@@ -108,7 +115,8 @@ function run() {
     }
 
     const answer = 'For FY2027 (October 1, 2026 through September 30, 2027), the federal SNAP net monthly income limit in ' + st.name +
-      ' is ' + v.net + ' for one person and ' + v.net2 + ' for two. Under regular federal rules, a household with a member age 60 or older or with a disability must meet this net income test but does not face the gross income test. ' +
+      ' is ' + v.net + ' for one person and ' + v.net2 + ' for two. ' +
+      fill(p.netIncomeRule || fail('Missing net income rule ' + url)) + ' ' +
       'The maximum monthly benefit is ' + v.max + ' for one person and ' + v.max2 + ' for two.';
 
     let asset;
@@ -118,6 +126,14 @@ function run() {
           bb.assetLimit ? 'The asset limit under that state rule is ' + bb.assetLimit + '.' : '');
     } else {
       asset = st.name + ' does not use broad-based categorical eligibility. The federal FY2027 asset limit is ' + money(fed.assetLimitElderlyDisabled) + ' for households with an older or disabled member.';
+    }
+
+    if (senior) {
+      asset = 'For households with a member age 60 or older or with a disability, IDHS uses a gross monthly income limit of ' + v.gross +
+        ' for one person and ' + v.gross2 + ' for two (' + senior.grossLimitPct + '% of the federal poverty level), effective October 2026. ' +
+        'The ' + senior.otherHouseholdGrossLimitPct + '% limit applies to households without an older or disabled member: ' +
+        money(senior.otherHouseholdGrossLimit['1']) + ' for one person and ' + money(senior.otherHouseholdGrossLimit['2']) + ' for two. ' +
+        (bb.noAssetLimit ? 'USDA reports no asset limit for Illinois under broad-based categorical eligibility.' : '');
     }
 
     const th = 'style="white-space:normal;text-transform:none;letter-spacing:normal;padding:0.55rem 0.5rem;"';
@@ -135,22 +151,41 @@ function run() {
         '<a class="binder-cta" href="/senior-benefits-binder/">See What\'s Inside the ' + esc(price) + ' Binder &rarr;</a></aside>';
     }
 
+    const screen = fill(p.screenerText || fail('Missing screener text ' + url));
+    const screenParts = screen.split(/\[\[|\]\]/);
+    if (screenParts.length !== 3) fail('Invalid screener link text ' + url);
+    const screenHtml = esc(screenParts[0]) + '<a href="/tools/benefits-screener/">' + esc(screenParts[1]) + '</a>' + esc(screenParts[2]);
+
     const block = '<!-- pr4-snap-start -->\n' +
       '    <p>' + esc(answer) + '</p>\n' +
       '    <div class="data-table-wrap"><table class="data-table" style="width:100%;"><caption style="text-align:left;padding:0.55rem 0.5rem;">' + esc(st.name + ' ' + (p.program === 'SNAP' ? 'SNAP' : p.program) + ': FY2027 monthly limits and benefits') + '</caption>' +
       '<thead><tr><th scope="col" ' + th + '>FY2027</th><th scope="col" ' + th + '>1 person</th><th scope="col" ' + th + '>2 people</th></tr></thead><tbody>' +
       metric('Federal net monthly income limit', sn.netIncomeLimit) +
-      (hasGross ? metric('State BBCE gross monthly income limit', bb.grossLimit) : '') +
+      (hasGross ? metric(senior ? 'IDHS gross monthly income limit (60+ or disabled, ' + senior.grossLimitPct + '%)' : 'State BBCE gross monthly income limit', bb.grossLimit) +
+      (senior ? metric('IDHS gross monthly income limit (other households, ' + senior.otherHouseholdGrossLimitPct + '%)', senior.otherHouseholdGrossLimit) : '') : '') +
       metric('Maximum monthly benefit', sn.maxAllotment) +
       '</tbody></table></div>\n' +
       '    <p>' + esc(asset.trim()) + ' Sources: ' + cite('usda_snap_fy27_ies', 'USDA FY2027 SNAP income eligibility standards') + ', ' +
-      cite('usda_snap_fy27_allot', 'USDA FY2027 maximum allotments') + ' and ' + cite('usda_bbce_nov2026', 'USDA broad-based categorical eligibility chart (November 2026)') + '.</p>\n' +
-      '    <p>See how these limits apply to your household with the <a href="/tools/benefits-screener/">household benefits screener for ' + esc(st.name) + '</a>.</p>\n' +
+      cite('usda_snap_fy27_allot', 'USDA FY2027 maximum allotments') + ' and ' + (senior ? cite('idhs_snap_mr_26_26', 'IDHS Manual Release #26.26') + ', ' + cite('idhs_snap_dhs_124_1026', 'IDHS DHS 124 SNAP card (October 2026)') : cite('usda_bbce_nov2026', 'USDA broad-based categorical eligibility chart (November 2026)')) + '.</p>\n' +
+      '    <p>' + screenHtml + '</p>\n' +
       '<!-- pr4-snap-end -->\n';
 
     const intro = html.indexOf('<p class="engine-intro"');
     if (intro < 0 || html.indexOf('<p class="engine-intro"', intro + 1) >= 0) fail('Expected one intro on ' + url);
     html = html.slice(0, intro) + block + '      ' + html.slice(intro);
+
+    if (senior) {
+      // Replace the earlier explanation that IDHS had not published FY2027 amounts.
+      const paras = html.match(/<p>The <a href="https:\/\/www\.dhs\.state\.il\.us\/page\.aspx\?item=30357">IDHS SNAP page<\/a>[\s\S]*?<\/p>/g) || [];
+      if (paras.length !== 1 || !paras[0].includes('IDHS had not posted FY2027 figures')) fail('Illinois IDHS section not found');
+      const updated = '<p>IDHS published its FY2027 figures in ' + cite('idhs_snap_mr_26_26', 'Manual Release #26.26') +
+        ', effective with October 2026 issuances. Its 200% FPL gross monthly income limits for qualifying households with an older or disabled member are ' +
+        v.gross + ' for one person and ' + v.gross2 + ' for two, as also shown on the ' +
+        cite('idhs_snap_dhs_124_1026', 'DHS 124 SNAP card') + '. For households without an older or disabled member, the 165% FPL limits are ' +
+        money(senior.otherHouseholdGrossLimit['1']) + ' for one person and ' + money(senior.otherHouseholdGrossLimit['2']) +
+        ' for two.</p>';
+      html = html.replace(paras[0], () => updated);
+    }
 
     if (binder) {
       // Place the binder card after the first content section so the answer stays first.
@@ -188,7 +223,7 @@ function run() {
   if (!binderPage.includes('id="snap-medical-deduction-kit"')) {
     const heading = '<h3>Pages 4–6: SNAP Senior Medical Deduction Kit</h3>';
     if (binderPage.split(heading).length !== 2) fail('Binder SNAP section missing');
-    binderPage = binderPage.replace(heading, '<h3 id="snap-medical-deduction-kit">Pages 4–6: SNAP Senior Medical Deduction Kit</h3>');
+    binderPage = binderPage.replace(heading, '<h3 id="snap-medical-deduction-kit" style="scroll-margin-top:140px;">Pages 4–6: SNAP Senior Medical Deduction Kit</h3>');
     writes.set(binderFile, binderPage);
   }
 
