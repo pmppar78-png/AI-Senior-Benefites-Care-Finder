@@ -50,6 +50,7 @@ function finishIntros(root, walk) {
     const h = fs.readFileSync(file, 'utf8');
     if (!h.includes('Use this guide to decide what to check next for ')) continue;
     const rel = path.relative(root, file).split(path.sep).join('/');
+    if (!rel.startsWith('medicaid/')) continue;
     const n = h.replace(rx, (all, body) => {
       const at = body.lastIndexOf(' in ');
       if (at < 0) return all;

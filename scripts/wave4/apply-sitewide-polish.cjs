@@ -235,7 +235,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
       'Gather 60 months of bank, investment, and property transfer statements to document Medicaid’s 5-year look-back window in ' + stateName + '.',
       'Separate countable assets ($2,000 typical individual limit) from exempt assets and confirm ' + stateName + ' spousal protection rules (up to $168,720 CSRA in 2027).',
       'Confirm functional level-of-care assessment steps and any home-care waiver waitlist in ' + geoLabel + ' with ' + agency + ' (' + phone + ').',
-      'Use ' + localOffice + ' for free intake guidance and track every 10-day county verification deadline in writing.',
+      'Use ' + localOffice + ' for free intake guidance. Write down the document deadline shown on your agency notice.',
     ];
   }
   if (top === 'disability-benefits') {
@@ -694,18 +694,6 @@ for (const fp of allFiles) {
       /<p>Finding the right benefits and care options can be complex\.[\s\S]*?<\/p>/i,
       '<p>' + escHtml(localCtaP) + '</p>'
     );
-  }
-
-  // Rewrite help paragraphs retained on previously generated pages, keeping their contacts.
-  if (h.includes('<p>Need help comparing ')) {
-    h = h.replace(/<p>Need help comparing ([^<]+?) in ([^<]+?)\? Contact ([^<]+?) for free local caseworker guidance, or ask our Senior Benefits AI assistant to walk through 2026 ([^<]+?) eligibility limits for ([^<]+?)\.<\/p>/g,
-      (all, label, location, office, state) => {
-        const decode = value => value.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-        const rendered = localNarratives.formatLocalCtaParagraph(info.top, decode(label), {
-          geoLabel: decode(location), localOffice: decode(office), stateName: decode(state)
-        });
-        return '<p>' + escHtml(rendered) + '</p>';
-      });
   }
 
   // Move ANY remaining visible body blocks sitting AFTER the final FAQ <section> inside <main> strictly BEFORE the FAQ <section>

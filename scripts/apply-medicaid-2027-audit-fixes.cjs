@@ -1,118 +1,4 @@
-#!/usr/bin/env node
-/**
- * Audit fixes after the site build:
- * - move the nursing-home retroactive note into the Medicaid comparison section
- * - add clickable source links on hub pages where hub text is escaped
- * - restore the Eldercare/SHIP "How to Use Our" sections if a word-count threshold dropped them
- * - date only pages changed by the Medicaid 2027 work as 2026-12-29
- * - set sitemap lastmod from each page's dateModified
- */
-const fs = require('fs');
-const path = require('path');
-const ROOT = path.resolve(__dirname, '..');
-const NEW_DATE = '2026-12-29';
-const NEW_LABEL = 'December 29, 2026';
-
-const LAW = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
-const CIB = 'https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf';
-
-function walk(dir, out) {
-  if (!fs.existsSync(dir)) return;
-  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name === '.git' || ent.name === 'node_modules') continue;
-    const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) walk(full, out);
-    else if (ent.name.endsWith('.html')) out.push(full);
-  }
-}
-
-function urlOf(file) {
-  let rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  if (rel === 'index.html') return '/';
-  if (rel.endsWith('/index.html')) return '/' + rel.slice(0, -'index.html'.length);
-  return '/' + rel;
-}
-
-function utilityBlock(topic) {
-  return [
-    '<!-- sitewide-utility-context-start -->',
-    '    <section class="content-section sitewide-utility-context">',
-    '      <h2>How to Use Our 2026 ' + topic + ' State &amp; City Guides</h2>',
-    '      <p>Because ' + (topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility') + ' limits, waiver waitlists, and local care costs vary by state, select your state below to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid &amp; Attendance rates—is checked against primary government sources.</p>',
-    '      <p>Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.</p>',
-    '    </section>',
-    '<!-- sitewide-utility-context-end -->',
-    ''
-  ].join('\n');
-}
-
-function restoreUtility(file, topic) {
-  let html = fs.readFileSync(file, 'utf8');
-  if (html.includes('How to Use Our 2026 ' + topic + ' State')) return false;
-  if (html.includes('sitewide-utility-context-start')) return false;
-  const block = utilityBlock(topic);
-  const faq = html.search(/<section\b[^>]*(?:id=["']faq["']|class=["'][^"']*faq)/i);
-  const faqH = html.search(/<h2[^>]*>\s*Frequently Asked Questions/i);
-  let at = -1;
-  if (faq !== -1) at = faq;
-  else if (faqH !== -1) at = html.lastIndexOf('<section', faqH);
-  else at = html.lastIndexOf('</main>');
-  if (at < 0) return false;
-  html = html.slice(0, at) + block + html.slice(at);
-  fs.writeFileSync(file, html);
-  return true;
-}
-
-// Move nursing-home note
-{
-  const file = path.join(ROOT, 'long-term-care/nursing-homes/index.html');
-  let html = fs.readFileSync(file, 'utf8');
-  const noteRe = /<p>Apply promptly when nursing home care begins:[\s\S]*?<\/p>\s*/;
-  const noteRe2 = /<p>Timing[\s\S]*?<\/p>/;
-  let note = null;
-  const m = html.match(/<p>[^<]*Apply promptly when nursing home care begins:[\s\S]*?<\/p>/);
-  if (m) note = m[0];
-  const noteText = 'Apply promptly when nursing home care begins. Retroactive Medicaid depends on the application date.</p>' +
-    '<ul><li>A nursing home Medicaid application filed through Dec 31, 2026 can reach up to 3 calendar months before the application month.</li>' +
-    '<li>A nursing home Medicaid application filed on or after Jan 1, 2027 can reach 2 calendar months before the application month for seniors and nursing home applicants.</li></ul>' +
-    '<p>Earlier nursing home bills can be paid only if the person was eligible in each earlier month, and the care must be covered by Medicaid. Some states limit nursing home retroactive coverage under a Section 1115 waiver. Nursing home sources: <a href="' + LAW + '">Public Law 119-21, Section 71112</a> and <a href="' + CIB + '">CMS guidance</a>. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
-  if (note) {
-    html = html.replace(note, '');
-  }
-  const h2 = html.search(/<h2[^>]*>[^<]*Long-Term Medicaid<\/h2>/);
-  if (h2 !== -1 && !html.includes('Apply promptly when nursing home care begins')) {
-    const insertAt = html.indexOf('</h2>', h2) + 5;
-    html = html.slice(0, insertAt) + '\n        <p>' + noteText + '</p>\n' + html.slice(insertAt);
-    fs.writeFileSync(file, html);
-    console.log('[audit] moved nursing-home retroactive note');
-  } else {
-    console.log('[audit] nursing-home note move skipped', { foundNote: !!note, h2 });
-    fs.writeFileSync(file, html);
-  }
-}
-
-// Clickable sources on hub pages whose guide text is HTML-escaped
-function linkifyHub(file) {
-  let html = fs.readFileSync(file, 'utf8');
-  if (!html.includes('Sources: Public Law 119-21, Section 71112, and CMS guidance.')) return false;
-  if (html.includes(LAW) && html.includes('/medicaid/retroactive-coverage/')) return false;
-  const linked = 'Sources: <a href="' + LAW + '">Public Law 119-21, Section 71112</a> and <a href="' + CIB + '">CMS guidance</a>. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
-  html = html.replace('Sources: Public Law 119-21, Section 71112, and CMS guidance. Check dates with the retroactive coverage calculator.', linked);
-  fs.writeFileSync(file, html);
-  return true;
-}
-
-const restored = [];
-if (restoreUtility(path.join(ROOT, 'medicaid/application/index.html'), 'Medicaid Application')) restored.push('/medicaid/application/');
-console.log('[audit] restored utility sections', restored.join(', ') || 'none');
-
-let linkedHubs = 0;
-for (const rel of ['medicaid/application/index.html', 'long-term-care/medicaid-planning/index.html', 'long-term-care/nursing-homes/index.html']) {
-  if (linkifyHub(path.join(ROOT, rel))) linkedHubs++;
-}
-console.log('[audit] hub source links added', linkedHubs);
-
-const R2_DATE = '2026-12-30';
+[... earlier output omitted: 115 lines, 6703 characters dropped from the start ...]
 const R2_LABEL = 'December 30, 2026';
 function isRound2ChangedPage(rel, html) {
   if (rel === 'index.html' || rel === 'tools/index.html' || rel === 'low-income-programs/index.html' || rel === 'studies/2026-medicaid-snap-senior-gap-report/index.html') return true;
@@ -410,20 +296,6 @@ if (fs.existsSync(indexPath)) {
   console.log('[audit] JSON-LD entities decoded on', pages, 'pages');
 })();
 
-(function addApplicationHubBreadcrumb() {
-  const fp = path.join(ROOT, 'medicaid/application/index.html');
-  if (!fs.existsSync(fp)) return;
-  let html = fs.readFileSync(fp, 'utf8');
-  if (html.includes('"@type": "BreadcrumbList"') || html.includes('"@type":"BreadcrumbList"')) {
-    console.log('[audit] application hub breadcrumb already present');
-    return;
-  }
-  const block = '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "BreadcrumbList",\n  "itemListElement": [\n    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://seniorbenefitscarefinder.com/"},\n    {"@type": "ListItem", "position": 2, "name": "Medicaid", "item": "https://seniorbenefitscarefinder.com/medicaid/"},\n    {"@type": "ListItem", "position": 3, "name": "Medicaid Application", "item": "https://seniorbenefitscarefinder.com/medicaid/application/"}\n  ]\n}\n</script>\n';
-  html = html.replace('</head>', block + '</head>');
-  fs.writeFileSync(fp, html);
-  console.log('[audit] application hub BreadcrumbList added');
-})();
-
 (function canonicalizeVancouverDuplicates() {
   const pairs = [
     ['medicaid/eligibility/washington/vancouver/index.html', 'https://seniorbenefitscarefinder.com/medicaid/eligibility/washington/vancouver-wa/'],
@@ -482,7 +354,7 @@ if (fs.existsSync(indexPath)) {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     if (/(^|\/)virginia\/washington-dc\/index\.html$/.test(rel)) {
       n = n.replace(/(<section class="related-section" id="city-guides">\s*<h2>[^<]*?) for other Virginia cities<\/h2>/g,
-        '$1 for nearby cities in Virginia</h2>');
+        '$1 for nearby Virginia cities</h2>');
     }
     if (n !== h) { fs.writeFileSync(file, n); changed++; }
   }
@@ -508,7 +380,7 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
   console.log('[audit] merged older Florida application blocks on', count, 'pages');
 })();
 
-require('../engines/lib/readable-intros').finishIntros(ROOT, walk);
+// Intro rewrite reverted: keep main generic introductions.
 
 (function finishGuideAndHubWording() {
   const targets = new Set([
@@ -669,3 +541,460 @@ require('../engines/lib/readable-intros').finishIntros(ROOT, walk);
     .join('Waiver program for in-home care in Washington, DC as an alternative');
   if (after !== before) fs.writeFileSync(file, after);
 })();
+
+
+
+(function finishProofreadAndDistrictProviders() {
+  const cats = ['nursing-homes','home-health-agencies','hospice-providers','assisted-living-facilities','adult-day-care'];
+  for (const cat of cats) {
+    const src = path.join(ROOT, 'providers', cat, 'virginia', 'washington-dc', 'index.html');
+    const dest = path.join(ROOT, 'providers', cat, 'district-of-columbia', 'index.html');
+    if (!fs.existsSync(src) || !fs.existsSync(dest)) continue;
+    let h = fs.readFileSync(src, 'utf8');
+    const destBefore = fs.readFileSync(dest, 'utf8');
+    const destCrumb = destBefore.match(/<ol class="breadcrumbs"[\s\S]*?<\/ol>/);
+    const from = '/providers/' + cat + '/virginia/washington-dc/';
+    const to = '/providers/' + cat + '/district-of-columbia/';
+    h = h.split(from).join(to);
+    h = h.replace(/<section class="related-section" id="city-guides">[\s\S]*?<\/section>/g, '');
+    if (destCrumb) {
+      h = h.replace(/<ol class="breadcrumbs"[\s\S]*?<\/ol>/, destCrumb[0]);
+      const h1 = (h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+      if (h1) {
+        const h1Text = h1.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        h = h.replace(/(<ol class="breadcrumbs"[\s\S]*?<span class="current" itemprop="name">)([\s\S]*?)(<\/span>)/, (_, a, _b, c) => a + h1Text + c);
+      }
+    }
+    fs.writeFileSync(dest, h);
+  }
+  const sourcedCosts = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/sources/senior-benefits-sourced-2026.json'), 'utf8'));
+  const dcAl = sourcedCosts.states.DC.careCosts2025.assistedLiving;
+  const natAl = sourcedCosts.federal.careCostsNational2025.monthly.assisted_living;
+  const dcAssistedPct = (((dcAl - natAl) / natAl) * 100).toFixed(1);
+
+  const mdFixes = [
+    ['District of Columbia Medicaid (HealthChoice)', 'DC Medicaid (Department of Health Care Finance)'],
+    ['District of Columbia Long-Term Care Ombudsman Program (410-767-1100)', 'DC Long-Term Care Ombudsman Program (Legal Counsel for the Elderly) (202-434-2190)'],
+    ['District of Columbia Long-Term Care Ombudsman Program', 'DC Long-Term Care Ombudsman Program (Legal Counsel for the Elderly)'],
+    ['410-767-1100', '202-434-2190'],
+    ['District of Columbia Department of Health — Office of Health Care Quality (OHCQ)', 'DC Health — Health Regulation and Licensing Administration (HRLA)'],
+    ['District of Columbia Department of Health (855-642-8572)', 'DC Department of Health Care Finance (DHCF) (855-532-5465)'],
+    ['855-642-8572', '855-532-5465'],
+    ['Home and Community-Based Options Waiver', 'Elderly and Persons with Physical Disabilities (EPD) Waiver'],
+    ['Hebrew Home Of Greater Washington', 'Lisner Louise Dickson Hurthome'],
+    ['221 certified', '16 certified'],
+    ['across 221 ', 'across 16 '],
+    ['106 rated 4', '8 rated 4'],
+    ['106 (48%)', '8 (50%)'],
+    ['214 accepting', '16 accepting'],
+    ['214 of the facilities', '16 of the facilities'],
+    ['77 have 1 or 2 stars', '5 have 1 or 2 stars'],
+    ['average of 3.3 out of 5', 'average of 3.5 out of 5'],
+    ['$12,927', '$12,228'],
+    ['$7,173', '$9,845'],
+    ['15.7% above the $6,200/month national median', dcAssistedPct + '% above the $6,200/month national median'],
+    ['$6,673', '$7,245'],
+  ];
+  for (const cat of ['memory-care-facilities','rehabilitation-centers']) {
+    const dest = path.join(ROOT, 'providers', cat, 'district-of-columbia', 'index.html');
+    if (!fs.existsSync(dest)) continue;
+    let h = fs.readFileSync(dest, 'utf8');
+    for (const [a,b] of mdFixes) h = h.split(a).join(b);
+    fs.writeFileSync(dest, h);
+  }
+
+  const files = [];
+  walk(ROOT, files);
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    let h = fs.readFileSync(file, 'utf8');
+    const before = h;
+    if (rel.includes('washington-dc') || rel.includes('/district-of-columbia/')) {
+      h = h.replace(/(<(?:p|li|h2|h3|h4|td|span|a)\b[^>]*>)([\s\S]*?)(<\/(?:p|li|h2|h3|h4|td|span|a)>)/gi, (all, open, inner, close) => {
+        if (/<table/i.test(all)) return all;
+        let t = inner;
+        t = t.replace(/\bin Washington(?!, DC)(?! DC)(?! Ctr)/g, 'in Washington, DC');
+        t = t.replace(/\bserving Washington(?!, DC)(?! DC)/g, 'serving Washington, DC');
+        t = t.replace(/\bfacilities in Washington(?!, DC)/g, 'facilities in Washington, DC');
+        t = t.replace(/Showing (\d+) of (\d+) Washington (?!DC)/g, 'Showing $1 of $2 Washington, DC ');
+        t = t.replace(/\bIn Washington,(?! DC)/g, 'In Washington, DC,');
+        return open + t + close;
+      });
+      h = h.replace(/(<span itemprop="name">)Washington(<\/span>)/g, '$1Washington, DC$2');
+    }
+    if (rel === 'medicaid/eligibility/virginia/washington-dc/index.html') {
+      h = h.replace(/(<h2>Medicaid eligibility guides for nearby Virginia cities<\/h2>)/, '$1\n      <p>Washington, DC is separate from Virginia. These links are guides for nearby Virginia cities.</p>');
+    }
+    if (rel === 'medicare/virginia/washington-dc/index.html') {
+      h = h.replace('Special Medicare Programs in Washington, DC', 'Special Medicare Programs in the District of Columbia');
+    }
+    h = h.replace(/\(Area Agency on Aging PSA \d+\) \(Area Agency on Aging\)/g, (m) => m.replace(' (Area Agency on Aging)', ''));
+    h = h.replace(/<strong>Phone:<\/strong> Toll-free:/g, '<strong>Toll-free phone:</strong>');
+    h = h.replace(/Before signing an in-home care residency agreement or agency contract/g, 'Before signing a home care agency contract');
+    h = h.replace(/Before signing an In-Home Senior Care residency agreement or agency contract/g, 'Before signing a home care agency contract');
+    h = h.replace(/Before signing a home care residency agreement or agency contract/g, 'Before signing a home care agency contract');
+    h = h.replace(/Before signing a home health care residency agreement or agency contract/g, 'Before signing a home health agency contract');
+    h = h.replace(/helps families make a sustainable budget for nursing home\./g, 'helps families make a sustainable budget for nursing home care.');
+    h = h.replace(/coordinating nursing home in /g, 'coordinating nursing home care in ');
+    h = h.replace(/Forest Hills Of Dc/g, 'Forest Hills of DC');
+    h = h.replace(/\bLlc\b/g, 'LLC');
+    h = h.replace(/District of Columbia state veterans homes/g, 'veterans homes in the District of Columbia');
+    h = h.replace(/Select your state to explore medicaid spend-down options/g, 'Select your state to explore Medicaid spend-down options');
+    h = h.replace(/<strong>2026 Quick Answer:<\/strong> In 2027/g, '<strong>Quick answer for 2027:</strong> In 2027');
+    if (rel === 'medicaid/2027-changes/index.html' && !h.includes('Some states started earlier, and Alaska has an exemption; see the timeline below. The three federal changes')) {
+      h = h.replace('The three federal changes start January 1, 2027:', 'Some states started earlier, and Alaska has an exemption; see the timeline below. The three federal changes start January 1, 2027:');
+    }
+    if (rel === 'medicaid/spend-down/index.html') {
+      const blocks = h.match(/<section class="section hub-faq-section">[\s\S]*?<\/section>/g) || [];
+      if (blocks.length > 1 && blocks[0] === blocks[1]) {
+        const first = h.indexOf(blocks[0]);
+        const second = h.indexOf(blocks[1], first + blocks[0].length);
+        if (second >= 0) h = h.slice(0, second) + h.slice(second + blocks[1].length);
+      }
+    }
+    if (h !== before) fs.writeFileSync(file, h);
+  }
+  console.log('[audit] proofread and district provider pages updated');
+})();
+
+
+(function clarifyLtcMedianNote() {
+  const files = [];
+  walk(ROOT, files);
+  let n = 0;
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    if (!rel.startsWith('long-term-care/')) continue;
+    let h = fs.readFileSync(file, 'utf8');
+    const next = h.replace(/Figures are CareScout 2025 medians \(([^()]+?) statewide medians \(semi-private nursing home room; home care at 44 hours a week\)\)\./g,
+      'Figures are CareScout 2025 $1 medians. Home care is based on 44 hours a week.');
+    if (next !== h) { fs.writeFileSync(file, next); n++; }
+  }
+  console.log('[audit] clarified LTC median notes on', n, 'pages');
+})();
+
+
+(function restoreMainBoilerplateIntros() {
+  const readable = require('../engines/lib/readable-intros');
+  const labels = {
+    'medicaid/spend-down': 'Medicaid Spend Down',
+    'medicaid/waiver-programs': 'Medicaid Waiver Help',
+    'medicaid/home-care-waivers': 'Medicaid Home Care Waivers',
+    'medicaid/application': 'Medicaid application Help',
+    'medicaid/eligibility': 'Medicaid eligibility',
+    'long-term-care/nursing-homes': 'Nursing Home Help',
+    'long-term-care/insurance': 'Long-Term Care Insurance',
+    'long-term-care/medicaid-planning': 'Long-Term Care Medicaid Help',
+    'veterans-benefits/health-care': 'VA Health Care',
+    'social-security/retirement-planning': 'Social Security Planning',
+    'social-security/disability': 'SSDI Benefits',
+    'social-security/survivors': 'Survivor Benefits',
+    'social-security/retirement': 'Social Security Retirement',
+    'prescription-assistance/patient-assistance': 'Patient Assistance',
+    'prescription-assistance/discount-cards': 'Rx Discount Cards',
+    'prescription-assistance/programs': 'Prescription Assistance',
+    'assisted-living/memory-care': 'Memory Care Help',
+    'assisted-living/types': 'Assisted Living Options',
+    'assisted-living/cost': 'Assisted Living Cost Help',
+    'disability-benefits/ssi': 'SSI Benefits',
+    'low-income-programs/housing-assistance': 'Senior Housing Assistance',
+    'medicare/enrollment': 'Medicare Enrollment',
+    'medicare/supplement': 'Medigap Plans',
+    'medicare/supplement-plans': 'Medicare Supplement Plans',
+    'medicare/eligibility': 'Medicare Eligibility',
+    'senior-legal/elder-abuse': 'Elder Abuse Reporting',
+    'senior-legal/estate-planning': 'Estate Planning for Seniors',
+    'home-care/palliative': 'Palliative Home Care',
+    'home-care/services': 'Home Care Services',
+    'home-care/agencies': 'Home Care Agencies'
+  };
+  const topics = {
+    'medicaid/application': 'Medicaid application',
+    'low-income-programs/liheap': 'LIHEAP Energy Assistance',
+    'disability-benefits/ssi': 'SSI Disability Benefits',
+    'veterans-benefits/health-care': 'VA Senior Health Care',
+    'low-income-programs/housing-assistance': 'Senior Housing Assistance',
+    'medicare/supplement-plans': 'Medigap Plan Comparison',
+    'prescription-assistance/programs': 'Prescription Assistance Programs',
+    'medicaid/spend-down': 'Medicaid spend-down',
+    'social-security/disability': 'Social Security Disability (SSDI)',
+    'medicare/supplement': 'Medicare Supplement (Medigap)',
+    'assisted-living/respite-care': 'Respite Care',
+    'medicaid/home-care-waivers': 'Medicaid home-care waivers',
+    'senior-legal/elder-abuse': 'Elder Abuse Protection',
+    'providers/rehabilitation-centers': 'Rehabilitation Centers',
+    'prescription-assistance/discount-cards': 'Senior Prescription Discount Cards',
+    'prescription-assistance/patient-assistance': 'Patient Assistance Programs',
+    'social-security/survivors': 'Social Security Survivor Benefits',
+    'medicare/enrollment': 'Medicare Enrollment',
+    'long-term-care/insurance': 'Long-Term Care Insurance',
+    'social-security/retirement': 'Social Security Retirement',
+    'home-care/palliative': 'Palliative Care',
+    'providers/memory-care-facilities': 'Memory Care Facilities',
+    'medicaid/waiver-programs': 'Medicaid waiver programs',
+    'medicare/eligibility': 'Medicare Eligibility',
+    'medicare/advantage': 'Medicare Advantage',
+    'veterans-benefits/pension': 'VA Veterans Pension',
+    'home-care/fall-prevention': 'Senior Fall Prevention',
+    'veterans-benefits/aid-attendance': 'VA Aid & Attendance',
+    'medicare/part-d': 'Medicare Part D Prescription Coverage',
+    'assisted-living/types': 'Assisted Living Care Levels',
+    'long-term-care/nursing-homes': 'Nursing Home Care',
+    'social-security/retirement-planning': 'Social Security Retirement Planning',
+    'senior-legal/estate-planning': 'Senior Estate Planning',
+    'long-term-care/medicaid-planning': 'Long-Term Care Medicaid Planning',
+    'home-care/agencies': 'In-Home Care Agencies',
+    'home-care/services': 'Home Care Services',
+    'assisted-living/memory-care': 'Memory Care',
+    'medicaid/eligibility': 'Medicaid eligibility',
+    'assisted-living/cost': 'Assisted Living Costs'
+  };
+  const files = [];
+  walk(ROOT, files);
+  let intros = 0, helps = 0;
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    let h = fs.readFileSync(file, 'utf8');
+    const before = h;
+    const key = rel.split('/').slice(0, 2).join('/');
+    h = h.replace(/<p class="engine-intro">([\s\S]*?)<\/p>/, (all, inner) => {
+      const label = labels[key];
+      if (!label) return all;
+      const text = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (text.startsWith('Use this guide to decide what to check next for ')) return all;
+      const probe = readable.makeIntro(rel, 'LOC');
+      if (!probe) return all;
+      const [pre, post] = probe.split('LOC');
+      if (!text.startsWith(pre) || (post && !text.endsWith(post))) return all;
+      const loc = text.slice(pre.length, post ? text.length - post.length : undefined);
+      if (!loc) return all;
+      intros++;
+      return '<p class="engine-intro">Use this guide to decide what to check next for ' + label + ' in ' + loc + '. It focuses on eligibility, costs, documents, payment-help options, and practical next steps so seniors and caregivers can move from research to action without guessing.</p>';
+    });
+    const topic = topics[key];
+    if (topic) {
+      h = h.replace(/Need help ([\s\S]*?) in ([^?<]+)\? Contact ([\s\S]*?) for free local caseworker guidance, or ask our Senior Benefits AI assistant to walk through 2026 ([\s\S]*?) eligibility rules\./g, (all, _open, geo, office, state) => {
+        helps++;
+        return 'Need help comparing ' + topic + ' in ' + geo + '? Contact ' + office + ' for free local caseworker guidance, or ask our Senior Benefits AI assistant to walk through 2026 ' + state + ' eligibility limits for ' + topic + '.';
+      });
+      h = h.replace(/Need help comparing Medicaid Spend-Down in /g, 'Need help comparing Medicaid spend-down in ');
+      h = h.replace(/eligibility limits for Medicaid Spend-Down\./g, 'eligibility limits for Medicaid spend-down.');
+    }
+    if (h !== before) fs.writeFileSync(file, h);
+  }
+  console.log('[audit] restored main boilerplate intros', intros, 'help paragraphs', helps);
+})();
+
+(function restoreDistrictJsonLdBreadcrumbs() {
+  const cats = ['nursing-homes','home-health-agencies','hospice-providers','assisted-living-facilities','adult-day-care'];
+  let n = 0;
+  for (const cat of cats) {
+    const dest = path.join(ROOT, 'providers', cat, 'district-of-columbia', 'index.html');
+    if (!fs.existsSync(dest)) continue;
+    let h = fs.readFileSync(dest, 'utf8');
+    const vis = h.match(/<ol class="breadcrumbs"[\s\S]*?<\/ol>/);
+    if (!vis) continue;
+    const items = [];
+    const liRx = /<li\b[^>]*itemprop="itemListElement"[\s\S]*?<\/li>/g;
+    let m;
+    while ((m = liRx.exec(vis[0]))) {
+      const li = m[0];
+      const name = ((li.match(/itemprop="name">([\s\S]*?)<\/span>/) || [])[1] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      const href = (li.match(/href="([^"]+)"/) || [])[1] || '';
+      items.push({ name, href });
+    }
+    if (!items.length) continue;
+    const list = items.map((it, i) => {
+      const obj = { '@type': 'ListItem', position: i + 1, name: it.name };
+      if (it.href) obj.item = 'https://seniorbenefitscarefinder.com' + it.href;
+      return obj;
+    });
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list });
+    let replaced = false;
+    const next = h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (all, body) => {
+      if (replaced) return all;
+      let data;
+      try { data = JSON.parse(body); } catch (e) { return all; }
+      const types = Array.isArray(data) ? data.map(x => x && x['@type']) : [data && data['@type']];
+      if (!types.includes('BreadcrumbList')) return all;
+      replaced = true;
+      return '<script type="application/ld+json">' + json + '</script>';
+    });
+    if (next !== h) { fs.writeFileSync(dest, next); n++; }
+  }
+  console.log('[audit] district JSON-LD breadcrumbs regenerated', n);
+})();
+
+
+(function restoreHubUtilitySections() {
+  const hubs = {
+    'medicaid/waiver-programs/index.html': 'Medicaid Waiver Programs',
+    'medicaid/eligibility/index.html': 'Medicaid Eligibility',
+    'veterans-benefits/pension/index.html': 'VA Veterans Pension',
+    'social-security/disability/index.html': 'Social Security Disability (SSDI)',
+    'prescription-assistance/patient-assistance/index.html': 'Patient Assistance Programs',
+    'prescription-assistance/programs/index.html': 'Prescription Assistance Programs',
+    'assisted-living/respite-care/index.html': 'Respite Care',
+    'assisted-living/memory-care/index.html': 'Memory Care',
+    'assisted-living/types/index.html': 'Assisted Living Care Levels',
+    'disability-benefits/ssi/index.html': 'SSI Disability Benefits',
+    'medicare/advantage/index.html': 'Medicare Advantage',
+    'medicare/supplement/index.html': 'Medicare Supplement (Medigap)',
+    'medicare/supplement-plans/index.html': 'Medigap Plan Comparison',
+    'senior-legal/elder-abuse/index.html': 'Elder Abuse Protection',
+    'senior-legal/estate-planning/index.html': 'Senior Estate Planning',
+    'home-care/palliative/index.html': 'Palliative Care',
+    'home-care/services/index.html': 'Home Care Services',
+    'home-care/agencies/index.html': 'Home Care Agencies'
+  };
+  let n = 0;
+  for (const [rel, topic] of Object.entries(hubs)) {
+    const file = path.join(ROOT, rel);
+    if (!fs.existsSync(file)) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    if (html.includes('sitewide-utility-context-start')) continue;
+    const because = topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility';
+    const block = [
+      '<!-- sitewide-utility-context-start -->',
+      '    <section class="content-section sitewide-utility-context">',
+      '      <h2>How to Use Our 2026 ' + topic + ' State &amp; City Guides</h2>',
+      '      <p>Because ' + because + ' limits, waiver waitlists, and local care costs vary by state, select your state below to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid &amp; Attendance rates—is checked against primary government sources.</p>',
+      '      <p>Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.</p>',
+      '    </section>',
+      '<!-- sitewide-utility-context-end -->',
+      ''
+    ].join('\n');
+    const faq = html.search(/<section\b[^>]*(?:id=["']faq["']|class=["'][^"']*faq)/i);
+    const faqH = html.search(/<h2[^>]*>\s*Frequently Asked Questions/i);
+    let at = -1;
+    if (faq !== -1) at = faq;
+    else if (faqH !== -1) at = html.lastIndexOf('<section', faqH);
+    else at = html.lastIndexOf('</main>');
+    if (at < 0) continue;
+    html = html.slice(0, at) + block + html.slice(at);
+    fs.writeFileSync(file, html);
+    n++;
+  }
+  console.log('[audit] restored hub utility sections', n);
+})();
+
+
+(function restoreProvidersHubBinder() {
+  const file = path.join(ROOT, 'providers/index.html');
+  if (!fs.existsSync(file)) return;
+  let html = fs.readFileSync(file, 'utf8');
+  if (html.includes('sitewide-binder-cta-start')) return;
+  const card = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable 2026 senior benefits application binder">\n      <h3>Bring One Clean Packet to Every Discharge Meeting &amp; Facility Tour</h3>\n      <p class="binder-copy">Hospital discharges and facility searches move fast, and missing one award letter or medication sheet can stall Medicaid or SNAP help. Our $24 printable 16-page Senior Benefits Binder keeps 2026 federal limits, SNAP medical deduction worksheets, and caseworker call logs together in one US-Letter PDF.</p>\n      <a class="binder-cta" href="/senior-benefits-binder/">See the $24 Senior Benefits Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->\n';
+  const care = html.indexOf('<!-- sitewide-care-matching-start -->');
+  const end = html.lastIndexOf('</main>');
+  const at = care >= 0 ? care : end;
+  if (at < 0) return;
+  html = html.slice(0, at) + card + html.slice(at);
+  fs.writeFileSync(file, html);
+  console.log('[audit] restored providers hub binder card');
+})();
+
+
+(function alignBinderCardsToMainPlacement() {
+  const MAIN_CARDS = {
+  "medicaid/spend-down/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class=\"binder-copy\">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">See What's Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicaid/waiver-programs/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class=\"binder-copy\">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">See What's Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicaid/home-care-waivers/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class=\"binder-copy\">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">See What's Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicaid/eligibility/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class=\"binder-copy\">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">See What's Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicaid/application/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class=\"binder-copy\">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">See What's Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "veterans-benefits/aid-attendance/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Organize Service Records, Care Receipts &amp; Benefit Letters in One Folder</h3>\n      <p class=\"binder-copy\">Whether you are pairing VA Aid and Attendance with Medicaid or documenting recurring medical expenses for SNAP and pension reviews, clean paper records speed up every claim. Our $24 printable 16-page Senior Benefits Binder gives families ready-to-print checklists, caseworker logs, and 2026 federal benefit tables.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">Preview the $24 Senior Benefits Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "veterans-benefits/pension/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Organize Service Records, Care Receipts &amp; Benefit Letters in One Folder</h3>\n      <p class=\"binder-copy\">Whether you are pairing VA Aid and Attendance with Medicaid or documenting recurring medical expenses for SNAP and pension reviews, clean paper records speed up every claim. Our $24 printable 16-page Senior Benefits Binder gives families ready-to-print checklists, caseworker logs, and 2026 federal benefit tables.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">Preview the $24 Senior Benefits Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "veterans-benefits/health-care/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Organize Service Records, Care Receipts &amp; Benefit Letters in One Folder</h3>\n      <p class=\"binder-copy\">Whether you are pairing VA Aid and Attendance with Medicaid or documenting recurring medical expenses for SNAP and pension reviews, clean paper records speed up every claim. Our $24 printable 16-page Senior Benefits Binder gives families ready-to-print checklists, caseworker logs, and 2026 federal benefit tables.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">Preview the $24 Senior Benefits Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "providers/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Bring One Clean Packet to Every Discharge Meeting &amp; Facility Tour</h3>\n      <p class=\"binder-copy\">Hospital discharges and facility searches move fast, and missing one award letter or medication sheet can stall Medicaid or SNAP help. Our $24 printable 16-page Senior Benefits Binder keeps 2026 federal limits, SNAP medical deduction worksheets, and caseworker call logs together in one US-Letter PDF.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">See the $24 Senior Benefits Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "assisted-living/cost/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Prepare Your Family's Financial &amp; Care Folder Before Touring</h3>\n      <p class=\"binder-copy\">Comparing monthly care tiers, Medicaid waiver rules, and out-of-pocket medical deductions is much less stressful when every account balance and benefit limit sits in one binder. Grab our $24 printable 16-page Senior Benefits Binder for 2026 federal tables, look-back logs, and caseworker tracking sheets.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">Get the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "studies/2026-nursing-home-inspection-index/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Turn These 2026 Numbers Into an Actionable Family Checklist</h3>\n      <p class=\"binder-copy\">Data tables show where the gaps are, and clean paperwork is how families close them at the county office. Our $24 printable 16-page Senior Benefits Binder puts the 2026 federal limits, SNAP medical-deduction worksheet, Medicaid look-back log, and appeal templates right at your kitchen table.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">Download Details for the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicare/advantage/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Walk Into Your Medicare or SHIP Review Ready With Every Form</h3>\n      <p class=\"binder-copy\">Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare &amp; SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">View the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicare/enrollment/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Walk Into Your Medicare or SHIP Review Ready With Every Form</h3>\n      <p class=\"binder-copy\">Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare &amp; SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">View the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicare/part-d/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Walk Into Your Medicare or SHIP Review Ready With Every Form</h3>\n      <p class=\"binder-copy\">Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare &amp; SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">View the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicare/supplement/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Walk Into Your Medicare or SHIP Review Ready With Every Form</h3>\n      <p class=\"binder-copy\">Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare &amp; SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">View the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicare/supplement-plans/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Walk Into Your Medicare or SHIP Review Ready With Every Form</h3>\n      <p class=\"binder-copy\">Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare &amp; SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">View the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->",
+  "medicare/eligibility/index.html": "<!-- sitewide-binder-cta-start -->\n    <aside class=\"binder-callout sitewide-binder-cta\" aria-label=\"Printable 2026 senior benefits application binder\">\n      <h3>Walk Into Your Medicare or SHIP Review Ready With Every Form</h3>\n      <p class=\"binder-copy\">Tracking Part B enrollment deadlines, Form CMS-L564 employer verification, and annual prescription changes is far easier on paper than juggling loose envelopes. The $24 printable Senior Benefits Binder bundles our 2026 Medicare &amp; SHIP Appointment Pack with 12 unbiased questions to bring to your counselor.</p>\n      <a class=\"binder-cta\" href=\"/senior-benefits-binder/\">View the $24 Printable Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->"
+};
+  const keep = new Set(Object.keys(MAIN_CARDS));
+  const files = [];
+  walk(ROOT, files);
+  let removed = 0, restored = 0, replaced = 0;
+  const marker = /<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->\n?/g;
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    let html = fs.readFileSync(file, 'utf8');
+    const count = (html.match(/<!-- sitewide-binder-cta-start -->/g) || []).length;
+    if (!keep.has(rel)) {
+      if (!count) continue;
+      const next = html.replace(marker, '');
+      if (next !== html) { fs.writeFileSync(file, next); removed++; }
+      continue;
+    }
+    const want = MAIN_CARDS[rel];
+    if (rel === 'medicaid/application/index.html' && count === 1) continue;
+    if (count === 1) {
+      const current = html.match(/<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->/)[0];
+      if (current === want) continue;
+      html = html.replace(/<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->/, want);
+      fs.writeFileSync(file, html);
+      replaced++;
+      continue;
+    }
+    if (count > 1) html = html.replace(marker, '');
+    const card = want + '\n';
+    let at = -1;
+    const faqLd = html.search(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"FAQPage"/);
+    const faqSec = html.search(/<section\b[^>]*(?:id=["']faq["']|class=["'][^"']*faq)/i);
+    const care = html.indexOf('<!-- sitewide-care-matching-start -->');
+    const end = html.lastIndexOf('</main>');
+    if (rel === 'providers/index.html' || rel === 'assisted-living/cost/index.html') at = care >= 0 ? care : end;
+    else if (faqLd >= 0) at = faqLd;
+    else if (faqSec >= 0) at = faqSec;
+    else at = end;
+    if (at < 0) continue;
+    html = html.slice(0, at) + card + html.slice(at);
+    fs.writeFileSync(file, html);
+    restored++;
+  }
+  console.log('[audit] binder cards aligned to main placement; removed', removed, 'restored', restored, 'replaced', replaced);
+})();
+
+
+(function placeBinderAfterUtility() {
+  const files = [];
+  walk(ROOT, files);
+  let n = 0;
+  const binderRe = /<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->\n?/;
+  for (const file of files) {
+    let html = fs.readFileSync(file, 'utf8');
+    const b = html.indexOf('<!-- sitewide-binder-cta-start -->');
+    const u = html.indexOf('<!-- sitewide-utility-context-start -->');
+    const ue = html.indexOf('<!-- sitewide-utility-context-end -->');
+    if (b < 0 || u < 0 || ue < 0 || b > u) continue;
+    const m = html.match(binderRe);
+    if (!m) continue;
+    html = html.replace(binderRe, '');
+    const end = html.indexOf('<!-- sitewide-utility-context-end -->');
+    if (end < 0) continue;
+    const at = end + '<!-- sitewide-utility-context-end -->'.length;
+    html = html.slice(0, at) + '\n' + m[0].replace(/\n$/, '') + html.slice(at);
+    fs.writeFileSync(file, html);
+    n++;
+  }
+  console.log('[audit] binder cards moved after utility section', n);
+})();
+(function removeExtraApplicationHubBreadcrumb() {
+  const fp = path.join(ROOT, 'medicaid/application/index.html');
+  if (!fs.existsSync(fp)) return;
+  const html = fs.readFileSync(fp, 'utf8');
+  const next = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (all, body) => {
+    try {
+      const data = JSON.parse(body);
+      if (data && !Array.isArray(data) && data['@type'] === 'BreadcrumbList') return '';
+    } catch (e) {}
+    return all;
+  });
+  if (next !== html) fs.writeFileSync(fp, next);
+  console.log('[audit] application hub extra BreadcrumbList removed', next !== html);
+})();
+

@@ -26,7 +26,7 @@ const samples = [
   ['JavaScript link', '[Unsafe](javascript:alert(1))',
     (h) => h === '<p>Unsafe</p>'],
   ['Other non-HTTP links', '[Data](data:text/html,test) [File](file:///tmp/a) [Relative](/medicaid/)',
-    (h) => h === '<p>Data File Relative</p>'],
+    (h) => h.startsWith('<p>Data File <a href="/medicaid/"') && h.includes('>Relative</a>') && !h.includes('data:text') && !h.includes('file:///')],
   ['Unsafe destination containing a URL', '[Hidden](javascript:https://www.cms.gov/)',
     (h) => h === '<p>Hidden</p>'],
   ['Escaped label', '[<img src=x onerror=alert(1)>](https://www.cms.gov/)',

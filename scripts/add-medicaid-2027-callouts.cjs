@@ -259,7 +259,7 @@ function buildCallout(kind, rel) {
     const variants = {
       application: stateLimit,
       eligibility: 'For a ' + geo + ' eligibility check, AHCA ended retroactive Medicaid on February 1, 2019, for non-pregnant adults aged 21 and older; their coverage starts on the first day of the application month. Pregnant women and children under 21 in ' + geo + ' can still qualify for earlier coverage.',
-      'spend-down': 'Since February 1, 2019, AHCA has not provided retroactive Medicaid to non-pregnant adults age 21 and older, so a ' + geo + ' spend-down applicant in that group starts coverage on the first day of the application month. The exception for pregnant women and children under 21 still applies to ' + geo + ' spend-down cases.',
+      'spend-down': 'Since February 1, 2019, AHCA has not provided retroactive Medicaid to non-pregnant adults age 21 and older, so ' + articleFor(geo) + ' ' + geo + ' spend-down applicant in that group starts coverage on the first day of the application month. The exception for pregnant women and children under 21 still applies to ' + geo + ' spend-down cases.',
       'home-care-waivers': 'Home-care bills from before the application month are not covered retroactively for non-pregnant adults age 21 and older in ' + geo + ': AHCA ended that coverage on February 1, 2019, and coverage for these adults begins on the first day of the month they apply. Pregnant women and children under 21 seeking home-care coverage in ' + geo + ' retain retroactive eligibility.',
       'waiver-programs': 'When ' + geo + ' residents apply for a Medicaid waiver, AHCA\'s rule from February 1, 2019 applies to non-pregnant adults age 21 and older, starting their coverage on the first day of the application month instead of covering earlier months. For pregnant women and children under 21 applying for waivers in ' + geo + ', retroactive eligibility continues.',
       'nursing-homes': 'A non-pregnant adult age 21 or older entering a nursing home in ' + geo + ' receives Medicaid coverage from the first day of the application month, because AHCA ended retroactive coverage for that group on February 1, 2019. AHCA continues to allow retroactive eligibility for pregnant women and children under 21 in ' + geo + '.',
@@ -311,13 +311,13 @@ function buildCallout(kind, rel) {
     return 'Planning a Medicaid spend-down in ' + geo + '? In ' + geo + ', applications filed through Dec 31, 2026 allow up to 3 prior calendar months, while for applications filed on or after Jan 1, 2027, federal law caps retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + cta('spend-down filings');
   }
   if (kind === 'eligibility') {
-    return '2027 ' + geo + ' Medicaid update: ' + workNote + ', while ' + geo + ' seniors 65+ and Medicare enrollees are exempt from the work rule. Confirm ' + geo + ' details with ' + agency + ph + ', or review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a> for ' + geo + ' eligibility.';
+    return '2027 ' + geo + ' Medicaid update: ' + workNote + ', while seniors aged 65 and older and Medicare enrollees in ' + geo + ' are exempt from the work rule. Confirm ' + geo + ' details with ' + agency + ph + ', or review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a> for ' + geo + ' eligibility.';
   }
   if (kind === 'home-care-waivers') {
     if (restrictedAdult) {
-      return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. ' + stateLimit + cta('home-care waivers');
+      return 'In ' + geo + ', seniors aged 65 and older and Medicare enrollees are exempt from the 2027 expansion-adult work rule. ' + stateLimit + cta('home-care waivers');
     }
-    return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. However, applications filed in ' + geo + ' on or after Jan 1, 2027 can go back only 2 months under the federal limit, instead of 3 months. ' + retroNote + ' See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' home-care waivers.';
+    return 'In ' + geo + ', seniors aged 65 and older and Medicare enrollees are exempt from the 2027 expansion-adult work rule. For applications filed in ' + geo + ' on or after January 1, 2027, Medicaid can cover at most 2 earlier calendar months, instead of 3. ' + retroNote + ' See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' home-care waivers.';
   }
   if (kind === 'waiver-programs') {
     if (restrictedAdult) {

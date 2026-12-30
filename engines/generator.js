@@ -641,9 +641,9 @@ class PageGenerator {
           .filter(d => d.isDirectory() && !known.has(d.name) && fs.existsSync(path.join(stateDir, d.name, 'index.html')))
           .map(d => ({
             slug: d.name,
-            name: d.name.replace(new RegExp(`-${(resolvedStateAbbr || 'zz').toLowerCase()}$`), '')
+            name: d.name === 'washington-dc' ? 'Washington, DC' : d.name.replace(new RegExp(`-${(resolvedStateAbbr || 'zz').toLowerCase()}$`), '')
               .split('-').map((w, i, arr) => (w === 'st' && i < arr.length - 1) ? 'St.' : w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
-            stateAbbr: resolvedStateAbbr,
+            stateAbbr: d.name === 'washington-dc' ? '' : resolvedStateAbbr,
             stateSlug: resolvedStateSlug,
           }));
       } catch (e) { extra = []; }
@@ -738,6 +738,7 @@ class PageGenerator {
       citySlug: resolvedCitySlug,
       locationName,
 
+      expansionSubject: isDcCity ? "The District of Columbia" : resolvedState,
       medicaidRelatedUrl: isDcCity ? '/medicaid/eligibility/virginia/washington-dc/' : '/medicaid/eligibility/' + resolvedStateSlug + '/',
       veteransRelatedUrl: isDcCity ? '/veterans-benefits/virginia/washington-dc/' : '/veterans-benefits/' + resolvedStateSlug + '/',
 

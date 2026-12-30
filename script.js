@@ -65,9 +65,13 @@ function chatAnchorOpen(escapedUrl) {
   const rawUrl = escapedUrl.replace(/&amp;/g, "&");
   let host = "";
   try {
-    const parsed = new URL(rawUrl);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-    host = parsed.hostname.replace(/^www\./, "");
+    if (/^\/(?!\/)/.test(rawUrl) && !/^[a-z][a-z0-9+.-]*:/i.test(rawUrl)) {
+      host = '';
+    } else {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      host = parsed.hostname.replace(/^www\./, "");
+    }
   } catch (e) {
     return null;
   }
@@ -111,7 +115,7 @@ function renderMarkdown(escaped) {
     line = line.replace(/\[([^\[\]]+)\]\(((?:[^()]|\([^()]*\))*)\)/g, function (_, label, destination) {
       const url = destination.trim();
       const text = chatEmphasis(label);
-      if (/^https?:\/\//i.test(url)) {
+      if (/^https?:\/\//i.test(url) || /^\/(?!\/)/.test(url)) {
         const anchor = chatAnchorOpen(url);
         if (anchor) return save(anchor.html + text + "</a>");
       }

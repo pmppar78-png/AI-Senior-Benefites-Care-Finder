@@ -476,7 +476,7 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
       urlPath.startsWith('/assisted-living/cost/') ||
       urlPath.startsWith('/studies/');
     h = h.replace(/<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->\n?/g, '');
-    if (wantBinder && !h.includes('href="/senior-benefits-binder/"')) {
+    if (wantBinder && !h.includes('binder-callout')) {
       h = h.replace(/<\/main>/i, () => BINDER + '  </main>');
       binder++;
     }
@@ -685,6 +685,7 @@ require('./apply-sitewide-polish.cjs');
   const rules = [];
   for (const [key, clean] of names) {
     const slug = key.split('/')[1];
+    if (/-dc$/i.test(slug)) continue;
     const full = titleCase(slug);
     const suffix = slug.match(sufRe)[1];
     const upper = full.slice(0, full.length - suffix.length) + suffix.toUpperCase();

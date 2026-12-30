@@ -248,6 +248,7 @@ function alCityAdd(stateSlug, citySlug) {
   const st = jurisdictionRecord && SRC.states[jurisdictionRecord.abbr];
   if (!hit || !st) return null;
   if (hit.area) return ` For the ${hit.area} area, CareScout's 2025 median is ${usd(hit.assistedLiving)} per month.`;
+  if (citySlug === 'washington-dc') return ' CareScout publishes one figure for the District of Columbia.';
   return ` CareScout publishes no separate figure for ${hit.city}; the ${st.name} statewide median is ${usd(st.careCosts2025.assistedLiving)} per month.`;
 }
 
