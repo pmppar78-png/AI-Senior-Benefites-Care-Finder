@@ -989,3 +989,29 @@ pretty_urls = true
   from = "/*"
   to = "/404.html"
   status = 404
+
+
+# Duplicate Vancouver, WA city slugs. Keep the URL with more Search Console impressions.
+[[redirects]]
+  from = "/medicaid/eligibility/washington/vancouver/"
+  to = "/medicaid/eligibility/washington/vancouver-wa/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/medicaid/eligibility/washington/vancouver"
+  to = "/medicaid/eligibility/washington/vancouver-wa/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/assisted-living/cost/washington/vancouver/"
+  to = "/assisted-living/cost/washington/vancouver-wa/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/assisted-living/cost/washington/vancouver"
+  to = "/assisted-living/cost/washington/vancouver-wa/"
+  status = 301
+  force = true

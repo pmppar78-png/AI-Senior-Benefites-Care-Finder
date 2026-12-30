@@ -398,13 +398,13 @@ function main() {
     // Extract true state_slug and city_slug from page URL: /low-income-programs/snap/<state>/<city>/
     const m = (r.page || '').match(/^\/low-income-programs\/snap\/([^/]+)\/([^/]+)\/?$/);
     if (!m) continue;
-    const stSlug = m[1];
     const ctSlug = m[2];
+    const stSlug = require('../../engines/lib/place-location').jurisdictionFor(m[1], ctSlug);
     if (!BY_SLUG[stSlug]) continue;
     if (!localByState[stSlug]) localByState[stSlug] = [];
     localByState[stSlug].push({
       citySlug: ctSlug,
-      city: ctSlug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+      city: require('../../engines/lib/place-location').formatPlaceName(ctSlug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')),
       kind: r.kind || 'Local Office',
       name: r.name || '',
       details: r.details || '',

@@ -22,11 +22,14 @@ const DRY = process.argv.includes('--dry-run');
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/states.json'), 'utf8'));
 const cities = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/top-cities.json'), 'utf8'));
 const stateBySlug = Object.fromEntries(states.map(s => [s.slug, s]));
+const placeLocation = require('../engines/lib/place-location');
+stateBySlug[placeLocation.DC.slug] = placeLocation.DC;
 const cityName = (stateSlug, slug) => {
+  stateSlug = placeLocation.jurisdictionFor(stateSlug, slug);
   const c = cities.find(x => x.slug === slug && x.stateSlug === stateSlug);
-  if (c) return c.name;
+  if (c) return placeLocation.formatPlaceName(c.name);
   const abbr = (stateBySlug[stateSlug]?.abbr || 'zz').toLowerCase();
-  return slug.replace(new RegExp(`-${abbr}$`), '').split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/\bMc([a-z])/g, (m, c) => 'Mc' + c.toUpperCase());
+  return placeLocation.formatPlaceName(slug.replace(new RegExp(`-${abbr}$`), '').split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/\bMc([a-z])/g, (m, c) => 'Mc' + c.toUpperCase()));
 };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const hasPage = d => fs.existsSync(path.join(d, 'index.html'));
@@ -101,13 +104,14 @@ for (const top of fs.readdirSync(ROOT, { withFileTypes: true })) {
       if (!kids.length) continue;
       const base = `/${top.name}/${sub.name}/${s.slug}/`;
       const lab = esc(topic(top.name, sub.name));
-      const link = slug => `        <a class="state-link" href="${base}${slug}/">${esc(cityName(s.slug, slug))}, ${s.abbr}</a>\n`;
+      const vancouverDuplicate = ['/medicaid/eligibility/washington/', '/assisted-living/cost/washington/'].includes(base);
+      const link = slug => `        <a class="state-link" href="${base}${vancouverDuplicate && slug === 'vancouver' ? 'vancouver-wa' : slug}/">${esc(cityName(s.slug, slug))}, ${stateBySlug[placeLocation.jurisdictionFor(s.slug, slug)].abbr}</a>\n`;
       const stateBlock = `    <section class="related-section" id="city-guides">\n      <h2>${lab} by city</h2>\n      <div class="state-grid">\n${kids.map(link).join('')}      </div>\n    </section>\n`;
       if (insert(path.join(stateDir, 'index.html'), stateBlock)) stateCount++;
       for (const c of kids) {
         const others = kids.filter(k => k !== c);
         if (!others.length) continue; // breadcrumb already links the state page
-        const cityBlock = `    <section class="related-section" id="city-guides">\n      <h2>${lab} for other ${s.name} cities</h2>\n      <div class="state-grid">\n${others.map(link).join('')}        <a class="state-link" href="${base}">All of ${s.name}</a>\n      </div>\n    </section>\n`;
+        const cityBlock = `    <section class="related-section" id="city-guides">\n      <h2>${c === 'washington-dc' ? lab.replace(/ eligibility guides$/i, ' guides') + ' for other cities in the region' : lab + ' for other ' + s.name + ' cities'}</h2>\n      <div class="state-grid">\n${others.map(link).join('')}        <a class="state-link" href="${base}">All of ${s.name}</a>\n      </div>\n    </section>\n`;
         if (insert(path.join(stateDir, c, 'index.html'), cityBlock)) cityCount++;
       }
     }

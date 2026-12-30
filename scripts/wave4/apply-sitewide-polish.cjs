@@ -117,6 +117,7 @@ function parseGeoAndTopic(urlPath) {
       break;
     }
   }
+  stateSlug = require('../../engines/lib/place-location').jurisdictionFor(stateSlug, citySlug);
   const top = parts[0] || '';
   const sub = (stateIdx === 2 || (!stateSlug && parts.length >= 2)) ? parts[1] : null;
 
@@ -234,7 +235,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
       'Gather 60 months of bank, investment, and property transfer statements to document Medicaid’s 5-year look-back window in ' + stateName + '.',
       'Separate countable assets ($2,000 typical individual limit) from exempt assets and confirm ' + stateName + ' spousal protection rules (up to $168,720 CSRA in 2027).',
       'Confirm functional level-of-care assessment steps and any home-care waiver waitlist in ' + geoLabel + ' with ' + agency + ' (' + phone + ').',
-      'Use ' + localOffice + ' for free intake guidance and track every 10-day county verification deadline in writing.',
+      'Use ' + localOffice + ' for free intake guidance.',
     ];
   }
   if (top === 'disability-benefits') {
@@ -645,7 +646,7 @@ for (const fp of allFiles) {
         } else {
           const dirWord = alabamaIdx < insertPosUtil ? 'above' : 'below';
           utilH2 = 'How to Use Our 2026 ' + topic + ' State & City Guides';
-          utilP1 = 'Because ' + topic + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
+          utilP1 = 'Because ' + (topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility') + ' limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
         }
         const utilP2 = 'Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.';
         const block = [

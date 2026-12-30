@@ -18,7 +18,7 @@
   { "name": "San Francisco", "slug": "san-francisco", "stateSlug": "california", "stateAbbr": "CA", "metro": "San Francisco-Oakland-Berkeley" },
   { "name": "Seattle", "slug": "seattle", "stateSlug": "washington", "stateAbbr": "WA", "metro": "Seattle-Tacoma-Bellevue" },
   { "name": "Denver", "slug": "denver", "stateSlug": "colorado", "stateAbbr": "CO", "metro": "Denver-Aurora-Lakewood" },
-  { "name": "Washington", "slug": "washington-dc", "stateSlug": "virginia", "stateAbbr": "VA", "metro": "Washington-Arlington-Alexandria" },
+  { "name": "Washington", "slug": "washington-dc", "stateSlug": "district-of-columbia", "stateAbbr": "DC", "metro": "Washington-Arlington-Alexandria" },
   { "name": "Nashville", "slug": "nashville", "stateSlug": "tennessee", "stateAbbr": "TN", "metro": "Nashville-Davidson-Murfreesboro" },
   { "name": "Oklahoma City", "slug": "oklahoma-city", "stateSlug": "oklahoma", "stateAbbr": "OK", "metro": "Oklahoma City" },
   { "name": "El Paso", "slug": "el-paso", "stateSlug": "texas", "stateAbbr": "TX", "metro": "El Paso" },

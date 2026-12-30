@@ -24,7 +24,15 @@ Math.random = (function mulberry32(a) {
   };
 })(20261115);
 const states = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'states.json'), 'utf8'));
-const cities = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'top-cities.json'), 'utf8'));
+const placeLocation = require('./lib/place-location');
+const cities = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'top-cities.json'), 'utf8')).map(c => ({
+  ...c,
+  name: placeLocation.formatPlaceName(c.name),
+  metro: placeLocation.formatPlaceName(c.metro),
+  stateSlug: placeLocation.jurisdictionFor(c.stateSlug, c.slug)
+}));
+// Use DC data for its city pages without generating a separate set of DC state pages.
+const cityStateList = states.concat(states.some(s => s.slug === placeLocation.DC.slug) ? [] : [placeLocation.DC]);
 
 // Per-state facts (real Medicaid program names, SHIP phones, tax treatment,
 // county terminology, APS hotlines) used to break the scaled-content
@@ -149,13 +157,14 @@ process.on('exit', () => {
   if (failed.length) console.warn(`SOURCE CHECK FLAG: ${failed.length} source URL(s) did not load in the last browser check (never stamped "Checked"): ${failed.join(', ')}`);
   if (UNCHECKED_SOURCES.size) console.warn(`SOURCE CHECK FLAG: ${UNCHECKED_SOURCES.size} source(s) did not load in the last check and get no "Checked" stamp: ${[...UNCHECKED_SOURCES].join(', ')}. Run python3 scripts/check-sources.py.`);
 });
-function abbrOf(slug) { const st = states.find(x => x.slug === slug); return st ? st.abbr : null; }
+function abbrOf(slug) { const st = cityStateList.find(x => x.slug === slug); return st ? st.abbr : null; }
 function stData(slug) { return SRC.states[abbrOf(slug)]; }
 // Care costs (CareScout 2025) for a state, or for a city when CareScout
 // reports a matching metro area; otherwise the state median, labelled.
 function careCosts(stateSlug, city) {
   const st = stData(stateSlug);
-  const ci = city ? SRC.cities[`${stateSlug}/${city.slug}`] : null;
+  const cityKey = city ? ((stateSlug === 'district-of-columbia' && city.slug === 'washington-dc') ? 'virginia/washington-dc' : `${stateSlug}/${city.slug}`) : '';
+  const ci = city ? SRC.cities[cityKey] : null;
   const v = {}, scope = {};
   Object.keys(st.careCosts2025).forEach(k => {
     const cv = ci && ci.careCosts2025 && !/ChangePct$/.test(k) ? ci.careCosts2025[k] : null;
@@ -170,7 +179,7 @@ function careCosts(stateSlug, city) {
     ? `CareScout 2025 median for the ${area} area`
     : scope[k] === 'same'
       ? `${st.name} statewide median, CareScout 2025; its ${area} figure is the same`
-      : (city ? `${st.name} statewide median; CareScout publishes no separate ${city.name} figure` : `${st.name} statewide median, CareScout 2025`));
+      : (city ? (city.slug === 'washington-dc' ? 'CareScout publishes one figure for the District of Columbia' : `${st.name} statewide median; CareScout publishes no separate ${city.name} figure`) : `${st.name} statewide median, CareScout 2025`));
   const tag = k => (scope[k] === 'metro' || !city ? 'median' : `${st.name} median`);
   return { v, scope, area, label, tag, stateName: st.name, releaseUrl: st.careScoutReleaseUrl };
 }
@@ -416,7 +425,7 @@ states.forEach(s => {
 });
 // City-level Medicare pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const f = sf(c.stateSlug);
   const mc = medicareFigures(c.stateSlug);
@@ -499,7 +508,7 @@ function medicaidIncome(stateSlug) {
   return {
     expansionStatus: expanded ? 'expanded' : 'not expanded',
     incomeLimit: expanded
-      ? { individual: `${one}/month (adults under 65)`, couple: `${two}/month (adults under 65)`, fpl: `138% of the 2026 federal poverty guideline applies to adults under 65. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2027).` }
+      ? { individual: `${one}/month (adults under 65; 2026 federal poverty guideline)`, couple: `${two}/month (adults under 65; 2026 federal poverty guideline)`, fpl: `138% of the 2026 federal poverty guideline applies to adults under 65. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2027).` }
       : { individual: 'No expansion group', couple: 'No expansion group', fpl: `This state has not adopted the ACA expansion. Seniors 65+ qualify through Aged, Blind and Disabled rules set by the state, often tied to the SSI rate (${usd(SS.ssiFederalRate2026.individual)}/month in 2027).` },
     assetLimit: { individual: 'Set by state (often $2,000)', couple: 'Set by state (often $3,000)', exemptions: ['Primary home', 'One vehicle', 'Personal belongings', 'Burial plot'] },
   };
@@ -568,7 +577,7 @@ states.forEach(s => {
 });
 // City-level Medicaid pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const f = sf(c.stateSlug);
   const progName = f.medicaidProgram || medicaidNames[c.stateSlug] || `${stName} Medicaid`;
@@ -580,8 +589,8 @@ cities.forEach(c => {
     titleHook: progShort,
     programShortName: progShort,
     metaHook: `${progShort} 2027 limits`,
-    stateSpecificOpening: `<p>${progName} applications for ${c.name}, ${c.stateAbbr} residents are processed at the ${c.name} ${f.countyTerm || 'county'} Department of Social Services. Adult Protective Services for the area can be reached at ${f.apsHotline || '1-800-677-1116'}.</p>`,
-    introText: `<p>${progName} is ${stName}'s Medicaid program. ${c.name}, ${c.stateAbbr} residents apply through their local ${f.countyTerm || 'county'} office, with 30–45 day processing. Below are 2026 income and asset limits and the documents you need.</p>`,
+    stateSpecificOpening: `<p>${progName} applications for ${c.name}, ${c.stateAbbr} residents are processed at the ${c.slug === 'washington-dc' ? 'DC DHS Economic Security Administration Service Centers' : 'local ' + (f.countyTerm || 'county') + ' office serving ' + c.name}. Adult Protective Services for the area can be reached at ${f.apsHotline || '1-800-677-1116'}.</p>`,
+    introText: `<p>${progName === stName + ' Medicaid' ? '' : progName + ' is ' + (stName === 'District of Columbia' ? 'the District of Columbia' : stName) + "'s Medicaid program. "} ${c.name}, ${c.stateAbbr} residents apply through ${c.slug === 'washington-dc' ? 'District Direct or DC DHS Economic Security Administration Service Centers' : 'their local ' + (f.countyTerm || 'county') + ' office'}, with 30–45 day processing. Below are the income and asset limits and the documents you need.</p>`,
     programName: progName,
     ...medicaidIncome(c.stateSlug),
     applicationMethods: [
@@ -591,13 +600,13 @@ cities.forEach(c => {
     ],
     requiredDocuments: ['Photo ID', 'Proof of income', 'Proof of residency', 'Social Security card', 'Bank statements'],
     programs: [
-      { name: 'Aged, Blind, and Disabled', description: `Coverage for seniors 65+ in ${c.name} with disabilities`, eligibility: 'Income and asset limits set by the state', url: LINKS.medicaidState.url },
-      { name: 'Home and Community-Based Services', description: `Waiver program for in-home care in ${c.name} as an alternative to nursing facilities`, eligibility: 'Nursing home level of care needed', url: LINKS.hcbs.url },
+      { name: 'Aged, Blind, and Disabled', description: `Coverage for seniors 65+ in ${c.slug === 'washington-dc' ? 'Washington, DC' : c.name} with disabilities`, eligibility: 'Income and asset limits set by the state', url: LINKS.medicaidState.url },
+      { name: 'Home and Community-Based Services', description: `Waiver program for in-home care in ${c.slug === 'washington-dc' ? 'Washington, DC' : c.name} as an alternative to nursing facilities`, eligibility: 'Nursing home level of care needed', url: LINKS.hcbs.url },
     ],
     managedCare: true,
     processingTime: '30-45 days',
     faqs: [
-      { question: `What are the ${progName} income limits in ${c.name}, ${c.stateAbbr}?`, answer: `In ${c.name}, ${progName} income limits follow the statewide ${stName} rules. ${stData(c.stateSlug).medicaidExpansion.expanded ? `${stName} has expanded Medicaid, so adults under 65 qualify up to 138% of the federal poverty guideline (${medicaidIncome(c.stateSlug).incomeLimit.individual.replace(' (adults under 65)', '')} for one person in 2026).` : `${stName} has not adopted the ACA Medicaid expansion.`} Seniors 65+ qualify under Aged, Blind and Disabled limits; contact the ${c.name} ${f.countyTerm || 'county'} office for exact figures.` },
+      { question: `What are the ${progName} income limits in ${c.name}, ${c.stateAbbr}?`, answer: `In ${c.name}, ${progName} income limits follow the statewide ${stName} rules. ${stData(c.stateSlug).medicaidExpansion.expanded ? `${stName} has expanded Medicaid, so adults under 65 qualify up to 138% of the federal poverty guideline (${medicaidIncome(c.stateSlug).incomeLimit.individual.replace(/ \(adults under 65(?:; 2026 federal poverty guideline)?\)/, '')} for one person in 2026).` : `${stName} has not adopted the ACA Medicaid expansion.`} Seniors 65+ qualify under Aged, Blind and Disabled limits; contact the ${c.name} ${f.countyTerm || 'county'} office for exact figures.` },
       { question: `Where can I apply for ${progName} in ${c.name}?`, answer: `Apply online through the ${stName} Medicaid portal, by phone, or in person at the ${c.name} ${f.countyTerm || 'county'} Department of Social Services. Processing typically takes 30-45 days.` },
       { question: `Does ${progName} cover home care in ${c.name}?`, answer: `Yes, ${progName} may cover home and community-based services in ${c.name} through waiver programs. These allow eligible seniors to receive care at home rather than in a nursing facility.` },
     ],
@@ -655,7 +664,7 @@ function alCostFields(cc) {
     ].filter(r => !/^Not published/.test(r.monthlyCost)),
     // Change % from CareScout's own state release ("Change Since 2024" column,
     // Business Wire, Mar 2, 2026); the release uses its own annual figures.
-    costTrend: pct == null ? '' : `CareScout's March 2, 2026 release for ${cc.stateName} reports that its assisted living median ${pct > 0 ? `rose ${pct}%` : pct < 0 ? `fell ${-pct}%` : 'was unchanged'} from 2024 to 2025; nationally it rose 5%. <a href="${cc.releaseUrl}" target="_blank" rel="noopener noreferrer">[CareScout ${cc.stateName} release]</a>`,
+    costTrend: pct == null ? '' : !cc.releaseUrl ? `CareScout's 2025 Cost of Care Survey reports that the assisted living median in the District of Columbia ${pct > 0 ? 'rose ' + pct + '%' : pct < 0 ? 'fell ' + (-pct) + '%' : 'was unchanged'} from 2024 to 2025; nationally it rose 5%. <a href="https://www.carescout.com/cost-of-care" target="_blank" rel="noopener noreferrer">[CareScout 2025 Cost of Care Survey]</a>` : `CareScout's March 2, 2026 release for ${cc.stateName} reports that its assisted living median ${pct > 0 ? `rose ${pct}%` : pct < 0 ? `fell ${-pct}%` : 'was unchanged'} from 2024 to 2025; nationally it rose 5%. <a href="${cc.releaseUrl}" target="_blank" rel="noopener noreferrer">[CareScout ${cc.stateName} release]</a>`,
   };
 }
 states.forEach(s => {
@@ -699,7 +708,7 @@ cities.forEach(c => {
   const cc = careCosts(c.stateSlug, c);
   const cityCost = cc.v.assistedLiving;
   alEntries.push({
-    stateSlug: c.stateSlug, state: states.find(s => s.slug === c.stateSlug)?.name || '', stateAbbr: c.stateAbbr,
+    stateSlug: c.stateSlug, state: cityStateList.find(s => s.slug === c.stateSlug)?.name || '', stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
     h1: `Assisted Living Cost in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: `${usd(cityCost)}/mo ${cc.tag('assistedLiving')}`,
@@ -817,7 +826,7 @@ states.forEach(s => {
 });
 // City-level Social Security pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const ssd = stData(c.stateSlug).socialSecurityDec2024;
   const avgBen = ssd.avgRetiredWorker;
@@ -1027,7 +1036,7 @@ states.forEach(s => {
 });
 // City-level Prescription Assistance pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const csp = stData(c.stateSlug).spap;
   rxEntries.push({
@@ -1131,7 +1140,7 @@ states.forEach(s => {
 });
 // City-level Veterans Benefits pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   vetEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
@@ -1284,7 +1293,7 @@ states.forEach(s => {
 });
 // City-level Low-Income Programs pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const f = sf(c.stateSlug);
   const snp = snapFacts(c.stateSlug);
@@ -1294,9 +1303,9 @@ cities.forEach(c => {
     h1: `Low-Income Senior Programs in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: 'SNAP, LIHEAP & Housing',
     metaHook: `${c.name} SNAP office, LIHEAP, Section 8`,
-    stateSpecificOpening: `<p>In ${c.name}, ${c.stateAbbr}, most low-income senior benefits are applied for through a single ${f.countyTerm || 'county'} office: SNAP food stamps, LIHEAP heating/cooling assistance, ${stName} property tax relief, and referrals to Section 8 housing. The ${c.name} Area Agency on Aging also serves as a one-stop intake for benefits screening and can flag programs a senior might not realize they qualify for.</p>`,
+    stateSpecificOpening: `<p>In ${c.name}, ${c.stateAbbr}, most low-income senior benefits are applied for through ${c.slug === 'washington-dc' ? 'the District of Columbia government' : 'a single ' + (f.countyTerm || 'county') + ' office'}: SNAP food stamps, LIHEAP heating/cooling assistance, ${stName} property tax relief, and referrals to Section 8 housing. The ${c.name} Area Agency on Aging also serves as a one-stop intake for benefits screening and can flag programs a senior might not realize they qualify for.</p>`,
     localContext: [
-      { label: 'Apply here', value: `${c.name} ${f.countyTerm || 'county'} Department of Social Services` },
+      { label: 'Apply here', value: c.slug === 'washington-dc' ? 'DC DHS Economic Security Administration Service Centers' : 'Local ' + (f.countyTerm || 'county') + ' office serving ' + c.name },
       { label: 'SNAP limit (60+)', value: snp.grossShort },
       { label: 'APS (if abuse suspected)', value: f.apsHotline || '1-800-677-1116' },
     ],
@@ -1423,7 +1432,7 @@ const ltcFaqTemplates = [
   }),
   (s, f, prem55) => ({
     question: `What counts as a "partnership-qualified" policy?`,
-    answer: `Under federal rules a partnership-qualified LTC policy must be tax-qualified and include inflation protection (compound protection for buyers under 61). ${ltcPartner(s.slug).yes ? `Ask the agent to confirm the policy is partnership-certified in ${s.name} before you buy.` : `${s.name} is listed as a non-partnership state, so check with its insurance department before relying on this.`}`,
+    answer: `Under federal rules a partnership-qualified LTC policy must be tax-qualified and include inflation protection (compound protection for buyers under 61). ${ltcPartner(s.slug).yes ? `Ask the agent to confirm the policy is partnership-certified in ${s.name} before you buy.` : `${s.name} does not participate in the Long-Term Care Partnership program, so check with its insurance department before relying on this.`}`,
   }),
 ];
 const ltcEntries = [];
@@ -1437,7 +1446,7 @@ states.forEach(s => {
     h1: `Long-Term Care Insurance in ${s.name} (2027)`,
     titleHook: `Nursing Home ${usd(cc.v.nursingHomeSemiPrivate)}/mo`,
     metaHook: `nursing home ${usd(cc.v.nursingHomeSemiPrivate)}/mo median, premiums, Partnership status`,
-    stateSpecificOpening: `<p>A semi-private nursing home room in ${s.name} has a median cost of ${usd(cc.v.nursingHomeSemiPrivate)}/month (CareScout 2025), and ${f.medicaidProgram || s.name + ' Medicaid'} applies a 5-year asset lookback before it will pay for that care. ${lp.yes ? `${s.name} also runs a Partnership Program that lets qualifying policies shield assets from spend-down.` : `${s.name} is listed as a non-partnership state, so insurance does not add Medicaid asset protection there.`} For prices, ${LTC_PREM_SENT}.</p>`,
+    stateSpecificOpening: `<p>A semi-private nursing home room in ${s.name} has a median cost of ${usd(cc.v.nursingHomeSemiPrivate)}/month (CareScout 2025), and ${f.medicaidProgram || s.name + ' Medicaid'} applies a 5-year asset lookback before it will pay for that care. ${lp.yes ? `${s.name} also runs a Partnership Program that lets qualifying policies shield assets from spend-down.` : `${s.name} does not participate in the Long-Term Care Partnership program, so insurance does not add Medicaid asset protection there.`} For prices, ${LTC_PREM_SENT}.</p>`,
     localContext: [
       { label: 'State Medicaid program', value: f.medicaidProgram || `${s.name} Medicaid` },
       { label: 'Partnership Program', value: lp.label },
@@ -1473,12 +1482,12 @@ states.forEach(s => {
 });
 // City-level Long-Term Care pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const f = sf(c.stateSlug);
   const cc = careCosts(c.stateSlug, c), lp = ltcPartner(c.stateSlug);
   const nhCost = usd(cc.v.nursingHomeSemiPrivate), alCost = usd(cc.v.assistedLiving), hcCost = usd(cc.v.homeCareMonthly);
-  const nhArea = cc.scope.nursingHomeSemiPrivate === 'metro' ? `the ${cc.area} area` : cc.scope.nursingHomeSemiPrivate === 'same' ? `${stName} (statewide)` : `${stName} (statewide; no separate ${c.name} figure)`;
+  const nhArea = cc.scope.nursingHomeSemiPrivate === 'metro' ? `the ${cc.area} area` : cc.scope.nursingHomeSemiPrivate === 'same' ? `${stName} (statewide)` : `${stName} (statewide; no separate ${c.slug === 'washington-dc' ? 'Washington, DC' : c.name} figure)`;
   ltcEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
@@ -1582,7 +1591,7 @@ states.forEach(s => {
 });
 // City-level Senior Legal pages
 cities.forEach(c => {
-  const st = states.find(s => s.slug === c.stateSlug);
+  const st = cityStateList.find(s => s.slug === c.stateSlug);
   const stName = st ? st.name : '';
   const f = sf(c.stateSlug);
   slEntries.push({
@@ -1591,15 +1600,15 @@ cities.forEach(c => {
     h1: `Senior Legal Resources in ${c.name}, ${c.stateAbbr} (2027)`,
     titleHook: 'elder law',
     metaHook: `APS${f.apsHotline ? ` ${f.apsHotline}` : ''}, local legal aid`,
-    stateSpecificOpening: `<p>Elder law questions in ${c.name}, ${c.stateAbbr} typically run through three offices: the ${stName} APS hotline${f.apsHotline ? ` (${f.apsHotline})` : ''} for reporting abuse or neglect, the local ${f.countyTerm || 'county'} probate court for guardianship petitions, and the Area Agency on Aging (reachable through the Eldercare Locator, 1-800-677-1116) for free legal aid referrals. Attorney fees in the ${c.name} area generally run $200–$500/hour, but initial consultations are often free.</p>`,
+    stateSpecificOpening: `<p>Elder law questions in ${c.name}, ${c.stateAbbr} typically run through three offices: the ${stName} APS hotline${f.apsHotline ? ` (${f.apsHotline})` : ''} for reporting abuse or neglect, ${c.slug === 'washington-dc' ? 'the Superior Court of the District of Columbia' : 'the local ' + (f.countyTerm || 'county') + ' probate court'} for guardianship petitions, and the Area Agency on Aging (reachable through the Eldercare Locator, 1-800-677-1116) for free legal aid referrals. Attorney fees in the ${c.name} area generally run $200–$500/hour, but initial consultations are often free.</p>`,
     localContext: [
       { label: 'APS reporting', value: f.apsHotline || '1-800-677-1116 (Eldercare Locator)' },
-      { label: 'Local court', value: `${c.name}/${f.countyTerm || 'county'} probate court` },
+      { label: 'Local court', value: c.slug === 'washington-dc' ? 'Superior Court of the District of Columbia' : c.name + '/' + (f.countyTerm || 'county') + ' probate court' },
       { label: 'Find an elder law attorney', value: 'NAELA directory or the state bar referral service' },
     ],
     introText: `<p>Find elder law attorneys, legal aid, and senior protections in ${c.name}, ${c.stateAbbr}. Get guidance on power of attorney, estate planning, and elder abuse reporting — with direct phone numbers for the offices that handle each issue in the ${c.name} area.</p>`,
     poaLaws: { types: ['Financial Power of Attorney', 'Healthcare Power of Attorney', 'Durable Power of Attorney'], description: `${stName} recognizes several types of power of attorney. ${c.name} residents can establish a durable POA that remains effective if the principal becomes incapacitated.` },
-    guardianship: { process: 'Court petition required', description: `Guardianship in ${c.name} is established through ${stName}'s ${f.countyTerm || 'county'} probate court when an individual can no longer make decisions for themselves.` },
+    guardianship: { process: 'Court petition required', description: `Guardianship in ${c.name} is established through ${c.slug === 'washington-dc' ? 'the Superior Court of the District of Columbia' : stName + "'s " + (f.countyTerm || 'county') + ' probate court'} when an individual can no longer make decisions for themselves.` },
     estatePlanning: { description: `Estate planning for ${c.name} residents follows ${stName} law and involves creating wills, trusts, and advance directives.`, requirements: ['Valid will must be signed and witnessed per ' + stName + ' law', 'Trusts require proper funding', 'Advance directives should name healthcare agents'] },
     elderAbuse: { reportingHotline: f.apsHotline || '1-800-677-1116', reportingUrl: 'https://eldercare.acl.gov', laws: `${stName} has laws protecting ${c.name} seniors from physical, emotional, and financial abuse. Reports go to ${stName} APS${f.apsHotline ? ` at ${f.apsHotline}` : ''}.` },
     reverseMortgage: { description: `A Home Equity Conversion Mortgage (HECM) allows ${c.name} homeowners 62+ to borrow against home equity.`, requirements: ['Age 62+', 'Primary residence', 'Sufficient equity', 'HUD counseling required'], warnings: ['Reduces inheritance', 'Fees can be high', 'Must maintain home and pay taxes/insurance'] },
@@ -1636,7 +1645,7 @@ providerTypes.forEach(pt => {
       stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
       providerType: pt.type, providerTypeLabel: pt.label,
       h1: `How to Find ${pt.label} in ${s.name} (2027 Guide)`,
-      introText: `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${s.name} — including quality metrics to check, questions to ask, and how to pay for care. For accurate, current facility information (names, addresses, CMS star ratings, and inspection history), use <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> directly; it is the official CMS tool and is updated continuously.</p>`,
+      introText: (pt.type === 'assisted-living-facilities' || pt.type === 'adult-day-care' || pt.type === 'memory-care-facilities') ? `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${s.name} — including quality metrics to check, questions to ask, and how to pay for care. Assisted living and similar residential care are licensed and inspected by the state, not rated by CMS. Use the state licensing and inspection records for ${s.name}.</p>` : `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${s.name} — including quality metrics to check, questions to ask, and how to pay for care. For accurate, current facility information (names, addresses, CMS star ratings, and inspection history), use <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> directly; it is the official CMS tool and is updated continuously.</p>`,
       qualityMetrics: [
         { metric: 'CMS Star Rating', description: 'Overall 1–5 star rating from CMS based on inspections, staffing, and quality measures.' },
         { metric: 'Staff-to-Resident Ratio', description: 'Nursing hours per resident per day; higher staffing is generally associated with better outcomes.' },
@@ -1670,7 +1679,7 @@ providerTypes.forEach(pt => {
       citySlug: c.slug, city: c.name,
       providerType: pt.type, providerTypeLabel: pt.label,
       h1: `How to Find ${pt.label} in ${c.name}, ${c.stateAbbr} (2027 Guide)`,
-      introText: `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${c.name}, ${c.stateAbbr}. For the official list of CMS-certified facilities currently operating in ${c.name} — including star ratings, inspection reports, and staffing data — use <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> directly.</p>`,
+      introText: (pt.type === 'assisted-living-facilities' || pt.type === 'adult-day-care' || pt.type === 'memory-care-facilities') ? `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${c.name}, ${c.stateAbbr}. For licensing and inspection records, use the state agency that licenses these facilities. They are state-licensed and are not rated by CMS Care Compare.</p>` : `<p>This guide explains how to evaluate and find real ${pt.label.toLowerCase()} in ${c.name}, ${c.stateAbbr}. For the official list of CMS-certified facilities currently operating in ${c.name} — including star ratings, inspection reports, and staffing data — use <a href="https://www.medicare.gov/care-compare/" target="_blank" rel="noopener noreferrer">Medicare.gov Care Compare</a> directly.</p>`,
       faqs: [
         { question: `How do I find ${pt.label.toLowerCase()} in ${c.name}?`, answer: `Search Medicare.gov Care Compare by ZIP code to see every CMS-certified ${pt.label.toLowerCase().replace(/s$/,'')} serving ${c.name}, ${c.stateAbbr}. The local Area Agency on Aging (findable via Eldercare Locator at 1-800-677-1116) can also provide referrals.` },
       ],

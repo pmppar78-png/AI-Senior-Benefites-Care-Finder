@@ -60,10 +60,11 @@ const STATE_NAMES = {
 function toProperCase(slug) {
   if (!slug) return '';
   if (STATE_NAMES[slug]) return STATE_NAMES[slug];
-  return slug
+  if (slug === 'washington-dc') return 'Washington, DC';
+  return require('../engines/lib/place-location').formatPlaceName(slug
     .split('-')
     .map((w) => (w.length ? w[0].toUpperCase() + w.slice(1) : w))
-    .join(' ');
+    .join(' '));
 }
 
 function findIndexHtml(dir) {
@@ -98,7 +99,7 @@ function buildBreadcrumbList(filePath, subtree) {
 
   if (dirParts.length >= 2) {
     // state level
-    const stateSlug = dirParts[1];
+    const stateSlug = require('../engines/lib/place-location').jurisdictionFor(dirParts[1], dirParts[2]);
     items.push({
       name: toProperCase(stateSlug),
       url: `${BASE_URL}/providers/${subtree.slug}/${stateSlug}/`,

@@ -476,7 +476,7 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
       urlPath.startsWith('/assisted-living/cost/') ||
       urlPath.startsWith('/studies/');
     h = h.replace(/<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->\n?/g, '');
-    if (wantBinder && !h.includes('href="/senior-benefits-binder/"')) {
+    if (wantBinder && !h.includes('binder-callout')) {
       h = h.replace(/<\/main>/i, () => BINDER + '  </main>');
       binder++;
     }
@@ -681,10 +681,11 @@ require('./apply-sitewide-polish.cjs');
     for (const [k, v] of Object.entries(src.staticCityCare || {})) if (sufRe.test(k.split('/')[1] || '') && v && v.city) names.set(k, v.city);
     for (const [k, v] of Object.entries(src.cities || {})) if (sufRe.test(k.split('/')[1] || '') && v && v.city) names.set(k, v.city);
   } catch (_) {}
-  const titleCase = (slug) => slug.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const titleCase = (slug) => require('../../engines/lib/place-location').formatPlaceName(slug.split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
   const rules = [];
   for (const [key, clean] of names) {
     const slug = key.split('/')[1];
+    if (/-dc$/i.test(slug)) continue;
     const full = titleCase(slug);
     const suffix = slug.match(sufRe)[1];
     const upper = full.slice(0, full.length - suffix.length) + suffix.toUpperCase();

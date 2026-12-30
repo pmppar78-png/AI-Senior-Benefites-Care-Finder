@@ -127,11 +127,14 @@ function locationFor(urlPath, topicPrefix) {
   const parts = urlPath.replace(/^\/|\/$/g, '').split('/');
   const prefixParts = topicPrefix.split('/');
   const rest = parts.slice(prefixParts.length);
-  const stateSlug = rest.find(part => states[part]);
-  const state = stateSlug ? states[stateSlug] : null;
-  const citySlug = stateSlug ? rest[rest.indexOf(stateSlug) + 1] : null;
+  const pathStateSlug = rest.find(part => states[part]);
+  const citySlug = pathStateSlug ? rest[rest.indexOf(pathStateSlug) + 1] : null;
+  const places = require('../engines/lib/place-location');
+  const stateSlug = places.jurisdictionFor(pathStateSlug, citySlug);
+  const state = stateSlug ? (states[stateSlug] || (stateSlug === 'district-of-columbia' ? ['District of Columbia', 'DC'] : null)) : null;
   if (!stateSlug || !state) return null;
-  const city = citySlug ? titleCaseSlug(citySlug) : null;
+  if (citySlug === 'washington-dc') return { long: 'Washington, DC', short: 'Washington, DC' };
+  const city = citySlug ? places.formatPlaceName(titleCaseSlug(citySlug)) : null;
   return {
     long: city ? `${city}, ${state[0]}` : state[0],
     short: city ? `${city}, ${state[1]}` : state[0],

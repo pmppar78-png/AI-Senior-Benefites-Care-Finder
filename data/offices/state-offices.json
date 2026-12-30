@@ -252,7 +252,7 @@
       },
       "medicaid": {
         "agency": "Department of Health Care Services",
-        "phones": "Call the Medi-Cal Helpline: 800-541-5555 , or 916-636-1980",
+        "phones": "Medi-Cal Helpline: 800-541-5555, or 916-636-1980",
         "website": "https://www.dhcs.ca.gov/",
         "contactsPage": "https://www.dhcs.ca.gov/department-of-health-care-services-contacts/",
         "eligibilityPage": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Medi-Cal%20Eligibility%20Division.aspx",
@@ -737,7 +737,7 @@
         "applyOnline": ""
       },
       "medicaid": {
-        "agency": "DC Medicaid",
+        "agency": "DC Department of Health Care Finance (DHCF)",
         "phones": "Customer Service: 855-532-5465 | Status of Benefits: (202) 727-5355 / TTD: (800) 877-8339 | TTY: 711",
         "website": "https://districtdirect.dc.gov/ua/",
         "contactsPage": "https://districtdirect.dc.gov/ua/contactus",

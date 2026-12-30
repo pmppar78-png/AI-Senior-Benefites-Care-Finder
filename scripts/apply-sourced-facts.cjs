@@ -21,6 +21,8 @@ const DRY = process.argv.includes('--dry-run');
 const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/sources/senior-benefits-sourced-2026.json'), 'utf8'));
 const states = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/states.json'), 'utf8'));
 const BY = Object.fromEntries(states.map(s => [s.slug, s]));
+BY['district-of-columbia'] = require('../engines/lib/place-location').DC;
+const DC_LOOKUP = require('../engines/lib/place-location').DC;
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const A = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
@@ -140,7 +142,7 @@ const L_LAND = A(MA_LAND.landingPage, "CMS's CY2026 Medicare Advantage and Part 
 const nWord = (n, one, many) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 const listAnd = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 function maLandscapeSection(slug, cityName) {
-  const st = BY[slug]; const d = st && MA_LAND.states[st.abbr]; if (!d) return '';
+  const st = BY[slug] || (slug === DC_LOOKUP.slug ? DC_LOOKUP : null); const d = st && MA_LAND.states[st.abbr]; if (!d) return '';
   const f = STATE_FACTS[slug] || {};
   const name = st.name === 'District of Columbia' ? 'the District of Columbia' : st.name;
   const where = cityName ? `across ${name} (not every plan is sold in ${cityName})` : `in ${name}`;
@@ -239,11 +241,14 @@ function snapNew(slug) {
 
 // ---- 3. Static assisted-living cost city pages: add the local CareScout figure ----
 function alCityAdd(stateSlug, citySlug) {
+  const jurisdiction = require('../engines/lib/place-location').jurisdictionFor(stateSlug, citySlug);
   const key = `${stateSlug}/${citySlug}`;
   const hit = (SRC.staticCityCare || {})[key];
-  const st = SRC.states[BY[stateSlug].abbr];
-  if (!hit) return null;
+  const jurisdictionRecord = BY[jurisdiction] || (jurisdiction === 'district-of-columbia' ? require('../engines/lib/place-location').DC : null);
+  const st = jurisdictionRecord && SRC.states[jurisdictionRecord.abbr];
+  if (!hit || !st) return null;
   if (hit.area) return ` For the ${hit.area} area, CareScout's 2025 median is ${usd(hit.assistedLiving)} per month.`;
+  if (citySlug === 'washington-dc') return ' CareScout publishes one figure for the District of Columbia.';
   return ` CareScout publishes no separate figure for ${hit.city}; the ${st.name} statewide median is ${usd(st.careCosts2025.assistedLiving)} per month.`;
 }
 
@@ -280,7 +285,7 @@ function transform(relPath, h) {
     }
     if (rel[0] === 'medicare' && rel[1] === 'advantage' && BY[rel[2]] && (rel.length === 4 || rel.length === 5) && !h.includes('id="ma-landscape"')) {
       const cityName = rel.length === 5 ? (h.match(/<h1[^>]*>[^<]*? in ([^,<]+),/) || [])[1] : null;
-      const sec = maLandscapeSection(rel[2], cityName);
+      const sec = maLandscapeSection(require('../engines/lib/place-location').jurisdictionFor(rel[2], rel[3]), cityName);
       const at = h.indexOf('</p>', h.indexOf('class="engine-intro"'));
       if (sec && h.includes('class="engine-intro"') && at > 0) { h = h.slice(0, at + 4) + sec + h.slice(at + 4); bump('maLandscape'); }
     }
@@ -289,8 +294,9 @@ function transform(relPath, h) {
       h = h.replace(/Best Medicare Advantage Plans in ([^<"]+?) \((\d{4})\)/g, 'Medicare Advantage Plans in $1 ($2): How to Compare');
       bump('maBest');
     }
-    if (rel[0] === 'low-income-programs' && rel[1] === 'snap' && BY[rel[2]] && SNAP_OLD.every(x => h.includes(x))) {
-      const nw = snapNew(rel[2]);
+    const snapState = require('../engines/lib/place-location').jurisdictionFor(rel[2], rel[3]);
+    if (rel[0] === 'low-income-programs' && rel[1] === 'snap' && BY[snapState] && SNAP_OLD.every(x => h.includes(x))) {
+      const nw = snapNew(snapState);
       SNAP_OLD.forEach((x, i) => { h = h.split(x).join(nw[i]); });
       bump('snap');
     }
