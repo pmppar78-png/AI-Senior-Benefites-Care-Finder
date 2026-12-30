@@ -51,13 +51,19 @@
     .m27-stat { background:#0f172a; border:1px solid #1e293b; border-radius:0.65rem; padding:0.8rem 0.9rem; }
     .m27-stat-label { font-size:0.78rem; color:#cbd5e1; text-transform:uppercase; letter-spacing:0.04em; }
     .m27-stat-value { font-size:1.15rem; font-weight:700; color:#fde68a; margin-top:0.25rem; }
-    .m27-table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1rem 0 1.4rem; border:1px solid #1e293b; border-radius:0.75rem; }
-    .m27-table { width:100%; border-collapse:collapse; font-size:0.9rem; color:#f1f5f9; }
-    .m27-table th, .m27-table td { padding:0.7rem 0.8rem; border-bottom:1px solid #1e293b; text-align:left; vertical-align:top; }
-    .m27-table th { background:#0f172a; color:#fde68a; font-weight:700; font-size:0.84rem; }
-    .m27-table tr:nth-child(even) td { background:rgba(15, 23, 42, 0.45); }
+    .m27-table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:1rem 0 1.4rem; border:1px solid #1e293b; border-radius:0.75rem; background-color:#0b1120; }
+    .m27-table { width:100%; border-collapse:collapse; font-size:0.9rem; color:#f1f5f9; background-color:#0b1120; }
+    .m27-table th, .m27-table td { padding:0.7rem 0.8rem; border-bottom:1px solid #1e293b; text-align:left; vertical-align:top; background-color:#0b1120; color:#f1f5f9; }
+    .m27-table th { background-color:#0f172a; color:#fde68a; font-weight:700; font-size:0.84rem; }
+    .m27-table tbody tr:nth-child(even) td { background-color:#111c33; }
     .m27-table a { color:#7dd3fc; text-decoration:underline; }
     .m27-table a:hover { color:#fde68a; }
+    .m27-binder-card { margin:1.25rem 0; padding:1.05rem 1.2rem; border-radius:0.9rem; border:1px solid rgba(250,204,21,0.45); background-color:#0f172a; color:#f1f5f9; }
+    .m27-binder-card strong { color:#fde68a; }
+    .m27-binder-actions { display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.7rem; }
+    .m27-binder-btn { display:inline-block; padding:0.55rem 0.95rem; border-radius:0.55rem; background-color:#facc15; color:#020617 !important; font-weight:700; text-decoration:none !important; font-size:0.9rem; }
+    .m27-binder-btn:hover { background-color:#fde047; }
+    .m27-binder-link { display:inline-block; padding:0.55rem 0.9rem; border-radius:0.55rem; border:1px solid #475569; background-color:#020617; color:#7dd3fc !important; font-weight:600; text-decoration:none !important; font-size:0.9rem; }
     .m27-badge { display:inline-block; font-size:0.76rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:0.35rem; white-space:nowrap; }
     .m27-badge.na { background:#1e293b; color:#e2e8f0; border:1px solid #475569; }
     .m27-badge.enforcing { background:#451a03; color:#fde68a; border:1px solid #f59e0b; }
@@ -362,6 +368,15 @@
         <li><strong>Even in hold-harmless states:</strong> CMS&rsquo;s optional hold-harmless period (<a href="https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf" target="_blank" rel="noopener" class="m27-link">SMDL 26-006</a>) covers work-requirement denials and disenrollments only&mdash;it does not delay 6-month renewals.</li>
       </ul>
     </section>
+
+
+      <aside class="m27-binder-card" aria-label="Printable Medicaid and senior benefits binder">
+        <strong>Organize Your 2027 Paperwork in One Place:</strong> Keep Medicaid notices, renewal dates, income/asset statements, and caregiver or medical-frailty records together with the <a href="/senior-benefits-binder/" class="m27-link">2027 Senior Benefits &amp; Care Organizer Binder ($24 printable PDF)</a>.
+        <div class="m27-binder-actions">
+          <a href="https://mournwise.gumroad.com/l/senior-benefits-binder" target="_blank" rel="noopener" class="m27-binder-btn">Get the $24 Binder via Our Secure Checkout</a>
+          <a href="/senior-benefits-binder/" class="m27-binder-link">See What&rsquo;s Inside the Binder</a>
+        </div>
+      </aside>
 
     <section class="content-section" id="timeline">
       <h2>2025&ndash;2028 Federal Medicaid Law Timeline</h2>

@@ -310,34 +310,42 @@ function ssiSupplementSentence(raw, stateName) {
   return subj + ' offers ' + body + (/supplement/i.test(body) ? '' : ' as a state supplement to federal SSI') + (/\bfor\b/.test(body) ? '' : ' to eligible residents') + '.';
 }
 
-function retroactiveRulesHtml(stateSlug) {
+function retroactiveRulesHtml(stateSlug, loc) {
+  const geo = (loc && loc.geoLabel) || 'your area';
+  const stName = (loc && loc.stateName) || 'your state';
+  const topic = (loc && loc.topicLabel) || 'Medicaid';
+  const prog = (loc && loc.medicaidProgram) || (stName + ' Medicaid');
+  const agency = (loc && loc.medicaidAgency) || (stName + ' Medicaid agency');
+  const phone = (loc && loc.medicaidPhone) ? (' (' + loc.medicaidPhone + ')') : '';
   const law = '<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm">Public Law 119-21, Section 71112</a>';
   const cib = '<a href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf">CMS guidance</a>';
   const calc = '<a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>';
-  let stateNote = ' Some states limit retroactive coverage under a Section 1115 waiver, so confirm the rule with the state Medicaid agency.';
+
+  let stateNote = ' Because Section 1115 waivers narrow retroactive windows in certain states, ' + geo + ' residents applying for ' + topic + ' should confirm current rules with ' + agency + phone + '.';
   if (stateSlug === 'arizona') {
-    stateNote = ' Arizona limits retroactive coverage for most newly eligible members to the first day of the month in which the application is received. Pregnant women and children up to age 19 are exempt from that Arizona limit. Source: <a href="https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/priorqtrcoverage.html">AHCCCS retroactive coverage</a>.';
+    stateNote = ' In ' + geo + ', AHCCCS limits retroactive ' + topic + ' coverage for most newly eligible adults to the first day of the filing month, while pregnant women and children up to age 19 remain exempt (<a href="https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/priorqtrcoverage.html">AHCCCS retroactive coverage</a>).';
   } else if (stateSlug === 'rhode-island') {
-    stateNote = ' In Rhode Island, retroactive coverage is currently available only for most people with disabilities, adults age 65 and older, most people applying for long-term services and supports, pregnant people, and infants under age 1. Source: <a href="https://staycovered.ri.gov/updates-news/medicaid-updates/changes-retroactive-medicaid-coverage-past-medical-bills">Rhode Island Medicaid retroactive coverage</a>.';
+    stateNote = ' For ' + geo + ' applicants pursuing ' + topic + ', Rhode Island restricts retroactive coverage to adults 65+, most disabled or LTSS applicants, pregnant people, and infants under age 1 (<a href="https://staycovered.ri.gov/updates-news/medicaid-updates/changes-retroactive-medicaid-coverage-past-medical-bills">Rhode Island Medicaid retroactive coverage</a>).';
   } else if (stateSlug === 'georgia') {
-    stateNote = ' Georgia Pathways to Coverage is a separate Section 1115 waiver. Georgia says that beginning January 1, 2027, a Pathways applicant may request two months of eligibility before the application month, and must show community engagement for the month before the application month. Source: <a href="https://pathways.georgia.gov/hr-1-changes-pathways">Georgia Pathways changes</a>.';
+    stateNote = ' For ' + geo + ' residents comparing ' + topic + ' with Georgia Pathways (a Section 1115 waiver), Georgia states that from January 1, 2027, Pathways applicants may request 2 prior months if they document community engagement for the month before filing (<a href="https://pathways.georgia.gov/hr-1-changes-pathways">Georgia Pathways changes</a>).';
   } else if (stateSlug === 'iowa') {
-    stateNote = ' Iowa makes retroactive Medicaid available for a month in which the person was pregnant, an infant, a child under 19, or a nursing facility resident. Source: <a href="https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf">Iowa Admin. Code r. 441-76.13</a>.';
+    stateNote = ' Under Iowa rules affecting ' + geo + ' ' + topic + ' cases, retroactive Medicaid applies only for months in which the person was pregnant, an infant, a child under 19, or a nursing facility resident (<a href="https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf">Iowa Admin. Code r. 441-76.13</a>).';
   } else if (stateSlug === 'florida') {
-    stateNote = ' In Florida, retroactive Medicaid eligibility ended February 1, 2019 for non-pregnant adults age 21 and older; coverage begins the first day of the application month, while pregnant women and children under age 21 retain retroactive eligibility. Source: <a href="https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html">Florida AHCA Medicaid Retroactive Eligibility</a>.';
+    stateNote = ' In ' + geo + ', Florida AHCA ended retroactive ' + topic + ' eligibility on February 1, 2019 for non-pregnant adults age 21+, so coverage starts on the 1st of the application month while pregnant women and children under 21 retain retroactive months (<a href="https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html">Florida AHCA Medicaid Retroactive Eligibility</a>).';
   } else if (stateSlug === 'tennessee') {
-    stateNote = ' Under Tennessee\'s TennCare III Section 1115 waiver, retroactive eligibility is generally limited to pregnant women and children under age 19; for other applicants, eligibility does not extend prior to the application date. Source: <a href="https://www.tn.gov/content/dam/tn/tenncare/documents/EligibilityDetermination.pdf">TennCare Eligibility Determination Policy</a>.';
+    stateNote = ' For ' + geo + ' families filing for ' + topic + ' under Tennessee\'s TennCare III Section 1115 waiver, retroactive eligibility is generally limited to pregnant women and children under age 19, with no pre-application coverage for other adults (<a href="https://www.tn.gov/content/dam/tn/tenncare/documents/EligibilityDetermination.pdf">TennCare Eligibility Determination Policy</a>).';
   } else if (stateSlug === 'arkansas') {
-    stateNote = ' Arkansas DHS policy (Medical Services Policy Manual A-210) excludes certain categories—including ALF, ARChoices, Autism, DDS Waiver, QMB, and PACE—from automatic retroactive determinations and applies separate 30-day rules to adult expansion; confirm current state policy with Arkansas DHS before relying on earlier months. Source: <a href="https://humanservices.arkansas.gov/wp-content/uploads/Recent-Final-Rule-AR-Home-Integration.pdf">Arkansas DHS Policy A-210</a>.';
+    stateNote = ' In ' + geo + ', Arkansas DHS Policy A-210 excludes ALF, ARChoices, Autism, DDS Waiver, QMB, and PACE from automatic retroactive ' + topic + ' determinations and applies a separate 30-day rule to adult expansion—confirm current terms with ' + agency + phone + ' (<a href="https://humanservices.arkansas.gov/wp-content/uploads/Recent-Final-Rule-AR-Home-Integration.pdf">Arkansas DHS Policy A-210</a>).';
   } else if (stateSlug === 'oklahoma') {
-    stateNote = ' Oklahoma OHCA approved emergency rules implementing the federal January 1, 2027 retroactive limits (up to 1 calendar month for expansion adults and up to 2 calendar months for non-expansion groups). Source: <a href="https://oklahoma.gov/ohca/policies-and-rules/proposed-changes/2026/apa-wf-26-04-perm.html">Oklahoma OHCA APA WF 26-04</a>.';
+    stateNote = ' For ' + geo + ' ' + topic + ' filings, Oklahoma OHCA approved emergency rules enforcing the federal January 1, 2027 caps of 1 calendar month for expansion adults and 2 calendar months for non-expansion groups (<a href="https://oklahoma.gov/ohca/policies-and-rules/proposed-changes/2026/apa-wf-26-04-perm.html">Oklahoma OHCA APA WF 26-04</a>).';
   }
-  return '</p><p>Retroactive Medicaid depends on the application date.</p>' +
-    '<ul><li>Applications filed through Dec 31, 2026: up to 3 calendar months before the application month.</li>' +
-    '<li>Filed on or after Jan 1, 2027: 2 calendar months before the application month, or 1 calendar month before for expansion adults ages 19-64.</li></ul>' +
-    'The person must have been eligible in each earlier month, and the care must be covered by Medicaid.' +
-    stateNote +
-    '<p>Sources: ' + law + ' and ' + cib + '. Check dates with the ' + calc + '.</p>';
+
+  return '</p><p>In ' + geo + ', retroactive ' + prog + ' coverage for ' + topic + ' depends on the calendar month the application is filed.</p>' +
+    '<ul><li>' + geo + ' ' + topic + ' filings submitted through Dec 31, 2026: federal law permitted up to 3 calendar months before the application month.</li>' +
+    '<li>' + geo + ' ' + topic + ' applications filed on or after Jan 1, 2027: federal limits cap coverage at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.</li></ul>' +
+    '<p>For ' + geo + ' bills to be reimbursed under ' + prog + ', the applicant must have qualified in each prior month and received Medicaid-covered care.' +
+    stateNote + '</p>' +
+    '<p>Sources for ' + geo + ': ' + law + ' and ' + cib + '. Check ' + geo + ' filing dates with the ' + calc + '.</p>';
 }
 
 function buildTopicNarratives(top, sub, topicLabel, ctx) {
@@ -589,7 +597,7 @@ function buildTopicNarratives(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'Seniors in ' + geoLabel + ' who qualify for both Medicare and ' + medicaidProgram + ' while managing ' + topicLabel + ' gain dual-eligible protections: Medicare pays first for hospital and doctor care, while ' + medicaidProgram + ' covers premiums, cost-sharing, and long-term custodial services Medicare excludes. ' +
-      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full ' + topicLabel + ' waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Because ' + stateName + ' rules and federal 2027 limits govern whether earlier unpaid medical bills can be covered, families applying for ' + topicLabel + ' in ' + geoLabel + ' should verify retroactive eligibility before filing. ' + retroactiveRulesHtml(stateSlug) + '<p>Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
+      'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full ' + topicLabel + ' waiver application is pending. Keeping copies of every ' + geoLabel + ' physician level-of-care certification and asset statement speeds up ' + topicLabel + ' renewals under ' + medicaidProgram + '. Because ' + stateName + ' rules and federal 2027 limits govern whether earlier unpaid medical bills can be covered, families applying for ' + topicLabel + ' in ' + geoLabel + ' should verify retroactive eligibility before filing. ' + retroactiveRulesHtml(stateSlug, { geoLabel, stateName, topicLabel, medicaidProgram, medicaidAgency, medicaidPhone }) + '<p>Verifying every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — before submitting ' + topicLabel + ' forms in ' + geoLabel + ' protects household stability.'
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
     const taxesSs = sf && sf.taxesSsNote && !/does not tax|no state income tax|not taxed/i.test(sf.taxesSsNote);

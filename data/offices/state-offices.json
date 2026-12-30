@@ -101,10 +101,10 @@
       "medicaid": {
         "agency": "Alaska Medicaid",
         "phones": "Medicaid coverage or billing: 800-780-9972 | Medicaid eligibility: 800-478-7778 | TDD: Relay Alaska, 711",
-        "website": "http://dhss.alaska.gov/Pages/default.aspx",
+        "website": "https://health.alaska.gov/",
         "contactsPage": "https://health.alaska.gov/en/resources/department-contacts/",
         "eligibilityPage": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/",
-        "enrollmentPage": "http://dhss.alaska.gov/dpa/Pages/medicaid/default.aspx"
+        "enrollmentPage": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/"
       },
       "eldercare": {
         "name": "Eldercare Locator (U.S. Administration on Aging)",

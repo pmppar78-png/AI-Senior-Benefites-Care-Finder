@@ -17,12 +17,18 @@
   --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
 }
 
+html {
+  background-color: #020617;
+}
+
 body.site-body,
 body.chat-body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-main);
-  background: radial-gradient(circle at top left, #0f172a, #020617 60%);
+  background-color: #020617;
+  background-image: radial-gradient(circle at top left, #0f172a, #020617 60%);
+  background-attachment: fixed;
   color: var(--text-main);
   overflow-wrap: break-word;
   word-wrap: break-word;
