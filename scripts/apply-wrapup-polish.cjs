@@ -248,6 +248,7 @@ const PRIMARY_MOBILE = [
   ['/tools/', 'Tools &amp; Calculators', false],
   ['/medicare/', 'Medicare', false],
   ['/medicaid/', 'Medicaid', false],
+  ['/medicaid/2027-changes/', '2027 Medicaid Changes', false],
   ['/low-income-programs/', 'Low-Income Programs', false],
   ['/senior-benefits-binder/', '$24 Benefits Binder', true],
 ];
@@ -362,3 +363,27 @@ console.log('[apply-wrapup-polish] mobile menus updated: ' + navMobile +
   '; desktop navs updated: ' + navDesktop +
   '; grow snippets added: ' + growAdded +
   (SB_GROW_FAVES_SITE_ID ? '' : '; grow site id not set, snippet not installed'));
+
+// 6. Preserve real lastmod date on new Medicaid 2027 law pages in sitemap-medicaid.xml
+(function fixMedicaid2027SitemapLastmod() {
+  const smFile = path.join(ROOT, 'sitemap-medicaid.xml');
+  if (!fs.existsSync(smFile)) return;
+  let sm = fs.readFileSync(smFile, 'utf8');
+  const realDate = '2026-12-30';
+  const targets = [
+    'https://seniorbenefitscarefinder.com/medicaid/2027-changes/',
+    'https://seniorbenefitscarefinder.com/medicaid/work-requirements/',
+    'https://seniorbenefitscarefinder.com/medicaid/retroactive-coverage/',
+  ];
+  let changed = false;
+  for (const u of targets) {
+    const escU = u.replaceAll('.', '\.').replaceAll('/', '\/');
+    const re = new RegExp('(<loc>' + escU + '</loc><lastmod>)[^<]+(</lastmod>)', 'g');
+    const next = sm.replace(re, '$1' + realDate + '$2');
+    if (next !== sm) { sm = next; changed = true; }
+  }
+  if (changed) {
+    fs.writeFileSync(smFile, sm, 'utf8');
+    console.log('[wrapup-polish] set real lastmod (' + realDate + ') on 3 Medicaid 2027 URLs in sitemap-medicaid.xml');
+  }
+})();
