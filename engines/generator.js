@@ -739,6 +739,7 @@ class PageGenerator {
       locationName,
 
       expansionSubject: isDcCity ? "The District of Columbia" : resolvedState,
+      expansionDisplaySubject: resolvedCitySlug && entry.expansionStatus === 'not expanded' ? resolvedState : locationName,
       medicaidRelatedUrl: isDcCity ? '/medicaid/eligibility/virginia/washington-dc/' : '/medicaid/eligibility/' + resolvedStateSlug + '/',
       veteransRelatedUrl: isDcCity ? '/veterans-benefits/virginia/washington-dc/' : '/veterans-benefits/' + resolvedStateSlug + '/',
 

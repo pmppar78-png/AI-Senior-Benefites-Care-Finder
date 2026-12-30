@@ -467,8 +467,8 @@ if (fs.existsSync(indexPath)) {
     }
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     if (/(^|\/)virginia\/washington-dc\/index\.html$/.test(rel)) {
-      n = n.replace(/(<section class="related-section" id="city-guides">\s*<h2>[^<]*?) for other Virginia cities<\/h2>/g,
-        '$1 for nearby Virginia cities</h2>');
+      n = n.replace(/(<section class="related-section" id="city-guides">\s*<h2>)([^<]*?) (?:for other Virginia cities|for nearby Virginia cities)<\/h2>/g,
+        (_, open, heading) => open + heading.replace(/ eligibility guides$/i, ' guides') + ' for other cities in the region</h2>');
     }
     if (n !== h) { fs.writeFileSync(file, n); changed++; }
   }
@@ -735,9 +735,6 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
         return open + t + close;
       });
       h = h.replace(/(<span itemprop="name">)Washington(<\/span>)/g, '$1Washington, DC$2');
-    }
-    if (rel === 'medicaid/eligibility/virginia/washington-dc/index.html') {
-      h = h.replace(/(<h2>Medicaid eligibility guides for nearby Virginia cities<\/h2>)/, '$1\n      <p>Washington, DC is separate from Virginia. These links are guides for nearby Virginia cities.</p>');
     }
     if (rel === 'medicare/virginia/washington-dc/index.html') {
       h = h.replace('Special Medicare Programs in Washington, DC', 'Special Medicare Programs in the District of Columbia');
@@ -1112,3 +1109,61 @@ require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk)
   console.log('[audit] application hub extra BreadcrumbList removed', next !== html);
 })();
 
+
+(function applyFinalTargetedWordingFixes() {
+  const counts = {};
+  function edit(rel, key, fn) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) return;
+    const h = fs.readFileSync(fp, 'utf8');
+    const n = fn(h);
+    if (n !== h) { fs.writeFileSync(fp, n); counts[key] = (counts[key] || 0) + 1; }
+  }
+  edit('medicaid/work-requirements/index.html', 'work requirements guide', h =>
+    h.split('Veterans with a VA disability rated as total').join('Veterans whose VA disability is rated as total')
+     .split('received a CMS-approved federal good-faith exemption').join('received a federal good-faith exemption approved by CMS')
+     .split('for at least 1 consecutive month immediately before the application month').join('for at least the month immediately before the application month'));
+  edit('medicaid/2027-changes/index.html', 'duplicate exemption', h => {
+    const sentence = 'Seniors age 65+, Medicare dual-eligibles, nursing home residents, and family caregivers of disabled adults or children 13 and under are exempt from the work requirement.';
+    if (h.split(sentence).length !== 3) return h;
+    return h.replace(' <strong>' + sentence + '</strong>', '');
+  });
+  const files = [];
+  walk(ROOT, files);
+  const generic = "You can apply for Medicaid through multiple channels: online through your state's Medicaid website or Healthcare.gov, by phone through your state's Medicaid hotline, in person at your local Department of Social Services or Human Services office, or by mail by requesting and submitting a paper application.";
+  for (const file of files) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    if (/^medicaid\/application\/florida\/(?:[^/]+\/)?index\.html$/.test(rel)) {
+      edit(rel, 'Florida application', h => {
+        const replacement = 'You can apply for Florida Medicaid online through <a href="https://myaccess.myflfamilies.com/">ACCESS Florida</a> (Florida Department of Children and Families, DCF), or in person at a DCF ACCESS service center or a community partner site.';
+        const pattern = /You can apply for Medicaid through multiple channels: online through your state(?:'|&#39;|&apos;|&#x27;)s Medicaid website or Healthcare\.gov, by phone through your state(?:'|&#39;|&apos;|&#x27;)s Medicaid hotline, in person at your local Department of Social Services or Human Services office, or by mail by requesting and submitting a paper application\./g;
+        return h.replace(pattern, () => replacement);
+      });
+    }
+  }
+  console.log('[audit] final targeted wording fixes', JSON.stringify(counts));
+})();
+
+(function finishLateDistrictArticles() {
+  const files = [];
+  walk(ROOT, files);
+  let changed = 0;
+  for (const file of files) {
+    const h = fs.readFileSync(file, 'utf8');
+    if (!h.includes('District of Columbia')) continue;
+    const fix = t => t.replace(/\bfor(\s+)District of Columbia\b/g, 'for$1the District of Columbia')
+      .replace(/(^|[.!?]\s+)District of Columbia has\b/g, '$1The District of Columbia has');
+    const n = h.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>)/gi).map((part, i) => {
+      if (i % 2 === 0) return part.split(/(https?:\/\/[^\s<>"']+)/g).map((t, j) => j % 2 ? t : fix(t)).join('');
+      if (/^<script\b[^>]*type=["']application\/ld\+json["']/i.test(part)) {
+        return part.replace(/(for\s+)District of Columbia\b/g, '$1the District of Columbia')
+          .replace(/([".!?](?:\s*))District of Columbia has\b/g, '$1The District of Columbia has');
+      }
+      if (/^<(?:script|style|!--)/i.test(part)) return part;
+      if (/^<[^>]+>$/.test(part)) return part.replace(/(content|aria-label|title|alt)="([^"]*)"/g, (a, k, v) => k + '="' + fix(v) + '"');
+      return part;
+    }).join('');
+    if (n !== h) { fs.writeFileSync(file, n); changed++; }
+  }
+  console.log('[audit] late District of Columbia articles corrected on', changed, 'pages');
+})();

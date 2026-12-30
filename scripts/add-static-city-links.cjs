@@ -111,7 +111,7 @@ for (const top of fs.readdirSync(ROOT, { withFileTypes: true })) {
       for (const c of kids) {
         const others = kids.filter(k => k !== c);
         if (!others.length) continue; // breadcrumb already links the state page
-        const cityBlock = `    <section class="related-section" id="city-guides">\n      <h2>${lab} for ${c === 'washington-dc' ? 'nearby Virginia cities' : 'other ' + s.name + ' cities'}</h2>\n      <div class="state-grid">\n${others.map(link).join('')}        <a class="state-link" href="${base}">All of ${s.name}</a>\n      </div>\n    </section>\n`;
+        const cityBlock = `    <section class="related-section" id="city-guides">\n      <h2>${c === 'washington-dc' ? lab.replace(/ eligibility guides$/i, ' guides') + ' for other cities in the region' : lab + ' for other ' + s.name + ' cities'}</h2>\n      <div class="state-grid">\n${others.map(link).join('')}        <a class="state-link" href="${base}">All of ${s.name}</a>\n      </div>\n    </section>\n`;
         if (insert(path.join(stateDir, c, 'index.html'), cityBlock)) cityCount++;
       }
     }

@@ -449,9 +449,11 @@ function retroactiveRulesHtml(stateSlug, loc) {
   }
 
   if (stateSlug === 'florida') {
-    oldLi = 'For ' + geo + ' ' + topicKey + ', federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
+    oldLi = (/^Medicaid long-term care & eligibility$/i.test(topicKey) ? 'For retroactive Medicaid coverage for long-term care in ' + geo + ',' : 'For ' + geo + ' ' + topicKey + ',') + ' federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
     newLi = 'For applications filed in ' + geo + ' on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
-    lead = 'In ' + geo + ', ' + topicKey + ' coverage before the application month is controlled by Florida\'s own retroactive-eligibility rule, not only by the federal maximum.';
+    lead = ( /^Medicaid long-term care & eligibility$/i.test(topicKey)
+      ? 'Retroactive Medicaid coverage for long-term care in ' + geo
+      : 'In ' + geo + ', ' + topicKey + ' coverage before the application month') + ' is controlled by Florida\'s own retroactive-eligibility rule, not only by the federal maximum.';
   } else if (stateSlug === 'tennessee') {
     oldLi = 'For a ' + geo + ' ' + topicKey + ', federal law allows up to 3 calendar months before the application month for filings through Dec 31, 2026, but TennCare III generally limits retroactive eligibility to pregnant women and children under age 19.';
     newLi = 'For applications filed in ' + geo + ' on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other applicants in ' + geo + ', TennCare eligibility is not extended to a date before the application is received.';
