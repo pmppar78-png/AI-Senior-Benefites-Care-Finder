@@ -465,18 +465,22 @@ function transform(html, url, index) {
   let after = out.slice(h1End + 5);
   const parts = url.split('/').filter(Boolean);
 
-  if (parts.length === 2 && parts[0] === 'home-care') {
+  if (parts.length === 2) {
+    // Keep every original hub section and add the new answer above it.
     const byline = /^(\s*<p class="page-byline"[\s\S]*?<\/p>)/.exec(after);
     if (!byline) throw new Error(url + ': missing hub byline');
     after = byline[1] + '\n    ' + c.html + after.slice(byline[1].length);
-  } else if (parts.length === 2) {
-    const lead = /^(\s*<p class="page-byline"[\s\S]*?<\/p>)\s*<p>Select your state to explore[\s\S]*?<\/p>\s*(<!-- WAVE1_HUB_GUIDE_START -->)\s*<section class="section hub-direct-answer"[^>]*>[\s\S]*?<\/section>/.exec(after);
-    if (!lead) throw new Error(url + ': unexpected hub introduction');
-    after = after.replace(lead[0], () => lead[1] + '\n    ' + c.html + '\n    ' + lead[2]);
   } else if (parts[1] === 'cost') {
     const intro = /<div class="intro-text">\s*<p>[\s\S]*?<\/p>\s*<\/div>/.exec(after);
     if (!intro) throw new Error(url + ': unexpected cost introduction');
-    after = after.replace(intro[0], () => '<div class="intro-text">' + c.html + '</div>');
+    const original = /<p>([\s\S]*?)<\/p>/.exec(intro[0])[1];
+    // Remove only the generic closing sentence; preserve cost facts and Medicaid explanations verbatim.
+    const retained = original
+      .replace(/\s+Below are skilled nursing and adult day costs for comparison\.\s*$/, '')
+      .replace(/\s+Below you'll find home care, skilled nursing and adult day costs and how .+? residents use Medicaid waivers, VA benefits, and long-term care insurance to pay\.\s*$/, '')
+      .trim();
+    const restored = retained ? '<p class="pr3-retained-intro">' + retained + '</p>' : '';
+    after = after.replace(intro[0], () => '<div class="intro-text">' + c.html + restored + '</div>');
   } else {
     const intro = /<p class="engine-intro">[\s\S]*?<\/p>/.exec(after);
     if (!intro) throw new Error(url + ': missing introduction');
