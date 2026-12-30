@@ -704,6 +704,9 @@ class PageGenerator {
       pageTitle: priorityPage?.title || this._interpolatePattern(resolvedCitySlug && eng.citySeoTitle ? eng.citySeoTitle : eng.seoTitle, seoData),
       metaDescription: priorityPage?.description || this._interpolatePattern(resolvedCitySlug && eng.cityMetaDescription ? eng.cityMetaDescription : eng.metaDescription, seoData),
       canonicalUrl: `https://seniorbenefitscarefinder.com${this._buildUrl(canonicalPattern, seoData)}/`.replace(/\/\/$/, '/'),
+      linkCanonicalUrl: (/^\/providers\/(adult-day-care|assisted-living-facilities|home-health-agencies|hospice-providers|nursing-homes)\/virginia\/washington-dc$/.test(canonicalPath)
+        ? `https://seniorbenefitscarefinder.com/providers/${canonicalPath.split('/')[2]}/district-of-columbia/`
+        : `https://seniorbenefitscarefinder.com${this._buildUrl(canonicalPattern, seoData)}/`.replace(/\/\/$/, '/')),
 
       // Location data
       state: resolvedState,
