@@ -115,7 +115,7 @@ console.log('[audit] hub source links added', linkedHubs);
 const R2_DATE = '2026-12-30';
 const R2_LABEL = 'December 30, 2026';
 function isRound2ChangedPage(rel, html) {
-  if (rel === 'index.html' || rel === 'tools/index.html') return true;
+  if (rel === 'index.html' || rel === 'tools/index.html' || rel === 'low-income-programs/index.html' || rel === 'studies/2026-medicaid-snap-senior-gap-report/index.html') return true;
   if (rel === 'medicaid/2027-changes/index.html' || rel === 'medicaid/work-requirements/index.html' || rel === 'medicaid/retroactive-coverage/index.html') return true;
   if (rel === 'long-term-care/medicaid-planning/index.html') return true;
   if (html.includes('data-medicaid-2027-callout="ltc-general"')) return true;
@@ -149,14 +149,12 @@ function stampDate(html) {
 
 
 function unescapeRules(html) {
-  if (!html.includes('&lt;p&gt;Retroactive Medicaid depends on the application date.&lt;/p&gt;')) return html;
-  return html.replace(/&lt;\/p&gt;&lt;p&gt;Retroactive Medicaid depends on the application date\.&lt;\/p&gt;[\s\S]*?retroactive coverage calculator&lt;\/a&gt;\.(?:&lt;\/p&gt;&lt;p&gt;)?/g, (chunk) => {
+  if (!html.includes('retroactive coverage calculator&lt;/a&gt;.')) return html;
+  return html.replace(/&lt;\/p&gt;&lt;p&gt;(?:Retroactive Medicaid depends|In [^&<]+, retroactive )[\s\S]*?retroactive coverage calculator&lt;\/a&gt;\.(?:&lt;\/p&gt;&lt;p&gt;)?/g, (chunk) => {
     return chunk
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace('</ul>The person must have been eligible', '</ul><p>The person must have been eligible')
-      .replace('<p>Sources:', '</p><p>Sources:');
+      .replace(/&quot;/g, '"');
   });
 }
 
