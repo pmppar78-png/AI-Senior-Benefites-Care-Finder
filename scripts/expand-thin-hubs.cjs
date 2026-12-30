@@ -13,6 +13,7 @@ const part1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guide
 const part2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part2.json'), 'utf8'));
 const allGuides = { ...part1, ...part2 };
 const HUB_DATE_MODIFIED = '2026-12-24';
+const HUB_DATE_OVERRIDES = { '/medicaid/application/': { iso: '2026-12-29', label: 'December 29, 2026' }, '/long-term-care/nursing-homes/': { iso: '2026-12-29', label: 'December 29, 2026' }, '/long-term-care/medicaid-planning/': { iso: '2026-12-29', label: 'December 29, 2026' } };
 
 function esc(s) {
   return String(s)
@@ -130,10 +131,11 @@ for (const [urlPath, guide] of Object.entries(allGuides)) {
   } else {
     html = html.replace('</main>', block + '\n  </main>');
   }
-  // Refresh stale byline date to match the 2026 expansion
-  html = html.replace(/(<p class="page-byline"[^>]*>[\s\S]*?Updated\s*<time\s+datetime=")[^"]*("[^>]*>)[^<]*(<\/time>)/g, '$12026-12-24$2December 24, 2026$3');
+  const hubDate = HUB_DATE_OVERRIDES[urlPath] || { iso: HUB_DATE_MODIFIED, label: 'December 24, 2026' };
+  // Refresh stale byline date to match the latest hub update
+  html = html.replace(/(<p class="page-byline"[^>]*>[\s\S]*?Updated\s*<time\s+datetime=")[^"]*("[^>]*>)[^<]*(<\/time>)/g, '$1' + hubDate.iso + '$2' + hubDate.label + '$3');
   // ESG-146: keep schema dateModified current on the 38 expanded hubs
-  html = html.replace(/("dateModified":\s*")\d{4}-\d{2}-\d{2}(")/g, '$1' + HUB_DATE_MODIFIED + '$2');
+  html = html.replace(/("dateModified":\s*")\d{4}-\d{2}-\d{2}(")/g, '$1' + hubDate.iso + '$2');
   fs.writeFileSync(filePath, html, 'utf8');
   updated++;
 }
