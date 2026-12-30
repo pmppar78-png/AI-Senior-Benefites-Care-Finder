@@ -49,6 +49,7 @@ function escHtml(s) {
 }
 
 function slugTitle(slug) {
+  if (slug === 'washington-dc') return 'Washington, DC';
   return String(slug).split('-').map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : '')).join(' ');
 }
 

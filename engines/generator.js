@@ -580,11 +580,13 @@ class PageGenerator {
 
   _buildContext(eng, entry) {
     // Merge reference data, engine config, and entry data
-    const state = entry.stateSlug
-      ? this.states.find(s => s.slug === entry.stateSlug)
+    const contentStateSlug = require('./lib/place-location').jurisdictionFor(entry.stateSlug, entry.citySlug);
+    const isDcCity = entry.citySlug === 'washington-dc';
+    const state = contentStateSlug
+      ? (this.states.find(s => s.slug === contentStateSlug) || (contentStateSlug === 'district-of-columbia' ? require('./lib/place-location').DC : null))
       : null;
     const city = entry.citySlug
-      ? this.cities.find(c => c.slug === entry.citySlug && c.stateSlug === entry.stateSlug)
+      ? this.cities.find(c => c.slug === entry.citySlug && (c.stateSlug === entry.stateSlug || c.stateSlug === contentStateSlug))
       : null;
 
     const now = new Date(`${CONTENT_DATE}T12:00:00Z`);
@@ -602,7 +604,7 @@ class PageGenerator {
     const resolvedState = state ? state.name : (entry.state || '');
     const resolvedStateAbbr = state ? state.abbr : (entry.stateAbbr || '');
     const resolvedStateSlug = state ? state.slug : (entry.stateSlug || '');
-    const resolvedCity = city ? city.name : (entry.city || '');
+    const resolvedCity = require('./lib/place-location').formatPlaceName(city ? city.name : (entry.city || ''));
     const resolvedCitySlug = city ? city.slug : (entry.citySlug || '');
 
     // Build SEO data with resolved state/city names for proper interpolation
@@ -640,7 +642,7 @@ class PageGenerator {
           .map(d => ({
             slug: d.name,
             name: d.name.replace(new RegExp(`-${(resolvedStateAbbr || 'zz').toLowerCase()}$`), '')
-              .split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+              .split('-').map((w, i, arr) => (w === 'st' && i < arr.length - 1) ? 'St.' : w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
             stateAbbr: resolvedStateAbbr,
             stateSlug: resolvedStateSlug,
           }));
@@ -648,6 +650,15 @@ class PageGenerator {
       if (extra.length) stateCities = stateCities.concat(extra).sort((a, b) => a.name.localeCompare(b.name));
     }
     if (resolvedCitySlug) stateCities = stateCities.filter(c => c.slug !== resolvedCitySlug);
+    // Link to the preferred Vancouver page while retaining the duplicate file and redirect.
+    if (resolvedStateSlug === 'washington' && eng.urlPattern) {
+      const cityTopic = String(eng.urlPattern).split('/')[1];
+      const subTopic = String(eng.urlPattern).split('/')[2];
+      if ((cityTopic === 'medicaid' && subTopic === 'eligibility') || (cityTopic === 'assisted-living' && subTopic === 'cost')) {
+        stateCities = stateCities.map(c => c.slug === 'vancouver' ? { ...c, slug: 'vancouver-wa' } : c)
+          .filter((c, i, arr) => !(c.slug === 'vancouver-wa' && (resolvedCitySlug === 'vancouver-wa' || arr.findIndex(x => x.slug === c.slug) !== i)));
+      }
+    }
 
     // Build cross-engine links for this location
     const config = require('./config');
@@ -663,7 +674,10 @@ class PageGenerator {
         // Skip links with unresolved placeholders (e.g. empty providerType)
         // which would produce paths like "/providers//alabama/" -> 404.
         if (linkUrl.includes('//') || /\[\w+\]/.test(linkUrl)) return null;
-        return { name: e.categoryLabel || e.name, url: `${linkUrl}/` };
+        const preferredUrl = ['/medicaid/eligibility/washington/vancouver', '/assisted-living/cost/washington/vancouver'].includes(linkUrl)
+          ? linkUrl + '-wa'
+          : linkUrl;
+        return { name: e.categoryLabel || e.name, url: `${preferredUrl}/` };
       })
       .filter(Boolean);
 
@@ -724,6 +738,12 @@ class PageGenerator {
       citySlug: resolvedCitySlug,
       locationName,
 
+      medicaidRelatedUrl: isDcCity ? '/medicaid/eligibility/virginia/washington-dc/' : '/medicaid/eligibility/' + resolvedStateSlug + '/',
+      veteransRelatedUrl: isDcCity ? '/veterans-benefits/virginia/washington-dc/' : '/veterans-benefits/' + resolvedStateSlug + '/',
+
+      medicareRelatedUrl: isDcCity ? '/medicare/virginia/washington-dc/' : '/medicare/' + resolvedStateSlug + '/',
+      longTermCareRelatedUrl: isDcCity ? '/long-term-care/virginia/washington-dc/' : '/long-term-care/' + resolvedStateSlug + '/',
+      homeCareRelatedUrl: isDcCity ? '/home-care/cost/virginia/washington-dc/' : '/home-care/cost/' + resolvedStateSlug + '/',
       // State URL base for correct state-index / city-links rendering.
       // Substitutes current entry values (e.g. providerType) and strips
       // stateSlug/citySlug so templates can append sibling state/city slugs.
@@ -778,10 +798,14 @@ class PageGenerator {
       const statePattern = eng.stateUrlPattern || eng.urlPattern;
       const stateData = { ...entry, stateSlug: state.slug };
       const stateUrl = (this._buildUrl(statePattern, stateData) + '/').replace(/\/\/$/, '/');
-      crumbs.push({
-        label: state.name,
-        url: stateUrl
-      });
+      const dcWithoutHub = city && city.slug === 'washington-dc' &&
+        stateUrl.endsWith('/virginia/washington-dc/');
+      if (!dcWithoutHub) {
+        crumbs.push({
+          label: state.name,
+          url: stateUrl
+        });
+      }
     }
 
     if (city) {
@@ -803,6 +827,23 @@ class PageGenerator {
   }
 
   _buildUrl(pattern, data) {
+    if (data && data.stateSlug === 'district-of-columbia' && data.citySlug === 'washington-dc') {
+      if (pattern.includes('[citySlug]')) {
+        return this._renderUrl(pattern, { ...data, stateSlug: 'virginia' });
+      }
+      if (pattern.includes('[stateSlug]')) {
+        const districtUrl = this._renderUrl(pattern, data);
+        if (fs.existsSync(path.join(OUTPUT_DIR, districtUrl, 'index.html'))) return districtUrl;
+        // Most topics have no separate DC state hub. Use the existing DC city guide.
+        const cityUrl = this._renderUrl(pattern.replace(/\[stateSlug\]/, 'virginia') + '/[citySlug]', data);
+        if (fs.existsSync(path.join(OUTPUT_DIR, cityUrl, 'index.html'))) return cityUrl;
+        return this._renderUrl(pattern, { ...data, stateSlug: '' }).replace(/\/+/g, '/').replace(/\/+$/, '');
+      }
+    }
+    return this._renderUrl(pattern, data);
+  }
+
+  _renderUrl(pattern, data) {
     return pattern.replace(/\[(\w+)\]/g, (match, key) => {
       return data[key] != null && data[key] !== '' ? data[key] : '';
     });

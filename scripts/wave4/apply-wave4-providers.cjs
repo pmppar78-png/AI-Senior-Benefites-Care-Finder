@@ -48,6 +48,8 @@ for (const st of Object.values(officesData.states)) {
   STATE_BY_SLUG[st.slug] = st;
 }
 
+const displayPlaceName = require('../../engines/lib/place-location').formatPlaceName;
+
 function escHtml(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;')
@@ -113,10 +115,11 @@ function slugToTitle(slug) {
     'scottsdale': 'Scottsdale',
   };
   if (overrides[slug]) return overrides[slug];
+  if (slug === 'washington-dc') return 'Washington';
   const cleaned = String(slug || '').replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '');
   return cleaned
     .split('-')
-    .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : ''))
+    .map((w, i, arr) => (w === 'st' && i < arr.length - 1 ? 'St.' : (w ? w.charAt(0).toUpperCase() + w.slice(1) : '')))
     .join(' ');
 }
 
@@ -301,17 +304,17 @@ function selectRepresentativeNhForState(facilities) {
 
 function renderNhRow(f) {
   const url = `https://www.medicare.gov/care-compare/details/nursing-home/${encodeURIComponent(f.id)}`;
-  return `<tr><td><a href="${url}" target="_blank" rel="noopener noreferrer">${escHtml(f.n)}</a></td><td>${escHtml(f.c)}</td><td>${f.b || '&mdash;'}</td><td>${starBadge(f.o)}</td><td>${starBadge(f.hi)}</td><td>${starBadge(f.st)}</td><td>${starBadge(f.qm)}</td><td>${f.ab ? '<span class="cms-abuse-flag">Flagged</span>' : 'No'}</td><td>${f.mc ? 'Yes' : 'Medicare only'}</td><td>${f.d1 !== null && f.d1 !== undefined ? escHtml(f.d1) : '&mdash;'}</td><td>${fmtUsd(f.fn)}</td></tr>`;
+  return `<tr><td><a href="${url}" target="_blank" rel="noopener noreferrer">${escHtml(displayPlaceName(f.n))}</a></td><td>${escHtml(displayPlaceName(f.c))}</td><td>${f.b || '&mdash;'}</td><td>${starBadge(f.o)}</td><td>${starBadge(f.hi)}</td><td>${starBadge(f.st)}</td><td>${starBadge(f.qm)}</td><td>${f.ab ? '<span class="cms-abuse-flag">Flagged</span>' : 'No'}</td><td>${f.mc ? 'Yes' : 'Medicare only'}</td><td>${f.d1 !== null && f.d1 !== undefined ? escHtml(f.d1) : '&mdash;'}</td><td>${fmtUsd(f.fn)}</td></tr>`;
 }
 
 function renderHhRow(a) {
   const url = `https://www.medicare.gov/care-compare/details/home-health/${encodeURIComponent(a.id)}`;
-  return `<tr><td><a href="${url}" target="_blank" rel="noopener noreferrer">${escHtml(a.n)}</a></td><td>${escHtml(a.c)}</td><td>${starBadge(a.q)}</td><td>${a.nu ? 'Skilled Nursing' : 'See Care Compare'}</td><td>${escHtml(a.ow || '&mdash;')}</td><td>${escHtml(a.p || '&mdash;')}</td></tr>`;
+  return `<tr><td><a href="${url}" target="_blank" rel="noopener noreferrer">${escHtml(displayPlaceName(a.n))}</a></td><td>${escHtml(displayPlaceName(a.c))}</td><td>${starBadge(a.q)}</td><td>${a.nu ? 'Skilled Nursing' : 'See Care Compare'}</td><td>${escHtml(a.ow || '&mdash;')}</td><td>${escHtml(a.p || '&mdash;')}</td></tr>`;
 }
 
 function renderHospRow(h) {
   const url = `https://www.medicare.gov/care-compare/details/hospice/${encodeURIComponent(h.id)}`;
-  return `<tr><td><a href="${url}" target="_blank" rel="noopener noreferrer">${escHtml(h.n)}</a></td><td>${escHtml(h.c)}</td><td>${escHtml(h.co || '&mdash;')}</td><td>${escHtml(h.ow || '&mdash;')}</td><td>${escHtml(h.p || '&mdash;')}</td></tr>`;
+  return `<tr><td><a href="${url}" target="_blank" rel="noopener noreferrer">${escHtml(displayPlaceName(h.n))}</a></td><td>${escHtml(displayPlaceName(h.c))}</td><td>${escHtml(displayPlaceName(h.co) || '&mdash;')}</td><td>${escHtml(h.ow || '&mdash;')}</td><td>${escHtml(h.p || '&mdash;')}</td></tr>`;
 }
 
 function buildJsonLd(datasetName, datasetDesc, canonicalUrl, itemListName, items, urlPrefix) {
@@ -339,7 +342,7 @@ function buildJsonLd(datasetName, datasetDesc, canonicalUrl, itemListName, items
     itemListElement: items.slice(0, 25).map((item, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: item.n,
+      name: displayPlaceName(item.n),
       url: `${urlPrefix}${encodeURIComponent(item.id)}`,
     })),
   };
@@ -438,13 +441,15 @@ function processNursingHomes() {
   const baseDir = path.join(PROVIDERS_DIR, 'nursing-homes');
   let stateUpdated = 0, cityUpdated = 0;
 
-  for (const stateSlug of fs.readdirSync(baseDir)) {
+  for (const directoryStateSlug of fs.readdirSync(baseDir)) {
+    let stateSlug = directoryStateSlug;
     const stateDir = path.join(baseDir, stateSlug);
     if (!fs.statSync(stateDir).isDirectory()) continue;
-    const stOffice = STATE_BY_SLUG[stateSlug];
+    let stOffice = STATE_BY_SLUG[stateSlug];
     if (!stOffice) continue;
-    const cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, `nh-${stateSlug}.json`), 'utf8'));
-    const s = cms.summary;
+    let cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, `nh-${stateSlug}.json`), 'utf8'));
+    let s = cms.summary;
+    const directoryCms = cms;
 
     // 1. State hub page
     const stateHtmlPath = path.join(stateDir, 'index.html');
@@ -529,6 +534,11 @@ function processNursingHomes() {
 
     // 2. City pages
     for (const citySlug of fs.readdirSync(stateDir)) {
+      stateSlug = require('../../engines/lib/place-location').jurisdictionFor(directoryStateSlug, citySlug);
+      stOffice = STATE_BY_SLUG[stateSlug];
+      if (stateSlug !== directoryStateSlug) cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, 'nh-' + stateSlug + '.json'), 'utf8'));
+      else cms = directoryCms;
+      s = cms.summary;
       const cityDir = path.join(stateDir, citySlug);
       if (!fs.statSync(cityDir).isDirectory()) continue;
       const cityHtmlPath = path.join(cityDir, 'index.html');
@@ -536,7 +546,7 @@ function processNursingHomes() {
 
       const html = fs.readFileSync(cityHtmlPath, 'utf8');
       const cityName = slugToTitle(citySlug);
-      const cov = cityMetroMap[`${stateSlug}/${citySlug}`] || {};
+      const cov = cityMetroMap[`${directoryStateSlug}/${citySlug}`] || {};
       const targetNorm = normCity(cityName);
 
       const exactCity = cms.facilities.filter((f) => normCity(f.c) === targetNorm);
@@ -558,7 +568,7 @@ function processNursingHomes() {
       const newTitle = makeTitle('Nursing Homes', `${cityName}, ${stOffice.abbr}`, 'CMS Ratings (2026)');
 
       const directAnswer = isMetroFallback
-        ? `CMS Care Compare lists <strong>0</strong> certified nursing homes within <strong>${escHtml(cityName)}</strong> city limits. The surrounding <strong>${escHtml(metroLabel || stOffice.state)} metro area</strong> has <strong>${fmtNum(cs.count)}</strong> certified nursing homes with <strong>${fmtNum(cs.beds)}</strong> certified beds (average overall rating <strong>${cs.avgOverall}</strong>, <strong>${fmtNum(cs.fiveStar)}</strong> five-star and <strong>${fmtNum(cs.oneStar)}</strong> one-star), shown below strictly as metro-area facilities. Data from CMS Care Compare, released Dec 2, 2026.`
+        ? `CMS Care Compare lists <strong>0</strong> certified nursing homes within <strong>${escHtml(cityName)}</strong>${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}. The surrounding <strong>${escHtml(metroLabel || stOffice.state)} metro area</strong> has <strong>${fmtNum(cs.count)}</strong> certified nursing homes with <strong>${fmtNum(cs.beds)}</strong> certified beds (average overall rating <strong>${cs.avgOverall}</strong>, <strong>${fmtNum(cs.fiveStar)}</strong> five-star and <strong>${fmtNum(cs.oneStar)}</strong> one-star), shown below strictly as metro-area facilities. Data from CMS Care Compare, released Dec 2, 2026.`
         : `<strong>${escHtml(cityName)}, ${stOffice.abbr}</strong> has <strong>${fmtNum(cs.count)}</strong> CMS-certified nursing homes with <strong>${fmtNum(cs.beds)}</strong> certified beds, an average overall CMS star rating of <strong>${cs.avgOverall}</strong>, <strong>${fmtNum(cs.fiveStar)}</strong> 5-star facilities, and <strong>${fmtNum(cs.oneStar)}</strong> 1-star facilities. Data from CMS Care Compare, released Dec 2, 2026.`;
 
       const heading = isMetroFallback
@@ -566,7 +576,7 @@ function processNursingHomes() {
         : `CMS-Certified Nursing Homes in ${cityName}, ${stOffice.abbr} (Dec 2, 2026 Data)`;
 
       const metroBanner = isMetroFallback
-        ? `<div class="cms-metro-banner"><strong>Metro-Area Listing Note:</strong> CMS Care Compare lists 0 certified nursing homes inside ${escHtml(cityName)} city limits. The table below shows certified facilities in the surrounding <strong>${escHtml(metroLabel || stOffice.state)} metro area</strong> (${fmtNum(cs.count)} facilities) rather than in-city facilities.</div>`
+        ? `<div class="cms-metro-banner"><strong>Metro-Area Listing Note:</strong> CMS Care Compare lists 0 certified nursing homes within ${escHtml(cityName)}${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}. The table below shows certified facilities in the surrounding <strong>${escHtml(metroLabel || stOffice.state)} metro area</strong> (${fmtNum(cs.count)} facilities) rather than in-city facilities.</div>`
         : '';
 
       const tableCaption = isMetroFallback
@@ -608,7 +618,7 @@ function processNursingHomes() {
     </section>
 <!-- wave4-cms-dir-end -->`;
 
-      const canonical = `https://seniorbenefitscarefinder.com/providers/nursing-homes/${stateSlug}/${citySlug}/`;
+      const canonical = `https://seniorbenefitscarefinder.com/providers/nursing-homes/${directoryStateSlug}/${citySlug}/`;
       const jsonLd = buildJsonLd(
         `${cityName}, ${stOffice.abbr} Nursing Homes CMS Dataset (Dec 2, 2026)`,
         `CMS Care Compare ratings and inspection records for ${isMetroFallback ? (metroLabel + ' metro area serving ') : ''}${cityName}, ${stOffice.abbr}.`,
@@ -638,13 +648,15 @@ function processHomeHealth() {
   const baseDir = path.join(PROVIDERS_DIR, 'home-health-agencies');
   let stateUpdated = 0, cityUpdated = 0;
 
-  for (const stateSlug of fs.readdirSync(baseDir)) {
+  for (const directoryStateSlug of fs.readdirSync(baseDir)) {
+    let stateSlug = directoryStateSlug;
     const stateDir = path.join(baseDir, stateSlug);
     if (!fs.statSync(stateDir).isDirectory()) continue;
-    const stOffice = STATE_BY_SLUG[stateSlug];
+    let stOffice = STATE_BY_SLUG[stateSlug];
     if (!stOffice) continue;
-    const cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, `hh-${stateSlug}.json`), 'utf8'));
-    const s = cms.summary;
+    let cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, `hh-${stateSlug}.json`), 'utf8'));
+    let s = cms.summary;
+    const directoryCms = cms;
 
     const stateHtmlPath = path.join(stateDir, 'index.html');
     if (fs.existsSync(stateHtmlPath)) {
@@ -708,6 +720,11 @@ function processHomeHealth() {
     }
 
     for (const citySlug of fs.readdirSync(stateDir)) {
+      stateSlug = require('../../engines/lib/place-location').jurisdictionFor(directoryStateSlug, citySlug);
+      stOffice = STATE_BY_SLUG[stateSlug];
+      if (stateSlug !== directoryStateSlug) cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, 'hh-' + stateSlug + '.json'), 'utf8'));
+      else cms = directoryCms;
+      s = cms.summary;
       const cityDir = path.join(stateDir, citySlug);
       if (!fs.statSync(cityDir).isDirectory()) continue;
       const cityHtmlPath = path.join(cityDir, 'index.html');
@@ -723,7 +740,7 @@ function processHomeHealth() {
       const newTitle = makeTitle('Home Health Agencies', `${cityName}, ${stOffice.abbr}`, 'CMS Ratings (2026)');
 
       const directAnswer = isFallback
-        ? `CMS Care Compare lists <strong>0</strong> Medicare-certified home health agencies headquartered inside <strong>${escHtml(cityName)}</strong> city limits; agencies in nearby ${escHtml(stOffice.state)} cities serve the area (<strong>${fmtNum(s.count)}</strong> certified agencies statewide, average quality rating <strong>${s.avgQuality ?? 'N/R'}</strong> stars). Data from CMS Care Compare, released Dec 2, 2026.`
+        ? `CMS Care Compare lists <strong>0</strong> Medicare-certified home health agencies headquartered within <strong>${escHtml(cityName)}</strong>${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}; agencies in nearby ${escHtml(stOffice.state)} cities serve the area (<strong>${fmtNum(s.count)}</strong> certified agencies statewide, average quality rating <strong>${s.avgQuality ?? 'N/R'}</strong> stars). Data from CMS Care Compare, released Dec 2, 2026.`
         : `<strong>${escHtml(cityName)}, ${stOffice.abbr}</strong> has <strong>${fmtNum(cs.count)}</strong> CMS-certified home health agencies (average quality rating <strong>${cs.avgQuality}</strong> stars; <strong>${fmtNum(cs.fiveStar)}</strong> 5-star; <strong>${fmtNum(cs.offersNursing)}</strong> offering skilled nursing). Data from CMS Care Compare, released Dec 2, 2026.`;
 
       const heading = isFallback
@@ -768,7 +785,7 @@ function processHomeHealth() {
     </section>
 <!-- wave4-cms-dir-end -->`;
 
-      const canonical = `https://seniorbenefitscarefinder.com/providers/home-health-agencies/${stateSlug}/${citySlug}/`;
+      const canonical = `https://seniorbenefitscarefinder.com/providers/home-health-agencies/${directoryStateSlug}/${citySlug}/`;
       const jsonLd = buildJsonLd(
         `${cityName}, ${stOffice.abbr} Home Health Agencies CMS Dataset (Dec 2, 2026)`,
         `CMS Care Compare home health agencies and quality ratings for ${cityName}, ${stOffice.abbr}.`,
@@ -826,13 +843,15 @@ function processHospice() {
   const baseDir = path.join(PROVIDERS_DIR, 'hospice-providers');
   let stateUpdated = 0, cityUpdated = 0;
 
-  for (const stateSlug of fs.readdirSync(baseDir)) {
+  for (const directoryStateSlug of fs.readdirSync(baseDir)) {
+    let stateSlug = directoryStateSlug;
     const stateDir = path.join(baseDir, stateSlug);
     if (!fs.statSync(stateDir).isDirectory()) continue;
-    const stOffice = STATE_BY_SLUG[stateSlug];
+    let stOffice = STATE_BY_SLUG[stateSlug];
     if (!stOffice) continue;
-    const cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, `hospice-${stateSlug}.json`), 'utf8'));
-    const s = cms.summary;
+    let cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, `hospice-${stateSlug}.json`), 'utf8'));
+    let s = cms.summary;
+    const directoryCms = cms;
 
     const stateHtmlPath = path.join(stateDir, 'index.html');
     if (fs.existsSync(stateHtmlPath)) {
@@ -891,6 +910,11 @@ function processHospice() {
     }
 
     for (const citySlug of fs.readdirSync(stateDir)) {
+      stateSlug = require('../../engines/lib/place-location').jurisdictionFor(directoryStateSlug, citySlug);
+      stOffice = STATE_BY_SLUG[stateSlug];
+      if (stateSlug !== directoryStateSlug) cms = JSON.parse(fs.readFileSync(path.join(CMS_DIR, 'hospice-' + stateSlug + '.json'), 'utf8'));
+      else cms = directoryCms;
+      s = cms.summary;
       const cityDir = path.join(stateDir, citySlug);
       if (!fs.statSync(cityDir).isDirectory()) continue;
       const cityHtmlPath = path.join(cityDir, 'index.html');
@@ -907,7 +931,7 @@ function processHospice() {
       const newTitle = makeTitle('Hospice Providers', `${cityName}, ${stOffice.abbr}`, 'CMS Directory (2026)');
 
       const directAnswer = isFallback
-        ? `CMS Care Compare lists <strong>0</strong> Medicare-certified hospice offices inside <strong>${escHtml(cityName)}</strong> city limits; regional hospices across ${escHtml(stOffice.state)} serve surrounding counties (<strong>${fmtNum(s.count)}</strong> certified hospices statewide). Data from CMS Care Compare, released Dec 2, 2026.`
+        ? `CMS Care Compare lists <strong>0</strong> Medicare-certified hospice offices within <strong>${escHtml(cityName)}</strong>${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}; regional hospices across ${escHtml(stOffice.state)} serve surrounding counties (<strong>${fmtNum(s.count)}</strong> certified hospices statewide). Data from CMS Care Compare, released Dec 2, 2026.`
         : `<strong>${escHtml(cityName)}, ${stOffice.abbr}</strong> has <strong>${fmtNum(list.length)}</strong> CMS-certified hospice providers (<strong>${fmtNum(nonProfit)}</strong> non-profit, <strong>${fmtNum(forProfit)}</strong> for-profit). Data from CMS Care Compare, released Dec 2, 2026.`;
 
       const heading = isFallback
@@ -947,7 +971,7 @@ function processHospice() {
     </section>
 <!-- wave4-cms-dir-end -->`;
 
-      const canonical = `https://seniorbenefitscarefinder.com/providers/hospice-providers/${stateSlug}/${citySlug}/`;
+      const canonical = `https://seniorbenefitscarefinder.com/providers/hospice-providers/${directoryStateSlug}/${citySlug}/`;
       const jsonLd = buildJsonLd(
         `${cityName}, ${stOffice.abbr} Hospice Providers CMS Dataset (Dec 2, 2026)`,
         `CMS Care Compare hospice providers serving ${cityName}, ${stOffice.abbr}.`,
@@ -1088,10 +1112,11 @@ function processOtherProviderTypes() {
     const baseDir = path.join(PROVIDERS_DIR, type);
     if (!fs.existsSync(baseDir)) continue;
     const isAlOrMc = type === 'assisted-living-facilities' || type === 'memory-care-facilities';
-    for (const stateSlug of fs.readdirSync(baseDir)) {
+    for (const directoryStateSlug of fs.readdirSync(baseDir)) {
+    let stateSlug = directoryStateSlug;
       const stateDir = path.join(baseDir, stateSlug);
       if (!fs.statSync(stateDir).isDirectory()) continue;
-      const stOffice = STATE_BY_SLUG[stateSlug];
+      let stOffice = STATE_BY_SLUG[stateSlug];
       if (!stOffice) continue;
 
       const stateHtmlPath = path.join(stateDir, 'index.html');
@@ -1105,6 +1130,8 @@ function processOtherProviderTypes() {
       }
 
       for (const citySlug of fs.readdirSync(stateDir)) {
+        stateSlug = require('../../engines/lib/place-location').jurisdictionFor(directoryStateSlug, citySlug);
+        stOffice = STATE_BY_SLUG[stateSlug];
         const cityDir = path.join(stateDir, citySlug);
         if (!fs.statSync(cityDir).isDirectory()) continue;
         const cityHtmlPath = path.join(cityDir, 'index.html');
@@ -1227,7 +1254,7 @@ function processSnapAndMedicaidLocalHelp() {
         const cityDir = path.join(stateDir, citySlug);
         if (!fs.statSync(cityDir).isDirectory()) continue;
         const cHtml = path.join(cityDir, 'index.html');
-        if (fs.existsSync(cHtml)) injectInto(cHtml, stOffice, citySlug, slugToTitle(citySlug));
+        if (fs.existsSync(cHtml)) injectInto(cHtml, STATE_BY_SLUG[require('../../engines/lib/place-location').jurisdictionFor(stateSlug, citySlug)], citySlug, slugToTitle(citySlug));
       }
     }
   }

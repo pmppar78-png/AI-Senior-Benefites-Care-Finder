@@ -117,6 +117,7 @@ function parseGeoAndTopic(urlPath) {
       break;
     }
   }
+  stateSlug = require('../../engines/lib/place-location').jurisdictionFor(stateSlug, citySlug);
   const top = parts[0] || '';
   const sub = (stateIdx === 2 || (!stateSlug && parts.length >= 2)) ? parts[1] : null;
 
@@ -645,7 +646,7 @@ for (const fp of allFiles) {
         } else {
           const dirWord = alabamaIdx < insertPosUtil ? 'above' : 'below';
           utilH2 = 'How to Use Our 2026 ' + topic + ' State & City Guides';
-          utilP1 = 'Because ' + topic + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
+          utilP1 = 'Because ' + (topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility') + ' limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
         }
         const utilP2 = 'Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.';
         const block = [
@@ -693,6 +694,18 @@ for (const fp of allFiles) {
       /<p>Finding the right benefits and care options can be complex\.[\s\S]*?<\/p>/i,
       '<p>' + escHtml(localCtaP) + '</p>'
     );
+  }
+
+  // Rewrite help paragraphs retained on previously generated pages, keeping their contacts.
+  if (h.includes('<p>Need help comparing ')) {
+    h = h.replace(/<p>Need help comparing ([^<]+?) in ([^<]+?)\? Contact ([^<]+?) for free local caseworker guidance, or ask our Senior Benefits AI assistant to walk through 2026 ([^<]+?) eligibility limits for ([^<]+?)\.<\/p>/g,
+      (all, label, location, office, state) => {
+        const decode = value => value.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        const rendered = localNarratives.formatLocalCtaParagraph(info.top, decode(label), {
+          geoLabel: decode(location), localOffice: decode(office), stateName: decode(state)
+        });
+        return '<p>' + escHtml(rendered) + '</p>';
+      });
   }
 
   // Move ANY remaining visible body blocks sitting AFTER the final FAQ <section> inside <main> strictly BEFORE the FAQ <section>

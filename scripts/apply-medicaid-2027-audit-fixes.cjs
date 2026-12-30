@@ -38,7 +38,7 @@ function utilityBlock(topic) {
     '<!-- sitewide-utility-context-start -->',
     '    <section class="content-section sitewide-utility-context">',
     '      <h2>How to Use Our 2026 ' + topic + ' State &amp; City Guides</h2>',
-    '      <p>Because ' + topic + ' eligibility limits, waiver waitlists, and local care costs vary by state, select your state below to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid &amp; Attendance rates—is checked against primary government sources.</p>',
+    '      <p>Because ' + (topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility') + ' limits, waiver waitlists, and local care costs vary by state, select your state below to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid &amp; Attendance rates—is checked against primary government sources.</p>',
     '      <p>Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2026 application deadlines at zero cost.</p>',
     '    </section>',
     '<!-- sitewide-utility-context-end -->',
@@ -352,7 +352,10 @@ if (fs.existsSync(indexPath)) {
     'Medicaid application sources: Public Law 119-21, Section 71112, and CMS guidance. Check dates with the retroactive coverage calculator.',
     'Medicaid application sources: <a href="' + LAW + '">Public Law 119-21, Section 71112</a> and <a href="' + CIB + '">CMS guidance</a>. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.'
   );
-  const card = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable 2026 senior benefits application binder">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class="binder-copy">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class="binder-cta" href="/senior-benefits-binder/">See What\'s Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->\n';
+  const productName = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/binder-product.json'), 'utf8')).name;
+  const productHtml = productName.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const binderPhrase = 'printable 16-page ' + productHtml;
+  const card = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable 2026 senior benefits application binder">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class="binder-copy">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 ' + binderPhrase + ' includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class="binder-cta" href="/senior-benefits-binder/">See What\'s Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->\n';
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i);
   if (main && !main[0].includes('Keep Your Medicaid Paperwork')) {
     if (html.includes('<section class="section hub-faq-section">')) {
@@ -361,29 +364,51 @@ if (fs.existsSync(indexPath)) {
       html = html.replace('</main>', card + '  </main>');
     }
   }
+  html = html.replace(/<!-- sitewide-binder-cta-start -->[\s\S]*?<!-- sitewide-binder-cta-end -->/, (existing) =>
+    existing.split('printable 16-page Senior Benefits Binder').join(binderPhrase));
   fs.writeFileSync(fp, html);
   console.log('[audit] application hub binder and source links restored');
 })();
 
-// Decode &amp; stored inside JSON-LD strings. Visible HTML text is unchanged.
-(function decodeJsonLdAmp() {
+// Decode HTML entities stored inside JSON-LD text. Visible HTML text is unchanged.
+(function decodeJsonLdEntities() {
   const files = [];
   walk(ROOT, files);
   let pages = 0;
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+  const entity = /&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi;
+  function decode(value) {
+    if (typeof value === 'string') {
+      return value.replace(entity, (all, key) => {
+        if (key[0] !== '#') return named[key.toLowerCase()];
+        const n = key[1].toLowerCase() === 'x' ? parseInt(key.slice(2), 16) : parseInt(key.slice(1), 10);
+        return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : all;
+      });
+    }
+    if (Array.isArray(value)) return value.map(decode);
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, decode(v)]));
+    }
+    return value;
+  }
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8');
     const next = html.replace(/<script([^>]*type=["']application\/ld\+json["'][^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs, body) => {
-      if (!body.includes('&amp;')) return all;
-      return '<script' + attrs + '>' + body.split('&amp;').join('&') + '</script>';
+      if (!body.match(entity)) return all;
+      try {
+        const parsed = JSON.parse(body);
+        return '<script' + attrs + '>' + JSON.stringify(decode(parsed)).replace(/</g, '\\u003c') + '<\/script>';
+      } catch (_) {
+        return all;
+      }
     });
     if (next !== html) {
       fs.writeFileSync(file, next);
       pages++;
     }
   }
-  console.log('[audit] JSON-LD ampersands decoded on', pages, 'pages');
+  console.log('[audit] JSON-LD entities decoded on', pages, 'pages');
 })();
-
 
 (function addApplicationHubBreadcrumb() {
   const fp = path.join(ROOT, 'medicaid/application/index.html');
@@ -431,4 +456,216 @@ if (fs.existsSync(indexPath)) {
     if (changed) fs.writeFileSync(fp, xml);
   }
   console.log('[audit] Vancouver duplicate canonicals set');
+})();
+
+
+(function finishRepeatedLabelsAndInternalLinks() {
+  const eligibility = path.join(ROOT, 'medicaid/eligibility/index.html');
+  if (fs.existsSync(eligibility)) {
+    const h = fs.readFileSync(eligibility, 'utf8');
+    const n = h.split('Because Medicaid Eligibility eligibility limits,').join('Because Medicaid eligibility limits,');
+    if (n !== h) fs.writeFileSync(eligibility, n);
+  }
+
+  const files = [];
+  walk(ROOT, files);
+  let changed = 0;
+  for (const file of files) {
+    const h = fs.readFileSync(file, 'utf8');
+    let n = h;
+    if (/washington\/vancouver/.test(h)) {
+      n = n.replace(/<a\b[^>]*>/gi, tag => tag.replace(
+        /(\bhref\s*=\s*["'])((?:https:\/\/seniorbenefitscarefinder\.com)?\/(?:medicaid\/eligibility|assisted-living\/cost)\/washington\/vancouver)(\/?)(?=["'#?])/gi,
+        (all, prefix, url) => prefix + url + '-wa/'
+      ));
+    }
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    if (/(^|\/)virginia\/washington-dc\/index\.html$/.test(rel)) {
+      n = n.replace(/(<section class="related-section" id="city-guides">\s*<h2>[^<]*?) for other Virginia cities<\/h2>/g,
+        '$1 for nearby cities in Virginia</h2>');
+    }
+    if (n !== h) { fs.writeFileSync(file, n); changed++; }
+  }
+  console.log('[audit] existing Vancouver links and DC related-city headings updated on', changed, 'pages');
+})();
+
+require('../engines/lib/display-place-names').formatLegacyPlaceNames(ROOT, walk);
+
+// The earlier pass adds callouts before escaped retroactive blocks are restored.
+// Merge the restored Florida application blocks into their existing callout now.
+(function finishFloridaApplicationBlocks() {
+  const dir = path.join(ROOT, 'medicaid/application/florida');
+  const files = [];
+  if (fs.existsSync(dir)) walk(dir, files);
+  const fl = require('../engines/lib/florida-medicaid-callouts');
+  let count = 0;
+  for (const file of files) {
+    const h = fs.readFileSync(file, 'utf8');
+    if (!h.includes('data-medicaid-2027-callout="application"')) continue;
+    const n = fl.removeOlderFloridaBlock(h);
+    if (n !== h) { fs.writeFileSync(file, n, 'utf8'); count++; }
+  }
+  console.log('[audit] merged older Florida application blocks on', count, 'pages');
+})();
+
+require('../engines/lib/readable-intros').finishIntros(ROOT, walk);
+
+(function finishGuideAndHubWording() {
+  const targets = new Set([
+    'index.html', 'tools/index.html', 'medicaid/index.html',
+    'medicaid/work-requirements/index.html', 'medicaid/2027-changes/index.html',
+    'medicaid/retroactive-coverage/index.html'
+  ]);
+  let count = 0;
+  for (const file of files) {
+    if (!fs.existsSync(file)) continue;
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    const h = fs.readFileSync(file, 'utf8');
+    let n = h;
+    if (targets.has(rel)) {
+      n = n.split('under old vs. 2027 federal rules').join('under current rules and the rules starting in 2027')
+           .split('under old vs. 2027 rules').join('under current rules and the rules starting in 2027')
+           .split('>Old vs. 2027 Rules<').join('>Current Rules vs. 2027 Rules<');
+    }
+    if (n.includes('class="content-section sitewide-utility-context"')) {
+      n = n.replace(/<!-- sitewide-utility-context-start -->[\s\S]*?<!-- sitewide-utility-context-end -->/g, block => {
+        const heading = block.match(/<h2>How to Use Our 2026 ([^<]+) State (?:&amp;|&) City Guides<\/h2>/);
+        if (!heading) return block;
+        const labels = {
+          "Assisted Living Care Levels": "assisted living care levels",
+          "Elder Abuse Protection": "protection from elder abuse",
+          "Home Care Services": "home care services",
+          "Medicaid Waiver Programs": "Medicaid waiver programs",
+          "Medicare Advantage": "Medicare Advantage",
+          "Medicare Supplement (Medigap)": "Medicare Supplement (Medigap)",
+          "Medigap Plan Comparison": "Medigap plan comparisons",
+          "Memory Care": "memory care",
+          "Palliative Care": "palliative care",
+          "Patient Assistance Programs": "patient assistance programs",
+          "Prescription Assistance Programs": "prescription assistance programs",
+          "Respite Care": "respite care",
+          "SSI Disability Benefits": "SSI disability benefits",
+          "Senior Estate Planning": "estate planning for seniors",
+          "Social Security": "Social Security",
+          "Social Security Disability (SSDI)": "Social Security Disability (SSDI)",
+          "VA Veterans Pension": "VA Veterans Pension",
+          'Low Income Programs': 'low-income programs',
+          'Long Term Care': 'long-term care',
+          'Senior Legal': 'senior legal assistance',
+          'Prescription Assistance': 'prescription assistance',
+          'Medicaid Eligibility': 'Medicaid eligibility',
+          'Medicaid Application': 'Medicaid applications'
+        };
+        const topic = heading[1];
+        const natural = labels[topic] || topic;
+        return block
+          .split('Because ' + topic + ' eligibility limits,').join('Because eligibility limits for ' + natural + ',')
+          .split('across our ' + topic + ' pages').join('across our guides to ' + natural)
+          .split('private application preparer for ' + topic + ' help').join('private application preparer for help with ' + natural).split('<h2>How to Use Our 2026 Medicaid Waiver Programs State &amp; City Guides</h2>').join('<h2>How to Use Our 2026 Medicaid Waiver Guides by State and City</h2>');
+      });
+    }
+    if (n !== h) {
+      fs.writeFileSync(file, n);
+      count++;
+    }
+  }
+  console.log('[audit] corrected calculator and hub wording on', count, 'pages');
+})();
+
+(function finishDistrictArticles() {
+  const rx = /\b(in|across|requires|is)(\s+)District of Columbia\b/gi;
+  const fix = t => t.replace(rx, '$1$2the District of Columbia');
+  const all = [];
+  walk(ROOT, all);
+  let changed = 0;
+  for (const file of all) {
+    const h = fs.readFileSync(file, 'utf8');
+    if (!/District of Columbia/i.test(h)) continue;
+    rx.lastIndex = 0;
+    if (!rx.test(h.replace(/<[^>]+>/g, ' ')) && !rx.test(h)) continue;
+    let n = h.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>)/gi).map((part, i) => {
+      if (i % 2 === 0) return part.split(/(https?:\/\/[^\s<>"']+)/g).map((t, j) => j % 2 ? t : fix(t)).join('');
+      if (/^<script\b[^>]*type=["']application\/ld\+json["']/i.test(part)) return fix(part);
+      if (/^<(?:script|style|!--)/i.test(part)) return part;
+      return part.replace(/(\s(?:title|alt|aria-label|content)\s*=\s*)(["'])(.*?)\2/gi,
+        (whole, prefix, quote, value) => prefix + quote + (/^(?:https?:\/\/|\/)/.test(value) ? value : fix(value)) + quote);
+    }).join('');
+    // Handle a preposition immediately before a linked District name.
+    rx.lastIndex = 0;
+    const tokens = n.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>)/gi);
+    for (let i = 2; i < tokens.length; i += 2) {
+      if (!/^District of Columbia\b/.test(tokens[i])) continue;
+      let j = i - 2;
+      if (j < 0) continue;
+      const between = tokens.slice(j + 1, i).filter((_, k) => k % 2 === 0);
+      if (!between.every(t => /^<\/?(?:a|span|strong|em|b)\b[^>]*>$/i.test(t))) continue;
+      if (/\b(?:in|across|requires|is)\s*$/i.test(tokens[j])) tokens[i] = 'the ' + tokens[i];
+    }
+    n = tokens.join('');
+    if (n !== h) { fs.writeFileSync(file, n); changed++; }
+  }
+  console.log('[audit] District of Columbia articles corrected on', changed, 'pages');
+})();
+
+(function syncDistrictProviderSitemap() {
+  let count = 0;
+  for (const name of fs.readdirSync(ROOT)) {
+    if (!/^sitemap-.*\.xml$/.test(name)) continue;
+    const fp = path.join(ROOT, name);
+    const xml = fs.readFileSync(fp, 'utf8');
+    const next = xml.replace(/<loc>(https:\/\/seniorbenefitscarefinder\.com(\/providers\/[^<]*\/district-of-columbia\/))<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g,
+      (all, loc, urlPath, current) => {
+        const d = pageDate(urlPath);
+        if (!d || d === current) return all;
+        count++;
+        return '<loc>' + loc + '</loc><lastmod>' + d + '</lastmod>';
+      });
+    if (next !== xml) fs.writeFileSync(fp, next);
+  }
+  console.log('[audit] DC provider sitemap dates synchronized', count);
+})();
+
+(function finishStaticGuideAndBinderText() {
+  const product = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/binder-product.json'), 'utf8')).name;
+  const productHtml = product.replace(/&/g, '&amp;');
+  const guideReplacements = {
+    'medicaid/2027-changes/index.html': [
+      ['>Old Rule (Through Dec 31, 2026)<', '>Current Rule (Through Dec 31, 2026)<']
+    ],
+    'medicaid/retroactive-coverage/index.html': [
+      ['under old vs. 2027 rules', 'under current rules and the rules starting in 2027'],
+      ['>Old vs. 2027 Rules<', '>Current Rules vs. 2027 Rules<'],
+      ['2026 (Old Rule)', '2026 (Current Rule)'],
+      ['Old Rule vs. 2027 Rule: Side-by-Side Comparison', 'Current Rule vs. 2027 Rule: Side-by-Side Comparison']
+    ],
+    'home-care/agencies/index.html': [
+      ['High staff turnover is the top complaint in in-home care.', 'High staff turnover is the top complaint about in-home care.']
+    ],
+    'senior-benefits-binder/index.html': [
+      ['2026 Senior Benefits, SNAP and Medicaid Application Binder', productHtml]
+    ],
+    'senior-benefits-binder/binder-cover.svg': [
+      ['2026 Senior Benefits, SNAP and Medicaid Application Binder', productHtml]
+    ]
+  };
+  for (const [rel, replacements] of Object.entries(guideReplacements)) {
+    const file = path.join(ROOT, rel);
+    if (!fs.existsSync(file)) continue;
+    const before = fs.readFileSync(file, 'utf8');
+    let after = before;
+    for (const [from, to] of replacements) after = after.split(from).join(to);
+    if (after !== before) fs.writeFileSync(file, after);
+  }
+})();
+
+(function clarifyDistrictCityName() {
+  const file = path.join(ROOT, 'medicaid/eligibility/virginia/washington-dc/index.html');
+  if (!fs.existsSync(file)) return;
+  const before = fs.readFileSync(file, 'utf8');
+  const after = before
+    .split('Coverage for seniors 65+ in Washington with disabilities')
+    .join('Coverage for seniors 65+ in Washington, DC with disabilities')
+    .split('Waiver program for in-home care in Washington as an alternative')
+    .join('Waiver program for in-home care in Washington, DC as an alternative');
+  if (after !== before) fs.writeFileSync(file, after);
 })();

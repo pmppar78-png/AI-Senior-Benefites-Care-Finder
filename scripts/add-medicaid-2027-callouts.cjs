@@ -61,9 +61,10 @@ function parseGeo(rel) {
     if (BY_SLUG[parts[i]]) { stSlug = parts[i]; stIdx = i; break; }
   }
   if (!stSlug) return { geo: null, stateSlug: null, stateName: null, agency: null, phone: '' };
+  stSlug = require('../engines/lib/place-location').jurisdictionFor(stSlug, parts[stIdx + 1]);
   const st = BY_SLUG[stSlug];
   const stateName = st.state;
-  const agency = (st.medicaid && st.medicaid.agency) || (stateName + ' Medicaid');
+  const agency = stSlug === 'district-of-columbia' ? 'DC Department of Health Care Finance (DHCF)' : ((st.medicaid && st.medicaid.agency) || (stateName + ' Medicaid'));
   const phone = firstPhone(st.medicaid && st.medicaid.phones);
   const nextPart = parts[stIdx + 1];
   const city = (nextPart && nextPart !== 'index.html') ? titleCaseSlug(nextPart) : null;
@@ -91,7 +92,7 @@ function explainWorkStatus(rec, stateName) {
     return st + ' is in the hold-harmless period through June 30, 2027, with a phased start of the work requirement on March 1, 2027';
   }
   if (rec.cat === 'hold' || /hold-harmless/i.test(status)) {
-    return st + ' is using the hold-harmless period, so the 2027 Medicaid work requirement does not remove coverage there through June 30, 2027';
+    return (st === 'District of Columbia' ? 'The District of Columbia' : st) + ' is using the hold-harmless period, so the 2027 Medicaid work requirement does not remove coverage there through June 30, 2027';
   }
   if (/started Dec 1, 2026/i.test(status)) {
     return st + ' already started its Medicaid work requirement on December 1, 2026';
@@ -119,8 +120,52 @@ function stateWorkPhrase(stSlug, stateName, geo) {
   const rec = stSlug ? STATUS_BY_SLUG[stSlug] : null;
   const st = stateName || 'this state';
   const sentence = explainWorkStatus(rec, st);
-  if (geo && geo !== st) return geo + ' is in ' + st + '. ' + sentence;
+  if (stSlug === 'district-of-columbia') {
+    return sentence;
+  }
   return sentence;
+}
+
+function restrictedStateCallout(stSlug, geo, kind) {
+
+const variants = {
+  arizona: {
+    application: 'When submitting an AHCCCS application in GEO, remember that most newly eligible adults receive coverage only from the 1st of the application month.',
+    'spend-down': 'For spend-down planning in GEO, note that AHCCCS starts retroactive coverage for most newly eligible adults on the 1st of the application month.',
+    eligibility: 'Most adults who newly qualify for AHCCCS in GEO are covered from the 1st of the month they apply, rather than for earlier months.',
+    'home-care-waivers': 'Families arranging waiver-funded home care in GEO should know that AHCCCS limits retroactive coverage for most newly eligible adults to the 1st of the application month.',
+    'waiver-programs': 'AHCCCS generally gives most newly eligible adults in GEO no retroactive coverage before the 1st of the application month, a limit to consider when preparing a waiver request.',
+    'nursing-homes': 'If you are collecting nursing home bills in GEO, AHCCCS limits earlier coverage for most newly eligible adults to the 1st of the application month.',
+    'medicaid-planning': 'Budget for unpaid bills in GEO on the basis that AHCCCS starts coverage for most newly eligible adults on the 1st of the application month.',
+    'ltc-general': 'Anyone estimating long-term care costs in GEO should allow for the AHCCCS rule that starts coverage for most newly eligible adults on the 1st of the application month.',
+    insurance: 'When comparing insurance with Medicaid in GEO, remember that AHCCCS retroactive coverage for most newly eligible adults begins on the 1st of the application month.',
+  },
+  iowa: {
+    application: 'If your Iowa Medicaid application in GEO lists earlier medical bills, retroactive coverage is available only for pregnant women, infants, children under 19, and nursing facility residents.',
+    'spend-down': 'Before counting earlier bills toward planning a spend-down in GEO, note that Iowa offers retroactive Medicaid only to pregnant women, infants, children under 19, and nursing facility residents.',
+    eligibility: 'Only pregnant women, infants, children under 19, and nursing facility residents can receive retroactive Iowa Medicaid in GEO.',
+    'home-care-waivers': 'People seeking home care in GEO should distinguish home-based services from nursing facility care: Iowa limits retroactive Medicaid to pregnant women, infants, children under 19, and nursing facility residents.',
+    'waiver-programs': 'A waiver request does not change Iowa\'s categories for earlier bills in GEO, where retroactive Medicaid is limited to pregnant women, infants, children under 19, and nursing facility residents.',
+    'nursing-homes': 'Nursing facility residents in GEO are among the groups eligible for retroactive Iowa Medicaid; the others are pregnant women, infants, and children under 19.',
+    'medicaid-planning': 'When planning for unpaid care costs in GEO, Iowa\'s retroactive Medicaid coverage extends only to pregnant women, infants, children under 19, and nursing facility residents.',
+    'ltc-general': 'Earlier long-term care bills in GEO can be considered for retroactive Iowa Medicaid only if the applicant is pregnant, an infant, a child under 19, or a nursing facility resident.',
+    insurance: 'Readers comparing long-term care insurance in GEO should note that Iowa reserves retroactive Medicaid for pregnant women, infants, children under 19, and nursing facility residents.',
+  },
+  'rhode-island': {
+    application: 'If you are applying for Rhode Island Medicaid in GEO, retroactive coverage is mainly available to adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+    'spend-down': 'For someone spending down in GEO, Rhode Island mainly provides retroactive coverage to adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+    eligibility: 'Rhode Island\'s main groups for retroactive Medicaid in GEO are adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+    'home-care-waivers': 'Families seeking home-care waivers in GEO can check which category applies for earlier bills: Rhode Island retroactive coverage is mainly for adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+    'waiver-programs': 'When preparing waiver paperwork in GEO, note that Rhode Island mainly allows retroactive coverage for adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+    'nursing-homes': 'Long-term care applicants, including those paying nursing home bills in GEO, are among Rhode Island\'s main groups for retroactive Medicaid, along with adults 65 and older, disabled applicants, pregnant people, and infants.',
+    'medicaid-planning': 'To plan for earlier medical expenses in GEO, consider whether the person belongs to one of Rhode Island\'s main retroactive coverage groups: adults 65 and older, disabled or long-term care applicants, pregnant people, or infants.',
+    'ltc-general': 'The main Rhode Island groups that may receive retroactive Medicaid for earlier care in GEO are adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+    insurance: 'Comparing private coverage in GEO also requires checking Medicaid\'s limits: Rhode Island mainly offers retroactive coverage to adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.',
+  }
+};
+
+ const group=variants[stSlug];
+ return (group[kind] || group['ltc-general']).replace('GEO', geo);
 }
 
 function stateRetroPhrase(stSlug, geo, agency, kind) {
@@ -137,9 +182,9 @@ function stateRetroPhrase(stSlug, geo, agency, kind) {
   const subject = who[kind] || 'Medicaid applicants';
   if (stSlug === 'florida') return 'In ' + geo + ', Florida ended retroactive Medicaid in 2019 for non-pregnant adults 21 and older, so those adults start coverage on the 1st of the filing month.';
   if (stSlug === 'tennessee') return 'In ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under 19.';
-  if (stSlug === 'arizona') return 'In ' + geo + ', Arizona AHCCCS limits retroactive coverage for most newly eligible adults to the 1st of the application month.';
-  if (stSlug === 'iowa') return 'In ' + geo + ', Iowa limits retroactive Medicaid to pregnant women, infants, children under 19, and nursing facility residents.';
-  if (stSlug === 'rhode-island') return 'In ' + geo + ', Rhode Island limits retroactive coverage mainly to adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.';
+  if (stSlug === 'arizona') return restrictedStateCallout(stSlug, geo, kind);
+  if (stSlug === 'iowa') return restrictedStateCallout(stSlug, geo, kind);
+  if (stSlug === 'rhode-island') return restrictedStateCallout(stSlug, geo, kind);
   if (stSlug === 'arkansas') return 'In ' + geo + ', Arkansas DHS Policy A-210 excludes several waiver categories from automatic retroactive review, so ' + subject + ' should confirm current rules with ' + agency + '.';
   const variants = [
     'In ' + geo + ', ' + subject + ' should ask ' + agency + ' whether a state waiver shortens how far back Medicaid can pay earlier medical bills.',
@@ -180,7 +225,8 @@ function buildCallout(kind, rel) {
   }
 
   // Locality-specific callouts. Each CTA names the place and the page type.
-  const retroNote = stateRetroPhrase(stateSlug, geo, agency + ph, kind);
+  const retroKind = kind === 'ltc-general' && String(rel).replace(/\\/g, '/').startsWith('long-term-care/insurance/') && ['arizona', 'iowa', 'rhode-island'].includes(stateSlug) ? 'insurance' : kind;
+  const retroNote = stateRetroPhrase(stateSlug, geo, agency + ph, retroKind);
   const workNote = stateWorkPhrase(stateSlug, stateName, geo);
   const restrictedAdult = stateSlug === 'florida' || stateSlug === 'tennessee';
   const kindLabel = ({
@@ -203,30 +249,66 @@ function buildCallout(kind, rel) {
     'ltc-general': 'Pregnant women, and children under 21, continue to have retroactive eligibility.',
     eligibility: 'Pregnant women and children under 21 are still covered by retroactive eligibility.',
   };
-  const stateLimit = stateSlug === 'florida'
+  let stateLimit = stateSlug === 'florida'
     ? 'AHCA ended retroactive Medicaid on February 1, 2019 for non-pregnant adults age 21 and older, so coverage for those adults begins on the first day of the application month. ' + (flKept[kind] || flKept.application)
     : stateSlug === 'tennessee'
       ? 'TennCare III generally limits retroactive coverage to pregnant women and children under age 19. For other ' + geo + ' applicants, eligibility is not extended to a date before the application is received.'
       : '';
 
+  if (stateSlug === 'florida') {
+    const variants = {
+      application: stateLimit,
+      eligibility: 'For a ' + geo + ' eligibility check, AHCA ended retroactive Medicaid on February 1, 2019, for non-pregnant adults aged 21 and older; their coverage starts on the first day of the application month. Pregnant women and children under 21 in ' + geo + ' can still qualify for earlier coverage.',
+      'spend-down': 'Since February 1, 2019, AHCA has not provided retroactive Medicaid to non-pregnant adults age 21 and older, so a ' + geo + ' spend-down applicant in that group starts coverage on the first day of the application month. The exception for pregnant women and children under 21 still applies to ' + geo + ' spend-down cases.',
+      'home-care-waivers': 'Home-care bills from before the application month are not covered retroactively for non-pregnant adults age 21 and older in ' + geo + ': AHCA ended that coverage on February 1, 2019, and coverage for these adults begins on the first day of the month they apply. Pregnant women and children under 21 seeking home-care coverage in ' + geo + ' retain retroactive eligibility.',
+      'waiver-programs': 'When ' + geo + ' residents apply for a Medicaid waiver, AHCA\'s rule from February 1, 2019 applies to non-pregnant adults age 21 and older, starting their coverage on the first day of the application month instead of covering earlier months. For pregnant women and children under 21 applying for waivers in ' + geo + ', retroactive eligibility continues.',
+      'nursing-homes': 'A non-pregnant adult age 21 or older entering a nursing home in ' + geo + ' receives Medicaid coverage from the first day of the application month, because AHCA ended retroactive coverage for that group on February 1, 2019. AHCA continues to allow retroactive eligibility for pregnant women and children under 21 in ' + geo + '.',
+      'medicaid-planning': 'For families planning Medicaid coverage in ' + geo + ', the key AHCA change took effect on February 1, 2019: non-pregnant adults age 21 and older no longer receive retroactive coverage and start on the first day of their application month. Pregnant women and children under 21 should be planned for separately, since ' + geo + ' applicants in those groups still have retroactive eligibility.',
+      'ltc-general': 'Long-term care applicants in ' + geo + ' who are non-pregnant adults age 21 and older have had no retroactive Medicaid since AHCA ended it on February 1, 2019; their benefits begin on the first day of the application month. In contrast, pregnant women and children under 21 receiving long-term care in ' + geo + ' can still get retroactive eligibility.'
+    };
+    stateLimit = variants[kind] || variants.application;
+  } else if (stateSlug === 'tennessee') {
+    const topics = {
+      application: 'applying for Medicaid',
+      eligibility: 'checking Medicaid eligibility',
+      'spend-down': 'using Medicaid spend-down',
+      'home-care-waivers': 'seeking a home-care waiver',
+      'waiver-programs': 'applying for a Medicaid waiver',
+      'nursing-homes': 'applying for nursing home Medicaid',
+      'medicaid-planning': 'planning for Medicaid',
+      'ltc-general': 'comparing long-term care'
+    };
+    const topic = topics[kind] || 'applying for Medicaid';
+    const variants = {
+      application: 'Pregnant women and children under age 19 generally are the only ' + geo + ' applicants who receive retroactive coverage under TennCare III. Other residents ' + topic + ' in ' + geo + ' do not receive eligibility for any date before their application is received.',
+      'spend-down': 'For ' + geo + ' residents ' + topic + ', TennCare III generally preserves retroactive coverage only for pregnant women and children under age 19. Everyone else applying in ' + geo + ' becomes eligible no earlier than the date the application is received.',
+      'home-care-waivers': 'If you live in ' + geo + ' and are ' + topic + ', note that TennCare III generally limits retroactive coverage to pregnant women and children under age 19. For other ' + geo + ' applicants, TennCare will not backdate eligibility before it receives the application.',
+      'waiver-programs': 'Under TennCare III, pregnant women and children under age 19 are generally the only people ' + topic + ' in ' + geo + ' who can receive retroactive coverage. Other ' + geo + ' applicants cannot receive eligibility for time before their application is received.',
+      'nursing-homes': 'Retroactive coverage under TennCare III is generally limited to pregnant women and children under age 19, which matters for ' + geo + ' families ' + topic + '. Other ' + geo + ' nursing home applicants are not eligible for dates before TennCare receives their application.',
+      'medicaid-planning': 'Families in ' + geo + ' who are ' + topic + ' should know that TennCare III generally provides retroactive coverage only to pregnant women and children under age 19. For other applicants, planning should assume ' + geo + ' eligibility starts no earlier than receipt of the application.',
+      'ltc-general': 'People ' + topic + ' in ' + geo + ' will find that TennCare III generally offers retroactive coverage only for pregnant women and children under age 19. Other long-term care applicants in ' + geo + ' do not get eligibility before their application is received.'
+    };
+    stateLimit = variants[kind] || variants.application;
+  }
+
   function cta(kindLabel) {
-    return ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' ' + kindLabel + '.';
+    return ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> guide to learn more about ' + kindLabel + ' in ' + geo + '.';
   }
 
   if (kind === 'application') {
     if (restrictedAdult && stateSlug === 'florida') {
-      return 'AHCA ended retroactive Medicaid on February 1, 2019 for non-pregnant adults age 21 and older. For those adults, coverage starts on the first day of the month the application is received, and that state rule still applies through 2026. Pregnant women and children under 21 can still receive retroactive eligibility. From January 1, 2027, the federal maximum becomes 2 calendar months before the application month for most applicants, including seniors and people applying for nursing home care. That federal maximum does not restore earlier months for non-pregnant adults age 21 and older, because the state rule is stricter. Florida did not expand Medicaid, so the separate 1-month federal cap for expansion adults does not describe adult applicants in Florida. Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a>.';
+        return require('../engines/lib/florida-medicaid-callouts').floridaApplication(rel);
     }
     if (restrictedAdult) {
-      return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? ' + stateLimit + ' The federal maximum for filings in ' + geo + ' is separate: filings through Dec 31, 2026 can reach back 3 calendar months, and filings from Jan 1, 2027 are capped at 2 calendar months for seniors 65+ and 1 month for expansion adults, but that maximum does not restore months ' + stateName + ' does not cover.' + cta('Medicaid applications');
+      return 'Filing a Medicaid application in ' + geo + '? ' + stateLimit + ' The federal maximum for filings in ' + geo + ' is separate: filings through Dec 31, 2026 can reach back 3 calendar months, and filings from Jan 1, 2027 are capped at 2 calendar months for seniors 65+ and 1 month for expansion adults, but that maximum does not restore months ' + stateName + ' does not cover.' + cta('Medicaid applications');
     }
-    return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? Applications submitted in ' + geo + ' through Dec 31, 2026 can reach back 3 calendar months, whereas ' + geo + ' filings from Jan 1, 2027 cap federal retroactive coverage at 2 calendar months for seniors 65+ and 1 month for expansion adults. ' + retroNote + cta('Medicaid applications');
+    return 'Filing a Medicaid application in ' + geo + '? Applications submitted in ' + geo + ' through Dec 31, 2026 can reach back 3 calendar months. If you apply in ' + geo + ' on or after Jan 1, 2027, federal law limits retroactive coverage to 2 calendar months for seniors 65+ and 1 month for expansion adults. ' + retroNote + cta('Medicaid applications');
   }
   if (kind === 'spend-down') {
     if (restrictedAdult) {
-      return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? ' + stateLimit + ' Do not count on the federal maximum of 2 prior calendar months for a non-pregnant adult in ' + geo + '.' + cta('spend-down filings');
+      return 'Planning a Medicaid spend-down in ' + geo + '? ' + stateLimit + ' Do not count on the federal maximum of 2 prior calendar months for a non-pregnant adult in ' + geo + '.' + cta('spend-down filings');
     }
-    return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? In ' + geo + ', applications filed through Dec 31, 2026 allow up to 3 prior calendar months, while Jan 1, 2027 filings cap federal retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + cta('spend-down filings');
+    return 'Planning a Medicaid spend-down in ' + geo + '? In ' + geo + ', applications filed through Dec 31, 2026 allow up to 3 prior calendar months, while for applications filed on or after Jan 1, 2027, federal law caps retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + cta('spend-down filings');
   }
   if (kind === 'eligibility') {
     return '2027 ' + geo + ' Medicaid update: ' + workNote + ', while ' + geo + ' seniors 65+ and Medicare enrollees are exempt from the work rule. Confirm ' + geo + ' details with ' + agency + ph + ', or review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a> for ' + geo + ' eligibility.';
@@ -235,7 +317,7 @@ function buildCallout(kind, rel) {
     if (restrictedAdult) {
       return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. ' + stateLimit + cta('home-care waivers');
     }
-    return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. However, ' + geo + ' filings on or after Jan 1, 2027 face the shorter 2-month federal retroactive cap instead of 3 months. ' + retroNote + ' See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' home-care waivers.';
+    return 'For ' + geo + ' home-care waiver applicants, seniors 65+ and Medicare enrollees are exempt from the 2027 expansion-adult work rule. However, applications filed in ' + geo + ' on or after Jan 1, 2027 can go back only 2 months under the federal limit, instead of 3 months. ' + retroNote + ' See the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' home-care waivers.';
   }
   if (kind === 'waiver-programs') {
     if (restrictedAdult) {
@@ -245,20 +327,20 @@ function buildCallout(kind, rel) {
   }
   if (kind === 'nursing-homes') {
     if (restrictedAdult) {
-      return 'Entering ' + articleFor(geo) + ' ' + geo + ' nursing home? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement. ' + stateLimit + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' nursing home Medicaid.';
+      return 'Entering a nursing home in ' + geo + '? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement. ' + stateLimit + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' nursing home Medicaid.';
     }
-    return 'Entering ' + articleFor(geo) + ' ' + geo + ' nursing home? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement, but Jan 1, 2027 filings drop from 3 to 2 federal retroactive calendar months. ' + retroNote + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' nursing homes.';
+    return 'Entering a nursing home in ' + geo + '? Seniors 65+ and nursing home Medicaid applicants in ' + geo + ' are exempt from the 2027 work requirement, but for applications filed on or after Jan 1, 2027, the federal retroactive limit drops from 3 to 2 calendar months. ' + retroNote + ' Verify ' + geo + ' timelines in the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' nursing homes.';
   }
   if (kind === 'medicaid-planning') {
     if (restrictedAdult) {
       return 'For ' + geo + ' Medicaid planning, seniors 65+ and long-term care applicants remain exempt from the 2027 work rule. ' + stateLimit + ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' Medicaid planning.';
     }
-    return 'For ' + geo + ' Medicaid planning, seniors 65+ and long-term care applicants remain exempt from the 2027 work rule, while Jan 1, 2027 applications shorten federal retroactive coverage from 3 to 2 calendar months. ' + retroNote + ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' Medicaid planning.';
+    return 'For ' + geo + ' Medicaid planning, seniors 65+ and long-term care applicants remain exempt from the 2027 work rule, while applications filed on or after Jan 1, 2027 fall under a federal retroactive limit of 2 calendar months, reduced from 3. ' + retroNote + ' Use the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> and <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> for ' + geo + ' Medicaid planning.';
   }
   if (restrictedAdult) {
     return 'Comparing long-term care in ' + geo + '? Seniors 65+ and nursing home applicants in ' + geo + ' are exempt from the 2027 Medicaid work requirement. ' + stateLimit + ' Explore the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' long-term care.';
   }
-  return 'Comparing long-term care in ' + geo + '? Seniors 65+ and nursing home applicants in ' + geo + ' are exempt from the 2027 Medicaid work requirement, though Jan 1, 2027 filings cap federal retroactive coverage at 2 prior calendar months. ' + retroNote + ' Explore the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' long-term care.';
+  return 'Comparing long-term care in ' + geo + '? Seniors 65+ and nursing home applicants in ' + geo + ' are exempt from the 2027 Medicaid work requirement, though applications filed on or after Jan 1, 2027 can receive federal retroactive coverage for up to 2 prior calendar months. ' + retroNote + ' Explore the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a> for ' + geo + ' long-term care.';
 }
 
 function walk(dir, out) {
@@ -286,6 +368,17 @@ function classify(rel) {
 }
 
 function boxHtml(kind, rel) {
+  if (kind === 'eligibility') {
+    const location = parseGeo(rel);
+    if (location.stateSlug === 'district-of-columbia') {
+      const rec = STATUS_BY_SLUG['district-of-columbia'];
+      let content = buildCallout(kind, rel);
+      if (rec && rec.sourceUrl && rec.sourceLabel) {
+        content = content.replace(' Confirm ', ' This schedule is described in <a href="' + rec.sourceUrl + '">' + rec.sourceLabel + '</a>. Confirm ');
+      }
+      return '\n    <aside class="info-box" ' + MARK + '="' + kind + '" role="note"><p style="color:var(--text-main);margin:0;">' + content + '</p></aside>\n';
+    }
+  }
   return (
     '\n    <aside class="info-box" ' + MARK + '="' + kind + '" role="note">' +
     '<p style="color:var(--text-main);margin:0;">' + buildCallout(kind, rel) + '</p>' +
@@ -326,11 +419,15 @@ for (const file of files) {
   const rel = path.relative(ROOT, file);
   const kind = classify(rel);
   if (!kind) continue;
-  let html = fs.readFileSync(file, 'utf8');
+  const originalHtml = fs.readFileSync(file, 'utf8');
+  let html = originalHtml;
+  if (kind === 'application' && /^medicaid\/application\/florida\//.test(rel.replace(/\\/g, '/'))) {
+    html = require('../engines/lib/florida-medicaid-callouts').removeOlderFloridaBlock(html);
+  }
   if (kind === 'ltc-general' && /<meta[^>]+noindex/i.test(html)) { skipped++; continue; }
   if (html.includes(MARK)) {
     const replaced = html.replace(/\n?\s*<aside class="info-box" data-medicaid-2027-callout="[^"]*"[\s\S]*?<\/aside>\n?/, boxHtml(kind, rel));
-    if (replaced !== html) {
+    if (replaced !== originalHtml) {
       fs.writeFileSync(file, replaced, 'utf8');
       counts[kind] = (counts[kind] || 0) + 1;
     } else {

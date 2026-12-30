@@ -58,8 +58,32 @@ function escapeHtml(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+
 // Safe Markdown: the text is escaped before any tags are added.
-// Allows bold, headings, lists, paragraphs, and http(s) Markdown links.
+// Allows bold, italics, headings, lists, paragraphs, and http(s) Markdown links.
+function chatAnchorOpen(escapedUrl) {
+  const rawUrl = escapedUrl.replace(/&amp;/g, "&");
+  let host = "";
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    host = parsed.hostname.replace(/^www\./, "");
+  } catch (e) {
+    return null;
+  }
+  const safeUrl = escapedUrl.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const official = host && (host.endsWith(".gov") || NON_SPONSORED_HOSTS.some((suffix) => host === suffix || host.endsWith("." + suffix)));
+  const rel = official ? "noopener noreferrer" : "noopener noreferrer sponsored";
+  return { host: host, html: '<a href="' + safeUrl + '" target="_blank" rel="' + rel + '" title="' + safeUrl + '">' };
+}
+
+function chatEmphasis(text) {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+    .replace(/\*([^\s*](?:[^*\n]*?[^\s*])?|[^\s*])\*/g, "<em>$1</em>");
+}
+
 function renderMarkdown(escaped) {
   const lines = String(escaped).split(String.fromCharCode(10));
   const out = [];
@@ -76,12 +100,30 @@ function renderMarkdown(escaped) {
     list = null;
   }
   function inline(line) {
-    line = line.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, function (_, label, url) {
-      return url;
+    // Keep links and bare URLs out of emphasis processing.
+    const saved = [];
+    const mark = String.fromCharCode(0);
+    line = line.split(mark).join("");
+    function save(value) {
+      saved.push(value);
+      return mark + (saved.length - 1) + mark;
+    }
+    line = line.replace(/\[([^\[\]]+)\]\(((?:[^()]|\([^()]*\))*)\)/g, function (_, label, destination) {
+      const url = destination.trim();
+      const text = chatEmphasis(label);
+      if (/^https?:\/\//i.test(url)) {
+        const anchor = chatAnchorOpen(url);
+        if (anchor) return save(anchor.html + text + "</a>");
+      }
+      return save(text);
     });
-    line = line.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    line = line.replace(/__([^_]+)__/g, "<strong>$1</strong>");
-    return line;
+    line = line.replace(/https?:\/\/(?:[^\s<>&]|&amp;)+/gi, function (url) {
+      return save(url);
+    });
+    line = chatEmphasis(line);
+    return line.replace(new RegExp(mark + "(\\d+)" + mark, "g"), function (_, index) {
+      return saved[Number(index)];
+    });
   }
   for (const raw of lines) {
     const line = raw.trim();
@@ -99,7 +141,7 @@ function renderMarkdown(escaped) {
       continue;
     }
     const bullet = line.match(/^[-*]\s+(.*)$/);
-    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    const numbered = line.match(/^\d+\.\s+(.*)$/) || line.match(/^(\d+)[)]\s+(.*)$/);
     if (bullet || numbered) {
       flushPara();
       const kind = bullet ? "ul" : "ol";
@@ -108,7 +150,7 @@ function renderMarkdown(escaped) {
         out.push("<" + kind + ">");
         list = kind;
       }
-      out.push("<li>" + inline((bullet || numbered)[1]) + "</li>");
+      out.push("<li>" + inline((bullet || numbered)[bullet ? 1 : 2]) + "</li>");
       continue;
     }
     closeList();
@@ -124,46 +166,37 @@ function linkify(text, labels) {
   text = collapseNamedLinks(text, labels);
   // First escape HTML entities in the text
   const escaped = renderMarkdown(escapeHtml(text));
-  const urlRegex = /(https?:\/\/[^\s<>&]+)/g;
-  return escaped.replace(urlRegex, (match) => {
-    // Keep trailing punctuation and an unbalanced closing bracket out of the link.
-    let url = match;
-    let trail = "";
-    for (;;) {
-      const last = url.slice(-1);
-      if (/[.,;:!?'"]/.test(last)) {
-        trail = last + trail;
-        url = url.slice(0, -1);
-      } else if (last === ")" && (url.match(/\(/g) || []).length < (url.match(/\)/g) || []).length) {
-        trail = last + trail;
-        url = url.slice(0, -1);
-      } else if (last === "]" ) {
-        trail = last + trail;
-        url = url.slice(0, -1);
-      } else {
-        break;
+  const urlRegex = /(https?:\/\/(?:[^\s<>&]|&amp;)+)/gi;
+  // Existing Markdown anchors and HTML tags must not be linked again.
+  return escaped.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/gi).map(function (part, index) {
+    if (index % 2 === 1) return part;
+    return part.replace(urlRegex, (match) => {
+      // Keep trailing punctuation and an unbalanced closing bracket out of the link.
+      let url = match;
+      let trail = "";
+      for (;;) {
+        const last = url.slice(-1);
+        if (/[.,;:!?'"]/.test(last)) {
+          trail = last + trail;
+          url = url.slice(0, -1);
+        } else if (last === ")" && (url.match(/\(/g) || []).length < (url.match(/\)/g) || []).length) {
+          trail = last + trail;
+          url = url.slice(0, -1);
+        } else if (last === "]") {
+          trail = last + trail;
+          url = url.slice(0, -1);
+        } else {
+          break;
+        }
       }
-    }
-    const safeUrl = url.replace(/&amp;/g, "&").replace(/"/g, "&quot;");
-    // Extract a clean display name from the URL
-    // Readable link text: the organization or page name the server sends for approved links,
-    // otherwise the site's name (host). The full address stays in href and in the tooltip.
-    let displayName;
-    let host = "";
-    const rawUrl = url.replace(/&amp;/g, "&");
-    const label = labels && (labels[rawUrl] || labels[rawUrl.replace(/\/$/, "")] || labels[rawUrl + "/"]);
-    try {
-      const parsed = new URL(safeUrl);
-      host = parsed.hostname.replace(/^www\./, "");
-      displayName = label || host;
-    } catch (e) {
-      displayName = label || safeUrl;
-    }
-    displayName = String(displayName).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const official = host && (host.endsWith(".gov") || NON_SPONSORED_HOSTS.some((suffix) => host === suffix || host.endsWith("." + suffix)));
-    const rel = official ? "noopener noreferrer" : "noopener noreferrer sponsored";
-    return `<a href="${safeUrl}" target="_blank" rel="${rel}" title="${safeUrl}">${displayName}</a>` + trail;
-  });
+      const anchor = chatAnchorOpen(url);
+      if (!anchor) return match;
+      const rawUrl = url.replace(/&amp;/g, "&");
+      const label = labels && (labels[rawUrl] || labels[rawUrl.replace(/\/$/, "")] || labels[rawUrl + "/"]);
+      const displayName = escapeHtml(label || anchor.host);
+      return anchor.html + displayName + "</a>" + trail;
+    });
+  }).join("");
 }
 
 async function sendMessage(message) {

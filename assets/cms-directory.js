@@ -7,6 +7,13 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function displayPlaceName(s) {
+    if (typeof s !== 'string') return s;
+    return s.replace(/(^|[\s(-])St (?=[A-Z][A-Za-z])/g, '$1St. ');
+  }
+  function normalizeCity(s) {
+    return String(s || '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9]/g, '');
+  }
   function starBadge(v) {
     if (v === null || v === undefined || v === '') return '<span class="cms-star cms-star-na">N/R</span>';
     var n = Math.round(Number(v));
@@ -40,7 +47,7 @@
       function getRows(data) {
         var rows = type === 'nh' ? (data.facilities || []) : type === 'hh' ? (data.agencies || []) : (data.providers || []);
         if (scope === 'city' && cityFilter) {
-          var exact = rows.filter(function (r) { return (r.c || '').toLowerCase() === cityFilter; });
+          var exact = rows.filter(function (r) { return normalizeCity(r.c) === normalizeCity(cityFilter); });
           if (exact.length > 0) return exact;
         }
         if (scope === 'metro' && cbsaFilter && type === 'nh') {
@@ -77,8 +84,8 @@
           html = shown.map(function (f) {
             var url = 'https://www.medicare.gov/care-compare/details/nursing-home/' + encodeURIComponent(f.id);
             return '<tr>' +
-              '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(f.n) + '</a></td>' +
-              '<td>' + esc(f.c) + '</td>' +
+              '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(displayPlaceName(f.n)) + '</a></td>' +
+              '<td>' + esc(displayPlaceName(f.c)) + '</td>' +
               '<td>' + (f.b || '&mdash;') + '</td>' +
               '<td>' + starBadge(f.o) + '</td>' +
               '<td>' + starBadge(f.hi) + '</td>' +
@@ -94,8 +101,8 @@
           html = shown.map(function (a) {
             var url = 'https://www.medicare.gov/care-compare/details/home-health/' + encodeURIComponent(a.id);
             return '<tr>' +
-              '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(a.n) + '</a></td>' +
-              '<td>' + esc(a.c) + '</td>' +
+              '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(displayPlaceName(a.n)) + '</a></td>' +
+              '<td>' + esc(displayPlaceName(a.c)) + '</td>' +
               '<td>' + starBadge(a.q) + '</td>' +
               '<td>' + (a.nu ? 'Skilled Nursing' : 'See Care Compare') + '</td>' +
               '<td>' + esc(a.ow || '&mdash;') + '</td>' +
@@ -106,9 +113,9 @@
           html = shown.map(function (h) {
             var url = 'https://www.medicare.gov/care-compare/details/hospice/' + encodeURIComponent(h.id);
             return '<tr>' +
-              '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(h.n) + '</a></td>' +
-              '<td>' + esc(h.c) + '</td>' +
-              '<td>' + esc(h.co || '&mdash;') + '</td>' +
+              '<td><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + esc(displayPlaceName(h.n)) + '</a></td>' +
+              '<td>' + esc(displayPlaceName(h.c)) + '</td>' +
+              '<td>' + esc(displayPlaceName(h.co) || '&mdash;') + '</td>' +
               '<td>' + esc(h.ow || '&mdash;') + '</td>' +
               '<td>' + esc(h.p || '&mdash;') + '</td>' +
               '</tr>';
