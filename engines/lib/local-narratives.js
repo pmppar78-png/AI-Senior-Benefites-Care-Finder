@@ -523,7 +523,7 @@ function hostOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return null; }
 }
 
-function buildCareContractSentence(top, sub, topicLabel, ctx, licAgency, ombName, ombPhone) {
+function buildCareContractSentence(top, sub, topicLabel, ctx, licAgency, ombName, ombPhone, insComm, insPhone) {
   const { geoLabel, stateName, stateSlug, cc, costArea, cms, medicaidProgram, localOffice } = ctx;
   const abbr = ABBR_BY_SLUG[stateSlug];
   const stSrc = abbr && SOURCED.states ? SOURCED.states[abbr] : null;
@@ -531,19 +531,24 @@ function buildCareContractSentence(top, sub, topicLabel, ctx, licAgency, ombName
   const nhMonthly = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate) : null;
   const hcMonthly = cc && cc.homeCareMonthly ? fmtUsd(cc.homeCareMonthly) : null;
   const hcHourly = cc && cc.homeCareHourly ? ('$' + cc.homeCareHourly + '/hour') : null;
+  const tl = String(topicLabel || '').toLowerCase();
 
-  if (top === 'providers' && sub === 'rehabilitation-centers') {
+  if (top === 'providers' && (sub === 'rehabilitation-centers' || /rehab/.test(tl))) {
     const nhNote = cms && cms.nh && cms.nh.scopeCount > 0 ? (' (' + cms.nh.scopeCount + ' CMS-certified facilities in ' + (cms.nh.isCityMatch ? geoLabel : stateName) + ')') : '';
     return 'Before transferring to a rehabilitation center in ' + geoLabel + ', check CMS skilled-nursing inspection and staffing scores' + nhNote + ', review ' + licAgency + ' survey reports, and call ' + ombName + ' (' + ombPhone + ') about complaint history.';
   }
-  if (top === 'home-care' && sub === 'fall-prevention') {
+  if (top === 'home-care' && (sub === 'fall-prevention' || /fall/.test(tl))) {
     return 'Before hiring a home-safety contractor or fall-prevention aide in ' + geoLabel + ', verify agency licensure through ' + licAgency + ', ask ' + localOffice + ' about state home-modification grants, and confirm complaint records with ' + ombName + ' (' + ombPhone + ').';
   }
-  if (top === 'long-term-care' && sub === 'medicaid-planning') {
+  if (top === 'long-term-care' && (sub === 'insurance' || /insurance/.test(tl))) {
+    const partNote = ltcPartner ? (' and ask whether the policy qualifies for ' + stateName + "'s Long-Term Care Partnership asset protection") : '';
+    return 'Before signing a long-term care insurance policy in ' + geoLabel + ', verify insurer rate-increase history with ' + insComm + ' (' + insPhone + ')' + partNote + ', and review licensed-provider standards through ' + licAgency + '.';
+  }
+  if (top === 'long-term-care' && (sub === 'medicaid-planning' || /medicaid planning/.test(tl))) {
     const partNote = ltcPartner ? (' (and ask about ' + stateName + "'s Long-Term Care Partnership asset protection)") : '';
     return 'Before committing assets or signing a long-term care admission agreement in ' + geoLabel + ', confirm whether the provider accepts ' + medicaidProgram + ' after spend-down' + partNote + ', check ' + licAgency + ' inspection records, and call ' + ombName + ' (' + ombPhone + ').';
   }
-  if (top === 'long-term-care' && sub === 'nursing-homes') {
+  if (top === 'long-term-care' && (sub === 'nursing-homes' || /nursing home/.test(tl))) {
     const rateNote = nhMonthly ? (' (CareScout 2025 ' + costArea + ' semi-private median: ' + nhMonthly + '/month)') : '';
     const nhNote = cms && cms.nh && cms.nh.scopeCount > 0 ? (' across ' + cms.nh.scopeCount + ' certified facilities in ' + (cms.nh.isCityMatch ? geoLabel : stateName)) : '';
     return 'Before signing a nursing home admission agreement in ' + geoLabel + rateNote + ', review CMS inspection findings' + nhNote + ' plus ' + licAgency + ' reports, and call ' + ombName + ' (' + ombPhone + ') on resident rights.';
@@ -551,22 +556,34 @@ function buildCareContractSentence(top, sub, topicLabel, ctx, licAgency, ombName
   if (top === 'long-term-care') {
     return 'Before choosing a long-term care facility or agency in ' + geoLabel + ', compare written care plans against ' + licAgency + ' licensing and inspection histories and contact ' + ombName + ' (' + ombPhone + ') to check complaint patterns and resident rights.';
   }
-  if (top === 'home-care' && sub === 'cost') {
+  if (top === 'home-care' && (sub === 'cost' || /cost/.test(tl))) {
     const rateNote = hcHourly ? (' (CareScout 2025 ' + costArea + ' median: ' + hcHourly + (hcMonthly ? ', or ' + hcMonthly + '/month at 44 hours/week' : '') + ')') : '';
     return 'Before signing a home care rate sheet in ' + geoLabel + rateNote + ', confirm overtime, weekend, and minimum-visit charges in writing, check ' + licAgency + ' records, and call ' + ombName + ' (' + ombPhone + ').';
   }
-  if (top === 'home-care' && sub === 'agencies') {
+  if (top === 'home-care' && (sub === 'agencies' || /agenc/.test(tl))) {
     const hhNote = cms && cms.hh && cms.hh.scopeCount > 0 ? (' (' + cms.hh.scopeCount + ' CMS-certified home health agencies operate in ' + (cms.hh.isCityMatch ? geoLabel : stateName) + ')') : '';
     return 'Before hiring a home care agency in ' + geoLabel + hhNote + ', verify state licensing and background-check compliance through ' + licAgency + ' and check complaint history with ' + ombName + ' (' + ombPhone + ').';
   }
-  if (top === 'home-care' && sub === 'services') {
+  if (top === 'home-care' && (sub === 'services' || /service/.test(tl))) {
     return 'Before starting in-home personal care or homemaker services in ' + geoLabel + ', get the written task schedule and caregiver-substitution policy from the agency, verify its standing with ' + licAgency + ', and call ' + ombName + ' (' + ombPhone + ') with any quality concerns.';
   }
   return contractLead(topicLabel) + ' in ' + geoLabel + ', review recent inspection histories published by ' + licAgency + ' and call ' + ombName + ' (' + ombPhone + ') to check complaint patterns and resident rights.';
 }
 
-function buildMedicaidAppealSentence(sub, ctx, waiverName) {
+function medicaidSubKey(sub, topicLabel) {
+  const s = String(sub || '').toLowerCase();
+  const tl = String(topicLabel || '').toLowerCase();
+  if (s === 'application' || /application/.test(tl)) return 'application';
+  if (s === 'eligibility' || /eligibility/.test(tl)) return 'eligibility';
+  if (s === 'spend-down' || /spend[- ]?down/.test(tl)) return 'spend-down';
+  if (s === 'home-care-waivers' || /home care waiver/.test(tl)) return 'home-care-waivers';
+  if (s === 'waiver-programs' || /waiver/.test(tl)) return 'waiver-programs';
+  return s;
+}
+
+function buildMedicaidAppealSentence(sub, topicLabel, ctx, waiverName) {
   const { geoLabel, stateName, stateSlug, cc, medicaidProgram, medicaidAgency, medicaidPhone, localOffice } = ctx;
+  const key = medicaidSubKey(sub, topicLabel);
   const stateForProse = stateName === 'District of Columbia' ? 'the District of Columbia' : stateName;
   const so = stateSlug ? STATE_BY_SLUG[stateSlug] : null;
   const enrollHost = hostOf(so && so.medicaid && so.medicaid.enrollmentPage);
@@ -579,29 +596,30 @@ function buildMedicaidAppealSentence(sub, ctx, waiverName) {
     ? fmtUsd(sp27.mmmnaMinJul2026Alaska || 3381.25)
     : (stateSlug === 'hawaii' ? fmtUsd(sp27.mmmnaMinJul2026Hawaii || 3111.25) : fmtUsd(sp27.mmmnaMinJul2026 || 2705));
 
-  if (sub === 'application') {
-    const route = enrollHost ? (medicaidAgency + "'s online portal (" + enrollHost + ')') : (medicaidAgency + ' (' + medicaidPhone + ')');
-    return 'When filing a ' + medicaidProgram + ' application in ' + geoLabel + ', submit documents through ' + route + ' and keep a copy of the confirmation; if a decision is delayed past 45 days or denied, ask ' + localOffice + ' how to request a Medicaid Fair Hearing in ' + stateForProse + '.';
+  if (key === 'application') {
+    const route = enrollHost ? ("the state's official online portal (" + enrollHost + ')') : (medicaidAgency + ' (' + medicaidPhone + ')');
+    return 'When filing ' + aOrAn(medicaidProgram) + ' ' + medicaidProgram + ' application in ' + geoLabel + ', submit documents through ' + route + ' and keep a copy of the confirmation; if a decision is delayed past 45 days or denied, ask ' + localOffice + ' how to request a Medicaid Fair Hearing in ' + stateForProse + '.';
   }
-  if (sub === 'eligibility') {
+  if (key === 'eligibility') {
     return 'If ' + medicaidAgency + ' denies ' + medicaidProgram + ' eligibility in ' + geoLabel + ' over income or asset limits — such as the 2027 federal $3,087/month 300% SSI income cap or ' + stateName + "'s home-equity threshold ($780,000–$1,172,000 federally) — request a written notice and contact " + localOffice + ' to review a Medicaid Fair Hearing in ' + stateForProse + '.';
   }
-  if (sub === 'spend-down') {
-    return 'If a ' + medicaidProgram + ' spend-down calculation in ' + geoLabel + ' disallows medical receipts or spousal allowances (2027 federal MMMNA of ' + mmmnaMin + '–$4,218/month and CSRA of $33,744–$168,720), request a written calculation sheet from ' + medicaidAgency + ' and ask ' + localOffice + ' about filing a Medicaid Fair Hearing in ' + stateForProse + '.';
+  if (key === 'spend-down') {
+    return 'If ' + aOrAn(medicaidProgram) + ' ' + medicaidProgram + ' spend-down calculation in ' + geoLabel + ' disallows medical receipts or spousal allowances (2027 federal MMMNA of ' + mmmnaMin + '–$4,218/month and CSRA of $33,744–$168,720), request a written calculation sheet from ' + medicaidAgency + ' and ask ' + localOffice + ' about filing a Medicaid Fair Hearing in ' + stateForProse + '.';
   }
-  if (sub === 'home-care-waivers') {
+  if (key === 'home-care-waivers') {
     const costNote = hcMonthly ? (' (where CareScout 2025 in-home care averages ' + hcMonthly + '/month)') : '';
-    return 'If ' + medicaidAgency + ' denies or waitlists a ' + waiverName + waiverIdNote + ' home-care assessment in ' + geoLabel + costNote + ', request the written level-of-care determination and contact ' + localOffice + ' to file a Medicaid Fair Hearing in ' + stateForProse + '.';
+    return 'If ' + medicaidAgency + ' denies or waitlists ' + aOrAn(waiverName) + ' ' + waiverName + waiverIdNote + ' home-care assessment in ' + geoLabel + costNote + ', request the written level-of-care determination and contact ' + localOffice + ' to file a Medicaid Fair Hearing in ' + stateForProse + '.';
   }
-  if (sub === 'waiver-programs') {
+  if (key === 'waiver-programs') {
     const costNote = alMonthly ? (' — affecting alternatives to ' + alMonthly + '/month assisted living') : '';
-    return 'When a ' + stateName + ' HCBS waiver slot under ' + waiverName + waiverIdNote + ' is denied, reduced, or terminated in ' + geoLabel + costNote + ', ask ' + medicaidAgency + ' for written appeal rights and call ' + localOffice + ' to prepare a Medicaid Fair Hearing in ' + stateForProse + '.';
+    return 'When ' + aOrAn(stateName) + ' ' + stateName + ' HCBS waiver slot under ' + waiverName + waiverIdNote + ' is denied, reduced, or terminated in ' + geoLabel + costNote + ', ask ' + medicaidAgency + ' for written appeal rights and call ' + localOffice + ' to prepare a Medicaid Fair Hearing in ' + stateForProse + '.';
   }
   return 'If your application or waiver request in ' + geoLabel + ' is delayed or denied, request a written determination notice and contact ' + localOffice + ' to learn how to file a Medicaid Fair Hearing in ' + stateForProse + '.';
 }
 
-function buildMedicaidDualEligibleSentence(sub, ctx, waiverName) {
+function buildMedicaidDualEligibleSentence(sub, topicLabel, ctx, waiverName) {
   const { geoLabel, stateName, stateSlug, cc, costArea, ma, sf, medicaidProgram, shipName, shipPhone } = ctx;
+  const key = medicaidSubKey(sub, topicLabel);
   const abbr = ABBR_BY_SLUG[stateSlug];
   const stSrc = abbr && SOURCED.states ? SOURCED.states[abbr] : null;
   const dsnpCount = ma && ma.snp && typeof ma.snp['D-SNP'] === 'number' ? ma.snp['D-SNP'] : 0;
@@ -612,46 +630,47 @@ function buildMedicaidDualEligibleSentence(sub, ctx, waiverName) {
   const wRec = stateSlug && WAIVERS[stateSlug] && WAIVERS[stateSlug].hc ? WAIVERS[stateSlug].hc : null;
   const waiverIdNote = wRec && wRec.waiverId ? (' (waiver ' + wRec.waiverId + ')') : '';
 
-  if (sub === 'application') {
+  if (key === 'application') {
     const dsnpText = dsnpCount > 0
       ? (' and compare ' + dsnpCount + ' Dual Eligible Special Needs Plans (D-SNPs) in ' + stateName + ' through ' + shipName + ' (' + shipPhone + ')')
       : (' with free coordination help from ' + shipName + ' (' + shipPhone + ')');
     return 'Applicants in ' + geoLabel + ' who already hold Medicare Parts A and B can apply for ' + medicaidProgram + ' as dual-eligibles' + dsnpText + ': Medicare remains primary for medical bills while ' + medicaidProgram + ' covers cost-sharing and custodial care.';
   }
-  if (sub === 'eligibility') {
+  if (key === 'eligibility') {
     const ssNote = avgSs ? (' (where retired workers in ' + stateName + ' averaged ' + fmtUsd(avgSs) + '/month in SSA Dec 2024 data)') : '';
     return 'For ' + geoLabel + ' seniors checking dual Medicare and ' + medicaidProgram + ' eligibility' + ssNote + ', qualifying for both programs lets Medicare pay hospital and doctor claims first while ' + medicaidProgram + ' covers Part B premiums and long-term custodial care.';
   }
-  if (sub === 'spend-down') {
+  if (key === 'spend-down') {
     const suppNote = ssiSupp ? ('; ' + ssiSupp) : '';
-    return 'During a ' + medicaidProgram + ' spend-down in ' + geoLabel + ', dual-eligible Medicare beneficiaries can apply unpaid Medicare deductibles, coinsurance, and Part B premiums toward the spend-down threshold' + suppNote + ', after which ' + medicaidProgram + ' pays remaining cost-sharing and custodial care Medicare excludes.';
+    return 'During ' + aOrAn(medicaidProgram) + ' ' + medicaidProgram + ' spend-down in ' + geoLabel + ', dual-eligible Medicare beneficiaries can apply unpaid Medicare deductibles, coinsurance, and Part B premiums toward the spend-down threshold' + suppNote + ', after which ' + medicaidProgram + ' pays remaining cost-sharing and custodial care Medicare excludes.';
   }
-  if (sub === 'home-care-waivers') {
+  if (key === 'home-care-waivers') {
     const rateNote = hcHourly ? (' (CareScout 2025 ' + costArea + ' median: ' + hcHourly + ')') : '';
     return 'In ' + geoLabel + ', dual-eligible seniors on ' + waiverName + ' rely on Medicare first for intermittent skilled home health visits while ' + medicaidProgram + ' funds ongoing non-medical personal care' + rateNote + ' that Original Medicare does not cover.';
   }
-  if (sub === 'waiver-programs') {
+  if (key === 'waiver-programs') {
     const maNote = maPlans > 0 ? (' (across ' + maPlans + ' Medicare Advantage options or Original Medicare in ' + stateName + ')') : '';
     return 'Dual-eligible ' + geoLabel + ' residents enrolled in ' + medicaidProgram + "'s " + waiverName + waiverIdNote + ' keep Medicare as primary payer for acute hospital and physician care' + maNote + ', while the waiver funds community-based long-term services Medicare excludes.';
   }
   return 'Seniors in ' + geoLabel + ' who qualify for both Medicare and ' + medicaidProgram + ' gain dual-eligible protections while they manage their Medicaid case: Medicare pays first for hospital and doctor care, while ' + medicaidProgram + ' covers premiums, cost-sharing, and long-term custodial services Medicare excludes.';
 }
 
-function buildMedicaidQmbSentence(sub, ctx, waiverName) {
+function buildMedicaidQmbSentence(sub, topicLabel, ctx, waiverName) {
   const { geoLabel, medicaidProgram, medicaidAgency, medicaidPhone } = ctx;
-  if (sub === 'application') {
+  const key = medicaidSubKey(sub, topicLabel);
+  if (key === 'application') {
     return 'While submitting your ' + medicaidProgram + ' application in ' + geoLabel + ', ask ' + medicaidAgency + ' (' + medicaidPhone + ') to screen you for QMB (up to $1,350/month individual / $1,824 couple in 48 states and DC; higher in AK/HI) and SLMB ($1,616 / $2,184) with $10,320 / $15,470 federal resource limits.';
   }
-  if (sub === 'eligibility') {
+  if (key === 'eligibility') {
     return 'Even if your income in ' + geoLabel + ' exceeds full ' + medicaidProgram + ' eligibility thresholds, ask ' + medicaidAgency + ' (' + medicaidPhone + ') about QMB, SLMB, and Qualified Individual (QI, up to $1,816/month single / $2,455 couple federally) Medicare Savings Programs that pay Part B premiums.';
   }
-  if (sub === 'spend-down') {
+  if (key === 'spend-down') {
     return 'Before your ' + geoLabel + ' ' + medicaidProgram + ' spend-down is met each period, check with ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB (federal resource cap $10,320 single / $15,470 couple) can immediately take over your monthly Medicare Part B premium.';
   }
-  if (sub === 'home-care-waivers') {
+  if (key === 'home-care-waivers') {
     return 'While a nurse level-of-care review for ' + waiverName + ' home care is pending in ' + geoLabel + ', ask ' + medicaidAgency + ' (' + medicaidPhone + ') to open QMB or SLMB Medicare Savings Program coverage right away so Medicare Part B premiums and cost-sharing do not drain household cash.';
   }
-  if (sub === 'waiver-programs') {
+  if (key === 'waiver-programs') {
     return 'If ' + waiverName + ' has a waitlist in ' + geoLabel + ', ask ' + medicaidAgency + ' (' + medicaidPhone + ') to enroll you in QMB or SLMB immediately — MSP approval also qualifies you automatically for Medicare Part D Extra Help (LIS) while you wait for a waiver slot.';
   }
   return 'Ask ' + medicaidAgency + ' (' + medicaidPhone + ') whether QMB or SLMB Medicare Savings Program enrollment can also start immediately in ' + geoLabel + ' while a full Medicaid waiver application is pending.';
@@ -1026,7 +1045,7 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
       ' Weighing those ' + geoLabel + ' totals against Social Security, long-term care insurance, ' + medicaidProgram + ', and VA Aid and Attendance ($2,512/month single veteran; $2,978/month married) helps families plan ' + topicLabel + ' sustainably.'
     );
     paras.push(
-      buildCareContractSentence(top, sub, topicLabel, ctx, licAgency, ombName, ombPhone) + ' ' +
+      buildCareContractSentence(top, sub, topicLabel, ctx, licAgency, ombName, ombPhone, insComm, insPhone) + ' ' +
       'Ask every ' + geoLabel + ' provider for written base rates, level-of-care add-ons, medication-management fees, and discharge notice rules for ' + topicLabel + ' before placing a deposit.'
     );
     paras.push(
@@ -1307,7 +1326,7 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'Beyond institutional nursing coverage, ' + geoLabel + ' residents who are ' + action + ' and prefer care at home or in residential settings should ask ' + medicaidAgency + ' (' + medicaidPhone + ') about current enrollment slots for' + (waiverName === 'CHOICES' ? ' ' : ' the ') + waiverName + '. ' +
-      buildMedicaidAppealSentence(sub, ctx, waiverName)
+      buildMedicaidAppealSentence(sub, topicLabel, ctx, waiverName)
     );
     paras.push(
       'Because ' + medicaidProgram + ' caseworkers often allow only 10 to 30 days to send requested verification documents when you are ' + action.replace('their','your') + ' in ' + geoLabel + ', keeping a dated call log with representative names and confirmation numbers protects your filing date. ' +
@@ -1318,8 +1337,8 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
       ' ' + ifGeo + ', you can ask ' + medicaidAgency + ' (' + medicaidPhone + ') or a free legal aid attorney through ' + localOffice + ' about the ' + stateName + ' home-equity cap and estate-recovery hardship waivers.'
     );
     paras.push(
-      buildMedicaidDualEligibleSentence(sub, ctx, waiverName) + ' ' +
-      buildMedicaidQmbSentence(sub, ctx, waiverName) + ' Keeping copies of physician level-of-care certifications and asset statements speeds up renewals under ' + medicaidProgram + ' for ' + people + ' in ' + geoLabel + '. ' + require('./medicaid-local-leads').leadIn(stateSlug, geoLabel, stateName, topicLabel) + ' ' + retroactiveRulesHtml(stateSlug, { geoLabel, stateName, topicLabel, medicaidProgram, medicaidAgency, medicaidPhone }) + '<p>Before submitting ' + filing + ' in ' + geoLabel + ', verify every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — to protect household stability.'
+      buildMedicaidDualEligibleSentence(sub, topicLabel, ctx, waiverName) + ' ' +
+      buildMedicaidQmbSentence(sub, topicLabel, ctx, waiverName) + ' Keeping copies of physician level-of-care certifications and asset statements speeds up renewals under ' + medicaidProgram + ' for ' + people + ' in ' + geoLabel + '. ' + require('./medicaid-local-leads').leadIn(stateSlug, geoLabel, stateName, topicLabel) + ' ' + retroactiveRulesHtml(stateSlug, { geoLabel, stateName, topicLabel, medicaidProgram, medicaidAgency, medicaidPhone }) + '<p>Before submitting ' + filing + ' in ' + geoLabel + ', verify every countable-asset exemption — including burial plots, prepaid irrevocable funeral contracts, and one primary vehicle — to protect household stability.'
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
     const taxesSs = sf && sf.taxesSsNote && !/does not tax|no state income tax|not taxed/i.test(sf.taxesSsNote);
