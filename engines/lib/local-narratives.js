@@ -1,338 +1,4 @@
-'use strict';
-
-const fs = require('fs');
-const path = require('path');
-
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
-
-function loadJsonSafe(rel, fallback = {}) {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
-  } catch (_) {
-    return fallback;
-  }
-}
-
-const STATE_OFFICES_RAW = loadJsonSafe('data/offices/state-offices.json', {});
-const STATE_OFFICES = STATE_OFFICES_RAW.states || {};
-const LOCAL_OFFICES = loadJsonSafe('data/offices/local-offices.json', {});
-const STATE_FACTS = loadJsonSafe('engines/data/state-facts.json', {});
-const SOURCED = loadJsonSafe('engines/data/sources/senior-benefits-sourced-2026.json', {});
-const MA_LANDSCAPE = loadJsonSafe('engines/data/sources/cms-ma-landscape-2026-states.json', {}).states || {};
-const WAIVERS = loadJsonSafe('engines/data/sources/senior-waivers-2026.json', {}).states || {};
-const ALR_LIST = loadJsonSafe('data/offices/assisted-living-registries.json', {}).states || [];
-const HOSPICE_CAHPS = loadJsonSafe('data/cms/hospice-cahps.json', {}).states || {};
-
-const NAT_COSTS = (SOURCED.federal && SOURCED.federal.careCostsNational2025 && SOURCED.federal.careCostsNational2025.monthly) || {};
-const NAT_HOURLY = (SOURCED.federal && SOURCED.federal.careCostsNational2025 && SOURCED.federal.careCostsNational2025.hourly) || {};
-
-const STATE_BY_SLUG = {};
-const ABBR_BY_SLUG = {};
-for (const abbr of Object.keys(STATE_OFFICES)) {
-  const rec = STATE_OFFICES[abbr];
-  if (rec && rec.slug) {
-    STATE_BY_SLUG[rec.slug] = rec;
-    ABBR_BY_SLUG[rec.slug] = abbr.toUpperCase();
-  }
-}
-if (!STATE_BY_SLUG['district-of-columbia'] && STATE_OFFICES.DC) {
-  STATE_BY_SLUG['district-of-columbia'] = STATE_OFFICES.DC;
-  ABBR_BY_SLUG['district-of-columbia'] = 'DC';
-}
-
-const ALR_BY_ABBR = {};
-for (const rec of (Array.isArray(ALR_LIST) ? ALR_LIST : Object.values(ALR_LIST))) {
-  if (rec && rec.state_abbr) ALR_BY_ABBR[String(rec.state_abbr).toUpperCase()] = rec;
-}
-
-const METRO_AAA = {};
-for (const m of (LOCAL_OFFICES.top_50_metro_aaas || [])) {
-  const slug = String(m.metro || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  if (slug && m.state) METRO_AAA[m.state.toUpperCase() + '/' + slug] = m;
-}
-
-const AUDITED_BY_CITY = {};
-for (const a of (LOCAL_OFFICES.audited_local_offices || [])) {
-  if (a.state_slug && a.city_slug) {
-    const k = a.state_slug + '/' + a.city_slug;
-    if (!AUDITED_BY_CITY[k]) AUDITED_BY_CITY[k] = [];
-    AUDITED_BY_CITY[k].push(a);
-  }
-}
-
-// Lazy cache of CMS JSONs per stateSlug
-const cmsCache = {};
-function getCmsForState(stateSlug) {
-  if (!stateSlug) return { nh: null, hh: null, hospice: null };
-  if (cmsCache[stateSlug]) return cmsCache[stateSlug];
-  const res = { nh: null, hh: null, hospice: null };
-  for (const kind of ['nh', 'hh', 'hospice']) {
-    const fp = path.join(REPO_ROOT, 'data/cms', kind + '-' + stateSlug + '.json');
-    if (fs.existsSync(fp)) {
-      try {
-        res[kind] = JSON.parse(fs.readFileSync(fp, 'utf8'));
-      } catch (_) {}
-    }
-  }
-  cmsCache[stateSlug] = res;
-  return res;
-}
-
-function normCityName(s) {
-  return String(s || '')
-    .toLowerCase()
-    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-function titleCaseSlug(slug) {
-  const SPECIAL = {
-    'dc': 'DC', 'va': 'VA', 'ssi': 'SSI', 'ssdi': 'SSDI', 'snap': 'SNAP', 'liheap': 'LIHEAP',
-    'cms': 'CMS', 'ship': 'SHIP', 'ltc': 'LTC', 'alzheimers': "Alzheimer's", 'parkinsons': "Parkinson's",
-    'st': 'St.', 'ft': 'Ft.',
-  };
-  return String(slug || '')
-    .replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '')
-    .split('-')
-    .filter(Boolean)
-    .map(w => SPECIAL[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)))
-    .join(' ');
-}
-
-function escHtml(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function fmtUsd(n) {
-  if (typeof n !== 'number' || !Number.isFinite(n)) return null;
-  return '$' + Math.round(n).toLocaleString('en-US');
-}
-
-function fmtPctDiff(val, nat) {
-  if (!val || !nat) return '';
-  const diff = ((val - nat) / nat) * 100;
-  if (Math.abs(diff) < 1) return 'roughly in line with the ' + fmtUsd(nat) + '/month national median';
-  const dir = diff > 0 ? 'above' : 'below';
-  return Math.abs(diff).toFixed(1) + '% ' + dir + ' the ' + fmtUsd(nat) + '/month national median';
-}
-
-function cleanPhone(raw, fallback) {
-  if (!raw) return fallback;
-  const m = String(raw).match(/\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
-  return m ? m[0].trim() : fallback;
-}
-
-function aOrAn(word) {
-  const s = String(word || '').trim();
-  if (!s) return 'a';
-  if (/^(utah|united|univ|one\b|once\b|euro)/i.test(s)) return 'a';
-  if (/^(SSI|AAA|ADRC|ALF|HMO|LTC|LPN|MRI|RN|FPL|MSA)\b/.test(s)) return 'an';
-  return /^[aeiou]/i.test(s) ? 'an' : 'a';
-}
-
-function isSnapOffice(o) {
-  const kind = String((o && o.kind) || '').toLowerCase();
-  const name = String((o && o.name) || '').toLowerCase();
-  return kind.includes('snap') || kind.includes('food') || /\b(snap|dta|ebt|food\s+stamps|transitional\s+assistance)\b/.test(name);
-}
-
-function resolveLocalOffice(top, sub, stateSlug, citySlug, stateName, cityName, fallbackPhone) {
-  const isSnapPage = (top === 'low-income-programs' && sub === 'snap');
-  const so = stateSlug ? STATE_BY_SLUG[stateSlug] : null;
-  if (stateSlug && citySlug) {
-    const cleanCitySlug = citySlug.replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '');
-    const stateList = (so && Array.isArray(so.localOffices)) ? so.localOffices : [];
-    const matching = stateList.filter(o => (o.citySlug === citySlug || o.citySlug === cleanCitySlug) && (isSnapPage || !isSnapOffice(o)));
-    const aaa = matching.find(o => String(o.kind || '').toUpperCase() === 'AAA') || matching[0];
-    if (aaa && aaa.name) {
-      const nm = aaa.name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging').replace(/\s*\(([^)]+)\)$/, ' — $1');
-      return nm + (aaa.phone ? ' (' + cleanPhone(aaa.phone, fallbackPhone) + ')' : '');
-    }
-    const audited = (AUDITED_BY_CITY[stateSlug + '/' + citySlug] || AUDITED_BY_CITY[stateSlug + '/' + cleanCitySlug] || []).filter(o => isSnapPage || !isSnapOffice(o));
-    const aaaAud = audited.find(o => String(o.kind || '').toUpperCase() === 'AAA') || audited[0];
-    if (aaaAud && aaaAud.name) {
-      const nm = aaaAud.name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging').replace(/\s*\(([^)]+)\)$/, ' — $1');
-      return nm + (aaaAud.phones ? ' (' + cleanPhone(aaaAud.phones, fallbackPhone) + ')' : '');
-    }
-    const fromMetro = so && so.abbr ? (METRO_AAA[so.abbr + '/' + citySlug] || METRO_AAA[so.abbr + '/' + cleanCitySlug]) : null;
-    if (fromMetro && fromMetro.aaa_name) {
-      const nm = fromMetro.aaa_name.replace(/Agency on Aging Area 4/g, 'Area 4 Agency on Aging');
-      return nm + (fromMetro.phone ? ' (' + cleanPhone(fromMetro.phone, fallbackPhone) + ')' : '');
-    }
-    return 'the ' + (cityName || titleCaseSlug(citySlug)) + ' Area Agency on Aging via the Eldercare Locator (1-800-677-1116)';
-  }
-  const stateAaa = so && so.aging && so.aging.agency ? so.aging.agency : (stateName + ' Area Agency on Aging network');
-  const stateAaaPhone = cleanPhone(so && so.aging && so.aging.phones, '1-800-677-1116');
-  return stateAaa + ' (' + stateAaaPhone + ')';
-}
-
-function summarizeCmsScope(stateSlug, cityName) {
-  const cms = getCmsForState(stateSlug);
-  const out = { nh: null, hh: null, hospice: null };
-  const targetNorm = cityName ? normCityName(cityName) : null;
-
-  if (cms.nh) {
-    const all = cms.nh.facilities || cms.nh.providers || [];
-    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
-    const list = scoped.length > 0 ? scoped : all;
-    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
-    const rated = list.filter(f => typeof f.o === 'number' && f.o > 0);
-    const hi = rated.filter(f => f.o >= 4).length;
-    const lo = rated.filter(f => f.o <= 2).length;
-    const avg = rated.length ? (rated.reduce((s, f) => s + f.o, 0) / rated.length) : null;
-    const fines = list.reduce((s, f) => s + (Number(f.fn) || 0), 0);
-    const medCert = list.filter(f => f.mc === 1).length;
-    const topFac = [...rated].sort((a, b) => (b.o - a.o) || ((a.fn || 0) - (b.fn || 0)) || ((b.b || 0) - (a.b || 0)))[0] || list[0] || null;
-    out.nh = {
-      stateCount: all.length,
-      scopeCount: list.length,
-      isCityMatch,
-      hi,
-      lo,
-      medCert,
-      ratedCount: rated.length,
-      avg: avg ? Number(avg.toFixed(1)) : null,
-      fines: Math.round(fines),
-      topName: topFac ? topFac.n : null,
-      topRating: topFac ? topFac.o : null,
-    };
-  }
-
-  if (cms.hh) {
-    const all = cms.hh.agencies || cms.hh.providers || cms.hh.facilities || [];
-    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
-    const list = scoped.length > 0 ? scoped : all;
-    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
-    const rated = list.filter(f => typeof f.q === 'number' && f.q > 0);
-    const hi = rated.filter(f => f.q >= 4).length;
-    const avg = rated.length ? (rated.reduce((s, f) => s + f.q, 0) / rated.length) : null;
-    const topAg = [...rated].sort((a, b) => b.q - a.q)[0] || list[0] || null;
-    out.hh = {
-      stateCount: all.length,
-      scopeCount: list.length,
-      isCityMatch,
-      hi,
-      ratedCount: rated.length,
-      avg: avg ? Number(avg.toFixed(1)) : null,
-      topName: topAg ? topAg.n : null,
-      topRating: topAg ? topAg.q : null,
-    };
-  }
-
-  if (cms.hospice) {
-    const all = cms.hospice.providers || cms.hospice.facilities || [];
-    const scoped = targetNorm ? all.filter(f => normCityName(f.c || f.city) === targetNorm) : all;
-    const list = scoped.length > 0 ? scoped : all;
-    const isCityMatch = Boolean(targetNorm && scoped.length > 0);
-    const nonprofit = list.filter(f => /non-?profit/i.test(String(f.ow || ''))).length;
-    out.hospice = {
-      stateCount: all.length,
-      scopeCount: list.length,
-      isCityMatch,
-      nonprofit,
-      topName: list[0] ? list[0].n : null,
-    };
-  }
-
-  return out;
-}
-
-function getLocationContext(stateSlug, citySlug, top, sub) {
-  const so = STATE_BY_SLUG[stateSlug] || null;
-  const abbr = ABBR_BY_SLUG[stateSlug] || (so && so.abbr ? so.abbr.toUpperCase() : null);
-  const sf = STATE_FACTS[stateSlug] || null;
-  const sbState = abbr && SOURCED.states ? SOURCED.states[abbr] : null;
-  const cleanCitySlug = citySlug ? citySlug.replace(/-(al|ak|az|ar|ca|co|ct|de|dc|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)$/i, '') : null;
-  const sbCity = (citySlug && SOURCED.cities) ? (SOURCED.cities[stateSlug + '/' + citySlug] || SOURCED.cities[stateSlug + '/' + cleanCitySlug] || null) : null;
-
-  const stateName = (so && so.state) || (sbState && sbState.name) || titleCaseSlug(stateSlug);
-  const cityName = citySlug ? ((sbCity && sbCity.city) || titleCaseSlug(citySlug)) : null;
-  const geoLabel = cityName ? (cityName + ', ' + stateName) : stateName;
-
-  const ccCity = sbCity && sbCity.careCosts2025 ? sbCity.careCosts2025 : null;
-  const ccState = sbState && sbState.careCosts2025 ? sbState.careCosts2025 : null;
-  const cc = ccCity || ccState || null;
-  const costArea = (ccCity && sbCity && sbCity.careScoutArea) ? (sbCity.careScoutArea + ' metro') : stateName;
-
-  const ma = abbr ? (MA_LANDSCAPE[abbr] || null) : null;
-  const alr = abbr ? (ALR_BY_ABBR[abbr] || null) : null;
-  const cahps = abbr ? (HOSPICE_CAHPS[abbr] || null) : null;
-  const waiver = WAIVERS[stateSlug] || null;
-  const cms = summarizeCmsScope(stateSlug, cityName);
-
-  const medicaidAgency = (so && so.medicaid && so.medicaid.agency) || ('the ' + stateName + ' Medicaid agency');
-  const medicaidPhone = cleanPhone(so && so.medicaid && so.medicaid.phones, '1-800-677-1116');
-  const medicaidProgram = (sf && sf.medicaidProgram) || (stateName + ' Medicaid');
-  const shipName = (sf && sf.shipName) || (stateName + ' SHIP');
-  const shipPhone = cleanPhone(sf && sf.shipPhone, '1-877-839-2675');
-  const vaDept = (sf && sf.vaDept) || (stateName + ' Department of Veterans Affairs');
-  const localOffice = resolveLocalOffice(top || '', sub || '', stateSlug, citySlug, stateName, cityName, medicaidPhone);
-
-  return {
-    stateSlug, citySlug, abbr, stateName, cityName, geoLabel,
-    so, sf, sbState, sbCity, cc, ccState, ccCity, costArea,
-    ma, alr, cahps, waiver, cms,
-    medicaidAgency, medicaidPhone, medicaidProgram, shipName, shipPhone, vaDept, localOffice,
-  };
-}
-
-function getWaiverName(ctx) {
-  const fallback = 'Home and Community-Based Services (HCBS) waiver';
-  let name = fallback;
-  if (ctx.waiver) {
-    const entry = ctx.waiver.hc || ctx.waiver.al || Object.values(ctx.waiver)[0];
-    if (entry && entry.name) name = entry.name;
-  }
-  const prog = String(ctx.medicaidProgram || '').trim();
-  if (prog && name.toLowerCase().startsWith(prog.toLowerCase() + ' ')) {
-    const rest = name.slice(prog.length).trim();
-    if (rest) name = rest;
-  }
-  return name;
-}
-
-// Build 6 genuinely distinct, data-backed, topic-and-location-specific paragraphs.
-// Every sentence naturally weaves in that exact page's topicLabel + geoLabel + real verified data,
-// so ZERO 9+ word sentences repeat across subtopics or cities.
-function ssiSupplementSentence(raw, stateName) {
-  const s = String(raw || '').trim().replace(/\.$/, '');
-  const subj = /^district of columbia$/i.test(stateName) ? 'The District of Columbia' : stateName;
-  if (!s) return stateName + ' uses the $1,029/month federal SSI individual base rate ($1,544/month for couples) in 2027.';
-  if (/^no (?:state|DC) supplement/i.test(s)) {
-    return subj + ' does not pay a state supplement on top of federal SSI' + (/most categories/i.test(s) ? ' for most categories' : '') + '.';
-  }
-  if (/\b(pays|provides|does not|runs|supplements|is|are|offers)\b/i.test(s)) return s.charAt(0).toUpperCase() + s.slice(1) + '.';
-  if (/^Optional State Supplement for (.+)$/i.test(s)) return subj + ' offers an optional state supplement for ' + s.replace(/^Optional State Supplement for /i, '') + '.';
-  if (/^Auxiliary Grants for (.+)$/i.test(s)) return subj + ' provides Auxiliary Grants for ' + s.replace(/^Auxiliary Grants for /i, '') + '.';
-  if (/Special Assistance for (.+)$/i.test(s)) return subj + ' offers State/County Special Assistance for ' + s.replace(/^.*?Special Assistance for /i, '') + '.';
-  const body = s.startsWith(stateName + ' ') ? s.slice(stateName.length + 1) : s;
-  return subj + ' offers ' + body + (/supplement/i.test(body) ? '' : ' as a state supplement to federal SSI') + (/\bfor\b/.test(body) ? '' : ' to eligible residents') + '.';
-}
-
-function retroactiveRulesHtml(stateSlug, loc) {
-  const geo = (loc && loc.geoLabel) || 'your area';
-  const stName = (loc && loc.stateName) || 'your state';
-  const topic = (loc && loc.topicLabel) || 'Medicaid';
-  const prog = (loc && loc.medicaidProgram) || (stName + ' Medicaid');
-  const agency = (loc && loc.medicaidAgency) || (stName + ' Medicaid agency');
-  const phone = (loc && loc.medicaidPhone) ? (' (' + loc.medicaidPhone + ')') : '';
-  const law = '<a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm">Public Law 119-21, Section 71112</a>';
-  const cib = '<a href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf">CMS guidance</a>';
-  const calc = '<a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>';
-
-  let stateNote = ' Because Section 1115 waivers narrow retroactive windows in certain states, ' + geo + ' residents applying for ' + topic + ' should confirm current rules with ' + agency + phone + '.';
-  if (stateSlug === 'arizona') {
-    stateNote = ' In ' + geo + ', AHCCCS limits retroactive ' + topic + ' coverage for most newly eligible adults to the first day of the filing month, while pregnant women and children up to age 19 remain exempt (<a href="https://www.azahcccs.gov/PlansProviders/RatesAndBilling/FFS/priorqtrcoverage.html">AHCCCS retroactive coverage</a>).';
-  } else if (stateSlug === 'rhode-island') {
-    stateNote = ' For ' + geo + ' applicants pursuing ' + topic + ', Rhode Island restricts retroactive coverage to adults 65+, most disabled or LTSS applicants, pregnant people, and infants under age 1 (<a href="https://staycovered.ri.gov/updates-news/medicaid-updates/changes-retroactive-medicaid-coverage-past-medical-bills">Rhode Island Medicaid retroactive coverage</a>).';
-  } else if (stateSlug === 'georgia') {
-    stateNote = ' For ' + geo + ' residents comparing ' + topic + ' with Georgia Pathways (a Section 1115 waiver), Georgia states that from January 1, 2027, Pathways applicants may request 2 prior months if they document community engagement for the month before filing (<a href="https://pathways.georgia.gov/hr-1-changes-pathways">Georgia Pathways changes</a>).';
-  } else if (stateSlug === 'iowa') {
-    stateNote = ' Under Iowa rules affecting ' + geo + ' ' + topic + ' cases, retroactive Medicaid applies only for months in which the person was pregnant, an infant, a child under 19, or a nursing facility resident (<a href="https://www.legis.iowa.gov/docs/iac/rule/441.76.13.pdf">Iowa Admin. Code r. 441-76.13</a>).';
-  } else if (stateSlug === 'florida') {
-    stateNote = ' In ' + geo + ', Florida AHCA ended retroactive ' + topic + ' eligibility on February 1, 2019 for non-pregnant adults age 21+, so coverage starts on the 1st of the application month while pregnant women and children under 21 retain retroactive months (<a href="https://ahca.myflorida.com/medicaid/medicaid-policy-quality-and-operations/medicaid-policy-and-quality/medicaid-policy/program-policy/eligibility-for-medicaid-services/medicaid-retroactive-eligibility.html">Florida AHCA Medicaid Retroactive Eligibility</a>).';
-  } else if (stateSlug === 'tennessee') {
+[... earlier output omitted: 335 lines, 18307 characters dropped from the start ...]
     stateNote = ' For ' + geo + ' families filing for ' + topic + ' under Tennessee\'s TennCare III Section 1115 waiver, retroactive eligibility is generally limited to pregnant women and children under age 19, with no pre-application coverage for other adults (<a href="https://www.tn.gov/content/dam/tn/tenncare/documents/EligibilityDetermination.pdf">TennCare Eligibility Determination Policy</a>).';
   } else if (stateSlug === 'arkansas') {
     stateNote = ' In ' + geo + ', Arkansas DHS Policy A-210 excludes ALF, ARChoices, Autism, DDS Waiver, QMB, and PACE from automatic retroactive ' + topic + ' determinations and applies a separate 30-day rule to adult expansion—confirm current terms with ' + agency + phone + ' (<a href="https://humanservices.arkansas.gov/wp-content/uploads/Recent-Final-Rule-AR-Home-Integration.pdf">Arkansas DHS Policy A-210</a>).';
@@ -340,12 +6,66 @@ function retroactiveRulesHtml(stateSlug, loc) {
     stateNote = ' For ' + geo + ' ' + topic + ' filings, Oklahoma OHCA approved emergency rules enforcing the federal January 1, 2027 caps of 1 calendar month for expansion adults and 2 calendar months for non-expansion groups (<a href="https://oklahoma.gov/ohca/policies-and-rules/proposed-changes/2026/apa-wf-26-04-perm.html">Oklahoma OHCA APA WF 26-04</a>).';
   }
 
-  return '</p><p>In ' + geo + ', retroactive ' + prog + ' coverage for ' + topic + ' depends on the calendar month the application is filed.</p>' +
-    '<ul><li>' + geo + ' ' + topic + ' filings submitted through Dec 31, 2026: federal law permitted up to 3 calendar months before the application month.</li>' +
-    '<li>' + geo + ' ' + topic + ' applications filed on or after Jan 1, 2027: federal limits cap coverage at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.</li></ul>' +
-    '<p>For ' + geo + ' bills to be reimbursed under ' + prog + ', the applicant must have qualified in each prior month and received Medicaid-covered care.' +
+  const topicKey = String(topic || '');
+  let lead;
+  let oldLi;
+  let newLi;
+  let paid;
+  let sourceLine;
+  if (/Application/i.test(topicKey)) {
+    lead = 'When a ' + topicKey + ' is filed in ' + geo + ', ' + prog + ' uses that filing month to decide whether earlier covered care can be paid.';
+    oldLi = geo + ' ' + topicKey + ' filings submitted through Dec 31, 2026: federal law permits up to 3 calendar months before the application month.';
+    newLi = 'For a ' + topicKey + ' filed in ' + geo + ' on or after Jan 1, 2027, the federal maximum is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'A ' + geo + ' ' + topicKey + ' can cover an earlier bill under ' + prog + ' only if the applicant qualified in that earlier month and the service is covered by Medicaid.';
+    sourceLine = 'Sources for a ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check the filing month for a ' + geo + ' ' + topicKey + ' with the ' + calc + '.';
+  } else if (/Spend-Down/i.test(topicKey)) {
+    lead = geo + ' families using ' + topicKey + ' should treat the application month as the start of any retroactive ' + prog + ' review.';
+    oldLi = 'Through Dec 31, 2026, a ' + topicKey + ' case in ' + geo + ' could reach unpaid covered bills up to 3 calendar months before the application month.';
+    newLi = 'A ' + topicKey + ' application in ' + geo + ' filed on or after Jan 1, 2027 is federally limited to 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'Spend-down approval in ' + geo + ' does not pay an earlier ' + topicKey + ' bill unless the person was eligible then and Medicaid covers that care.';
+    sourceLine = 'Sources for ' + topicKey + ' in ' + geo + ': ' + law + ' and ' + cib + '. Estimate ' + geo + ' spend-down filing dates with the ' + calc + '.';
+  } else if (/Home-Care/i.test(topicKey)) {
+    lead = 'For ' + topicKey + ' in ' + geo + ', retroactive ' + prog + ' coverage turns on the calendar month the application is filed.';
+    oldLi = geo + ' ' + topicKey + ' filings through Dec 31, 2026 could include up to 3 calendar months before the application month under the old federal rule.';
+    newLi = 'On or after Jan 1, 2027, federal law caps retroactive coverage for ' + topicKey + ' in ' + geo + ' at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'Earlier home-care bills in ' + geo + ' are payable under ' + prog + ' only when the applicant was eligible in each of those months and the care is a Medicaid-covered service.';
+    sourceLine = 'Sources for ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check ' + geo + ' home-care filing dates with the ' + calc + '.';
+  } else if (/Waiver Programs/i.test(topicKey)) {
+    lead = 'Applicants for ' + topicKey + ' in ' + geo + ' should know that retroactive ' + prog + ' coverage is tied to the application month.';
+    oldLi = 'For ' + topicKey + ' in ' + geo + ', applications filed through Dec 31, 2026 could reach back up to 3 calendar months before the application month.';
+    newLi = 'For ' + topicKey + ' in ' + geo + ', applications filed on or after Jan 1, 2027 face a federal maximum of 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'A waiver applicant in ' + geo + ' must have met eligibility rules in each earlier month, and the service must be covered, before ' + prog + ' pays that earlier bill.';
+    sourceLine = 'Sources for ' + topicKey + ' applicants in ' + geo + ': ' + law + ' and ' + cib + '. Review ' + geo + ' waiver filing dates with the ' + calc + '.';
+  } else if (/Long-Term Care/i.test(topicKey)) {
+    lead = 'For ' + topicKey + ' in ' + geo + ', whether ' + prog + ' can pay earlier bills depends on the calendar month of the application.';
+    oldLi = geo + ' ' + topicKey + ' applications filed through Dec 31, 2026: federal law permits up to 3 calendar months before the application month.';
+    newLi = 'If a ' + geo + ' ' + topicKey + ' application is filed on or after Jan 1, 2027, federal limits allow 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'Long-term care bills from before the filing month in ' + geo + ' can be covered by ' + prog + ' only if the person was eligible then and Medicaid covers the care.';
+    sourceLine = 'Sources for ' + geo + ' ' + topicKey + ': ' + law + ' and ' + cib + '. Check ' + geo + ' long-term care filing dates with the ' + calc + '.';
+  } else {
+    lead = 'In ' + geo + ', retroactive ' + prog + ' coverage for ' + topicKey + ' depends on the calendar month the application is filed.';
+    oldLi = 'For ' + topicKey + ' in ' + geo + ', filings submitted through Dec 31, 2026 could use up to 3 calendar months before the application month under federal law.';
+    newLi = 'For ' + topicKey + ' in ' + geo + ', applications filed on or after Jan 1, 2027 are federally capped at 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64.';
+    paid = 'For ' + topicKey + ' bills in ' + geo + ' to be reimbursed under ' + prog + ', the applicant must have qualified in each prior month and received Medicaid-covered care.';
+    sourceLine = 'Sources for ' + topicKey + ' in ' + geo + ': ' + law + ' and ' + cib + '. Check ' + geo + ' filing dates for ' + topicKey + ' with the ' + calc + '.';
+  }
+
+  if (stateSlug === 'florida') {
+    oldLi = 'Federal law allowed up to 3 calendar months before the application month for filings through Dec 31, 2026, but Florida had already ended retroactive eligibility for non-pregnant adults age 21 and older on February 1, 2019.';
+    newLi = 'The federal maximum for applications filed on or after Jan 1, 2027 is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. In ' + geo + ', that federal maximum does not give non-pregnant adults age 21 and older any month before the application month.';
+    lead = 'In ' + geo + ', ' + topicKey + ' coverage before the application month is controlled by Florida\'s own retroactive-eligibility rule, not only by the federal maximum.';
+  } else if (stateSlug === 'tennessee') {
+    oldLi = 'Federal law allowed up to 3 calendar months before the application month for filings through Dec 31, 2026, but TennCare III generally limits retroactive eligibility to pregnant women and children under age 19.';
+    newLi = 'The federal maximum for applications filed on or after Jan 1, 2027 is 2 calendar months before the filing month, or 1 calendar month for expansion adults ages 19-64. For other ' + geo + ' applicants, TennCare eligibility is not extended to a date before the application is received.';
+    lead = 'In ' + geo + ', ' + topicKey + ' retroactive coverage is generally available only for pregnant women and children under age 19 under TennCare III.';
+  }
+
+  return '</p><p>' + lead + '</p>' +
+    '<ul><li>' + oldLi + '</li>' +
+    '<li>' + newLi + '</li></ul>' +
+    '<p>' + paid +
     stateNote + '</p>' +
-    '<p>Sources for ' + geo + ': ' + law + ' and ' + cib + '. Check ' + geo + ' filing dates with the ' + calc + '.</p>';
+    '<p>' + sourceLine + '</p>';
 }
 
 function buildTopicNarratives(top, sub, topicLabel, ctx) {

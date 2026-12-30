@@ -73,9 +73,9 @@ function restoreUtility(file, topic) {
   const m = html.match(/<p>[^<]*Apply promptly when nursing home care begins:[\s\S]*?<\/p>/);
   if (m) note = m[0];
   const noteText = 'Apply promptly when nursing home care begins. Retroactive Medicaid depends on the application date.</p>' +
-    '<ul><li>Applications filed through Dec 31, 2026: up to 3 calendar months before the application month.</li>' +
-    '<li>Filed on or after Jan 1, 2027: 2 calendar months before the application month for seniors and nursing home applicants.</li></ul>' +
-    '<p>The person must have been eligible in each earlier month, and the care must be covered by Medicaid. Some states limit retroactive coverage under a Section 1115 waiver. Sources: <a href="' + LAW + '">Public Law 119-21, Section 71112</a> and <a href="' + CIB + '">CMS guidance</a>. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
+    '<ul><li>A nursing home Medicaid application filed through Dec 31, 2026 can reach up to 3 calendar months before the application month.</li>' +
+    '<li>A nursing home Medicaid application filed on or after Jan 1, 2027 can reach 2 calendar months before the application month for seniors and nursing home applicants.</li></ul>' +
+    '<p>Earlier nursing home bills can be paid only if the person was eligible in each earlier month, and the care must be covered by Medicaid. Some states limit nursing home retroactive coverage under a Section 1115 waiver. Nursing home sources: <a href="' + LAW + '">Public Law 119-21, Section 71112</a> and <a href="' + CIB + '">CMS guidance</a>. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.';
   if (note) {
     html = html.replace(note, '');
   }
@@ -246,3 +246,94 @@ if (fs.existsSync(indexPath)) {
   fs.writeFileSync(indexPath, idx);
   console.log('[audit] sitemap index lastmods updated');
 }
+
+// Shared binder product name and shared 50-state work-requirement table.
+(function syncSharedSources() {
+  const binder = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/binder-product.json'), 'utf8'));
+  const label = binder.name + ' (' + binder.priceNote + ')';
+  const pages = [
+    'medicaid/2027-changes/index.html',
+    'medicaid/work-requirements/index.html',
+    'medicaid/retroactive-coverage/index.html',
+  ];
+  let binderUpdates = 0;
+  for (const rel of pages) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) continue;
+    let html = fs.readFileSync(fp, 'utf8');
+    const safeLabel = label.replace(/&/g, '&amp;');
+    const next = html.replace(/(<a href="\/senior-benefits-binder\/" class="m27-link">)([^<]*)(<\/a>)/g, function(_, a, _b, c) { return a + safeLabel + c; });
+    if (next !== html) {
+      fs.writeFileSync(fp, next);
+      binderUpdates++;
+    }
+  }
+  console.log('[audit] binder product name synced', binderUpdates, label);
+
+  const states = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/medicaid-2027-states.json'), 'utf8'));
+  const work = path.join(ROOT, 'medicaid/work-requirements/index.html');
+  let html = fs.readFileSync(work, 'utf8');
+  const encoded = JSON.stringify(states);
+  const next = html.replace(/var STATES = \{[\s\S]*?\};/, 'var STATES = ' + encoded + ';');
+  if (next !== html) fs.writeFileSync(work, next);
+  html = fs.readFileSync(work, 'utf8');
+  const nd = states.ND && states.ND.portalUrl;
+  if (nd) {
+    html = html.replace(/https:\/\/apps\.nd\.gov\/dhs\/sp\//g, nd);
+    fs.writeFileSync(work, html);
+  }
+  console.log('[audit] state table synced from data/medicaid-2027-states.json');
+})();
+
+(function addTopPageGuideLinks() {
+  const targets = [
+    ['index.html', '/medicaid/2027-changes/', 'See the <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> guide for work requirements, retroactive coverage, and 6-month renewals.'],
+    ['senior-financial-assistance/index.html', '/medicaid/2027-changes/', 'If you also use Medicaid, read the <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> guide before a renewal or a new application.'],
+    ['senior-discounts/index.html', '/medicaid/2027-changes/', 'Some discounts depend on Medicaid. The <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> guide explains the 2027 work, renewal, and retroactive-coverage rules.'],
+    ['low-income-programs/california/index.html', '/medicaid/2027-changes/', 'California Medi-Cal applicants should also read <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> and check <a href="/medicaid/work-requirements/">Medicaid work requirements by state</a>.'],
+    ['low-income-programs/north-carolina/index.html', '/medicaid/2027-changes/', 'North Carolina Medicaid applicants should also read <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> and check <a href="/medicaid/work-requirements/">Medicaid work requirements by state</a>.'],
+    ['home-care/cost/new-york/rochester/index.html', '/medicaid/retroactive-coverage/', 'If Medicaid may pay for earlier home-care bills, use the <a href="/medicaid/retroactive-coverage/">Medicaid retroactive coverage 2027</a> calculator.'],
+    ['low-income-programs/snap/california/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/ohio/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/south-carolina/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/pennsylvania/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/north-carolina/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/wisconsin/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/washington/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/massachusetts/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/snap/index.html', '/medicaid/work-requirements/', 'SNAP rules are separate from Medicaid. For the 2027 Medicaid work rule, see <a href="/medicaid/work-requirements/">Medicaid work requirements 2027</a>.'],
+    ['low-income-programs/housing-assistance/california/index.html', '/medicaid/2027-changes/', 'Housing help is separate from Medicaid. The <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> guide covers work requirements, renewals, and retroactive coverage.'],
+    ['low-income-programs/housing-assistance/texas/index.html', '/medicaid/2027-changes/', 'Housing help is separate from Medicaid. The <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> guide covers work requirements, renewals, and retroactive coverage.'],
+    ['low-income-programs/housing-assistance/north-carolina/index.html', '/medicaid/2027-changes/', 'Housing help is separate from Medicaid. The <a href="/medicaid/2027-changes/">Medicaid changes 2027</a> guide covers work requirements, renewals, and retroactive coverage.'],
+    ['providers/rehabilitation-centers/index.html', '/medicaid/retroactive-coverage/', 'If Medicaid may cover earlier rehab or nursing bills, check <a href="/medicaid/retroactive-coverage/">Medicaid retroactive coverage 2027</a>.'],
+    ['senior-financial-assistance/index.html', '/medicaid/work-requirements/', 'For exemptions from the 2027 rule, use the <a href="/medicaid/work-requirements/">Medicaid work requirements</a> guide.'],
+  ];
+  let added = 0;
+  for (const [rel, href, sentence] of targets) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) continue;
+    let html = fs.readFileSync(fp, 'utf8');
+    const mainStart = html.indexOf('<main');
+    const mainEnd = html.indexOf('</main>');
+    if (mainStart < 0 || mainEnd < 0) continue;
+    const main = html.slice(mainStart, mainEnd);
+    if (main.includes('data-top-guide-link="' + href + '"')) continue;
+    if (main.includes('href="' + href + '"') && rel !== 'senior-financial-assistance/index.html') continue;
+    const snippet = '\n    <p data-top-guide-link="' + href + '">' + sentence + '</p>\n';
+    const intro = html.indexOf('<div class="intro-text">', mainStart);
+    let insertAt = -1;
+    if (intro >= 0 && intro < mainEnd) {
+      const close = html.indexOf('</div>', intro);
+      if (close > 0 && close < mainEnd) insertAt = close + 6;
+    }
+    if (insertAt < 0) {
+      const h1 = html.indexOf('</h1>', mainStart);
+      if (h1 > 0 && h1 < mainEnd) insertAt = h1 + 5;
+    }
+    if (insertAt < 0) continue;
+    html = html.slice(0, insertAt) + snippet + html.slice(insertAt);
+    fs.writeFileSync(fp, html);
+    added++;
+  }
+  console.log('[audit] top-page guide links added', added);
+})();
