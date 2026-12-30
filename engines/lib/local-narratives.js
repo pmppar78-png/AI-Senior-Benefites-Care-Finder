@@ -138,6 +138,29 @@ function cleanPhone(raw, fallback) {
   return m ? m[0].trim() : fallback;
 }
 
+function insuranceRegulatorPhone(sf) {
+  const phone = cleanPhone(sf && sf.insuranceCommissionerPhone, '');
+  if (phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '') === '8006771116') return '';
+  return phone;
+}
+
+function insuranceRegulatorClause(sf, stateName, kind) {
+  const agency = (sf && sf.insuranceCommissioner) ? sf.insuranceCommissioner : (stateName + ' Department of Insurance');
+  const phone = insuranceRegulatorPhone(sf);
+  const prefixes = {
+    regulated: 'regulated by the ',
+    check: 'through ',
+    contact: 'Contact the ',
+    review: 'with the '
+  };
+  if (phone) return prefixes[kind] + agency + ' (' + phone + ')';
+  // The regulator itself oversees insurance; its website is only a contact channel.
+  if (kind === 'regulated') return 'regulated by the ' + agency;
+  const website = 'through the ' + agency + (agency.endsWith('s') ? "' website" : "'s website");
+  if (kind === 'contact') return 'Get help ' + website;
+  return website;
+}
+
 function contractLead(label) {
   const raw = String(label || '');
   const key = raw.toLowerCase();
@@ -525,8 +548,6 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
   const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health facility licensing division');
   const ombName = alr && alr.ombudsman_program_name ? alr.ombudsman_program_name : (stateName + ' Long-Term Care Ombudsman');
   const ombPhone = cleanPhone(alr && alr.ombudsman_phone, '1-800-677-1116');
-  const insComm = (sf && sf.insuranceCommissioner) ? sf.insuranceCommissioner : (stateName + ' Department of Insurance');
-  const insPhone = cleanPhone(sf && sf.insuranceCommissionerPhone, '1-800-677-1116');
   const apsPhone = cleanPhone(sf && sf.apsHotline, '1-800-677-1116');
 
   const nhMonthly = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate) : null;
@@ -652,7 +673,7 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
   // Paragraph 3: Topic-specific State Oversight, Waiver, or Regulatory Protection
   if (top === 'medicare' || top === 'prescription-assistance') {
     paras.push(
-      'When comparing ' + topicLabel + ' in ' + geoLabel + ', insurer rate filings and consumer protections are regulated by the ' + insComm + ' (' + insPhone + '), while ' + shipName + ' (' + shipPhone + ') provides free, unbiased plan reviews.' +
+      'When comparing ' + topicLabel + ' in ' + geoLabel + ', insurer rate filings and consumer protections are ' + insuranceRegulatorClause(sf, stateName, 'regulated') + ', while ' + shipName + ' (' + shipPhone + ') provides free, unbiased plan reviews.' +
       ' Lower-income ' + geoLabel + ' enrollees reviewing ' + topicLabel + ' should also check ' + medicaidProgram + ' Medicare Savings Programs (QMB/SLMB) through ' + medicaidAgency + ' (' + medicaidPhone + ').'
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
@@ -696,7 +717,7 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'Standard ' + topicLabel + ' coverage under Medicare Part A, Part B ($209.40/month standard premium and $292 deductible in 2027), and Part D is not means-tested in ' + geoLabel + ' and requires no financial asset screening. ' +
-      'For free, non-commissioned ' + topicLabel + ' plan comparisons in ' + geoLabel + ', contact ' + shipName + ' (' + shipPhone + '), or check Medigap rate filings and consumer protections through ' + insComm + ' (' + insPhone + ').'
+      'For free, non-commissioned ' + topicLabel + ' plan comparisons in ' + geoLabel + ', contact ' + shipName + ' (' + shipPhone + '), or check Medigap rate filings and consumer protections ' + insuranceRegulatorClause(sf, stateName, 'check') + '.'
     );
     paras.push(
       'Under the 2027 Medicare Part D $2,400 annual out-of-pocket prescription cap, ' + geoLabel + ' enrollees reviewing ' + topicLabel + ' can also elect the Medicare Prescription Payment Plan to spread high early-year copays into predictable monthly bills. ' +
@@ -923,8 +944,6 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
   const licAgency = alr && alr.licensing_agency ? alr.licensing_agency : (stateName + ' health facility licensing division');
   const ombName = alr && alr.ombudsman_program_name ? alr.ombudsman_program_name : (stateName + ' Long-Term Care Ombudsman');
   const ombPhone = cleanPhone(alr && alr.ombudsman_phone, '1-800-677-1116');
-  const insComm = (sf && sf.insuranceCommissioner) ? sf.insuranceCommissioner : (stateName + ' Department of Insurance');
-  const insPhone = cleanPhone(sf && sf.insuranceCommissionerPhone, '1-800-677-1116');
   const apsPhone = cleanPhone(sf && sf.apsHotline, '1-800-677-1116');
 
   const nhMonthly = cc && cc.nursingHomeSemiPrivate ? fmtUsd(cc.nursingHomeSemiPrivate) : null;
@@ -1065,7 +1084,7 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
   // Paragraph 3: Topic-specific State Oversight, Waiver, or Regulatory Protection
   if (top === 'medicare' || top === 'prescription-assistance') {
     paras.push(
-      'When comparing ' + topicInProse + ' in ' + geoLabel + ', insurer rate filings and consumer protections are regulated by the ' + insComm + ' (' + insPhone + '), while ' + shipName + ' (' + shipPhone + ') provides free, unbiased plan reviews.' +
+      'When comparing ' + topicInProse + ' in ' + geoLabel + ', insurer rate filings and consumer protections are ' + insuranceRegulatorClause(sf, stateName, 'regulated') + ', while ' + shipName + ' (' + shipPhone + ') provides free, unbiased plan reviews.' +
       ' Lower-income ' + geoLabel + ' enrollees reviewing ' + topicInProse + ' should also check ' + medicaidProgram + ' Medicare Savings Programs (QMB/SLMB) through ' + medicaidAgency + ' (' + medicaidPhone + ').'
     );
   } else if (top === 'social-security' || top === 'disability-benefits') {
@@ -1109,7 +1128,7 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
     );
     paras.push(
       'Standard coverage under Medicare Part A, Part B ($209.40/month standard premium and $292 deductible in 2027), and Part D is not means-tested in ' + geoLabel + ' and requires no financial asset screening. ' +
-      'For free, non-commissioned counseling about ' + topicInProse + ' in ' + geoLabel + ', contact ' + shipName + ' (' + shipPhone + '), or check Medigap rate filings and consumer protections through ' + insComm + ' (' + insPhone + ').'
+      'For free, non-commissioned counseling about ' + topicInProse + ' in ' + geoLabel + ', contact ' + shipName + ' (' + shipPhone + '), or check Medigap rate filings and consumer protections ' + insuranceRegulatorClause(sf, stateName, 'check') + '.'
     );
     paras.push(
       'Under the 2027 Medicare Part D $2,400 annual out-of-pocket prescription cap, ' + geoLabel + ' enrollees reviewing ' + topicInProse + ' can also elect the Medicare Prescription Payment Plan to spread high early-year copays into predictable monthly bills. ' +
@@ -1478,7 +1497,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
     { q: 'Where can ' + geoLabel + ' seniors get free civil legal aid in 2026?', a: 'Older Americans Act Title III-B funds free ' + tag + ' civil legal counseling for adults age 60+ in ' + geoLabel + ' regardless of income; contact ' + localOffice + ' for your local legal aid provider.' },
     { q: 'How do I report suspected elder abuse or financial exploitation in ' + geoLabel + '?', a: 'Call ' + stateName + ' Adult Protective Services at ' + apsPhone + ' to report suspected abuse or exploitation in ' + geoLabel + '; for facility-related ' + tag + ' concerns, also reach ' + ombName + ' (' + ombPhone + ').' },
     { q: 'What estate planning documents should ' + geoLabel + ' seniors put in place early?', a: 'For ' + tag + ' in ' + geoLabel + ', ' + stateName + ' elder law attorneys typically recommend a durable financial power of attorney, healthcare proxy, living will, and beneficiary review ahead of any ' + medicaidProgram + ' 60-month look-back.' },
-    { q: 'Who regulates long-term care insurance and senior financial disputes in ' + stateName + '?', a: 'Contact the ' + (sf && sf.insuranceCommissioner ? sf.insuranceCommissioner : (stateName + ' Department of Insurance')) + ' (' + cleanPhone(sf && sf.insuranceCommissionerPhone, '1-800-677-1116') + ') for ' + tag + ' policy disputes in ' + geoLabel + ', or ' + shipName + ' (' + shipPhone + ') for Medicare appeals.' },
+    { q: 'Who regulates long-term care insurance and senior financial disputes in ' + stateName + '?', a: insuranceRegulatorClause(sf, stateName, 'contact') + ' for ' + tag + ' policy disputes in ' + geoLabel + ', or ' + shipName + ' (' + shipPhone + ') for Medicare appeals.' },
   ];
 }
 
@@ -1597,7 +1616,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   // long-term-care
   return [
     { title: 'Map 3-to-5-year ' + costArea + ' care costs', description: (alM && nhM ? ('Use CareScout 2025 medians for ' + costArea + ' (' + alM + '/month assisted living; ' + nhM + '/month semi-private nursing home) to project realistic private-pay needs in ' + geoLabel + '.') : ('Request written 2026 rate schedules from local ' + geoLabel + ' home care, assisted living, and skilled nursing providers to map multi-year costs.')) },
-    { title: 'Verify LTC insurance rules with ' + stateName + ' regulators', description: 'Review policy inflation riders, elimination periods, and Partnership asset protection with the ' + (sf && sf.insuranceCommissioner ? sf.insuranceCommissioner : (stateName + ' Department of Insurance')) + ' (' + cleanPhone(sf && sf.insuranceCommissionerPhone, '1-800-677-1116') + ') for ' + geoLabel + ' residents.' },
+    { title: 'Verify LTC insurance rules with ' + stateName + ' regulators', description: 'Review policy inflation riders, elimination periods, and Partnership asset protection ' + insuranceRegulatorClause(sf, stateName, 'review') + ' for ' + geoLabel + ' residents.' },
     { title: 'Compare ' + medicaidProgram + ' & CMS facility ratings in ' + geoLabel, description: 'Confirm 2027 ' + medicaidProgram + ' ($3,087/month cap) and ' + waiverName + ' rules via ' + medicaidAgency + ' (' + medicaidPhone + ')' + (cms.nh ? (' alongside ' + cms.nh.scopeCount + ' CMS-certified nursing facilities in ' + (cms.nh.isCityMatch ? cityName : stateName) + '.') : '.') },
     { title: 'Consult ' + geoLabel + ' Ombudsman & local AAA before signing', description: 'Contact ' + localOffice + ' for free long-term care options counseling and ' + ombName + ' (' + ombPhone + ') to check facility complaint histories in ' + geoLabel + '.' },
   ];
