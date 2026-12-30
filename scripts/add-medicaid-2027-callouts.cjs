@@ -77,18 +77,28 @@ function stateWorkPhrase(stSlug, stateName, geo) {
   if (!rec) {
     return 'For ' + place + ', starting January 1, 2027, non-exempt expansion adults ages 19-64 face an 80-hour monthly work or $580 income rule and 6-month renewals';
   }
-  return 'For ' + place + ', the 50-state work-requirement table lists ' + rec.name + ' as ' + rec.status;
+  return place + ' is listed as ' + rec.status + ' for the 2027 Medicaid work requirement';
 }
 
 function stateRetroPhrase(stSlug, geo, agency, kind) {
-  const page = kind || 'Medicaid';
-  if (stSlug === 'florida') return 'On ' + page + ' pages for ' + geo + ', Florida ended retroactive Medicaid in 2019 for non-pregnant adults 21+, so those ' + geo + ' adults start on the 1st of the filing month.';
-  if (stSlug === 'tennessee') return 'On ' + page + ' pages for ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under 19.';
-  if (stSlug === 'arizona') return 'On ' + page + ' pages for ' + geo + ', Arizona AHCCCS limits retroactive coverage for most newly eligible adults to the 1st of the application month.';
-  if (stSlug === 'iowa') return 'On ' + page + ' pages for ' + geo + ', Iowa limits retroactive Medicaid to pregnant women, infants, children under 19, and nursing facility residents.';
-  if (stSlug === 'rhode-island') return 'On ' + page + ' pages for ' + geo + ', Rhode Island limits retroactive coverage mainly to adults 65+, disabled or LTSS applicants, pregnant people, and infants.';
-  if (stSlug === 'arkansas') return 'On ' + page + ' pages for ' + geo + ', Arkansas DHS Policy A-210 excludes several waiver categories from automatic retroactive review; confirm current rules with ' + agency + '.';
-  return 'On ' + page + ' pages for ' + geo + ', confirm any state waiver limits with ' + agency + '.';
+  const labels = {
+    application: 'Medicaid applications',
+    'spend-down': 'Medicaid spend-down',
+    eligibility: 'Medicaid eligibility',
+    'home-care-waivers': 'home-care waivers',
+    'waiver-programs': 'Medicaid waivers',
+    'nursing-homes': 'nursing home Medicaid',
+    'medicaid-planning': 'Medicaid planning',
+    'ltc-general': 'long-term care',
+  };
+  const page = labels[kind] || 'Medicaid';
+  if (stSlug === 'florida') return 'For ' + page + ' in ' + geo + ', Florida ended retroactive Medicaid in 2019 for non-pregnant adults 21 and older, so those adults start coverage on the 1st of the filing month.';
+  if (stSlug === 'tennessee') return 'For ' + page + ' in ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under 19.';
+  if (stSlug === 'arizona') return 'For ' + page + ' in ' + geo + ', Arizona AHCCCS limits retroactive coverage for most newly eligible adults to the 1st of the application month.';
+  if (stSlug === 'iowa') return 'For ' + page + ' in ' + geo + ', Iowa limits retroactive Medicaid to pregnant women, infants, children under 19, and nursing facility residents.';
+  if (stSlug === 'rhode-island') return 'For ' + page + ' in ' + geo + ', Rhode Island limits retroactive coverage mainly to adults 65 and older, disabled or long-term care applicants, pregnant people, and infants.';
+  if (stSlug === 'arkansas') return 'For ' + page + ' in ' + geo + ', Arkansas DHS Policy A-210 excludes several waiver categories from automatic retroactive review, so confirm current rules with ' + agency + '.';
+  return 'For ' + page + ' in ' + geo + ', confirm any state waiver limits with ' + agency + '.';
 }
 
 function buildCallout(kind, rel) {
@@ -132,9 +142,9 @@ function buildCallout(kind, rel) {
     'ltc-general': 'long-term care',
   })[kind] || 'Medicaid';
   const stateLimit = stateSlug === 'florida'
-    ? 'On the ' + kindLabel + ' page for ' + geo + ', Florida ended retroactive Medicaid on February 1, 2019 for non-pregnant adults age 21 and older, so coverage for those adults in ' + geo + ' begins on the first day of the application month. On this ' + kindLabel + ' page for ' + geo + ', pregnant women and children under 21 keep retroactive eligibility.'
+    ? 'For ' + kindLabel + ' in ' + geo + ', Florida ended retroactive Medicaid on February 1, 2019 for non-pregnant adults age 21 and older, so coverage for those adults begins on the first day of the application month. Pregnant women and children under 21 in ' + geo + ' keep retroactive eligibility.'
     : stateSlug === 'tennessee'
-      ? 'On the ' + kindLabel + ' page for ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under age 19. For other applicants, eligibility is not extended to a date before the application is received.'
+      ? 'For ' + kindLabel + ' in ' + geo + ', TennCare III generally limits retroactive coverage to pregnant women and children under age 19. For other ' + geo + ' applicants, eligibility is not extended to a date before the application is received.'
       : '';
 
   function cta(kindLabel) {
@@ -143,15 +153,15 @@ function buildCallout(kind, rel) {
 
   if (kind === 'application') {
     if (restrictedAdult) {
-      return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? ' + stateLimit + ' For ' + kindLabel + ' filings, the federal maximum is separate: filings through Dec 31, 2026 could reach back 3 calendar months, and filings from Jan 1, 2027 are capped at 2 calendar months for seniors 65+ and 1 month for expansion adults, but that maximum does not restore months ' + stateName + ' does not cover.' + cta('Medicaid applications');
+      return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? ' + stateLimit + ' For ' + geo + ' ' + kindLabel + ' filings, the federal maximum is separate: filings through Dec 31, 2026 can reach back 3 calendar months, and filings from Jan 1, 2027 are capped at 2 calendar months for seniors 65+ and 1 month for expansion adults, but that maximum does not restore months ' + stateName + ' does not cover.' + cta('Medicaid applications');
     }
-    return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? Applications submitted in ' + geo + ' through Dec 31, 2026 could reach back 3 calendar months, whereas ' + geo + ' filings from Jan 1, 2027 cap federal retroactive coverage at 2 calendar months for seniors 65+ and 1 month for expansion adults. ' + retroNote + cta('Medicaid applications');
+    return 'Filing ' + articleFor(geo) + ' ' + geo + ' Medicaid application? Applications submitted in ' + geo + ' through Dec 31, 2026 can reach back 3 calendar months, whereas ' + geo + ' filings from Jan 1, 2027 cap federal retroactive coverage at 2 calendar months for seniors 65+ and 1 month for expansion adults. ' + retroNote + cta('Medicaid applications');
   }
   if (kind === 'spend-down') {
     if (restrictedAdult) {
       return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? ' + stateLimit + ' Do not count on the federal maximum of 2 prior calendar months for a non-pregnant adult in ' + geo + '.' + cta('spend-down filings');
     }
-    return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? In ' + geo + ', applications filed through Dec 31, 2026 allowed up to 3 prior calendar months, while Jan 1, 2027 filings cap federal retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + cta('spend-down filings');
+    return 'Planning ' + articleFor(geo) + ' ' + geo + ' Medicaid spend-down? In ' + geo + ', applications filed through Dec 31, 2026 allow up to 3 prior calendar months, while Jan 1, 2027 filings cap federal retroactive coverage at 2 months for seniors and disabled residents (1 month for expansion adults). ' + retroNote + cta('spend-down filings');
   }
   if (kind === 'eligibility') {
     return '2027 ' + geo + ' Medicaid update: ' + workNote + ', while ' + geo + ' seniors 65+ and Medicare enrollees are exempt from the work rule. Confirm ' + geo + ' details with ' + agency + ph + ', or review the <a href="/medicaid/2027-changes/">2027 Medicaid changes</a> and <a href="/medicaid/work-requirements/">work requirements guide</a> for ' + geo + ' eligibility.';

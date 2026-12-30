@@ -149,12 +149,14 @@ function stampDate(html) {
 
 
 function unescapeRules(html) {
-  if (!html.includes('retroactive coverage calculator&lt;/a&gt;.')) return html;
-  return html.replace(/&lt;\/p&gt;&lt;p&gt;(?:Retroactive Medicaid depends|In [^&<]+, retroactive )[\s\S]*?retroactive coverage calculator&lt;\/a&gt;\.(?:&lt;\/p&gt;&lt;p&gt;)?/g, (chunk) => {
-    return chunk
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"');
+  if (!html.includes('&lt;/p&gt;') && !html.includes('&lt;li') && !html.includes('&lt;a ')) return html;
+  // Narrative HTML is escaped by the generator. Decode escaped tags regardless of the opening sentence.
+  return html.replace(/&lt;(\/?)(p|ul|ol|li|a)\b([\s\S]*?)&gt;/g, (chunk, close, tag, attrs) => {
+    const decodedAttrs = attrs
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&');
+    return '<' + close + tag + decodedAttrs + '>';
   });
 }
 
@@ -336,4 +338,59 @@ if (fs.existsSync(indexPath)) {
     added++;
   }
   console.log('[audit] top-page guide links added', added);
+})();
+
+
+// Round 4: restore the application-hub binder card and clickable federal source links.
+(function restoreApplicationHubCard() {
+  const fp = path.join(ROOT, 'medicaid/application/index.html');
+  if (!fs.existsSync(fp)) return;
+  let html = fs.readFileSync(fp, 'utf8');
+  const LAW = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
+  const CIB = 'https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf';
+  html = html.replace(
+    'Medicaid application sources: Public Law 119-21, Section 71112, and CMS guidance. Check dates with the retroactive coverage calculator.',
+    'Medicaid application sources: <a href="' + LAW + '">Public Law 119-21, Section 71112</a> and <a href="' + CIB + '">CMS guidance</a>. Check dates with the <a href="/medicaid/retroactive-coverage/">retroactive coverage calculator</a>.'
+  );
+  const card = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable 2026 senior benefits application binder">\n      <h3>Keep Your Medicaid Paperwork &amp; 60-Month Look-Back Organized</h3>\n      <p class="binder-copy">Most first-time Medicaid delays happen over a missing bank statement or a missed 10-day verification deadline. Our $24 printable 16-page Senior Benefits Binder includes the 2026 federal limit tables, an account-by-account 60-month look-back log, and plain-English appeal templates you can print at home.</p>\n      <a class="binder-cta" href="/senior-benefits-binder/">See What\'s Inside the $24 Binder &rarr;</a>\n    </aside>\n<!-- sitewide-binder-cta-end -->\n';
+  const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i);
+  if (main && !main[0].includes('Keep Your Medicaid Paperwork')) {
+    if (html.includes('<section class="section hub-faq-section">')) {
+      html = html.replace('<section class="section hub-faq-section">', card + '    <section class="section hub-faq-section">');
+    } else {
+      html = html.replace('</main>', card + '  </main>');
+    }
+  }
+  fs.writeFileSync(fp, html);
+  console.log('[audit] application hub binder and source links restored');
+})();
+
+// Round 4: lowercase capitalized topic labels in paragraph and list text.
+(function lowercaseTopicLabels() {
+  const files = [];
+  walk(ROOT, files);
+  const labels = [
+    ['Medicaid Application', 'Medicaid application'],
+    ['Medicaid Eligibility', 'Medicaid eligibility'],
+    ['Medicaid Spend-Down', 'Medicaid spend-down'],
+    ['Home-Care Waivers', 'home-care waivers'],
+    ['Waiver Programs', 'waiver programs'],
+  ];
+  let pages = 0;
+  for (const file of files) {
+    let html = fs.readFileSync(file, 'utf8');
+    const orig = html;
+    html = html.replace(/<(p|li|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, (block) => {
+      return block.replace(/>([^<]*)</g, (m, text) => {
+        let next = text;
+        for (const [a, b] of labels) next = next.split(a).join(b);
+        return '>' + next + '<';
+      });
+    });
+    if (html !== orig) {
+      fs.writeFileSync(file, html);
+      pages++;
+    }
+  }
+  console.log('[audit] mid-sentence topic labels lowercased on', pages, 'pages');
 })();

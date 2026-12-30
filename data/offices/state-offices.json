@@ -2465,8 +2465,8 @@
       "snap": {
         "program": "Tennessee EBT Card",
         "phone": "866-311-4287",
-        "website": "http://www.tennessee.gov/humanservices/topic/supplemental-nutrition-assistance-program-snap",
-        "localOfficeDirectory": "http://tennessee.gov/humanservices/article/office-locator-family-assistance",
+        "website": "https://www.tn.gov/humanservices/topic/supplemental-nutrition-assistance-program-snap",
+        "localOfficeDirectory": "https://www.tn.gov/humanservices/article/office-locator-family-assistance",
         "applyOnline": "https://onedhs.tn.gov/csp?id=start_snap_application"
       },
       "medicaid": {
