@@ -185,6 +185,39 @@ function fixCareCostLabels(html, rel) {
     s = s.replace(/2027 (Nursing Home Inspection|State-by-State Nursing Home Inspection)/g, '2026 $1');
   }
 
+  // Local Medicare plan counts and premiums come from the 2026 CMS landscape.
+  if (/^medicare\//.test(rel) && /CMS CY2026/.test(s) && s.includes('id="costs"')) {
+    s = s.replace(/<span>202[67] Plans (?:&amp;|&) Costs<\/span>/g, '<span>Plans &amp; Costs</span>');
+    s = s.replace(/(<a href="#costs">)202[67] (Costs (?:&amp;|&) Premiums<\/a>)/g, '$1$2');
+    s = s.replace(/(<h2\b[^>]*>)202[67] (Medicare Costs in )/g, '$1$2');
+    s = s.replace(/(<(?:h2|a|span)\b[^>]*>|aria-label=["'])202[67] (Medicare Plans (?:&amp;|&) Enrollment Local Data (?:&amp;|&) Analysis for )/g, '$1$2');
+    s = s.replace(/(Medicare plans available in [^<>.!?\n]{1,100}?) for 202[67]\./g, '$1.');
+  }
+  if (/^long-term-care\/insurance\/[^/]+\/index\.html$/.test(rel)) {
+    s = s.replace(/(<(title|h1)\b[^>]*>[^<]*? Long-Term Care Insurance) 202[67](<\/\2>)/g,
+      '$1 — Costs, Options &amp; Alternatives$3');
+    s = s.replace(/<meta\b[^>]*>/gi, tag => {
+      if (!/(?:property|name)=["'](?:og:title|twitter:title)["']/i.test(tag)) return tag;
+      return tag.replace(/( Long-Term Care Insurance) 202[67](["'])/g, '$1 — Costs, Options &amp; Alternatives$2');
+    });
+    s = s.replace(/("(headline|name)"\s*:\s*"[^"]*? Long-Term Care Insurance) 202[67](")/g,
+      '$1 — Costs, Options & Alternatives$3');
+  }
+
+  // Trim long CareScout titles while retaining the source-year label.
+  s = s.replace(/(<title\b[^>]*>)([\s\S]*?)(<\/title>)/i, (all, open, value, close) => {
+    const length = v => v.replace(/&amp;|&quot;|&#39;/g, 'x').length;
+    if (!value.includes('(CareScout 2025)') || length(value) <= 70) return all;
+    let short = value
+      .replace(/^Home Care Services in (.+) — Options (?:&amp;|&) Costs \(CareScout 2025\)$/, 'Home Care Services in $1 (CareScout 2025)')
+      .replace(/^(.*?) Home Care Costs: Hourly Rates, Payment Help \(CareScout 2025\)$/, '$1 Home Care Costs (CareScout 2025)');
+    if (length(short) > 70) {
+      const parts = short.match(/^(.+?)\s*(?:—|&mdash;|–|:)\s*.*?\s*\(CareScout 2025\)$/);
+      if (parts && parts[1].length >= 12) short = parts[1].trim() + ' (CareScout 2025)';
+    }
+    return open + short + close;
+  });
+
   if (!costPage && !medicareLocal) return s;
 
   const useSource = costPage && directCost && /CareScout/.test(s);

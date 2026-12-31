@@ -11,7 +11,7 @@
       <div class="hero-meta">
         {{#if city}}<span>{{city}}, {{stateAbbr}}</span>{{else}}<span>{{state}} ({{stateAbbr}})</span>{{/if}}
         <span>Updated {{lastUpdated}}</span>
-        <span>{{currentYear}} Plans &amp; Costs</span>
+        <span>Plans &amp; Costs</span>
       </div>
       <div class="intro-text">
         {{{introText}}}
@@ -32,7 +32,7 @@
       <ol>
         <li><a href="#overview">Medicare Overview in {{locationName}}</a></li>
         <li><a href="#plan-types">Plan Types &amp; Availability</a></li>
-        <li><a href="#costs">{{currentYear}} Costs &amp; Premiums</a></li>
+        <li><a href="#costs">Costs &amp; Premiums</a></li>
         <li><a href="#eligibility">Eligibility Requirements</a></li>
         <li><a href="#enrollment">Enrollment Periods</a></li>
         <li><a href="#special-programs">Special Programs</a></li>
@@ -48,7 +48,7 @@
     <section class="content-section" id="overview">
       <h2>Medicare Overview in {{locationName}}</h2>
       {{#if stateSpecificOpening}}{{{stateSpecificOpening}}}{{else}}<p>Medicare is the federal health insurance program for people aged 65 and older, as well as certain younger individuals with disabilities or specific conditions. In {{locationName}}, seniors have access to Original Medicare (Parts A &amp; B) as well as private Medicare Advantage plans, Medigap supplemental policies, and Part D prescription drug coverage.</p>{{/if}}
-      <p>Understanding your Medicare options in {{locationName}} is critical because plan availability, costs, and provider networks vary significantly by location. This guide covers everything you need to know about Medicare plans available in {{locationName}} for {{currentYear}}.</p>
+      <p>Understanding your Medicare options in {{locationName}} is critical because plan availability, costs, and provider networks vary significantly by location. This guide covers everything you need to know about Medicare plans available in {{locationName}}.</p>
     </section>
 
     <!-- Section: Plan Types -->
@@ -83,7 +83,7 @@
 
     <!-- Section: Costs -->
     <section class="content-section" id="costs">
-      <h2>{{currentYear}} Medicare Costs in {{locationName}}</h2>
+      <h2>Medicare Costs in {{locationName}}</h2>
 
       <div class="data-table-wrap">
         <table class="data-table">
