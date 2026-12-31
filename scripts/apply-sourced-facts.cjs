@@ -45,7 +45,7 @@ const FIXED = [
   // VA pension with Aid & Attendance: MAPR $30,141/yr for a veteran with no dependents (VA, effective Dec 1, 2026)
   ['Up to $2,431/month for veterans needing daily help.', 'Up to $2,512/month for a single veteran who needs daily help (VA rates effective Dec 1, 2026).'],
   ['Up to $2,431/month for veterans who need help with daily activities.', 'Up to $2,512/month for a single veteran who needs help with daily activities (VA rates effective Dec 1, 2026).'],
-  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (2027)'],
+  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (Dec 1, 2026)'],
   ['— Up to $2,431/mo for Veterans', '— Up to $2,512/mo for Veterans'],
   ['(2026) — Up to $2,431/mo', '(2027) — Up to $2,512/mo'],
   ['pays up to $2,431/month.', 'pays up to $2,512/month for a single veteran.'],

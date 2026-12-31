@@ -35,7 +35,7 @@ function keepYear(before, after, full, off) {
   if (/^\s*(?:–|—|-)\s*2027/.test(full.slice(off + 4, off + 12))) return true;
   // Citations and source years.
   if (/(?:AALTCI|CareScout|NFDA|KFF|NASEO|USDA|SSA|CMS|HHS|IRS|Genworth)\s+$/i.test(before)) return true;
-  if (/\b[A-Z]{2,}\s+$/.test(before)) return true;
+  if (/\b(?:AALTCI|CMS|HHS|SSA|USDA|IRS|KFF|NFDA|NASEO|Genworth|MSP|LIS|QMB|SLMB)\s+$/.test(before)) return true;
   if (/^\s*data\b/i.test(full.slice(off + 4, off + 12))) return true;
   if (/\bas of\b[^.]{0,48}$/i.test(before)) return true;
   if (/^\s*(?:MSP|LIS|Medicare Savings|QMB)\b/.test(full.slice(off + 4, off + 28))) return true;
@@ -86,12 +86,40 @@ function rolloverHtml(html) {
       if (/\?\s*$/.test(v)) return mm;
       return x + flipYear(v) + y;
     });
-    return a + nb2 + c;
+    const nb3 = nb2.replace(/("(description)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm, x, key, v, y) => x + flipDescription(v) + y);
+    return a + nb3 + c;
   });
   // Copyright.
   s = s.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027');
   // Freshness wording.
-  s = s.split('Verified 2026 Details').join('Verified 2027 Details');
+  s = s.split('Verified 2026 Details').join('Verified Details');
+  s = s.split('Verified 2027 Details').join('Verified Details');
+  s = s.split('2026 Quick Answer').join('2027 Quick Answer');
+  s = s.split('medical alert systems for seniors in 2026').join('medical alert systems for seniors in 2027');
+  s = s.split('coverage options for medical alert systems in 2026').join('coverage options for medical alert systems in 2027');
+  s = s.split('benefits available to you in 2026').join('benefits available to you in 2027');
+  s = s.split('dual eligible benefits for seniors who qualify for both Medicare and Medicaid in 2026').join('dual eligible benefits for seniors who qualify for both Medicare and Medicaid in 2027');
+  s = s.replace(/Home Care 2027: (\$[0-9,]+\/hr Median)/g, 'Home Care: $1 (CareScout 2025)');
+  s = s.replace(/Assisted Living in ([^<(]+) \(2027\): (\$[0-9,]+\/mo Median)/g, 'Assisted Living in $1 (CareScout 2025): $2');
+  s = s.replace(/Long-Term Care in ([^<(]+) \(2027\): (Nursing Home \$[0-9,]+\/mo)/g, 'Long-Term Care in $1 (CareScout 2025): $2');
+  s = s.replace(/Veterans Benefits 2027: (\$[0-9,]+\/mo A&(?:amp;)?A)/g, 'Veterans Benefits: $1 (Dec 1, 2026)');
+  s = s.replace(/VA Aid &(?:amp;)? Attendance 2027 — Up to (\$[0-9,]+\/mo)/g, 'VA Aid &amp; Attendance — Up to $1 (Dec 1, 2026)');
+  s = s.replace(/Assisted Living Costs by State \(2027\)/g, 'Assisted Living Costs by State (CareScout 2025)');
+  s = s.replace(/Nursing Home Costs by State \(2027\)/g, 'Nursing Home Costs by State (CareScout 2025)');
+  s = s.replace(/Home Care Costs by State \(2027\)/g, 'Home Care Costs by State (CareScout 2025)');
+  s = s.replace(/ — 2027 Pricing &(?:amp;)? Payment Help/g, ' — Pricing &amp; Payment Help (CareScout 2025)');
+  s = s.replace(/ — 2027 Facilities &(?:amp;)? Costs/g, ' — Facilities &amp; Costs (CareScout 2025)');
+  s = s.replace(/Assisted Living Types 2027 — Options, Levels &(?:amp;)? Costs/g, 'Assisted Living Types — Options, Levels &amp; Costs (CareScout 2025)');
+  s = s.replace(/Palliative Home Care 2027 — Services, Costs &(?:amp;)? Coverage/g, 'Palliative Home Care — Services, Costs &amp; Coverage (CareScout 2025)');
+  s = s.replace(/ — 2027 Options &(?:amp;)? Costs/g, ' — Options &amp; Costs (CareScout 2025)');
+  s = s.replace(/Long-Term Care Insurance 2027 — Costs, Options &(?:amp;)? Alternatives/g, 'Long-Term Care Insurance — Costs, Options &amp; Alternatives');
+  s = s.replace(/Respite Care 2027: What It Is, Costs &(?:amp;)? How to Pay/g, 'Respite Care: What It Is, Costs &amp; How to Pay');
+  s = s.replace(/Respite Care in ([^<:]+) \(2027\):/g, 'Respite Care in $1:');
+  s = s.replace(/Respite Care in ([^<:]+): 2027 Costs/g, 'Respite Care in $1: Costs');
+  s = s.replace(/Funeral and Burial Costs for Seniors \(2027\)/g, 'Funeral and Burial Costs for Seniors');
+  s = s.replace(/VA Aid &(?:amp;)? Attendance by State \(2027\) — Up to (\$[0-9,]+\/mo)/g, 'VA Aid &amp; Attendance by State — Up to $1 (Dec 1, 2026)');
+
+
   // Nav / section labels that are current-year labels, including aria-labels.
   s = s.replace(/(aria-label=["'])2026\b/g, '$12027');
   s = s.replace(/\b2026 (Action Checklist|Benefit Amounts)/g, '2027 $1');

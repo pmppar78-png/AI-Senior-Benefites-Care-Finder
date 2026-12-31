@@ -284,13 +284,13 @@ function content(url, index) {
     // Cost pages already prepared for 2027 keep that year; the underlying survey remains labeled 2025.
     const year = url ? currentCostYear(url) : '2026';
     if (f.hub) {
-      title = pickTitle(['Home Care Cost per Hour: ' + hr + '/hr US Median (' + year + ')', 'In-Home Care Cost: ' + hr + '/hr US Median (' + year + ')'], url);
+      title = pickTitle(['Home Care Cost per Hour: ' + hr + '/hr US Median (CareScout 2025)', 'In-Home Care Cost: ' + hr + '/hr US Median (CareScout 2025)'], url);
       answer = 'The national median cost of non-medical in-home care is ' + hr + ' per hour, or ' + mo + ' per month for 44 hours a week, according to CareScout\'s 2025 Cost of Care Survey.';
     } else {
       title = pickTitle([
-        'In-Home Care Cost in ' + f.short + ': ' + hr + '/hr (' + year + ')',
-        'Home Care Cost in ' + f.short + ': ' + hr + '/hr (' + year + ')',
-        'Home Care Cost: ' + loc + ' ' + hr + '/hr (' + year + ')'
+        'In-Home Care Cost in ' + f.short + ': ' + hr + '/hr (CareScout 2025)',
+        'Home Care Cost in ' + f.short + ': ' + hr + '/hr (CareScout 2025)',
+        'Home Care Cost: ' + loc + ' ' + hr + '/hr (CareScout 2025)'
       ], url);
       const basis = f.useCity ? 'the ' + f.area : f.state;
       if (v === 0) answer = 'Non-medical in-home care in ' + basis + ' costs a median ' + hr + ' per hour, or ' + mo + ' per month for 44 hours a week, according to CareScout 2025.' + (f.city ? ' Use this benchmark to plan for care in ' + f.city + '.' : '');
