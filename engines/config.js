@@ -25,8 +25,8 @@ const engines = [
     // passive verbs; brand omitted to stay ≤58 chars.
     seoTitle: 'Medicare in [state]: [advantagePlans] Advantage & [partDPlans] Part D Plans',
     citySeoTitle: 'Medicare in [city], [stateAbbr]: Plans, Costs & Enrollment',
-    metaDescription: 'CMS lists [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state] for [currentYear]. Part D out-of-pocket costs cap at $2,400; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
-    cityMetaDescription: 'Medicare in [city], [stateAbbr] for [currentYear]: statewide CMS counts ([advantagePlans] Advantage, [partDPlans] Part D plans), Medigap basics and the Oct 15–Dec 7 enrollment window.',
+    metaDescription: 'CY2026 CMS counts: [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state]. Part D out-of-pocket costs cap at $2,400; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
+    cityMetaDescription: 'Medicare in [city], [stateAbbr]: statewide CY2026 CMS counts ([advantagePlans] Advantage, [partDPlans] Part D plans), Medigap basics and the Oct 15–Dec 7 enrollment window.',
     schemaType: 'Article',
     relatedEngines: ['medicaid', 'prescription-assistance', 'comparison'],
     dataSchema: {
@@ -116,8 +116,8 @@ const engines = [
     // Lead with actual dollar figure from seed data avgMonthlyCost.
     seoTitle: 'Assisted Living in [state] (CareScout 2025): [avgMonthlyCost]/mo Median',
     citySeoTitle: 'Assisted Living in [city], [stateAbbr]: [titleHook]',
-    metaDescription: 'Assisted living in [state] has a median cost of [avgMonthlyCost]/mo (CareScout 2025) vs. $6,200 nationally. Nursing home and home care costs, Medicaid waivers and VA help for [currentYear].',
-    cityMetaDescription: '[city], [stateAbbr] assisted living: [titleHook] (CareScout 2025). Nursing home, home care and adult day costs, plus ways to pay in [currentYear].',
+    metaDescription: 'Assisted living in [state] has a median cost of [avgMonthlyCost]/mo (CareScout 2025) vs. $6,200 nationally. Nursing home and home care costs, Medicaid waivers and ways to get VA help.',
+    cityMetaDescription: '[city], [stateAbbr] assisted living: [titleHook] (CareScout 2025). Nursing home, home care and adult day costs, plus ways to pay.',
     schemaType: 'Article',
     relatedEngines: ['home-care', 'long-term-care', 'provider-directory', 'medicaid'],
     dataSchema: {
@@ -159,7 +159,7 @@ const engines = [
     seoTitle: 'Social Security in [state] ([currentYear]): [titleHook]',
     citySeoTitle: 'Social Security in [city], [stateAbbr] ([currentYear]): Offices & Benefits',
     metaDescription: 'Retired workers in [state] averaged [avgRetirementBenefit]. For [currentYear]: 3.6% COLA, SSI up to $1,029/mo, SSDI averages, state tax and SSI supplement rules.',
-    cityMetaDescription: 'Social Security for [city], [stateAbbr] in [currentYear]: state average [avgRetirementBenefit], 3.6% COLA, SSI up to $1,029/mo, how to reach SSA, and claiming-age trade-offs.',
+    cityMetaDescription: 'Social Security for [city], [stateAbbr]: state average [avgRetirementBenefit], 2027 COLA of 3.6%, SSI up to $1,029/mo, how to reach SSA, and claiming-age trade-offs.',
     schemaType: 'Article',
     relatedEngines: ['medicaid', 'low-income-programs', 'disability-benefits'],
     dataSchema: {
@@ -200,8 +200,8 @@ const engines = [
     // Lead with the actual hourly rate; drop "Cost in" passive phrasing.
     seoTitle: '[state] Home Care: [avgHourlyCost] Median (CareScout 2025)',
     citySeoTitle: 'Home Care in [city], [stateAbbr]: [titleHook]',
-    metaDescription: 'Home care in [state] has a median of [avgHourlyCost] (CareScout 2025), about [avgMonthlyCost] for 44 hrs/week. Medicaid waivers, VA benefits and agency vetting for [currentYear].',
-    cityMetaDescription: 'Home care in [city], [stateAbbr]: [titleHook] (CareScout 2025), [avgMonthlyCost] for 44 hrs/week. Medicaid HCBS coverage and choosing an agency in [currentYear].',
+    metaDescription: 'Home care in [state] has a median of [avgHourlyCost] (CareScout 2025), about [avgMonthlyCost] for 44 hrs/week. Medicaid waivers, VA benefits and agency vetting.',
+    cityMetaDescription: 'Home care in [city], [stateAbbr]: [titleHook] (CareScout 2025), [avgMonthlyCost] for 44 hrs/week. Medicaid HCBS coverage and choosing an agency.',
     schemaType: 'Article',
     relatedEngines: ['assisted-living', 'medicaid', 'veterans-benefits', 'long-term-care'],
     dataSchema: {
@@ -426,8 +426,8 @@ const engines = [
     // Lead with 5-year lookback & partnership hook plus a premium figure.
     seoTitle: 'Long-Term Care in [state] (CareScout 2025): [titleHook]',
     citySeoTitle: 'LTC Planning in [city], [stateAbbr] ([currentYear])',
-    metaDescription: 'Plan for long-term care in [state] for [currentYear]: [metaHook]. AALTCI sample premiums, the 5-year Medicaid lookback and hybrid life/LTC options.',
-    cityMetaDescription: '[city], [stateAbbr] long-term care planning for [currentYear]: [metaHook], Medicaid spend-down and hybrid policy options.',
+    metaDescription: 'Plan for long-term care in [state]: [metaHook] (CareScout 2025). AALTCI sample premiums, the 5-year Medicaid lookback and hybrid life/LTC options.',
+    cityMetaDescription: '[city], [stateAbbr] long-term care planning: [metaHook] (CareScout 2025), Medicaid spend-down and hybrid policy options.',
     schemaType: 'Article',
     relatedEngines: ['assisted-living', 'home-care', 'medicaid', 'senior-legal'],
     dataSchema: {

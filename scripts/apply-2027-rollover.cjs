@@ -299,6 +299,54 @@ function isoDate(label) {
   return m[3] + '-' + months[m[1]] + '-' + String(m[2]).padStart(2, '0');
 }
 
+// Final corrections: keep source years attached to historical costs and plan counts.
+const FIGURE_YEAR_FIXES = [
+  ['city Medicare description', /Medicare in ([^<>"\n:]{1,100}?) for 2027: statewide CMS counts \((\d[\d,]*) Advantage, (\d[\d,]*) Part D plans\)/g,
+    'Medicare in $1: statewide CY2026 CMS counts ($2 Advantage, $3 Part D plans)'],
+  ['state Medicare description', /CMS lists (\d[\d,]*) Medicare Advantage and (\d[\d,]*) Part D plans in ([^<>"\n.]{1,100}?) for 2027\./g,
+    'CY2026 CMS counts: $1 Medicare Advantage and $2 Part D plans in $3.'],
+  ['home care hub', /(?<![\w-])2027 rates for companion care, personal care, and home health\./g,
+    'Rates for companion care, personal care, and home health.'],
+  ['assisted living price label', /2027 Costs (&amp;|&) Pricing\b/g, 'Costs $1 Pricing (CareScout 2025)'],
+  ['long-term care price label', /2027 Costs (&amp;|&) Planning\b/g, 'Costs $1 Planning (CareScout 2025)'],
+  ['home care price label', /2027 Rates (&amp;|&) Options\b/g, 'Rates $1 Options (CareScout 2025)'],
+  ['home care glance', /2027 Cost at a Glance/g, 'Cost at a Glance (CareScout 2025)'],
+  ['assisted living analysis heading', /2027 (Assisted Living Costs?(?: (&amp;|&) Options)?)(?= (?:Local )?Data)/g, '$1'],
+  ['assisted living comparison', /2027 (Assisted Living Cost: [^<>"\n]*? vs\. National Average)/g, '$1 (CareScout 2025)'],
+  ['reduce assisted living costs', /How to Reduce Assisted Living Costs in 2027/g, 'How to Reduce Assisted Living Costs'],
+  ['assisted living description', /(Compare [^<>"\n.]{1,100}? assisted living costs) for 2027,/g, '$1,'],
+  ['long-term care state description', /(Plan for long-term care in [^<>"\n:]{1,100}?) for 2027: (nursing home \$[\d,]+\/mo(?: [^<>"\n,]{0,80}?)? median)/g,
+    '$1: $2 (CareScout 2025)'],
+  ['long-term care city description', /(long-term care planning) for 2027: (nursing home \$[\d,]+\/mo(?: [^<>"\n,]{0,80}?)? median)/g,
+    '$1: $2 (CareScout 2025)'],
+  ['long-term care intro', /Compare 2027 long-term care costs and insurance options/g, 'Compare long-term care costs (CareScout 2025) and insurance options'],
+  ['long-term care description', /(Compare long-term care costs and insurance options in [^<>"\n.]{1,100}?) for 2027\./g, '$1.'],
+  ['long-term care hub', /(?<![\w-])2027 cost data and strategies\./g, 'Cost data and strategies.'],
+  ['nursing home costs', /((?:[Nn]ursing home|[Hh]ome care|[Aa]ssisted living) costs (?:in|by) [^<>"\n.]{1,100}?) (?:for|in) 2027\./g, '$1.'],
+  ['providers', /(Compare providers, services, costs,) and ratings for 2027\./g, 'Compare providers, services, and costs; check ratings for 2027.'],
+  ['providers intro', /(services offered, costs,) and how to choose the right facility for your needs in 2027\./g,
+    '$1 and how to choose the right facility for your needs.'],
+  ['Social Security historical average', /(Social Security for [^<>"\n:]{1,100}?) in 2027: (state average [^<>"\n]{1,100}?, Dec 2024\)), 3\.6% COLA/g,
+    '$1: $2, 2027 COLA of 3.6%'],
+  ['assisted living neighboring costs', /Nursing home and home care costs, Medicaid waivers and VA help for 2027\./g,
+    'Nursing home and home care costs, Medicaid waivers and ways to get VA help.'],
+  ['assisted living neighboring costs 2', /Nursing home, home care and adult day costs, plus ways to pay in 2027\./g,
+    'Nursing home, home care and adult day costs, plus ways to pay.'],
+  ['home care neighboring costs', /Medicaid waivers, VA benefits and agency vetting for 2027\./g,
+    'Medicaid waivers, VA benefits and agency vetting.'],
+  ['home care neighboring costs 2', /Medicaid HCBS coverage and choosing an agency in 2027\./g,
+    'Medicaid HCBS coverage and choosing an agency.'],
+  ['home care scenarios', /2027 In-Home Senior Care Cost Scenarios/g, 'In-Home Senior Care Cost Scenarios'],
+  ['care local data headings', /(?<![-\w])2027 ((?:In-Home Senior Care|Long-Term Care Insurance|Nursing Home Care|Memory Care|Respite Care|In-Home Care Agencies|Home Care Services|Assisted Living Care Levels|Palliative Care) (?:Local Data|Data (&amp;|&) Local Contacts))/g,
+    '$1'],
+];
+
+function fixFigureYears(html) {
+  let s = html;
+  for (const [, pattern, replacement] of FIGURE_YEAR_FIXES) s = s.replace(pattern, replacement);
+  return s;
+}
+
 function run() {
   const files = walk(ROOT, []);
   let changed = 0;
@@ -328,10 +376,11 @@ function run() {
       s = s.split('"dateModified": "2026-04-27"').join('"dateModified": "' + iso + '"');
     }
     for (const [a, b] of TENSE_FIXES) if (s.includes(a)) s = s.split(a).join(b);
+    s = fixFigureYears(s);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
   console.log('[2027-rollover] updated ' + changed + ' of ' + files.length + ' HTML files');
 }
 
-module.exports = { run, flipYear, keepYear };
+module.exports = { run, flipYear, keepYear, fixFigureYears, FIGURE_YEAR_FIXES };
 if (require.main === module) run();
