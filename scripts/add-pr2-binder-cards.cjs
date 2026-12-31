@@ -14,8 +14,8 @@ const price = String(product.priceNote || '$24 printable PDF').replace(/\s*print
 
 const CARD = '<!-- pr2-binder-card-start -->\n' +
   '    <aside class="binder-callout pr2-binder-card" aria-label="Printable senior benefits application binder" style="margin:1.25rem 0;">\n' +
-  '      <h3>Keep Every Benefit Application Organized</h3>\n' +
-  '      <p>Our <a href="/senior-benefits-binder/">' + esc(product.name) + ' (' + esc(price) + ' printable PDF)</a> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and appeal letter templates.</p>\n' +
+  '      <h3>Keep Your Benefit Applications Organized in One Folder</h3>\n' +
+  '      <p>Our <a href="/senior-benefits-binder/">' + esc(product.name) + ' (' + esc(price) + ' printable PDF)</a> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and a Fair Hearing appeal letter template.</p>\n' +
   '      <a class="binder-cta" href="/senior-benefits-binder/">See What\'s Inside the ' + esc(price) + ' Binder &rarr;</a>\n' +
   '    </aside>\n' +
   '<!-- pr2-binder-card-end -->\n';

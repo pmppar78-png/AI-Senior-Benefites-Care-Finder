@@ -193,8 +193,8 @@ for (const fp of walkPages(rehabRoot, [])) {
 //      the <!-- sitewide-utility-context-start --> block.
 //    - /caregiver-resources/, /senior-care-planning/: directly before the <!-- CTA --> section.
 const CALLOUT_BODY = '<aside class="binder-callout" aria-label="Printable senior benefits application binder" style="margin:1.25rem 0;">\n' +
-  '      <h3>Keep Every Benefit Application Organized</h3>\n' +
-  '      <p>Our <a href="/senior-benefits-binder/">2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</a> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and appeal letter templates.</p>\n' +
+  '      <h3>Keep Your Benefit Applications Organized in One Folder</h3>\n' +
+  '      <p>Our <a href="/senior-benefits-binder/">2027 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</a> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and a Fair Hearing appeal letter template.</p>\n' +
   '    </aside>';
 const UTILITY = '<!-- sitewide-utility-context-start -->';
 const CTA = '<!-- CTA -->';

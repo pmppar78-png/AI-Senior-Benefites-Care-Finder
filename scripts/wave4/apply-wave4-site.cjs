@@ -398,7 +398,7 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
   }
   const SPECIAL_TEXT = {
     'Benefits for Seniors with COPD (Chronic Obstructive Pulmonary Disease) (2026) — Financial Help & Programs': 'Benefits for Seniors with COPD (2026): Financial Help & Programs',
-    '2026 Senior Benefits, SNAP & Medicaid Application Binder ($24 Printable PDF)': '2026 Senior Benefits & SNAP Application Binder ($24 PDF)',
+    '2027 Senior Benefits, SNAP & Medicaid Application Binder ($24 Printable PDF)': '2027 Senior Benefits, SNAP & Medicaid Application Binder ($24 PDF)',
     'Delaware Rx Help 2026: Delaware Prescription Assistance Program (DPAP) + Extra Help': 'Delaware Rx Help 2026: DPAP & Extra Help for Seniors',
     'Maine Rx Help 2026: Low Cost Drugs for the Elderly or Disabled (DEL) + Extra Help': 'Maine Rx Help 2026: DEL Program & Extra Help for Seniors',
     'Maryland Rx Help 2026: Senior Prescription Drug Assistance Program (SPDAP) + Extra Help': 'Maryland Rx Help 2026: SPDAP & Extra Help for Seniors',
@@ -444,7 +444,7 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
     }
     return out;
   }
-  const BINDER = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable senior benefits application binder"><h3>Keep Every Benefit Application Organized</h3><p>Our <strong>2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</strong> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and appeal letter templates.</p><a class="binder-cta" href="/senior-benefits-binder/">Preview the 16-Page 2026 Application Binder &rarr;</a></aside>\n<!-- sitewide-binder-cta-end -->\n';
+  const BINDER = '<!-- sitewide-binder-cta-start -->\n    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable senior benefits application binder"><h3>Keep Your Benefit Applications Organized in One Folder</h3><p>Our <strong>2027 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</strong> includes income and asset checklists, a SNAP medical deduction worksheet, caseworker call logs, and a Fair Hearing appeal letter template.</p><a class="binder-cta" href="/senior-benefits-binder/">Preview the 17-Page 2027 Application Binder &rarr;</a></aside>\n<!-- sitewide-binder-cta-end -->\n';
   const CARE = '<!-- sitewide-care-matching-start -->\n    <p class="sitewide-care-matching" style="margin:1rem 0;"><a href="/care-matching/">Compare free official care-matching options &rarr;</a></p>\n<!-- sitewide-care-matching-end -->\n';
   let aff = 0, binder = 0, care = 0;
   for (const fp of walk(REPO_ROOT, [])) {

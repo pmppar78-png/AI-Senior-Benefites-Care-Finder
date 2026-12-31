@@ -458,11 +458,11 @@ const UTILITY_EXPANSIONS = {
     ],
   },
   '/senior-benefits-binder/': {
-    heading: 'What Families Organize Inside the 16-Page 2026 Printable Binder',
+    heading: 'What Families Organize Inside the 17-Page 2027 Printable Binder',
     paragraphs: [
-      'Applying for Medicaid long-term care, SNAP senior medical deductions, Medicare Savings Programs, or VA Aid and Attendance rarely stalls because a household is ineligible—it stalls because a single bank statement, prescription receipt, or 10-day verification letter goes missing. This 16-page printable PDF binder puts every 2026 federal threshold, document checklist, and call log into one structured folder.',
-      'Inside the packet you get the 2026 federal income and countable asset reference sheet, a line-by-line SNAP excess medical expense worksheet (for adults 60+ with monthly medical costs above $35), a 60-month Medicaid look-back account inventory, a caseworker call and fax confirmation log, and plain-English Fair Hearing appeal letter templates.',
-      'After checkout through our secure payment processor, you receive instant access to the clean print-ready PDF—no subscription, no upsells, and no account login required. Every purchase is backed by our 30-day money-back guarantee.',
+      'This 17-page printable PDF binder brings together selected 2027 federal benefit figures, document checklists, and call logs in one structured folder.',
+      'Inside the packet you get the 2027 federal income and countable asset reference sheet, a line-by-line SNAP excess medical expense worksheet (for adults 60+ with monthly medical costs above $35), a 60-month Medicaid look-back account inventory, a caseworker call log, and a plain-English Fair Hearing appeal letter template.',
+      'After checkout through our secure payment processor, you receive instant access to the clean print-ready PDF—no subscription, no upsells, and no account login required. Key figures were checked against official government and industry sources on December 31, 2026, and each is labeled with its source year. State amounts vary, so confirm them with your state agency. Because it\'s an instant digital download, all sales are final.',
     ],
   },
   '/tools/': {
@@ -494,8 +494,8 @@ const UTILITY_EXPANSIONS = {
 };
 
 const HOMEPAGE_BINDER_CTA = {
-  headline: 'Keep Every 2026 Benefit Application Organized in One Folder',
-  body: 'Applying for SNAP senior medical deductions, Medicaid long-term care, Medicare Savings Programs, or VA Aid and Attendance is far easier with every checklist on paper. Our $24 printable 16-page Senior Benefits Binder includes 2026 federal income and asset tables, a SNAP excess medical expense worksheet, a 60-month Medicaid look-back log, caseworker call trackers, and Fair Hearing appeal templates.',
+  headline: 'Keep Your Benefit Applications Organized in One Folder',
+  body: 'Print these worksheets and checklists for SNAP, Medicaid long-term care, and Medicare. Our $24 printable 17-page Senior Benefits Binder includes 2027 federal income and asset tables, a SNAP excess medical expense worksheet, a 60-month Medicaid look-back log, caseworker call trackers, and a Fair Hearing appeal template.',
   button_text: 'See What’s Inside the $24 Binder',
   url: '/senior-benefits-binder/',
 };
@@ -515,7 +515,7 @@ function renderBinderCta(entry) {
   const b = entry.binder_cta;
   return [
     '<!-- sitewide-binder-cta-start -->',
-    '    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable 2026 senior benefits application binder">',
+    '    <aside class="binder-callout sitewide-binder-cta" aria-label="Printable 2027 senior benefits application binder">',
     '      <h3>' + escHtml(b.headline) + '</h3>',
     '      <p class="binder-copy">' + escHtml(b.body) + '</p>',
     '      <a class="binder-cta" href="' + escHtml(b.url || '/senior-benefits-binder/') + '">' + escHtml(b.button_text) + ' &rarr;</a>',

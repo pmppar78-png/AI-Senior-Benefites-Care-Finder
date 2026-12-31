@@ -38,8 +38,8 @@ const DESKTOP_NAV_HTML =
 const SNAP_BINDER_CALLOUT =
   '\n    <aside class="binder-callout" aria-label="Printable SNAP application binder">' +
   '<h3>Organizing Your Senior SNAP &amp; Medical Deduction Receipts?</h3>' +
-  '<p>Our <strong>2026 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</strong> includes a line-by-line SNAP excess medical deduction worksheet, 2026 federal income tables, caseworker call logs, and Fair Hearing appeal templates.</p>' +
-  '<a class="binder-cta" href="/senior-benefits-binder/">Preview the 16-Page 2026 Application Binder &rarr;</a>' +
+  '<p>Our <strong>2027 Senior Benefits, SNAP &amp; Medicaid Application Binder ($24 printable PDF)</strong> includes a line-by-line SNAP excess medical deduction worksheet, 2027 federal income tables, caseworker call logs, and a Fair Hearing appeal template.</p>' +
+  '<a class="binder-cta" href="/senior-benefits-binder/">Preview the 17-Page 2027 Application Binder &rarr;</a>' +
   '</aside>';
 
 function toUrlPath(filePath) {
@@ -171,7 +171,7 @@ for (const filePath of files) {
   }
 
   // 4. Stale 2024/2025/2026 -> 2027 federal figures & fna.usda.gov -> fns.usda.gov
-  // Skip /senior-benefits-binder/ (PDF product is 2026 edition) and /studies/2026-* (historical 2026 studies)
+  // Skip /senior-benefits-binder/ (PDF product name follows the delivered binder edition) and /studies/2026-* (historical 2026 studies)
   const beforeStale = html;
   if (html.includes('fna.usda.gov')) {
     html = html.replace(/fna\.usda\.gov/g, 'fns.usda.gov');
