@@ -45,7 +45,7 @@ const FIXED = [
   // VA pension with Aid & Attendance: MAPR $30,141/yr for a veteran with no dependents (VA, effective Dec 1, 2026)
   ['Up to $2,431/month for veterans needing daily help.', 'Up to $2,512/month for a single veteran who needs daily help (VA rates effective Dec 1, 2026).'],
   ['Up to $2,431/month for veterans who need help with daily activities.', 'Up to $2,512/month for a single veteran who needs help with daily activities (VA rates effective Dec 1, 2026).'],
-  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (2027)'],
+  ['— Up to $2,431/mo (2026)', '— Up to $2,512/mo (Dec 1, 2026)'],
   ['— Up to $2,431/mo for Veterans', '— Up to $2,512/mo for Veterans'],
   ['(2026) — Up to $2,431/mo', '(2027) — Up to $2,512/mo'],
   ['pays up to $2,431/month.', 'pays up to $2,512/month for a single veteran.'],
@@ -138,7 +138,7 @@ function stateLandscapeFact(kind, loc) {
 // landscape file (engines/data/sources/cms-ma-landscape-2026-states.json) plus the state SHIP.
 const MA_LAND = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/sources/cms-ma-landscape-2026-states.json'), 'utf8'));
 const STATE_FACTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/state-facts.json'), 'utf8'));
-const L_LAND = A(MA_LAND.landingPage, "CMS's CY2026 Medicare Advantage and Part D landscape file");
+const L_LAND = A(MA_LAND.landingPage, "CMS's 2026 Medicare Advantage and Part D landscape file");
 const nWord = (n, one, many) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 const listAnd = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 function maLandscapeSection(slug, cityName) {

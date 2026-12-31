@@ -12,6 +12,19 @@ const ROOT = path.resolve(__dirname, '..');
 const part1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part1.json'), 'utf8'));
 const part2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/hub-guides-part2.json'), 'utf8'));
 const allGuides = { ...part1, ...part2 };
+
+// Render the nursing home hub costs and citation from the sourced national data.
+const sourcedFacts = JSON.parse(fs.readFileSync(path.join(ROOT, 'engines/data/sources/senior-benefits-sourced-2026.json'), 'utf8'));
+const nursingCosts = sourcedFacts.federal.careCostsNational2025;
+const nursingSource = sourcedFacts.sources[nursingCosts.source[0]];
+{
+  const money = n => '$' + n.toLocaleString('en-US');
+  const guide = allGuides['/long-term-care/nursing-homes/'];
+  guide.answer = guide.answer.replace(
+    /CareScout 2025 national median private-pay rates of \$[\d,]+ per month for a semi-private room and \$[\d,]+ per month for a private room/,
+    'CareScout 2025 national median private-pay rates of ' + money(nursingCosts.monthly.nursing_home_semi_private)
+      + ' per month for a semi-private room and ' + money(nursingCosts.monthly.nursing_home_private) + ' per month for a private room');
+}
 const HUB_DATE_MODIFIED = '2026-12-24';
 const HUB_DATE_OVERRIDES = { '/medicaid/application/': { iso: '2026-12-29', label: 'December 29, 2026' }, '/long-term-care/nursing-homes/': { iso: '2026-12-29', label: 'December 29, 2026' }, '/long-term-care/medicaid-planning/': { iso: '2026-12-29', label: 'December 29, 2026' } };
 
@@ -58,7 +71,7 @@ function buildGuideHtml(urlPath, g) {
 
   return `<!-- WAVE1_HUB_GUIDE_START -->
     <section class="section hub-direct-answer" style="background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:0.85rem;padding:1.15rem 1.25rem;margin:1rem 0 1.4rem;">
-      <p style="margin:0;font-size:0.98rem;line-height:1.65;"><strong>2026 Quick Answer:</strong> ${esc(g.answer)}</p>
+      <p style="margin:0;font-size:0.98rem;line-height:1.65;"><strong>2026 Quick Answer:</strong> ${esc(g.answer)}</p>${urlPath === '/long-term-care/nursing-homes/' ? '<p class="cost-source" style="margin:0.65rem 0 0;font-size:0.9rem;line-height:1.5;">Cost source: <a href="' + esc(nursingSource.url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">' + esc(nursingSource.title) + '</a>, national monthly medians.</p>' : ''}
     </section>
 
     <section class="section hub-table-section">

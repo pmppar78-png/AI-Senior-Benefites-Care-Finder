@@ -11,7 +11,7 @@
       <div class="hero-meta">
         {{#if city}}<span>{{city}}, {{stateAbbr}}</span>{{else}}<span>{{state}} ({{stateAbbr}})</span>{{/if}}
         <span>Updated {{lastUpdated}}</span>
-        <span>{{currentYear}} Plans &amp; Costs</span>
+        <span>Plans &amp; Costs</span>
       </div>
       <div class="intro-text">
         {{{introText}}}
@@ -32,7 +32,7 @@
       <ol>
         <li><a href="#overview">Medicare Overview in {{locationName}}</a></li>
         <li><a href="#plan-types">Plan Types &amp; Availability</a></li>
-        <li><a href="#costs">{{currentYear}} Costs &amp; Premiums</a></li>
+        <li><a href="#costs">Costs &amp; Premiums</a></li>
         <li><a href="#eligibility">Eligibility Requirements</a></li>
         <li><a href="#enrollment">Enrollment Periods</a></li>
         <li><a href="#special-programs">Special Programs</a></li>
@@ -48,7 +48,7 @@
     <section class="content-section" id="overview">
       <h2>Medicare Overview in {{locationName}}</h2>
       {{#if stateSpecificOpening}}{{{stateSpecificOpening}}}{{else}}<p>Medicare is the federal health insurance program for people aged 65 and older, as well as certain younger individuals with disabilities or specific conditions. In {{locationName}}, seniors have access to Original Medicare (Parts A &amp; B) as well as private Medicare Advantage plans, Medigap supplemental policies, and Part D prescription drug coverage.</p>{{/if}}
-      <p>Understanding your Medicare options in {{locationName}} is critical because plan availability, costs, and provider networks vary significantly by location. This guide covers everything you need to know about Medicare plans available in {{locationName}} for {{currentYear}}.</p>
+      <p>Understanding your Medicare options in {{locationName}} is critical because plan availability, costs, and provider networks vary significantly by location. This guide covers everything you need to know about Medicare plans available in {{locationName}}.</p>
     </section>
 
     <!-- Section: Plan Types -->
@@ -69,7 +69,7 @@
           <span class="stat-label">Part D Drug Plans</span>
         </div>
       </div>
-      <p style="font-size:0.85em;color:var(--muted,#94a3b8);margin-top:-0.5rem;">Plan counts: CMS CY2026 Medicare Advantage and Part D Landscape file (non-SNP Advantage plans; stand-alone Part D plans). {{planCountScope}} <sup style="font-size:0.8em;"><a href="https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/benefits-data" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[CMS landscape data]</a></sup> Check the plans sold at your ZIP code on <a href="https://www.medicare.gov/plan-compare/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Medicare.gov Plan Finder</a>.</p>
+      <p style="font-size:0.85em;color:var(--muted,#94a3b8);margin-top:-0.5rem;">Plan counts: CMS 2026 Medicare Advantage and Part D Landscape file (non-SNP Advantage plans; stand-alone Part D plans). {{planCountScope}} <sup style="font-size:0.8em;"><a href="https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/benefits-data" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[CMS landscape data]</a></sup> Check the plans sold at your ZIP code on <a href="https://www.medicare.gov/plan-compare/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Medicare.gov Plan Finder</a>.</p>
 
       <h3>Medicare Advantage (Part C)</h3>
       <p>Medicare Advantage plans in {{locationName}} are offered by private insurance companies approved by Medicare. These plans cover everything Original Medicare covers and often include additional benefits like vision, dental, hearing, and prescription drugs. Plans may use HMO, PPO, or other network structures.</p>
@@ -83,7 +83,7 @@
 
     <!-- Section: Costs -->
     <section class="content-section" id="costs">
-      <h2>{{currentYear}} Medicare Costs in {{locationName}}</h2>
+      <h2>Medicare Costs in {{locationName}}</h2>
 
       <div class="data-table-wrap">
         <table class="data-table">
