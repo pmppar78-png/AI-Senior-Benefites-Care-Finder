@@ -25,61 +25,89 @@ const MONTH = '(?:January|February|March|April|May|June|July|August|September|Oc
 
 // Replace a standalone 2026 year token, but never a calendar date, an ISO date,
 // a 2025-2026 range, a fiscal/calendar-year code, or a phone-number fragment.
-function flipYear(text) {
-  return text.replace(/2026/g, (m, off, s) => {
-    const before = s.slice(Math.max(0, off - 24), off);
-    const after = s.slice(off + 4, off + 8);
-    if (/^[-\/]\d\d/.test(after)) return m;                      // 2026-12-27
-    if (/\d-$/.test(before)) return m;                              // ...-2026
-    if (/\d$/.test(before)) return m;                               // phone digits
-    if (new RegExp(MONTH + '\\.?\\s*\\d{0,2},?\\s*$').test(before)) return m; // Dec 2, 2026 / Nov 2026
-    if (/2025\s*(?:\u2013|\u2014|-|&ndash;|&mdash;)\s*$/.test(before)) return m; // 2025-2026
-    if (/(?:FY|CY)\s*$/.test(before)) return m;                    // FY2026 / CY2026
-    if (/^\s*(?:\u2013|\u2014|-)\s*2027/.test(s.slice(off + 4, off + 12))) return m; // 2026-2027 range
-    return '2027';
-  });
+function keepYear(before, after, full, off) {
+  if (/^[-\/]\d\d/.test(after)) return true;
+  if (/\d-$/.test(before)) return true;
+  if (/\d$/.test(before)) return true;
+  if (new RegExp(MONTH + '\\.?\\s*\\d{0,2},?\\s*$').test(before)) return true;
+  if (/2025\s*(?:–|—|-|&ndash;|&mdash;)\s*$/.test(before)) return true;
+  if (/(?:FY|CY)\s*$/.test(before)) return true;
+  if (/^\s*(?:–|—|-)\s*2027/.test(full.slice(off + 4, off + 12))) return true;
+  // Citations and source years.
+  if (/(?:AALTCI|CareScout|NFDA|KFF|NASEO|USDA|SSA|CMS|HHS|IRS|Genworth)\s+$/i.test(before)) return true;
+  if (/\b[A-Z]{2,}\s+$/.test(before)) return true;
+  if (/^\s*data\b/i.test(full.slice(off + 4, off + 12))) return true;
+  if (/\bas of\b[^.]{0,48}$/i.test(before)) return true;
+  if (/^\s*(?:MSP|LIS|Medicare Savings|QMB)\b/.test(full.slice(off + 4, off + 28))) return true;
+  if (/Binder/i.test(full.slice(Math.max(0, off - 80), off + 110))) return true;
+  // A year in parentheses right after a price, rate, or median is the figure's year.
+  if (/\(\s*$/.test(before) && /(?:\$|median|\/\s*mo|\/\s*hr|\/hour|per month)/i.test(before)) return true;
+  if (/(?:median|\/mo|\/hr)\s*\(\s*$/i.test(before)) return true;
+  // Dataset years in parentheses stay with the source year.
+  if (/\(\s*$/.test(before) && /(?:CMS Ratings|CMS Directory|\bCost\b|CareScout|survey)/i.test(before)) return true;
+  // Published guideline years.
+  if (/^\s*(?:HHS|Poverty|Federal Poverty)/i.test(full.slice(off + 4, off + 28))) return true;
+  if (/Federal Baselines Used/i.test(full.slice(off, off + 40))) return true;
+  if (/Medicare Part A Skilled Nursing Rehab/i.test(full.slice(off, off + 55))) return true;
+  return false;
 }
 
-const META_KEYS = new Set(['description', 'og:title', 'twitter:title', 'og:description', 'twitter:description', 'og:image:alt', 'twitter:image:alt']);
+function flipYear(text) {
+  return text.replace(/2026/g, (m, off, s) => keepYear(s.slice(Math.max(0, off - 48), off), s.slice(off + 4, off + 8), s, off) ? m : '2027');
+}
+
+const TITLE_META = new Set(['og:title', 'twitter:title']);
+const DESC_META = new Set(['description', 'og:description', 'twitter:description']);
+
+function flipDescription(text) {
+  // Descriptions that carry a price or figure keep their 2026 year.
+  if (/\$\s?\d/.test(text)) return text;
+  if (/AALTCI|CareScout|\(2026 data\)|2026 HHS/i.test(text)) return text;
+  return flipYear(text);
+}
 
 function rolloverHtml(html) {
   let s = html;
   s = s.replace(/(<title[^>]*>)([\s\S]*?)(<\/title>)/gi, (m, a, b, c) => a + flipYear(b) + c);
-  s = s.replace(/(<h1[^>]*>)([\s\S]*?)(<\/h1>)/gi, (m, a, b, c) => a + flipYear(b) + c);
+  s = s.replace(/(<h[1-6]\b[^>]*>)([\s\S]*?)(<\/h[1-6]>)/gi, (m, a, b, c) => a + flipYear(b) + c);
   s = s.replace(/<meta\b[^>]*>/gi, tag => {
     const k = tag.match(/(?:name|property)=["']([^"']+)["']/i);
-    if (!k || !META_KEYS.has(k[1].toLowerCase())) return tag;
-    return tag.replace(/(content=["'])([^"']*)/i, (m, a, b) => a + flipYear(b));
+    if (!k) return tag;
+    const key = k[1].toLowerCase();
+    if (TITLE_META.has(key)) return tag.replace(/(content=["'])([^"']*)/i, (m, a, b) => a + flipYear(b));
+    if (DESC_META.has(key)) return tag.replace(/(content=["'])([^"']*)/i, (m, a, b) => a + flipDescription(b));
+    return tag;
   });
-  // JSON-LD headline/name values (only the quoted value changes; formatting kept).
+  // JSON-LD headline is the page title. Names flip only when they are not FAQ questions,
+  // so schema questions stay aligned with visible question text.
   s = s.replace(/(<script\b[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, body, c) => {
-    const nb = body.replace(/("(?:headline|name)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm, x, v, y) => x + flipYear(v) + y);
-    return a + nb + c;
+    const nb = body.replace(/("(headline)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm, x, key, v, y) => x + flipYear(v) + y);
+    const nb2 = nb.replace(/("(name)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm, x, key, v, y) => {
+      if (/\?\s*$/.test(v)) return mm;
+      return x + flipYear(v) + y;
+    });
+    return a + nb2 + c;
   });
-  // Footer copyright year.
-  s = s.replace(/(&copy;|\u00a9)(\s*)2026(?=\s)/g, '$1$22027');
-  // Known leftovers from the December 2027-figures refresh.
+  // Copyright.
+  s = s.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027');
+  // Freshness wording.
   s = s.split('Verified 2026 Details').join('Verified 2027 Details');
+  // Nav / section labels that are current-year labels, including aria-labels.
+  s = s.replace(/(aria-label=["'])2026\b/g, '$12027');
+  s = s.replace(/\b2026 (Action Checklist|Benefit Amounts)/g, '2027 $1');
+  s = s.replace(/\b2026 ([A-Z][A-Za-z0-9 &,;:'’()\/-]{0,80}? Data &(?:amp;)? Local Contacts)/g, '2027 $1');
+  // Planning wording.
+  s = s.replace(/\bplanning for 2026\b/gi, (m) => m.replace('2026', '2027'));
+  s = s.replace(/\b(needs|plans|coverage|strategies|options) in 2026\b/g, '$1 in 2027');
+  s = s.replace(/\bcomparing 2026 plans\b/g, 'comparing 2027 plans');
+  s = s.replace(/\bCheck 2026 Medicare\b/g, 'Check 2027 Medicare');
+  s = s.replace(/\bguide covers 2026\b/g, 'guide covers 2027');
+  // 2027 Part D figures already on the page.
   s = s.split('Check 2026 Part D formularies &amp; the $2,400 cap').join('Check 2027 Part D formularies &amp; the $2,400 cap');
   s = s.split('Check 2026 Part D formularies & the $2,400 cap').join('Check 2027 Part D formularies & the $2,400 cap');
   s = s.split('verify 2026 copays under the $2,400 Part D out-of-pocket cap').join('verify 2027 copays under the $2,400 Part D out-of-pocket cap');
-  s = s.split('(2026 CMS Rates)').join('(2027 CMS Rates)');
-
-  // Body planning-year labels (current-year wording, not a dated source).
-  s = s.replace(/\b2026 (Action Checklist|Benefit Amounts)/g, '2027 $1');
-  s = s.replace(/\b2026 ([A-Z][A-Za-z0-9 &,;:'\u2019()\/-]{0,80}? Data &(?:amp;)? Local Contacts)/g, '2027 $1');
-  s = s.replace(/\b(needs|plans|coverage|strategies|options) in 2026\b/g, '$1 in 2027');
-  s = s.replace(/\bcomparing 2026 plans\b/g, 'comparing 2027 plans');
   s = s.replace(/\b2026 Part D formulary\b/g, '2027 Part D formulary');
-  s = s.replace(/\bCheck 2026 Medicare\b/g, 'Check 2027 Medicare');
-  s = s.replace(/\bguide covers 2026\b/g, 'guide covers 2027');
-  s = s.replace(/\bAs of 2026\b/g, 'As of 2027');
-  // Section headings and aria labels that open with the current-year label.
-  // Kept: "2026 Medicare Part A Skilled Nursing Rehab Coverage Rules" (table shows
-  // CMS 2026 figures, $1,736 Part A deductible) and the 2026 study report heading.
-  s = s.replace(/(<h[2-4]\b[^>]*>\s*)2026(?! Medicare Part A Skilled Nursing Rehab)(?! Federal Baselines Used)/g, '$12027');
-  s = s.replace(/(aria-label=["'])2026\b/g, '$12027');
-  // Spend-down table lists the 2027 special income cap ($3,087 = 300% of the 2027 SSI rate).
+  s = s.split('(2026 CMS Rates)').join('(2027 CMS Rates)');
   s = s.split('>2026 Individual Figure<').join('>2027 Individual Figure<');
   s = s.split('>2026 Married (One Spouse Applying)<').join('>2027 Married (One Spouse Applying)<');
   return s;
@@ -98,9 +126,11 @@ const MARCH_LABEL_DATES = {
   'veterans-benefits/index.html': 'December 27, 2026',
   'caregiver-resources/index.html': 'December 29, 2026',
   'senior-legal/index.html': 'December 27, 2026',
-  'medical-alert-systems/index.html': 'December 27, 2026',
-  'compare/dental-insurance-vs-dental-discount/index.html': 'December 27, 2026',
-  'compare/otc-hearing-aids-vs-prescription/index.html': 'December 27, 2026',
+  'medical-alert-systems/index.html': 'April 27, 2026',
+  'compare/dental-insurance-vs-dental-discount/index.html': 'April 27, 2026',
+  'compare/otc-hearing-aids-vs-prescription/index.html': 'April 27, 2026',
+  'compare/index.html': 'May 9, 2026',
+  'dental-vision-hearing/index.html': 'April 27, 2026',
 };
 
 // Rules that started on January 1, 2027: future tense becomes present/past tense.
@@ -113,20 +143,46 @@ const TENSE_FIXES = [
   ['Federal rules will set a maximum of 2 prior calendar months', 'Federal rules set a maximum of 2 prior calendar months'],
 ];
 
+
+function isoDate(label) {
+  const m = label.match(/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})$/);
+  if (!m) return label;
+  const months = {January:'01',February:'02',March:'03',April:'04',May:'05',June:'06',July:'07',August:'08',September:'09',October:'10',November:'11',December:'12'};
+  return m[3] + '-' + months[m[1]] + '-' + String(m[2]).padStart(2, '0');
+}
+
 function run() {
   const files = walk(ROOT, []);
   let changed = 0;
   for (const file of files) {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
-    if (SKIP_FILES.has(rel)) continue;
+    if (SKIP_FILES.has(rel)) {
+      const origSkip = fs.readFileSync(file, 'utf8');
+      const nextSkip = origSkip.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027');
+      if (nextSkip !== origSkip) { fs.writeFileSync(file, nextSkip); changed++; }
+      continue;
+    }
     const orig = fs.readFileSync(file, 'utf8');
-    let s = rolloverHtml(orig);
-    if (MARCH_LABEL_DATES[rel]) s = s.split('Updated: March 2026').join('Updated: ' + MARCH_LABEL_DATES[rel]);
+    let s = rel === 'tools/benefits-screener/index.html' ? orig.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027') : rolloverHtml(orig);
+    if (MARCH_LABEL_DATES[rel]) {
+      const when = MARCH_LABEL_DATES[rel];
+      const iso = isoDate(when);
+      s = s.split('Updated: March 2026').join('Updated: ' + when);
+      s = s.split('Updated March 2026').join('Updated ' + when);
+      if (rel === 'compare/index.html') {
+        s = s.split('Updated December 24, 2026').join('Updated ' + when);
+        s = s.split('Updated: December 24, 2026').join('Updated: ' + when);
+        s = s.split('"dateModified": "2026-12-24"').join('"dateModified": "' + iso + '"');
+      }
+      s = s.split('"dateModified": "2026-03-11"').join('"dateModified": "' + iso + '"');
+      s = s.split('"dateModified": "March 11, 2026"').join('"dateModified": "' + when + '"');
+      s = s.split('"dateModified": "2026-04-27"').join('"dateModified": "' + iso + '"');
+    }
     for (const [a, b] of TENSE_FIXES) if (s.includes(a)) s = s.split(a).join(b);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
   console.log('[2027-rollover] updated ' + changed + ' of ' + files.length + ' HTML files');
 }
 
-module.exports = { run, flipYear };
+module.exports = { run, flipYear, keepYear };
 if (require.main === module) run();
