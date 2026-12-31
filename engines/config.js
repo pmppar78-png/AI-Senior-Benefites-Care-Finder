@@ -23,8 +23,8 @@ const engines = [
     // Title hooks rotated per-state via seed-data titleHook/metaHook fields.
     // Format leads with a concrete number (plan count, premium) and drops
     // passive verbs; brand omitted to stay ≤58 chars.
-    seoTitle: 'Medicare in [state] ([currentYear]): [advantagePlans] Advantage & [partDPlans] Part D Plans',
-    citySeoTitle: 'Medicare in [city], [stateAbbr] ([currentYear]): Plans, Costs & Enrollment',
+    seoTitle: 'Medicare in [state]: [advantagePlans] Advantage & [partDPlans] Part D Plans',
+    citySeoTitle: 'Medicare in [city], [stateAbbr]: Plans, Costs & Enrollment',
     metaDescription: 'CMS lists [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state] for [currentYear]. Part D out-of-pocket costs cap at $2,400; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
     cityMetaDescription: 'Medicare in [city], [stateAbbr] for [currentYear]: statewide CMS counts ([advantagePlans] Advantage, [partDPlans] Part D plans), Medigap basics and the Oct 15–Dec 7 enrollment window.',
     schemaType: 'Article',
@@ -114,7 +114,7 @@ const engines = [
     urlPattern: '/assisted-living/cost/[stateSlug]',
     cityUrlPattern: '/assisted-living/cost/[stateSlug]/[citySlug]',
     // Lead with actual dollar figure from seed data avgMonthlyCost.
-    seoTitle: 'Assisted Living in [state] ([currentYear]): [avgMonthlyCost]/mo Median',
+    seoTitle: 'Assisted Living in [state] (CareScout 2025): [avgMonthlyCost]/mo Median',
     citySeoTitle: 'Assisted Living in [city], [stateAbbr]: [titleHook]',
     metaDescription: 'Assisted living in [state] has a median cost of [avgMonthlyCost]/mo (CareScout 2025) vs. $6,200 nationally. Nursing home and home care costs, Medicaid waivers and VA help for [currentYear].',
     cityMetaDescription: '[city], [stateAbbr] assisted living: [titleHook] (CareScout 2025). Nursing home, home care and adult day costs, plus ways to pay in [currentYear].',
@@ -198,7 +198,7 @@ const engines = [
     urlPattern: '/home-care/cost/[stateSlug]',
     cityUrlPattern: '/home-care/cost/[stateSlug]/[citySlug]',
     // Lead with the actual hourly rate; drop "Cost in" passive phrasing.
-    seoTitle: '[state] Home Care [currentYear]: [avgHourlyCost] Median',
+    seoTitle: '[state] Home Care: [avgHourlyCost] Median (CareScout 2025)',
     citySeoTitle: 'Home Care in [city], [stateAbbr]: [titleHook]',
     metaDescription: 'Home care in [state] has a median of [avgHourlyCost] (CareScout 2025), about [avgMonthlyCost] for 44 hrs/week. Medicaid waivers, VA benefits and agency vetting for [currentYear].',
     cityMetaDescription: 'Home care in [city], [stateAbbr]: [titleHook] (CareScout 2025), [avgMonthlyCost] for 44 hrs/week. Medicaid HCBS coverage and choosing an agency in [currentYear].',
@@ -424,7 +424,7 @@ const engines = [
     urlPattern: '/long-term-care/[stateSlug]',
     cityUrlPattern: '/long-term-care/[stateSlug]/[citySlug]',
     // Lead with 5-year lookback & partnership hook plus a premium figure.
-    seoTitle: 'Long-Term Care in [state] ([currentYear]): [titleHook]',
+    seoTitle: 'Long-Term Care in [state] (CareScout 2025): [titleHook]',
     citySeoTitle: 'LTC Planning in [city], [stateAbbr] ([currentYear])',
     metaDescription: 'Plan for long-term care in [state] for [currentYear]: [metaHook]. AALTCI sample premiums, the 5-year Medicaid lookback and hybrid life/LTC options.',
     cityMetaDescription: '[city], [stateAbbr] long-term care planning for [currentYear]: [metaHook], Medicaid spend-down and hybrid policy options.',

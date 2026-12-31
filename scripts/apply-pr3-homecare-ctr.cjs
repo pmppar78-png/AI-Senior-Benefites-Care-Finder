@@ -417,6 +417,7 @@ function currentCostYear(url) {
   const h1 = (/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(currentHTML) || [])[1] || '';
   const title = (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(currentHTML) || [])[1] || '';
   const y = /\b(202[67])\b/.exec(title) || /\b(202[67])\b/.exec(h1);
+  if (!y && /CareScout 2025/.test(title + ' ' + h1)) return '2025';
   if (!y) throw new Error(url + ': no guide year found');
   return y[1];
 }

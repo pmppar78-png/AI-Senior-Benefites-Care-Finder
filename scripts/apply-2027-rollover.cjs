@@ -141,6 +141,93 @@ function rolloverHtml(html) {
   return s;
 }
 
+// Care-cost pages and local Medicare pages show older survey or plan data.
+function fixCareCostLabels(html, rel) {
+  let s = html;
+  const care = /^(?:home-care|assisted-living|long-term-care|nursing-home|nursing-homes)\//.test(rel)
+    || /^providers\/nursing-homes\//.test(rel)
+    || /^compare\/.*(?:nursing-home|hospice-vs-palliative-care)/.test(rel);
+  const directCost = /^(?:home-care\/cost|assisted-living\/cost|long-term-care\/nursing-homes|nursing-home|nursing-homes)\//.test(rel);
+  const ltcLocal = /^long-term-care\//.test(rel)
+    && !/^long-term-care\/(?:index\.html|insurance\/|medicaid-planning\/)/.test(rel);
+  const titleMatch = s.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const medicareLocal = /^medicare\//.test(rel) && titleMatch && (/^Medicare in /.test(titleMatch[1].trim()) || /^[^:]{1,80} Medicare Decisions 2027:/.test(titleMatch[1].trim()))
+    && /CY2026|2026 plans|for 2026/.test(s);
+
+  const primary = [];
+  for (const re of [/<title[^>]*>([\s\S]*?)<\/title>/gi, /<h1\b[^>]*>([\s\S]*?)<\/h1>/gi]) {
+    for (const m of s.matchAll(re)) primary.push(m[1]);
+  }
+  const costWords = /\bcosts?\b|pricing|\bprices?\b|\$\s?\d/i;
+  const costPage = care && (directCost || ltcLocal || primary.some(v => costWords.test(v)));
+
+  const adds = [
+    ['everything families need to know in 2026', 'everything families need to know in 2027'],
+    ['How much does assisted living cost in 2026?', 'How much does assisted living cost?'],
+    ['The national median cost of assisted living in 2026 varies', 'The national median cost of assisted living varies'],
+    ['<span>2026 Comparison</span>', '<span>2027 Comparison</span>'],
+    ['between OTC and prescription hearing aids in 2026', 'between OTC and prescription hearing aids in 2027'],
+    ['For the clearest 2026 guidance', 'For the clearest 2027 guidance'],
+    ['and 2026 application deadlines at zero cost', 'and 2027 application deadlines at zero cost'],
+    ['Typical heating assistance ranges from $200 to $1,000 per season.', 'Typical heating assistance ranges from $200 to $1,000 per season (FY2026).'],
+  ];
+  for (const [a, b] of adds) if (s.includes(a)) s = s.split(a).join(b);
+  // Current-year framing only; FAQ answers retain their original data years.
+  const faqPatterns = [
+    [/(Where can [^<>"\n?]{1,100}? seniors get free civil legal aid in )2026\?/g, '$12027?'],
+    [/(Does [^<>"\n?]{1,80}? have a State Pharmaceutical Assistance Program \(SPAP\) in )2026\?/g, '$12027?'],
+    [/(Where can [^<>"\n?]{1,100}? seniors get free help comparing )2026( Part D formularies\?)/g, '$12027$2'],
+    [/(Does [^<>"\n?]{1,80}? tax Social Security benefits in )2026\?/g, '$12027?'],
+  ];
+  for (const [pattern, replacement] of faqPatterns) s = s.replace(pattern, replacement);
+  // This dated study and its citation remain the 2026 edition.
+  if (s.includes('2027 Nursing Home Inspection') || s.includes('2027 State-by-State Nursing Home Inspection')) {
+    s = s.replace(/2027 (Nursing Home Inspection|State-by-State Nursing Home Inspection)/g, '2026 $1');
+  }
+
+  if (!costPage && !medicareLocal) return s;
+
+  const useSource = costPage && directCost && /CareScout/.test(s);
+  const mapped = new Map();
+  const decode = x => x.replace(/&amp;/g, '&');
+  function clean(v) {
+    if (!/2027/.test(v)) return v;
+    let n = v;
+    const replacement = useSource && !/CareScout/.test(v) ? ' (CareScout 2025)' : '';
+    if (/\(2027\)/.test(n)) {
+      n = n.replace(/\s*\(2027\)/g, replacement);
+    } else {
+      n = n.replace(/(?<![\w-])2027(?![\w-])/g, (m, off, str) => {
+        const before = str.slice(Math.max(0, off - 18), off);
+        if (/(?:FY|CY)$/.test(before) || new RegExp(MONTH + '\\.?\\s*\\d{0,2},?\\s*$').test(before)) return m;
+        return '';
+      });
+      if (n !== v) {
+        n = n.replace(/\b(?:for|in)\s*$/i, '').replace(/\b(?:for|in)\s+(?=:)/gi, '');
+        n = n.replace(/ {2,}/g, ' ').replace(/\s+([:—–])/g, '$1').replace(/\s*[—–]\s*$/, '').trim();
+        if (replacement) n += replacement;
+      }
+    }
+    mapped.set(decode(v), n);
+    return n;
+  }
+
+  s = s.replace(/(<title[^>]*>|<h1\b[^>]*>)([\s\S]*?)(<\/title>|<\/h1>)/gi, (m,a,b,c) => a + clean(b) + c);
+  s = s.replace(/<meta\b[^>]*>/gi, tag => {
+    if (!/(?:name|property)=["'](?:og:title|twitter:title)["']/i.test(tag)) return tag;
+    return tag.replace(/(content=")([^"]*)(")/i, (m,a,b,c) => a + clean(b) + c);
+  });
+  s = s.replace(/(<script\b[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/gi, (m,a,body,c) => {
+    const nb = body.replace(/("(headline|name)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (mm,x,key,v,y) => {
+      if (key === 'headline') return x + decode(clean(v)) + y;
+      if (mapped.has(decode(v))) return x + decode(mapped.get(decode(v))) + y;
+      return mm;
+    });
+    return a + nb + c;
+  });
+  return s;
+}
+
 // Hub pages whose visible label still said "Updated: March 2026" although the
 // pages were refreshed in December 2026. Dates are each page's sitemap lastmod.
 const MARCH_LABEL_DATES = {
@@ -192,6 +279,7 @@ function run() {
     }
     const orig = fs.readFileSync(file, 'utf8');
     let s = rel === 'tools/benefits-screener/index.html' ? orig.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027') : rolloverHtml(orig);
+    if (rel !== 'tools/benefits-screener/index.html') s = fixCareCostLabels(s, rel);
     if (MARCH_LABEL_DATES[rel]) {
       const when = MARCH_LABEL_DATES[rel];
       const iso = isoDate(when);
