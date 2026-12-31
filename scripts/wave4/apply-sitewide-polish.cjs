@@ -462,7 +462,7 @@ const UTILITY_EXPANSIONS = {
     paragraphs: [
       'This 17-page printable PDF binder brings together selected 2027 federal benefit figures, document checklists, and call logs in one structured folder.',
       'Inside the packet you get the 2027 federal income and countable asset reference sheet, a line-by-line SNAP excess medical expense worksheet (for adults 60+ with monthly medical costs above $35), a 60-month Medicaid look-back account inventory, a caseworker call log, and a plain-English Fair Hearing appeal letter template.',
-      'After checkout through our secure payment processor, you receive instant access to the clean print-ready PDF—no subscription, no upsells, and no account login required. Every figure in this binder is checked against official sources and labeled with its source year, current as of January 2027. Because it\'s an instant digital download, all sales are final.',
+      'After checkout through our secure payment processor, you receive instant access to the clean print-ready PDF—no subscription, no upsells, and no account login required. Every figure in this binder was checked against official government and industry sources on December 31, 2026, and is labeled with its source year. Because it\'s an instant digital download, all sales are final.',
     ],
   },
   '/tools/': {
