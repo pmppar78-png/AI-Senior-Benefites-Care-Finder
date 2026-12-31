@@ -79,9 +79,7 @@
       "hasMerchantReturnPolicy": {
         "@type": "MerchantReturnPolicy",
         "applicableCountry": "US",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 30,
-        "returnFees": "https://schema.org/FreeReturn"
+        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
       }
     }
   }
@@ -167,11 +165,11 @@
       <p style="margin:0;font-size:1rem;line-height:1.65;">This clean, printable US-Letter PDF binder helps seniors and family caregivers organize documents, income figures, medical expenses, and caseworker deadlines for SNAP, Medicaid, and Medicare, with additional filing guidance for Medicare Savings Programs, LIHEAP, and VA Aid &amp; Attendance.</p>
       <div class="binder-price-row">
         <span class="binder-price">$24</span>
-        <span class="binder-sub">One-time purchase &bull; Instant printable PDF download &bull; 30-day unconditional refund</span>
+        <span class="binder-sub">One-time purchase &bull; Instant printable PDF download &bull; All sales final</span>
       </div>
 
       <div class="checkout-panel" id="binderCheckoutPanel">
-        <p style="margin:0 0 0.75rem;font-size:0.93rem;"><strong>Instant Digital Download Ready:</strong> Secure checkout via our encrypted payment processor. You receive the 17-page printable PDF immediately by email, and your 30-day refund guarantee applies.</p>
+        <p style="margin:0 0 0.75rem;font-size:0.93rem;"><strong>Instant Digital Download Ready:</strong> Secure checkout via our encrypted payment processor. You receive the 17-page printable PDF immediately by email. All sales are final. Because this is an instant digital download, no refunds are offered.</p>
         <a class="btn-checkout" id="binderBuyBtn" href="https://mournwise.gumroad.com/l/senior-benefits-binder" target="_blank" rel="noopener noreferrer">Download the 2027 Binder ($24) &rarr;</a>
       </div>
     </section>
@@ -207,11 +205,11 @@
     </section>
 
     <section class="section">
-      <h2>Digital License, Privacy &amp; 30-Day Refund Guarantee</h2>
+      <h2>Digital License, Privacy &amp; Purchase Terms</h2>
       <ul style="line-height:1.7;">
         <li><strong>Personal &amp; Family Use License:</strong> Purchase once to print unlimited copies for yourself, your spouse, or aging parents you assist. (For elder-law firms or care agencies needing multi-client redistribution rights, email <a href="mailto:advertise@seniorbenefitscarefinder.com" style="color:var(--accent);">advertise@seniorbenefitscarefinder.com</a>.)</li>
         <li><strong>Zero Personal Data Collected:</strong> Your worksheets stay strictly on paper or your own home computer—we never store Social Security numbers, bank statements, or health records.</li>
-        <li><strong>30-Day No-Questions-Asked Refund:</strong> If the binder does not save you hours of application prep, reply to your receipt email within 30 days for a full $24 refund.</li>
+        <li><strong>Purchase Terms:</strong> All sales are final. Because this is an instant digital download, no refunds are offered.</li>
         <li><strong>Independent Educational Resource:</strong> Senior Benefits Care Finder is not a government agency and does not guarantee benefit approval. All official government applications are always 100% free at SSA.gov, Medicare.gov, Medicaid.gov, and state portals.</li>
       </ul>
     </section>
@@ -257,7 +255,7 @@
 
       if (hasLiveCheckout) {
         panel.innerHTML =
-          '<p style="margin:0 0 0.75rem;font-size:0.93rem;"><strong>Instant Digital Download Ready:</strong> Secure checkout via our payment processor. You receive the 17-page printable PDF immediately by email.</p>' +
+          '<p style="margin:0 0 0.75rem;font-size:0.93rem;"><strong>Instant Digital Download Ready:</strong> Secure checkout via our payment processor. You receive the 17-page printable PDF immediately by email. All sales are final. Because this is an instant digital download, no refunds are offered.</p>' +
           '<a class="btn-checkout" id="binderBuyBtn" href="' + cfg.checkoutUrl + '" target="_blank" rel="noopener noreferrer">Download the 2027 Binder ($' + (cfg.priceUsd || 24) + ') &rarr;</a>';
         var btn = document.getElementById('binderBuyBtn');
         if (btn) {
