@@ -25,8 +25,8 @@ const engines = [
     // passive verbs; brand omitted to stay ≤58 chars.
     seoTitle: 'Medicare in [state]: [advantagePlans] Advantage & [partDPlans] Part D Plans',
     citySeoTitle: 'Medicare in [city], [stateAbbr]: Plans, Costs & Enrollment',
-    metaDescription: 'CY2026 CMS counts: [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state]. Part D out-of-pocket costs cap at $2,400; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
-    cityMetaDescription: 'Medicare in [city], [stateAbbr]: statewide CY2026 CMS counts ([advantagePlans] Advantage, [partDPlans] Part D plans), Medigap basics and the Oct 15–Dec 7 enrollment window.',
+    metaDescription: 'CMS counted [advantagePlans] Medicare Advantage and [partDPlans] Part D plans in [state] for 2026. Part D out-of-pocket costs cap at $2,400; Medigap [medigapPlans]; enrollment runs Oct 15–Dec 7.',
+    cityMetaDescription: 'Medicare in [city], [stateAbbr]: CMS counted [advantagePlans] Medicare Advantage and [partDPlans] Part D plans across [state] for 2026. See Medigap basics and the Oct 15–Dec 7 enrollment window.',
     schemaType: 'Article',
     relatedEngines: ['medicaid', 'prescription-assistance', 'comparison'],
     dataSchema: {
@@ -426,8 +426,8 @@ const engines = [
     // Lead with 5-year lookback & partnership hook plus a premium figure.
     seoTitle: 'Long-Term Care in [state] (CareScout 2025): [titleHook]',
     citySeoTitle: 'LTC Planning in [city], [stateAbbr] ([currentYear])',
-    metaDescription: 'Plan for long-term care in [state]: [metaHook] (CareScout 2025). AALTCI sample premiums, the 5-year Medicaid lookback and hybrid life/LTC options.',
-    cityMetaDescription: '[city], [stateAbbr] long-term care planning: [metaHook] (CareScout 2025), Medicaid spend-down and hybrid policy options.',
+    metaDescription: 'Plan for long-term care in [state]: [metaHook]. AALTCI sample premiums, the 5-year Medicaid lookback and hybrid life/LTC options.',
+    cityMetaDescription: '[city], [stateAbbr] long-term care planning: [metaHook], Medicaid spend-down and hybrid policy options.',
     schemaType: 'Article',
     relatedEngines: ['assisted-living', 'home-care', 'medicaid', 'senior-legal'],
     dataSchema: {

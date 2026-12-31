@@ -1445,7 +1445,7 @@ states.forEach(s => {
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
     h1: `Long-Term Care Insurance in ${s.name}`,
     titleHook: `Nursing Home ${usd(cc.v.nursingHomeSemiPrivate)}/mo`,
-    metaHook: `nursing home ${usd(cc.v.nursingHomeSemiPrivate)}/mo median, premiums, Partnership status`,
+    metaHook: `nursing home ${usd(cc.v.nursingHomeSemiPrivate)}/mo median (CareScout 2025), premiums, Partnership status`,
     stateSpecificOpening: `<p>A semi-private nursing home room in ${s.name} has a median cost of ${usd(cc.v.nursingHomeSemiPrivate)}/month (CareScout 2025), and ${f.medicaidProgram || s.name + ' Medicaid'} applies a 5-year asset lookback before it will pay for that care. ${lp.yes ? `${s.name} also runs a Partnership Program that lets qualifying policies shield assets from spend-down.` : `${s.name} does not participate in the Long-Term Care Partnership program, so insurance does not add Medicaid asset protection there.`} For prices, ${LTC_PREM_SENT}.</p>`,
     localContext: [
       { label: 'State Medicaid program', value: f.medicaidProgram || `${s.name} Medicaid` },
@@ -1493,7 +1493,7 @@ cities.forEach(c => {
     citySlug: c.slug, city: c.name,
     h1: `Long-Term Care Insurance in ${c.name}, ${c.stateAbbr}`,
     titleHook: `Nursing Home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')}`,
-    metaHook: `nursing home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')}, LTC insurance prices`,
+    metaHook: `nursing home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')} (CareScout 2025), LTC insurance prices (AALTCI 2026)`,
     stateSpecificOpening: `<p>The CareScout 2025 median for a semi-private nursing home room in ${nhArea} is ${nhCost}/month; assisted living is ${alCost}/month and in-home care (44 hours a week) ${hcCost}/month. For insurance prices, ${LTC_PREM_SENT}. The ${f.medicaidProgram || stName + ' Medicaid'} 5-year lookback applies if care is ever paid through Medicaid.</p>`,
     localContext: [
       { label: `Nursing home (${cc.tag('nursingHomeSemiPrivate')})`, value: `${nhCost}/mo` },

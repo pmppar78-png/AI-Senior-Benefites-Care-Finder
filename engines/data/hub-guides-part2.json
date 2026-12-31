@@ -66,8 +66,8 @@
     ]
   },
   "/long-term-care/nursing-homes/": {
-    "answer": "Skilled nursing facilities (nursing homes) deliver 24-hour licensed nursing care, post-hospital rehabilitation, and custodial long-term stays, with national median private-pay rates exceeding $9,500 per month for a semi-private room and $10,800+ for a private room in 2027. Medicare Part A only pays for short-term skilled rehab (up to 100 days following a qualifying 3-day inpatient hospital stay), making Medicaid the primary public payer for long-term custodial nursing home care.",
-    "tableCaption": "2027 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid",
+    "answer": "Skilled nursing facilities (nursing homes) deliver 24-hour licensed nursing care, post-hospital rehabilitation, and custodial long-term stays, with national median private-pay rates exceeding $9,500 per month for a semi-private room and $10,800+ for a private room in 2026. Medicare Part A only pays for short-term skilled rehab (up to 100 days following a qualifying 3-day inpatient hospital stay), making Medicaid the primary public payer for long-term custodial nursing home care.",
+    "tableCaption": "2026 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid",
     "headers": [
       "Stay Type / Days",
       "Medicare Part A SNF Benefit (2026)",
