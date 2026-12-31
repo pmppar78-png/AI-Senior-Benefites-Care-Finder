@@ -26,6 +26,13 @@ const MONTH = '(?:January|February|March|April|May|June|July|August|September|Oc
 // Replace a standalone 2026 year token, but never a calendar date, an ISO date,
 // a 2025-2026 range, a fiscal/calendar-year code, or a phone-number fragment.
 function keepYear(before, after, full, off) {
+  // CMS plan-count data remains the 2026 data after plain-language rewriting.
+  if (/CMS(?:'s|’s|&#39;|&apos;)\s+$/i.test(before)
+      && /^\s+(?:Medicare Advantage and Part D\s+)?l/i.test(full.slice(off + 4, off + 48))) return true;
+  if (/CMS,?\s+$/i.test(before)) return true;
+  if (/CMS landscape data for\s+$/i.test(before)) return true;
+  if (/CMS plan counts and medians for\s+$/i.test(before)) return true;
+  if (/CMS plan counts and medians \($/i.test(before) && full.slice(off + 4, off + 15) === ' landscape)') return true;
   if (/^[-\/]\d\d/.test(after)) return true;
   if (/\d-$/.test(before)) return true;
   if (/\d$/.test(before)) return true;
@@ -142,6 +149,92 @@ function rolloverHtml(html) {
 }
 
 // Care-cost pages and local Medicare pages show older survey or plan data.
+function plainCmsYears(html) {
+  if (!html.includes('CY')) return html;
+  return html
+    .replace(/\(CY2026 landscape\)/g, '(2026 landscape)')
+    .replace(/\bCY2026 CMS landscape\b/g, 'CMS landscape data for 2026')
+    // Keep the official internal filenames untouched if one is ever rendered.
+    .replace(/\bCY2026\b(?!_)/g, '2026');
+}
+
+// Page-level titles and structured data use the year of the page's data.
+function alignPageYears(html, rel) {
+  let target = null;
+  if (rel === 'providers/index.html') target = '2026';
+  else if (rel === 'long-term-care/nursing-homes/index.html') target = '2025';
+  else if (rel === 'veterans-benefits/aid-attendance/index.html'
+      || /^veterans-benefits\/[^/]+\/index\.html$/.test(rel)) target = '2026';
+  else if (/^assisted-living\/cost\/(?:arizona\/phoenix|california\/los-angeles|florida\/miami|texas\/houston)\/index\.html$/.test(rel)) target = '2025';
+
+  let s = html;
+  if (!target) return s;
+
+  // Only align pages whose existing title identifies the expected data year.
+  const title = s.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  if (!title) return s;
+  const titleYears = title[1].match(/(?<!\d)20(?:1\d|2\d|3\d)(?!\d)/g) || [];
+  const assisted = rel.startsWith('assisted-living/');
+  if (!(titleYears.length === 1 && (titleYears[0] === target || (assisted && titleYears[0] === '2026')))) return s;
+
+  const fix = value => value.replace(/(?<!\d)20(?:25|26|27)(?!\d)/g, target);
+  s = s.replace(/(<title\b[^>]*>|<h1\b[^>]*>)([\s\S]*?)(<\/title>|<\/h1>)/gi, (m,a,b,c) => a + fix(b) + c);
+  s = s.replace(/<meta\b[^>]*>/gi, tag => /(?:name|property)=["'](?:og:title|twitter:title)["']/i.test(tag)
+    ? tag.replace(/(content\s*=\s*)("[^"]*"|'[^']*')/i, (m,a,b) => a + fix(b)) : tag);
+  s = s.replace(/(<span\b[^>]*class="current"[^>]*>)([\s\S]*?)(<\/span>)/gi, (m,a,b,c) => a + fix(b) + c);
+
+  const decode = v => v.replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/<[^>]*>/g,'').trim();
+  const labels = new Set();
+  for (const m of html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>|<h1\b[^>]*>([\s\S]*?)<\/h1>|<span\b[^>]*class="current"[^>]*>([\s\S]*?)<\/span>/gi)) {
+    labels.add(decode(m[1] || m[2] || m[3] || ''));
+  }
+  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+  const current = '/' + rel.replace(/index\.html$/, '');
+  function samePage(x) {
+    const link = x.item && typeof x.item === 'string' ? x.item
+      : x.item && typeof x.item === 'object' ? (x.item['@id'] || x.item.url || '') : (x.url || '');
+    if (!link) return false;
+    try {
+      const p = new URL(link, 'https://seniorbenefitscarefinder.com').pathname;
+      return p === current || (canonical && link === canonical[1]);
+    } catch { return false; }
+  }
+
+  s = s.replace(/(<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (m,a,body,c) => {
+    let data;
+    try { data=JSON.parse(body); } catch { return m; }
+    const changes=[];
+    function rec(x) {
+      if (Array.isArray(x)) { x.forEach(rec); return; }
+      if (!x || typeof x !== 'object') return;
+      const types=[].concat(x['@type'] || []);
+      if (!types.includes('Question')) {
+        for (const k of ['name','headline']) {
+          const v=x[k];
+          if (typeof v !== 'string' || /\?\s*$/.test(v)) continue;
+          const eligible = k === 'headline'
+            || types.some(t => /^(?:Article|BlogPosting|NewsArticle|WebPage|MedicalWebPage|CollectionPage|Dataset)$/.test(t))
+            || (types.includes('ListItem') && (samePage(x) || labels.has(decode(v))));
+          if (eligible && fix(v)!==v) changes.push([v,fix(v)]);
+        }
+      }
+      for (const [k,v] of Object.entries(x)) {
+        if (v && typeof v==='object') rec(v);
+      }
+    }
+    rec(data);
+    if (!changes.length) return m;
+    // Preserve the original JSON formatting by replacing only matching values.
+    let next=body.replace(/("(?:name|headline)"\s*:\s*)("(?:[^"\\]|\\.)*")/g,(mm,key,raw)=>{
+      const v=JSON.parse(raw);
+      const hit=changes.find(ch=>ch[0]===v);
+      return hit ? key + JSON.stringify(hit[1]) : mm;
+    });
+    return a+next+c;
+  });
+  return s;
+}
+
 function fixCareCostLabels(html, rel) {
   let s = html;
   const care = /^(?:home-care|assisted-living|long-term-care|nursing-home|nursing-homes)\//.test(rel)
@@ -152,7 +245,7 @@ function fixCareCostLabels(html, rel) {
     && !/^long-term-care\/(?:index\.html|insurance\/|medicaid-planning\/)/.test(rel);
   const titleMatch = s.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const medicareLocal = /^medicare\//.test(rel) && titleMatch && (/^Medicare in /.test(titleMatch[1].trim()) || /^[^:]{1,80} Medicare Decisions 2027:/.test(titleMatch[1].trim()))
-    && /CY2026|2026 plans|for 2026/.test(s);
+    && /(?:CY)?2026\s+(?:plans|landscape|Medicare Advantage and Part D)|CMS(?:'s|’s|&#39;)? (?:CY)?2026|for 2026/.test(s);
 
   const primary = [];
   for (const re of [/<title[^>]*>([\s\S]*?)<\/title>/gi, /<h1\b[^>]*>([\s\S]*?)<\/h1>/gi]) {
@@ -186,7 +279,7 @@ function fixCareCostLabels(html, rel) {
   }
 
   // Local Medicare plan counts and premiums come from the 2026 CMS landscape.
-  if (/^medicare\//.test(rel) && /CMS CY2026/.test(s) && s.includes('id="costs"')) {
+  if (/^medicare\//.test(rel) && /CMS(?:'s|’s|&#39;)? (?:CY)?2026\b|CMS plan counts and medians \(2026 landscape\)/.test(s) && s.includes('id="costs"')) {
     s = s.replace(/<span>202[67] Plans (?:&amp;|&) Costs<\/span>/g, '<span>Plans &amp; Costs</span>');
     s = s.replace(/(<a href="#costs">)202[67] (Costs (?:&amp;|&) Premiums<\/a>)/g, '$1$2');
     s = s.replace(/(<h2\b[^>]*>)202[67] (Medicare Costs in )/g, '$1$2');
@@ -376,6 +469,15 @@ function fixFigureYears(html) {
   return s;
 }
 
+function fixLegacyCmsDescriptions(html) {
+  if (!html.includes('CY2026 CMS counts')) return html;
+  let s = html;
+  for (const [name, pattern, replacement] of FIGURE_YEAR_FIXES) {
+    if (name === 'city Medicare description' || name === 'previous state Medicare description') s = s.replace(pattern, replacement);
+  }
+  return s;
+}
+
 function run() {
   const files = walk(ROOT, []);
   let changed = 0;
@@ -388,7 +490,9 @@ function run() {
       continue;
     }
     const orig = fs.readFileSync(file, 'utf8');
-    let s = rel === 'tools/benefits-screener/index.html' ? orig.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027') : rolloverHtml(orig);
+    // Rewrite legacy CMS description wording first, then all remaining CMS jargon.
+    const normalized = plainCmsYears(fixLegacyCmsDescriptions(orig));
+    let s = rel === 'tools/benefits-screener/index.html' ? normalized.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027') : rolloverHtml(normalized);
     if (rel !== 'tools/benefits-screener/index.html') s = fixCareCostLabels(s, rel);
     if (MARCH_LABEL_DATES[rel]) {
       const when = MARCH_LABEL_DATES[rel];
@@ -406,6 +510,11 @@ function run() {
     }
     for (const [a, b] of TENSE_FIXES) if (s.includes(a)) s = s.split(a).join(b);
     s = fixFigureYears(s);
+    s = plainCmsYears(s);
+    if (/^(?:assisted-living\/cost|assisted-living\/memory-care|assisted-living\/respite-care|home-care\/cost|long-term-care\/nursing-homes)\/index\.html$/.test(rel)) {
+      s = s.replace(/(<strong>)2027 (Quick Answer:<\/strong>)/gi, '$1$2');
+    }
+    s = alignPageYears(s, rel);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
   console.log('[2027-rollover] updated ' + changed + ' of ' + files.length + ' HTML files');

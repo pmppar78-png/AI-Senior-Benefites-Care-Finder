@@ -561,12 +561,12 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
   if (top === 'medicare') {
     if (ma && ma.maPlans > 0) {
       paras.push(
-        'For ' + topicLabel + ' in ' + geoLabel + ', CMS CY2026 landscape records list ' + ma.maPlans + ' Medicare Advantage plan segments statewide (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, with ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median in-network cap') : '') + '.' +
+        'For ' + topicLabel + ' in ' + geoLabel + ', CMS 2026 landscape records list ' + ma.maPlans + ' Medicare Advantage plan segments statewide (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, with ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median in-network cap') : '') + '.' +
         ' Neither Original Medicare nor Medicare Advantage is means-tested, and ' + geoLabel + ' residents comparing ' + topicLabel + ' can verify 2027 Part B ($209.40/month) and Part D ($2,400 cap) rules free via ' + shipName + ' (' + shipPhone + ').'
       );
     } else {
       paras.push(
-        'For ' + topicLabel + ' in ' + geoLabel + ', CMS CY2026 landscape filings show no private Medicare Advantage HMO/PPO plans statewide, making Original Medicare paired with Medigap and standalone Part D drug coverage the standard path.' +
+        'For ' + topicLabel + ' in ' + geoLabel + ', CMS 2026 landscape filings show no private Medicare Advantage HMO/PPO plans statewide, making Original Medicare paired with Medigap and standalone Part D drug coverage the standard path.' +
         ' Because Original Medicare is not means-tested, ' + geoLabel + ' residents reviewing ' + topicLabel + ' can confirm 2027 Part B ($209.40/month, $292 deductible) and Part D ($2,400 cap) details free through ' + shipName + ' (' + shipPhone + ').'
       );
     }
@@ -711,7 +711,7 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
       ? ('In ' + stateName + '\'s broad Medicare Advantage market (' + ma.maPlans + ' plan segments across ' + ma.orgs + ' insurers), ' + geoLabel + ' residents comparing ' + topicLabel + ' should weigh maximum out-of-pocket caps and doctor networks on Medicare.gov Plan Finder rather than monthly premiums alone.')
       : (ma && ma.maPlans > 0)
         ? ('Because ' + stateName + ' offers ' + ma.maPlans + ' Medicare Advantage plan segments across ' + ma.orgs + ' insurers, ' + geoLabel + ' beneficiaries reviewing ' + topicLabel + ' should confirm local hospital and specialist network contracts before leaving Original Medicare.')
-        : ('Because ' + stateName + ' has no private Medicare Advantage HMO/PPO plans in the CY2026 CMS landscape, ' + geoLabel + ' residents comparing ' + topicLabel + ' pair Original Medicare with Medigap supplemental policies and standalone Part D drug coverage.');
+        : ('Because ' + stateName + ' has no private Medicare Advantage HMO/PPO plans in the CMS landscape data for 2026, ' + geoLabel + ' residents comparing ' + topicLabel + ' pair Original Medicare with Medigap supplemental policies and standalone Part D drug coverage.');
     paras.push(
       'Enrollment timing directly shapes lifetime ' + topicLabel + ' costs in ' + geoLabel + ': the 7-month Initial Enrollment Period surrounds age 65, Annual Enrollment runs October 15 through December 7, and the Medicare Advantage Open Enrollment Period runs January 1 through March 31. ' + planTierNote
     );
@@ -972,12 +972,12 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
   if (top === 'medicare') {
     if (ma && ma.maPlans > 0) {
       paras.push(
-        'For ' + topicInProse + ' in ' + geoLabel + ', CMS CY2026 landscape records list ' + ma.maPlans + ' Medicare Advantage plan segments statewide (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, with ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median in-network cap') : '') + '.' +
+        'For ' + topicInProse + ' in ' + geoLabel + ', CMS 2026 landscape records list ' + ma.maPlans + ' Medicare Advantage plan segments statewide (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, with ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median in-network cap') : '') + '.' +
         ' Neither Original Medicare nor Medicare Advantage is means-tested, and ' + geoLabel + ' residents comparing ' + topicInProse + ' can verify 2027 Part B ($209.40/month) and Part D ($2,400 cap) rules free via ' + shipName + ' (' + shipPhone + ').'
       );
     } else {
       paras.push(
-        'For ' + topicInProse + ' in ' + geoLabel + ', CMS CY2026 landscape filings show no private Medicare Advantage HMO/PPO plans statewide, making Original Medicare paired with Medigap and standalone Part D drug coverage the standard path.' +
+        'For ' + topicInProse + ' in ' + geoLabel + ', CMS 2026 landscape filings show no private Medicare Advantage HMO/PPO plans statewide, making Original Medicare paired with Medigap and standalone Part D drug coverage the standard path.' +
         ' Because Original Medicare is not means-tested, ' + geoLabel + ' residents reviewing ' + topicInProse + ' can confirm 2027 Part B ($209.40/month, $292 deductible) and Part D ($2,400 cap) details free through ' + shipName + ' (' + shipPhone + ').'
       );
     }
@@ -1122,7 +1122,7 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
       ? ('In ' + stateName + '\'s broad Medicare Advantage market (' + ma.maPlans + ' plan segments across ' + ma.orgs + ' insurers), ' + geoLabel + ' residents comparing ' + topicInProse + ' should weigh maximum out-of-pocket caps and doctor networks on Medicare.gov Plan Finder rather than monthly premiums alone.')
       : (ma && ma.maPlans > 0)
         ? ('Because ' + stateName + ' offers ' + ma.maPlans + ' Medicare Advantage plan segments across ' + ma.orgs + ' insurers, ' + geoLabel + ' beneficiaries reviewing ' + topicInProse + ' should confirm local hospital and specialist network contracts before leaving Original Medicare.')
-        : ('Because ' + stateName + ' has no private Medicare Advantage HMO/PPO plans in the CY2026 CMS landscape, ' + geoLabel + ' residents comparing ' + topicInProse + ' pair Original Medicare with Medigap supplemental policies and standalone Part D drug coverage.');
+        : ('Because ' + stateName + ' has no private Medicare Advantage HMO/PPO plans in the CMS landscape data for 2026, ' + geoLabel + ' residents comparing ' + topicInProse + ' pair Original Medicare with Medigap supplemental policies and standalone Part D drug coverage.');
     paras.push(
       'For residents of ' + geoLabel + ' considering ' + topicInProse + ', enrollment timing affects Medicare costs: the 7-month Initial Enrollment Period surrounds age 65, Annual Enrollment runs October 15 through December 7, and the Medicare Advantage Open Enrollment Period runs January 1 through March 31. ' + planTierNote
     );
@@ -1412,7 +1412,7 @@ function buildStateSpecificFaqs(engineId, stateSlug, citySlug, subLabel) {
   }
   if (engineId === 'medicare') {
     return [
-      { q: 'How many Medicare Advantage plans are available in ' + geoLabel + ' for 2026?', a: (ma && ma.maPlans > 0 ? ('For ' + tag + ' in ' + geoLabel + ', CMS CY2026 landscape data lists ' + ma.maPlans + ' Medicare Advantage plan segments in ' + stateName + ' (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, including ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median MOOP') : '') + '.') : ('For ' + tag + ' in ' + geoLabel + ', CMS CY2026 landscape data shows no private Medicare Advantage HMO/PPO plans in ' + stateName + ', so residents typically pair Original Medicare with Medigap and standalone Part D.')) + ' Medicare Advantage is not means-tested.' },
+      { q: 'How many Medicare Advantage plans are available in ' + geoLabel + ' for 2026?', a: (ma && ma.maPlans > 0 ? ('For ' + tag + ' in ' + geoLabel + ', CMS 2026 landscape data lists ' + ma.maPlans + ' Medicare Advantage plan segments in ' + stateName + ' (' + ma.maPd + ' with Part D drug coverage) across ' + ma.orgs + ' insurers, including ' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (' and a ' + fmtUsd(ma.medianMoop) + ' median MOOP') : '') + '.') : ('For ' + tag + ' in ' + geoLabel + ', CMS 2026 landscape data shows no private Medicare Advantage HMO/PPO plans in ' + stateName + ', so residents typically pair Original Medicare with Medigap and standalone Part D.')) + ' Medicare Advantage is not means-tested.' },
       { q: 'Who provides free, unbiased Medicare counseling in ' + geoLabel + '?', a: shipName + ' (' + shipPhone + ') offers free, non-commissioned ' + tag + ' plan comparisons in ' + geoLabel + ', while ' + localOffice + ' screens eligible seniors for Medicare Savings Programs under ' + medicaidProgram + ' (' + medicaidPhone + ').' },
       { q: 'What are the 2027 Medicare Part B and Part D costs in ' + geoLabel + '?', a: 'For ' + tag + ' enrollees in ' + geoLabel + ', standard 2027 Medicare Part B is $209.40/month ($292 deductible) and Part D out-of-pocket drug spending is capped at $2,400. ' + (sf && sf.spapName ? (stateName + ' also offers ' + sf.spapName + ' to lower eligible residents\' drug copays.') : ('Low-income ' + geoLabel + ' residents can apply for federal Extra Help (LIS) through SSA or ' + shipName + '.')) },
       { q: 'Can ' + geoLabel + ' residents get help paying Medicare premiums through Medicaid?', a: 'Yes — ' + medicaidAgency + ' (' + medicaidPhone + ') administers QMB and SLMB programs under ' + medicaidProgram + ' that cover Part B premiums and cost-sharing for qualifying ' + geoLabel + ' seniors comparing ' + tag + '.' },
@@ -1630,8 +1630,8 @@ function buildMedicareChooseSteps(stateSlug, citySlug) {
     {
       title: 'Compare 2026 ' + stateName + ' Medicare Advantage vs Original Medicare',
       description: (ma && ma.maPlans > 0
-        ? ('CMS CY2026 data lists ' + ma.maPlans + ' Medicare Advantage segments in ' + stateName + ' (' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (', ' + fmtUsd(ma.medianMoop) + ' median MOOP') : '') + '); compare provider networks in ' + geoLabel + ' against Original Medicare plus Medigap.')
-        : ('Because CMS CY2026 filings list no private Medicare Advantage HMO/PPO plans in ' + stateName + ', ' + geoLabel + ' residents focus on Original Medicare, Medigap supplement pricing, and standalone Part D drug plans.')),
+        ? ('CMS 2026 data lists ' + ma.maPlans + ' Medicare Advantage segments in ' + stateName + ' (' + ma.fourStarPlus + ' rated 4+ stars' + (ma.medianMoop ? (', ' + fmtUsd(ma.medianMoop) + ' median MOOP') : '') + '); compare provider networks in ' + geoLabel + ' against Original Medicare plus Medigap.')
+        : ('Because CMS 2026 filings list no private Medicare Advantage HMO/PPO plans in ' + stateName + ', ' + geoLabel + ' residents focus on Original Medicare, Medigap supplement pricing, and standalone Part D drug plans.')),
     },
     {
       title: 'Check 2026 Part D formularies & the $2,400 cap in ' + geoLabel,

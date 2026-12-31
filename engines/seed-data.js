@@ -389,7 +389,7 @@ states.forEach(s => {
     metaHook: `${maPlans} MA and ${pdPlans} Part D plans`,
     // stateSpecificOpening used by the template's first content paragraph.
     stateSpecificOpening: `<p>${opening}</p>`,
-    introText: `<p>${opening} ${mc.countSentence(s.name, f.countyTerm || 'county')} Below are CMS plan counts and medians (CY2026 landscape), 2027 federal Medicare Part A/B/D premiums and caps, and enrollment deadlines.</p>`,
+    introText: `<p>${opening} ${mc.countSentence(s.name, f.countyTerm || 'county')} Below are CMS plan counts and medians (2026 landscape), 2027 federal Medicare Part A/B/D premiums and caps, and enrollment deadlines.</p>`,
     localContext: [
       { label: `${s.name} SHIP`, value: `${f.shipName || 'State Health Insurance Assistance Program'}${f.shipPhone ? ` — ${f.shipPhone}` : ''}` },
       { label: 'Insurance regulator', value: f.insuranceCommissioner || `${s.name} Department of Insurance` },
