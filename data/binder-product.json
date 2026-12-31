@@ -1,5 +1,5 @@
 {
-  "name": "2026 Senior Benefits, SNAP & Medicaid Application Binder",
+  "name": "2027 Senior Benefits, SNAP & Medicaid Application Binder",
   "priceNote": "$24 printable PDF",
   "jan1Note": "On the January 1, 2027 deploy that switches the product to the 2027 edition, change the name in this file only. scripts/apply-medicaid-2027-audit-fixes.cjs copies this name onto the binder cards on /medicaid/2027-changes/, /medicaid/work-requirements/, and /medicaid/retroactive-coverage/."
 }
