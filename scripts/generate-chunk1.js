@@ -214,7 +214,7 @@ const subcategories = [
   },
   {
     dir: 'long-term-care/insurance',
-    title: (loc) => `Long-Term Care Insurance in ${loc} (2026) – Costs, Coverage & Options`,
+    title: (loc) => `Long-Term Care Insurance in ${loc} – Costs, Coverage & Options`,
     desc: (loc) => `Compare long-term care insurance options in ${loc} for 2026. Learn about costs, coverage types, when to buy, and alternatives to traditional policies.`,
     h1: (loc) => `Long-Term Care Insurance in ${loc}`,
     intro: (loc) => `Long-term care insurance in ${loc} helps cover the costs of extended care services that regular health insurance and Medicare do not cover. This guide compares 2026 options, costs, and alternatives to help you plan for future care needs.`,

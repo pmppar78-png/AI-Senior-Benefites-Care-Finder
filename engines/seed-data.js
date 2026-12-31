@@ -383,7 +383,7 @@ states.forEach(s => {
 
   medicareEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Medicare Plans in ${s.name} (2027)`,
+    h1: `Medicare Plans in ${s.name}`,
     // titleHook/metaHook consumed by config.js SEO pattern fallbacks.
     titleHook: `${maPlans} Plans`,
     metaHook: `${maPlans} MA and ${pdPlans} Part D plans`,
@@ -433,7 +433,7 @@ cities.forEach(c => {
   medicareEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Medicare Plans in ${c.name}, ${c.stateAbbr} (2027)`,
+    h1: `Medicare Plans in ${c.name}, ${c.stateAbbr}`,
     titleHook: `${maPlans} Plans`,
     metaHook: `${maPlans} MA and ${pdPlans} Part D plans statewide`,
     stateSpecificOpening: `<p>Medicare shoppers in ${c.name}, ${c.stateAbbr} can get free plan counseling from the ${f.shipName || stName + ' SHIP office'}${f.shipPhone ? ` at ${f.shipPhone}` : ''} and review insurer complaint records with the ${f.insuranceCommissioner || stName + ' Department of Insurance'}.</p>`,
@@ -677,7 +677,7 @@ states.forEach(s => {
 
   alEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Assisted Living Cost in ${s.name} (2027)`,
+    h1: `Assisted Living Cost in ${s.name} (CareScout 2025)`,
     titleHook: `${usd(baseCost)}/mo median`,
     metaHook: `${usd(baseCost)}/mo median`,
     // Distinct from introText (which already carries the opening): the state's senior waiver, sourced.
@@ -710,7 +710,7 @@ cities.forEach(c => {
   alEntries.push({
     stateSlug: c.stateSlug, state: cityStateList.find(s => s.slug === c.stateSlug)?.name || '', stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Assisted Living Cost in ${c.name}, ${c.stateAbbr} (2027)`,
+    h1: `Assisted Living Cost in ${c.name}, ${c.stateAbbr} (CareScout 2025)`,
     titleHook: `${usd(cityCost)}/mo ${cc.tag('assistedLiving')}`,
     introText: `<p>Assisted living for ${c.name}, ${c.stateAbbr} costs a median ${usd(cityCost)}/month (${cc.label('assistedLiving')}). Below it is compared with nursing home, home care and adult day costs, with ways to pay.</p>`,
     ...alCostFields(cc),
@@ -905,7 +905,7 @@ states.forEach(s => {
 
   hcEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Home Care Cost in ${s.name} (2027)`,
+    h1: `Home Care Cost in ${s.name} (CareScout 2025)`,
     titleHook: `${usd(hourly)}/hr median`,
     metaHook: `${usd(hourly)}/hr median`,
     // Distinct from introText (which already carries the opening): the state's senior waiver, sourced.
@@ -936,7 +936,7 @@ cities.forEach(c => {
   const hourly = cc.v.homeCareHourly;
   hcEntries.push({
     stateSlug: c.stateSlug, stateAbbr: c.stateAbbr, citySlug: c.slug, city: c.name,
-    h1: `Home Care Cost in ${c.name}, ${c.stateAbbr} (2027)`,
+    h1: `Home Care Cost in ${c.name}, ${c.stateAbbr} (CareScout 2025)`,
     titleHook: `${usd(hourly)}/hr ${cc.tag('homeCareHourly')}`,
     introText: `<p>Home care for ${c.name}, ${c.stateAbbr} costs a median ${usd(hourly)}/hour, or ${usd(cc.v.homeCareMonthly)}/month for 44 hours a week (${cc.label('homeCareHourly')}). Below are skilled nursing and adult day costs for comparison.</p>`,
     ...hcCostFields(cc),
@@ -1443,7 +1443,7 @@ states.forEach(s => {
   const firstFaq = ltcFaqTemplates[rot(s.slug, ltcFaqTemplates.length)](s, f, prem55);
   ltcEntries.push({
     stateSlug: s.slug, state: s.name, stateAbbr: s.abbr,
-    h1: `Long-Term Care Insurance in ${s.name} (2027)`,
+    h1: `Long-Term Care Insurance in ${s.name}`,
     titleHook: `Nursing Home ${usd(cc.v.nursingHomeSemiPrivate)}/mo`,
     metaHook: `nursing home ${usd(cc.v.nursingHomeSemiPrivate)}/mo median, premiums, Partnership status`,
     stateSpecificOpening: `<p>A semi-private nursing home room in ${s.name} has a median cost of ${usd(cc.v.nursingHomeSemiPrivate)}/month (CareScout 2025), and ${f.medicaidProgram || s.name + ' Medicaid'} applies a 5-year asset lookback before it will pay for that care. ${lp.yes ? `${s.name} also runs a Partnership Program that lets qualifying policies shield assets from spend-down.` : `${s.name} does not participate in the Long-Term Care Partnership program, so insurance does not add Medicaid asset protection there.`} For prices, ${LTC_PREM_SENT}.</p>`,
@@ -1491,7 +1491,7 @@ cities.forEach(c => {
   ltcEntries.push({
     stateSlug: c.stateSlug, state: stName, stateAbbr: c.stateAbbr,
     citySlug: c.slug, city: c.name,
-    h1: `Long-Term Care Insurance in ${c.name}, ${c.stateAbbr} (2027)`,
+    h1: `Long-Term Care Insurance in ${c.name}, ${c.stateAbbr}`,
     titleHook: `Nursing Home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')}`,
     metaHook: `nursing home ${nhCost}/mo ${cc.tag('nursingHomeSemiPrivate')}, LTC insurance prices`,
     stateSpecificOpening: `<p>The CareScout 2025 median for a semi-private nursing home room in ${nhArea} is ${nhCost}/month; assisted living is ${alCost}/month and in-home care (44 hours a week) ${hcCost}/month. For insurance prices, ${LTC_PREM_SENT}. The ${f.medicaidProgram || stName + ' Medicaid'} 5-year lookback applies if care is ever paid through Medicaid.</p>`,
