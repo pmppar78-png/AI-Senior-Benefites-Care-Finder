@@ -247,7 +247,8 @@
           "If a county office denies an application over a missing document, miscalculated income disregard, or disputed transfer penalty, federal Medicaid regulations guarantee the right to an impartial Fair Hearing. Requesting a hearing in writing within the notice window—typically 30 to 90 days depending on the state—preserves your original filing date while you submit corrected documentation."
         ]
       }
-    ],    "faqs": [
+    ],
+    "faqs": [
       {
         "q": "How long does a senior Medicaid approval take?",
         "a": "Standard aged Medicaid decisions take up to 45 days, while complex long-term care cases with 5-year financial reviews often take 45 to 90 days."
@@ -496,7 +497,8 @@
         "Requires separate standalone coverage"
       ]
     ],
-    "sections": [      {
+    "sections": [
+      {
         "h2": "Comparing HMO, PPO, and Dual-Eligible Special Needs Plans",
         "p": [
           "Health Maintenance Organization (HMO) plans generally deliver lower copays but require choosing a primary care physician and staying inside the plan's local hospital system except for emergencies. Preferred Provider Organization (PPO) plans allow out-of-network visits at higher cost-sharing, though non-network doctors are not obligated to accept the plan's payment terms.",
@@ -745,7 +747,8 @@
     "rows": [
       [
         "Base Rate (Apartment, Meals, Utilities)",
-        "$4,000 – $6,500 / mo",        "Is the quote for a studio, shared suite, or 1-bedroom?"
+        "$4,000 – $6,500 / mo",
+        "Is the quote for a studio, shared suite, or 1-bedroom?"
       ],
       [
         "Care-Level Tier / Point Fees",
@@ -866,7 +869,7 @@
     ]
   },
   "/assisted-living/respite-care/": {
-    "answer": "Short-term respite care provides temporary residential stays (usually 3 to 30 days) in a licensed assisted living community or in-home relief so family caregivers can recover from illness, travel, or avoid burnout. Residential assisted living respite typically runs $200 to $350 per day all-inclusive, and Medicare hospice, VA programs, and state caregiver grants can offset costs.",
+    "answer": "Short-term respite care provides temporary residential stays (usually 3 to 30 days) in a licensed assisted living community or in-home relief so family caregivers can recover from illness, travel, or avoid burnout. In 2026, residential assisted living respite typically runs $200 to $350 per day all-inclusive, and Medicare hospice, VA programs, and state caregiver grants can offset costs.",
     "tableCaption": "2026 Respite Care Settings & Payment Options",
     "headers": [
       "Respite Format",
@@ -994,10 +997,11 @@
       {
         "name": "Eldercare Locator — Housing Options for Older Adults",
         "url": "https://eldercare.acl.gov/"
-      }    ]
+      }
+    ]
   },
   "/home-care/cost/": {
-    "answer": "Licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour—meaning 20 hours of weekly help runs about $2,750 to $3,100 per month, while 44 hours per week exceeds $6,100 per month. Hiring an independent caregiver directly can lower hourly wages by 15% to 25%, but shifts payroll tax, workers' compensation, and backup-coverage duties onto the family.",
+    "answer": "In 2026, licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour—meaning 20 hours of weekly help runs about $2,750 to $3,100 per month, while 44 hours per week exceeds $6,100 per month. Hiring an independent caregiver directly can lower hourly wages by 15% to 25%, but shifts payroll tax, workers' compensation, and backup-coverage duties onto the family.",
     "tableCaption": "2026 In-Home Senior Care Cost Scenarios (National Medians)",
     "headers": [
       "Weekly Care Schedule",
@@ -1243,7 +1247,8 @@
       {
         "q": "Does Original Medicare pay for bathroom grab bars or wheelchair ramps?",
         "a": "Original Medicare generally classifies grab bars and ramps as home modifications rather than durable medical equipment, though Medicaid HCBS waivers, VA HISA grants, and some Medicare Advantage plans help cover them."
-      },      {
+      },
+      {
         "q": "How often should a senior have a medication fall-risk review?",
         "a": "At least once a year during the Medicare Annual Wellness Visit and immediately after any hospital stay or new blood pressure, sleep, or anxiety prescription."
       }

@@ -247,7 +247,8 @@ function fixCareCostLabels(html, rel) {
 
   const primary = [];
   for (const re of [/<title[^>]*>([\s\S]*?)<\/title>/gi, /<h1\b[^>]*>([\s\S]*?)<\/h1>/gi]) {
-    for (const m of s.matchAll(re)) primary.push(m[1]);  }
+    for (const m of s.matchAll(re)) primary.push(m[1]);
+  }
   const costWords = /\bcosts?\b|pricing|\bprices?\b|\$\s?\d/i;
   const costPage = care && (directCost || ltcLocal || primary.some(v => costWords.test(v)));
 
@@ -496,7 +497,8 @@ const REMAINING_2027_FIXES = {
     ["(approximately $1,255 to $1,506/month for an individual in 2026)", "(above $1,350 and up to $1,616/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
     ["(approximately $1,506 to $1,694/month for an individual in 2026)", "(above $1,616 and up to $1,816/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
     ["approximately $1,715 in 2026 (about 138% of the federal poverty level in expansion states)", "approximately $1,835 (about 138% of the 2026 HHS federal poverty guideline, the latest published, in expansion states)"],
-    ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],    ["QMB covers individuals up to 100% FPL (about $1,255/month), SLMB up to 120% FPL (about $1,506/month), and QI up to 135% FPL (about $1,694/month).", "Under the 2026 Medicare.gov limits, which include the $20 disregard and usually update in the spring, QMB covers individuals up to 100% FPL ($1,350/month), SLMB up to 120% FPL ($1,616/month), and QI up to 135% FPL ($1,816/month)."],
+    ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],
+    ["QMB covers individuals up to 100% FPL (about $1,255/month), SLMB up to 120% FPL (about $1,506/month), and QI up to 135% FPL (about $1,694/month).", "Under the 2026 Medicare.gov limits, which include the $20 disregard and usually update in the spring, QMB covers individuals up to 100% FPL ($1,350/month), SLMB up to 120% FPL ($1,616/month), and QI up to 135% FPL ($1,816/month)."],
     ["$18,710 for an individual or $37,340 for a couple (2026, Medicare.gov)", "$18,710 for an individual or $37,340 for a couple (2027, CMS)"],
   ],
   "senior-care-planning/index.html": [
@@ -745,7 +747,8 @@ function applySiteBylineLabels(html) {
   });
   s = s.replace(/<span class="meta-badge">(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span class="meta-badge">2027 Edition</span>');
   // Keep source-entry check dates. Do not relabel source-verified badges as 2027 Edition.
-  s = s.replace(/<div class="hero-meta">([\s\S]*?)<\/div>/g, (all, inner) => {    const next = inner.replace(/<span>(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span>2027 Edition</span>');
+  s = s.replace(/<div class="hero-meta">([\s\S]*?)<\/div>/g, (all, inner) => {
+    const next = inner.replace(/<span>(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span>2027 Edition</span>');
     return '<div class="hero-meta">' + next + '</div>';
   });
   s = s.replace(/<p class="reviewed-line"([^>]*)>([\s\S]*?)<\/p>/g, (all, attrs, inner) => {

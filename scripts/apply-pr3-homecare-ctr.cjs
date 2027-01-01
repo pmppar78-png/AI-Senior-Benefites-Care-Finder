@@ -247,7 +247,8 @@ function content(url, index) {
       }
     }
     if (f.hub) {
-      title = pickTitle(['Home Care Professionals: Choosing an Agency (2026)'], url);      answer = 'Home care professionals work through different types of agencies. Medicare-certified home health agencies provide skilled nursing and therapy, while non-medical home care agencies help with personal care, meals and companionship. Check licensing and costs before choosing one.';
+      title = pickTitle(['Home Care Professionals: Choosing an Agency (2026)'], url);
+      answer = 'Home care professionals work through different types of agencies. Medicare-certified home health agencies provide skilled nursing and therapy, while non-medical home care agencies help with personal care, meals and companionship. Check licensing and costs before choosing one.';
       description = pickDescription(["Home care professionals offer personal care, companionship or skilled nursing. Compare agencies by state."],
         ['US median: ' + hr + '/hr (CareScout 2025).', 'US median: ' + hr + '/hour (CareScout 2025).', 'The US median is ' + hr + '/hour (CareScout 2025).' ], url);
     } else {
@@ -496,5 +497,6 @@ targets.forEach((url, index) => {
   if (!fs.existsSync(file)) throw new Error('Missing target page ' + url);
   const html = fs.readFileSync(file, 'utf8');
   const out = transform(html, url, index);
-  if (out !== html) { fs.writeFileSync(file, out); count++; }});
+  if (out !== html) { fs.writeFileSync(file, out); count++; }
+});
 console.log('[pr3-homecare-ctr] updated ' + count + ' of ' + targets.length + ' pages');

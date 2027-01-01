@@ -247,7 +247,8 @@ const TRUE_SOURCE_DATES = {
   "privacy-policy/index.html": "December 27, 2026",
   "social-security/index.html": "December 27, 2026",
   "senior-benefits-binder/index.html": "December 31, 2026",
-  "providers/index.html": "December 24, 2026",  "caregiver-resources/index.html": "December 29, 2026",
+  "providers/index.html": "December 24, 2026",
+  "caregiver-resources/index.html": "December 29, 2026",
   "prescription-assistance/index.html": "December 27, 2026",
   "assisted-living/index.html": "December 24, 2026",
   "disability-benefits/index.html": "December 27, 2026",
@@ -496,7 +497,8 @@ if (fs.existsSync(scLtc)) {
           remaining++;
           console.error('[faq-dedupe] duplicate hub FAQ sections: ' + path.relative(ROOT, p));
         }
-      }    }
+      }
+    }
   })(ROOT);
   if (remaining) fail(remaining + ' pages still have duplicate hub FAQ sections');
   console.log('[faq-dedupe] removed ' + removed + ' preexisting duplicate FAQ sections; remaining duplicate hub FAQ pages: 0');
