@@ -1,0 +1,474 @@
+{
+  "_meta": {
+    "source": "CMS CY2027 Landscape (202612)",
+    "sourceUrl": "https://www.cms.gov/medicare/coverage/prescription-drug-coverage",
+    "file": "CY2027_Landscape_202612.csv",
+    "pressReleaseUrl": "https://www.cms.gov/newsroom/press-releases/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2027",
+    "nationalProjected2027": {
+      "maAverageMonthly": 12,
+      "pdpAverageMonthly": 36,
+      "mapdPartDAverageMonthly": 7
+    }
+  },
+  "states": {
+    "AK": {
+      "name": "Alaska",
+      "maPlans": 0,
+      "maZeroPremium": 0,
+      "maMedianPremium": null,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 83.8,
+      "pdpLowestPremium": 5.3
+    },
+    "AL": {
+      "name": "Alabama",
+      "maPlans": 65,
+      "maZeroPremium": 45,
+      "maMedianPremium": 0,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 110.4,
+      "pdpLowestPremium": 5.3
+    },
+    "AR": {
+      "name": "Arkansas",
+      "maPlans": 54,
+      "maZeroPremium": 45,
+      "maMedianPremium": 0,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 98.3,
+      "pdpLowestPremium": 5.3
+    },
+    "AZ": {
+      "name": "Arizona",
+      "maPlans": 90,
+      "maZeroPremium": 80,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 22.3,
+      "pdpLowestPremium": 5.3
+    },
+    "CA": {
+      "name": "California",
+      "maPlans": 256,
+      "maZeroPremium": 173,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 150.55,
+      "pdpLowestPremium": 5.3
+    },
+    "CO": {
+      "name": "Colorado",
+      "maPlans": 65,
+      "maZeroPremium": 55,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 114.4,
+      "pdpLowestPremium": 5.3
+    },
+    "CT": {
+      "name": "Connecticut",
+      "maPlans": 27,
+      "maZeroPremium": 15,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 114.75,
+      "pdpLowestPremium": 13.3
+    },
+    "DC": {
+      "name": "District of Columbia",
+      "maPlans": 11,
+      "maZeroPremium": 5,
+      "maMedianPremium": 38,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 36.6,
+      "pdpLowestPremium": 5.3
+    },
+    "DE": {
+      "name": "Delaware",
+      "maPlans": 24,
+      "maZeroPremium": 15,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 36.6,
+      "pdpLowestPremium": 5.3
+    },
+    "FL": {
+      "name": "Florida",
+      "maPlans": 308,
+      "maZeroPremium": 288,
+      "maMedianPremium": 0,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 126,
+      "pdpLowestPremium": 5.3
+    },
+    "GA": {
+      "name": "Georgia",
+      "maPlans": 99,
+      "maZeroPremium": 80,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 145.7,
+      "pdpLowestPremium": 5.3
+    },
+    "HI": {
+      "name": "Hawaii",
+      "maPlans": 37,
+      "maZeroPremium": 19,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 32.2,
+      "pdpLowestPremium": 10.3
+    },
+    "IA": {
+      "name": "Iowa",
+      "maPlans": 41,
+      "maZeroPremium": 25,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    },
+    "ID": {
+      "name": "Idaho",
+      "maPlans": 33,
+      "maZeroPremium": 11,
+      "maMedianPremium": 64,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 63.7,
+      "pdpLowestPremium": 5.3
+    },
+    "IL": {
+      "name": "Illinois",
+      "maPlans": 106,
+      "maZeroPremium": 81,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 84.6,
+      "pdpLowestPremium": 5.3
+    },
+    "IN": {
+      "name": "Indiana",
+      "maPlans": 98,
+      "maZeroPremium": 72,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 74.35,
+      "pdpLowestPremium": 5.3
+    },
+    "KS": {
+      "name": "Kansas",
+      "maPlans": 60,
+      "maZeroPremium": 49,
+      "maMedianPremium": 0,
+      "pdpPlans": 12,
+      "pdpMedianPremium": 59.3,
+      "pdpLowestPremium": 5.3
+    },
+    "KY": {
+      "name": "Kentucky",
+      "maPlans": 80,
+      "maZeroPremium": 55,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 74.35,
+      "pdpLowestPremium": 5.3
+    },
+    "LA": {
+      "name": "Louisiana",
+      "maPlans": 70,
+      "maZeroPremium": 53,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 26.7,
+      "pdpLowestPremium": 5.3
+    },
+    "MA": {
+      "name": "Massachusetts",
+      "maPlans": 79,
+      "maZeroPremium": 29,
+      "maMedianPremium": 68,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 114.75,
+      "pdpLowestPremium": 13.3
+    },
+    "MD": {
+      "name": "Maryland",
+      "maPlans": 30,
+      "maZeroPremium": 14,
+      "maMedianPremium": 32.5,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 36.6,
+      "pdpLowestPremium": 5.3
+    },
+    "ME": {
+      "name": "Maine",
+      "maPlans": 32,
+      "maZeroPremium": 14,
+      "maMedianPremium": 21.5,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 37.7,
+      "pdpLowestPremium": 5.3
+    },
+    "MI": {
+      "name": "Michigan",
+      "maPlans": 131,
+      "maZeroPremium": 63,
+      "maMedianPremium": 6.3,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 49.8,
+      "pdpLowestPremium": 5.3
+    },
+    "MN": {
+      "name": "Minnesota",
+      "maPlans": 40,
+      "maZeroPremium": 14,
+      "maMedianPremium": 37.5,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    },
+    "MO": {
+      "name": "Missouri",
+      "maPlans": 113,
+      "maZeroPremium": 91,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 85.1,
+      "pdpLowestPremium": 5.3
+    },
+    "MS": {
+      "name": "Mississippi",
+      "maPlans": 51,
+      "maZeroPremium": 40,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 109.2,
+      "pdpLowestPremium": 5.3
+    },
+    "MT": {
+      "name": "Montana",
+      "maPlans": 19,
+      "maZeroPremium": 8,
+      "maMedianPremium": 21,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    },
+    "NC": {
+      "name": "North Carolina",
+      "maPlans": 120,
+      "maZeroPremium": 96,
+      "maMedianPremium": 0,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 130.2,
+      "pdpLowestPremium": 5.3
+    },
+    "ND": {
+      "name": "North Dakota",
+      "maPlans": 12,
+      "maZeroPremium": 5,
+      "maMedianPremium": 19.3,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    },
+    "NE": {
+      "name": "Nebraska",
+      "maPlans": 30,
+      "maZeroPremium": 22,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    },
+    "NH": {
+      "name": "New Hampshire",
+      "maPlans": 15,
+      "maZeroPremium": 9,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 37.7,
+      "pdpLowestPremium": 5.3
+    },
+    "NJ": {
+      "name": "New Jersey",
+      "maPlans": 56,
+      "maZeroPremium": 33,
+      "maMedianPremium": 0,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 120.5,
+      "pdpLowestPremium": 5.3
+    },
+    "NM": {
+      "name": "New Mexico",
+      "maPlans": 39,
+      "maZeroPremium": 32,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 29.8,
+      "pdpLowestPremium": 5.3
+    },
+    "NV": {
+      "name": "Nevada",
+      "maPlans": 58,
+      "maZeroPremium": 49,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 86.6,
+      "pdpLowestPremium": 5.3
+    },
+    "NY": {
+      "name": "New York",
+      "maPlans": 145,
+      "maZeroPremium": 59,
+      "maMedianPremium": 40.4,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 169.3,
+      "pdpLowestPremium": 37.3
+    },
+    "OH": {
+      "name": "Ohio",
+      "maPlans": 134,
+      "maZeroPremium": 83,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 42,
+      "pdpLowestPremium": 5.3
+    },
+    "OK": {
+      "name": "Oklahoma",
+      "maPlans": 52,
+      "maZeroPremium": 37,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 40,
+      "pdpLowestPremium": 5.3
+    },
+    "OR": {
+      "name": "Oregon",
+      "maPlans": 69,
+      "maZeroPremium": 42,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 23.35,
+      "pdpLowestPremium": 5.3
+    },
+    "PA": {
+      "name": "Pennsylvania",
+      "maPlans": 267,
+      "maZeroPremium": 134,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 65.05,
+      "pdpLowestPremium": 5.3
+    },
+    "RI": {
+      "name": "Rhode Island",
+      "maPlans": 13,
+      "maZeroPremium": 7,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 114.75,
+      "pdpLowestPremium": 13.3
+    },
+    "SC": {
+      "name": "South Carolina",
+      "maPlans": 68,
+      "maZeroPremium": 51,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 50.2,
+      "pdpLowestPremium": 5.3
+    },
+    "SD": {
+      "name": "South Dakota",
+      "maPlans": 15,
+      "maZeroPremium": 5,
+      "maMedianPremium": 60,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    },
+    "TN": {
+      "name": "Tennessee",
+      "maPlans": 105,
+      "maZeroPremium": 75,
+      "maMedianPremium": 0,
+      "pdpPlans": 11,
+      "pdpMedianPremium": 110.4,
+      "pdpLowestPremium": 5.3
+    },
+    "TX": {
+      "name": "Texas",
+      "maPlans": 228,
+      "maZeroPremium": 183,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 104.7,
+      "pdpLowestPremium": 5.3
+    },
+    "UT": {
+      "name": "Utah",
+      "maPlans": 33,
+      "maZeroPremium": 24,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 63.7,
+      "pdpLowestPremium": 5.3
+    },
+    "VA": {
+      "name": "Virginia",
+      "maPlans": 106,
+      "maZeroPremium": 78,
+      "maMedianPremium": 0,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 100.8,
+      "pdpLowestPremium": 5.3
+    },
+    "VT": {
+      "name": "Vermont",
+      "maPlans": 5,
+      "maZeroPremium": 3,
+      "maMedianPremium": 0,
+      "pdpPlans": 10,
+      "pdpMedianPremium": 114.75,
+      "pdpLowestPremium": 13.3
+    },
+    "WA": {
+      "name": "Washington",
+      "maPlans": 71,
+      "maZeroPremium": 43,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 23.35,
+      "pdpLowestPremium": 5.3
+    },
+    "WI": {
+      "name": "Wisconsin",
+      "maPlans": 75,
+      "maZeroPremium": 42,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 10.85,
+      "pdpLowestPremium": 5.3
+    },
+    "WV": {
+      "name": "West Virginia",
+      "maPlans": 51,
+      "maZeroPremium": 30,
+      "maMedianPremium": 0,
+      "pdpPlans": 8,
+      "pdpMedianPremium": 65.05,
+      "pdpLowestPremium": 5.3
+    },
+    "WY": {
+      "name": "Wyoming",
+      "maPlans": 8,
+      "maZeroPremium": 4,
+      "maMedianPremium": 34.5,
+      "pdpPlans": 9,
+      "pdpMedianPremium": 33.3,
+      "pdpLowestPremium": 5.3
+    }
+  }
+}
