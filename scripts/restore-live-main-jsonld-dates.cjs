@@ -308,6 +308,26 @@ function fixWording(html, rel) {
     s = s.split('Household Benefits &amp; Spend-Down Screener (2027)').join('Household Benefits &amp; Spend-Down Screener');
     s = s.split('Household Benefits & Spend-Down Screener (2027)').join('Household Benefits & Spend-Down Screener');
   }
+  // PR #107: remaining 2027 descriptions and official CMS 2027 Medicare amounts.
+  if (rel.startsWith('veterans-benefits/aid-attendance/')) {
+    s = s.replace(/(VA Aid (?:&amp;|&|and) Attendance (?:in [^"<>\n]+?|benefits by state) for )2026(?= pays up to \$2,512\/month|\. Up to \$2,512\/month)/g,
+      (all, prefix) => prefix + '2027');
+  }
+  if (rel === 'compare/nursing-home-vs-skilled-nursing/index.html' || rel === 'compare/medicare-part-a-vs-part-b/index.html') {
+    // https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
+    const compareFixes = [
+      ['$209.50 per day copay in 2026', '$222/day copay in 2027'],
+      ['$209.50/day copay)', '$222/day copay in 2027)'],
+      ['a daily copay of $209.50 in 2026', 'a $222/day copay in 2027'],
+      ['a $209.50 daily copay in 2026', 'a $222/day copay in 2027'],
+      ['you may pay up to $518 per month in 2026.', 'you pay $328 per month (reduced premium) or $597 per month (full premium) in 2027.'],
+      ['up to $518/month otherwise', '$328 or $597/month in 2027 otherwise']
+    ];
+    for (const [from, to] of compareFixes) s = s.split(from).join(to);
+  }
+  if (rel === 'medicare/advantage/index.html') {
+    s = s.split('Compare Medicare Advantage plans in every state for 2026').join('Compare Medicare Advantage plans in every state for 2027');
+  }
   return s;
 }
 
