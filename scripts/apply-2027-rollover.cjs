@@ -481,7 +481,7 @@ function fixLegacyCmsDescriptions(html) {
 const REMAINING_2027_FIXES = {
   "senior-benefits-binder/index.html": [
     ["Key figures were checked against official government and industry sources on December 31, 2026, and each is labeled with its source year.", "2027 Edition: Each key figure is labeled with the year of its government or industry source."],
-    ["Sources were checked on December 31, 2026.", "2027 Edition."],
+    ["A numbered list of links to official sources for the federal benefit figures and rules in this binder. Sources were checked on December 31, 2026.", "A numbered list of links to official sources for the federal benefit figures and rules in this 2027 edition."],
   ],
   "senior-life-insurance/index.html": [
     ["For 2026, the federal estate tax exemption is approximately $13.6 million per individual ($27.2 million per married couple).", "For 2027, the federal estate tax exemption is $15.48 million per individual, according to the <a href=\"https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts\" rel=\"noopener\">IRS</a>. A married couple can potentially exclude up to $30.96 million combined by using both spouses’ exclusions."],
@@ -489,35 +489,45 @@ const REMAINING_2027_FIXES = {
   ],
   "dual-eligible/index.html": [
     ["What are the income limits for dual eligibility in 2026?", "What are the income limits for dual eligibility in 2027?"],
-    ["While specific limits depend on your state, here are the approximate federal benchmarks used to determine dual eligibility in 2026:", "While specific limits depend on your state, here are the approximate federal benchmarks for 2027. The monthly amounts are for one person in the 48 contiguous states and D.C. and are based on the latest published <a href=\"https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines\" rel=\"noopener\">2026 HHS poverty guideline</a> ($15,960 per year). HHS usually publishes new poverty guidelines in January."],
+    ["While specific limits depend on your state, here are the approximate federal benchmarks used to determine dual eligibility in 2026:", "While specific limits depend on your state, here are the federal benchmarks for 2027 in the 48 contiguous states and D.C. The full Medicaid amount is calculated from the latest published <a href=\"https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines\" rel=\"noopener\">2026 HHS poverty guideline</a> ($15,960 per year for one person). Medicare Savings Program amounts are the <a href=\"https://www.medicare.gov/basics/costs/help/medicare-savings-programs\" rel=\"noopener\">2026 Medicare.gov limits</a>, which include the $20 monthly general income disregard. These limits usually update in the spring. For married couples, the 2026 monthly limits are $1,824 for QMB, $2,184 for SLMB and $2,455 for QI. The individual benchmarks are:"],
     ["<strong>$1,715/month</strong>", "<strong>$1,835/month</strong>"],
-    ["(approximately $1,255/month in 2026)", "($1,330/month)"],
-    ["(approximately $1,255 to $1,506/month)", "(approximately $1,330 to $1,596/month)"],
-    ["(approximately $1,506 to $1,694/month)", "(approximately $1,596 to $1,796/month)"],
-    ["In 2026, QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> (approximately $1,255/month for an individual).", "QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> ($1,330/month for an individual under the 2026 HHS poverty guideline)."],
-    ["(approximately $1,255 to $1,506/month for an individual in 2026)", "(approximately $1,330 to $1,596/month for an individual under the 2026 HHS poverty guideline)"],
-    ["(approximately $1,506 to $1,694/month for an individual in 2026)", "(approximately $1,596 to $1,796/month for an individual under the 2026 HHS poverty guideline)"],
+    ["(approximately $1,255/month in 2026)", "(up to $1,350/month under the 2026 Medicare.gov limit)"],
+    ["(approximately $1,255 to $1,506/month)", "(above $1,350 and up to $1,616/month under the 2026 Medicare.gov limit)"],
+    ["(approximately $1,506 to $1,694/month)", "(above $1,616 and up to $1,816/month under the 2026 Medicare.gov limit)"],
+    ["In 2026, QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> (approximately $1,255/month for an individual).", "QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> ($1,350/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)."],
+    ["(approximately $1,255 to $1,506/month for an individual in 2026)", "(above $1,350 and up to $1,616/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
+    ["(approximately $1,506 to $1,694/month for an individual in 2026)", "(above $1,616 and up to $1,816/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
     ["approximately $1,715 in 2026 (about 138% of the federal poverty level in expansion states)", "approximately $1,835 (about 138% of the 2026 HHS federal poverty guideline, the latest published, in expansion states)"],
     ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],
-    ["(about $1,255/month)", "(about $1,330/month)"],
-    ["(about $1,506/month)", "(about $1,596/month)"],
-    ["(about $1,694/month)", "(about $1,796/month)"],
+    ["QMB covers individuals up to 100% FPL (about $1,255/month), SLMB up to 120% FPL (about $1,506/month), and QI up to 135% FPL (about $1,694/month).", "Under the 2026 Medicare.gov limits, which include the $20 disregard and usually update in the spring, QMB covers individuals up to 100% FPL ($1,350/month), SLMB up to 120% FPL ($1,616/month), and QI up to 135% FPL ($1,816/month)."],
+    ["$18,710 for an individual or $37,340 for a couple (2026, Medicare.gov)", "$18,710 for an individual or $37,340 for a couple (2027, CMS)"],
+  ],
+  "senior-care-planning/index.html": [
+    ["senior care in 2026", "senior care in 2027"],
   ],
   "how-we-research/index.html": [
+    ["https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles", "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"],
     ["For 2026 that means a $209.40 Part B premium", "For 2027 that means a $209.40 Part B premium"],
   ],
   "providers/index.html": [
-    ["Senior Care Provider Directory: CMS Ratings &amp; Lookups (2026)", "Senior Care Provider Directory: CMS Ratings &amp; Lookups (2027)"],
-    ["Senior Care Provider Directory: CMS Ratings & Lookups (2026)", "Senior Care Provider Directory: CMS Ratings & Lookups (2027)"],
-    ["Senior Care Provider Directory (2026)", "Senior Care Provider Directory (2027)"],
+    ["Senior Care Provider Directory: CMS Ratings &amp; Lookups (2026)", "Senior Care Provider Directory: CMS Ratings &amp; Lookups"],
+    ["Senior Care Provider Directory (2026)", "Senior Care Provider Directory"],
   ],
   "tools/benefits-screener/index.html": [
-    ["Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)", "Household Benefits &amp; Spend-Down Screener (2027)"],
-    ["Household Benefits & Spend-Down Screener (FY2027 SNAP, 2026 MSP & LIS)", "Household Benefits & Spend-Down Screener (2027)"],
+    ["Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)", "Household Benefits &amp; Spend-Down Screener"],
     ["For <strong>2026 Medicare Savings Programs</strong>, federal baseline monthly limits", "In early 2027, this tool screens for <strong>Medicare Savings Programs</strong> using the latest published limits, from 2026. Those federal baseline monthly limits"],
+    ["2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS),", "2026 Medicare Savings Programs (QMB, SLMB, QI), Part D Extra Help (LIS; 2026 HHS income limits),"],
+    ["<strong>2026 Part D Extra Help (LIS)</strong> covers individuals", "<strong>Part D Extra Help (LIS), based on 2026 HHS income limits,</strong> covers individuals"],
+    ["Medicare.gov — 2027 Part D Extra Help (LIS) Limits (2026 HHS FPL income; 2027 CMS assets &amp; $2,400 cap)", "Medicare.gov — Part D Extra Help (LIS) Limits (2026 HHS FPL income limits)"],
+    ["\"Above 2026 LIS Limit\"", "\"Above LIS Income Limit (2026 HHS FPL)\""],
+    ["Income is at or below the 2026 Part D Extra Help (LIS) baseline of ", "Income is at or below the Part D Extra Help (LIS) income baseline under the 2026 HHS poverty guidelines, which is "],
+    ["(2026 resource limit: $18,710 single / $37,340 couple with burial)", "(2027 CMS resource limit: $18,710 single / $37,340 couple with burial)"],
+    ["Income exceeds the 2026 federal Extra Help baseline of ", "Income exceeds the Extra Help income baseline under the 2026 HHS poverty guidelines, which is "],
+    ["{ title: \"2026 Part D Extra Help (LIS)\",", "{ title: \"Part D Extra Help (LIS): 2026 HHS Income Limits\","],
   ],
   "social-security/index.html": [
     ["For someone claiming at FRA in 2026, the maximum is approximately $3,800-$4,000/month.", "According to SSA, for a worker retiring at FRA in 2027, the maximum is $4,188/month."],
+    ["to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers.", "to view agency contacts, state-specific rules, and free local counseling numbers."],
   ],
   "dental-vision-hearing/index.html": [
     ["As of 2026, approximately 70% of Medicare Advantage plans include some level of dental coverage, and many also include vision and hearing benefits.", "In 2027, 98% of individual Medicare Advantage plans include some level of dental coverage, and most also include vision and hearing benefits, according to <a href=\"https://www.kff.org/medicare/medicare-advantage-2027-spotlight-a-first-look-at-plan-premiums-benefits-and-out-of-pocket-limits/\" rel=\"noopener\">KFF</a>."],
@@ -546,11 +556,75 @@ const REMAINING_2027_FIXES = {
   ],
 };
 
+const replacementStatus = new Map();
+const globalReplacementCounts = { partd: 0, summary: 0, eligibility: 0 };
+
 function applyRemaining2027Fixes(html, rel) {
   let s = html;
-  for (const [from, to] of (REMAINING_2027_FIXES[rel] || [])) {
-    if (s.includes(from)) s = s.split(from).join(to);
+  (REMAINING_2027_FIXES[rel] || []).forEach(([from, to], index) => {
+    const key = rel + '#' + index;
+    if (s.includes(from)) {
+      s = s.split(from).join(to);
+      replacementStatus.set(key, true);
+    } else if (s.includes(to)) {
+      // The source HTML or an earlier generator already contains the corrected text.
+      replacementStatus.set(key, true);
+    } else {
+      replacementStatus.set(key, false);
+    }
+  });
+  // Current-year Plan Finder guidance; CMS historical plan-count sentences are untouched.
+  s = s.replace(/(Find Medicare Part D drug plans in [^<"]+ for )202[67]\./g, (all, before) => { globalReplacementCounts.partd++; return before + '2027.'; });
+
+  // Local summary tables mix 2027 benefits with CareScout 2025 costs.
+  // Name the data years present in each table.
+  if (s.includes('cms-table-title">2026 ')) {
+    const top = rel.split('/')[0];
+    s = s.replace(/(<div class="cms-table-title">)2026 ([^<]*? Summary) (—|&mdash;) ([^<]*<\/div>)(\s*<div class="cms-table-wrap">\s*<table[\s\S]*?<\/table>)/g,
+      (all, open, topic, dash, rest, table) => {
+        const hasCare = table.includes('CareScout 2025 Cost Benchmark');
+        let label;
+        if (top === 'low-income-programs' || top === 'senior-legal') {
+          // General program and legal guidance, with no annual benefit amount.
+          label = topic + (hasCare ? ' (CareScout 2025 Costs)' : '');
+        } else if (top === 'veterans-benefits') {
+          label = topic + ' (VA Rates Effective Dec 1, 2026' + (hasCare ? '; CareScout 2025 Costs' : '') + ')';
+        } else if ((top === 'assisted-living' || top === 'home-care' || top === 'long-term-care') && !rel.startsWith('long-term-care/medicaid-planning/') && hasCare) {
+          label = topic + ' (CareScout 2025 Costs and 2027 Benefits)';
+        } else if (hasCare) {
+          label = topic + ' (2027 Benefits and CareScout 2025 Costs)';
+        } else {
+          label = '2027 ' + topic;
+        }
+        return open + label + ' ' + dash + ' ' + rest + table;
+      });
   }
+
+  // Eligibility prompts invite visitors to ask about applying for benefits now.
+  if (s.includes('ask our Senior Benefits AI assistant to walk through 2026 ')) {
+    const top = rel.split('/')[0];
+    s = s.replace(/(ask our Senior Benefits AI assistant to walk through )2026 ([^<"]+? eligibility limits for )([^<"]*?)\.(?=<)/g,
+      (all, before, middle, topic) => {
+        // LIHEAP and housing follow state schedules; prescription assistance can
+        // use 2026 poverty guidelines; legal help and provider directories have
+        // no single 2027 eligibility year.
+        if (top === 'low-income-programs') return before + (/SNAP/.test(topic) ? 'FY2027 ' : '') + middle + topic + '.';
+        if (top === 'prescription-assistance' || top === 'senior-legal' || top === 'providers') return before + middle + topic + '.';
+        if (['medicaid', 'medicare', 'social-security', 'disability-benefits', 'veterans-benefits',
+             'assisted-living', 'home-care', 'long-term-care'].includes(top)) return before + '2027 ' + middle + topic + '.';
+        return all;
+      });
+  }
+
+  if (s.includes('<!-- sitewide-local-guide-start -->')) {
+    const n = s.match(/<div class="cms-table-title">[^<]* Summary [^<]*<\/div>/g);
+    if (n) globalReplacementCounts.summary += n.length;
+  }
+  if (s.includes('ask our Senior Benefits AI assistant to walk through ')) {
+    const n = s.match(/ask our Senior Benefits AI assistant to walk through [^<"]+? eligibility limits for /g);
+    if (n) globalReplacementCounts.eligibility += n.length;
+  }
+
   // Force browsers to fetch the updated affiliates.js.
   return s.replace(/(<script\b[^>]*\bsrc=["'])\/affiliates\.js(?:\?[^"']*)?(["'])/gi, '$1/affiliates.js?v=20261231b$2');
 }
@@ -595,6 +669,21 @@ function run() {
     s = applyRemaining2027Fixes(s, rel);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
+  const missing = [];
+  for (const [rel, pairs] of Object.entries(REMAINING_2027_FIXES)) {
+    pairs.forEach(([from], index) => {
+      if (replacementStatus.get(rel + '#' + index) !== true) {
+        missing.push(rel + ': expected replacement matched nothing: ' + JSON.stringify(from));
+      }
+    });
+  }
+  for (const [name, count] of Object.entries(globalReplacementCounts)) {
+    if (!count) missing.push('sitewide ' + name + ': expected replacement matched nothing');
+  }
+  if (missing.length) {
+    throw new Error('[2027-rollover] Build failed; ' + missing.length + ' expected replacement(s) matched nothing:\n' + missing.map(m => '  - ' + m).join('\n'));
+  }
+  console.log('[2027-rollover] verified ' + replacementStatus.size + ' page-specific replacements and sitewide replacements');
   console.log('[2027-rollover] updated ' + changed + ' of ' + files.length + ' HTML files');
 }
 
