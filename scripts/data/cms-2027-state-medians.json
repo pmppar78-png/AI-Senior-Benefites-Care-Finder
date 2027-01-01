@@ -18,7 +18,20 @@
       "maMedianPremium": null,
       "pdpPlans": 9,
       "pdpMedianPremium": 83.8,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 0,
+      "maWithPartD": 0,
+      "planTypes": {},
+      "orgs": 0,
+      "rated": 0,
+      "fourStarPlus": 0,
+      "medianMoop": null,
+      "snp": {
+        "D-SNP": 0,
+        "C-SNP": 0,
+        "I-SNP": 0
+      },
+      "snpSegments": 0
     },
     "AL": {
       "name": "Alabama",
@@ -27,7 +40,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 11,
       "pdpMedianPremium": 110.4,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 65,
+      "maWithPartD": 56,
+      "planTypes": {
+        "PPO": 30,
+        "HMO": 33,
+        "Regional PPO": 2
+      },
+      "orgs": 7,
+      "rated": 65,
+      "fourStarPlus": 34,
+      "medianMoop": 6500,
+      "snp": {
+        "D-SNP": 28,
+        "C-SNP": 17,
+        "I-SNP": 3
+      },
+      "snpSegments": 48
     },
     "AR": {
       "name": "Arkansas",
@@ -36,7 +66,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 11,
       "pdpMedianPremium": 98.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 54,
+      "maWithPartD": 45,
+      "planTypes": {
+        "PPO": 28,
+        "HMO": 21,
+        "PFFS": 3,
+        "Regional PPO": 2
+      },
+      "orgs": 9,
+      "rated": 49,
+      "fourStarPlus": 25,
+      "medianMoop": 6750,
+      "snp": {
+        "D-SNP": 20,
+        "C-SNP": 9,
+        "I-SNP": 1
+      },
+      "snpSegments": 30
     },
     "AZ": {
       "name": "Arizona",
@@ -45,7 +93,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 22.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 90,
+      "maWithPartD": 81,
+      "planTypes": {
+        "PPO": 23,
+        "Regional PPO": 2,
+        "HMO": 65
+      },
+      "orgs": 13,
+      "rated": 87,
+      "fourStarPlus": 56,
+      "medianMoop": 5450,
+      "snp": {
+        "D-SNP": 11,
+        "C-SNP": 42,
+        "I-SNP": 5
+      },
+      "snpSegments": 58
     },
     "CA": {
       "name": "California",
@@ -54,7 +119,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 150.55,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 256,
+      "maWithPartD": 249,
+      "planTypes": {
+        "HMO": 240,
+        "PPO": 16
+      },
+      "orgs": 17,
+      "rated": 245,
+      "fourStarPlus": 129,
+      "medianMoop": 2900,
+      "snp": {
+        "D-SNP": 50,
+        "C-SNP": 72,
+        "I-SNP": 8
+      },
+      "snpSegments": 130
     },
     "CO": {
       "name": "Colorado",
@@ -63,7 +144,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 114.4,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 65,
+      "maWithPartD": 59,
+      "planTypes": {
+        "HMO": 47,
+        "PPO": 18
+      },
+      "orgs": 10,
+      "rated": 57,
+      "fourStarPlus": 49,
+      "medianMoop": 6050,
+      "snp": {
+        "D-SNP": 23,
+        "C-SNP": 12,
+        "I-SNP": 4
+      },
+      "snpSegments": 39
     },
     "CT": {
       "name": "Connecticut",
@@ -72,7 +169,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 114.75,
-      "pdpLowestPremium": 13.3
+      "pdpLowestPremium": 13.3,
+      "maSegments": 27,
+      "maWithPartD": 23,
+      "planTypes": {
+        "HMO": 10,
+        "PPO": 17
+      },
+      "orgs": 6,
+      "rated": 20,
+      "fourStarPlus": 10,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 12,
+        "C-SNP": 8,
+        "I-SNP": 1
+      },
+      "snpSegments": 21
     },
     "DC": {
       "name": "District of Columbia",
@@ -81,7 +194,23 @@
       "maMedianPremium": 38,
       "pdpPlans": 9,
       "pdpMedianPremium": 36.6,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 11,
+      "maWithPartD": 8,
+      "planTypes": {
+        "HMO": 5,
+        "PPO": 6
+      },
+      "orgs": 5,
+      "rated": 11,
+      "fourStarPlus": 8,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 3,
+        "C-SNP": 0,
+        "I-SNP": 1
+      },
+      "snpSegments": 4
     },
     "DE": {
       "name": "Delaware",
@@ -90,7 +219,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 36.6,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 24,
+      "maWithPartD": 20,
+      "planTypes": {
+        "PPO": 16,
+        "HMO": 8
+      },
+      "orgs": 7,
+      "rated": 21,
+      "fourStarPlus": 11,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 6,
+        "C-SNP": 7,
+        "I-SNP": 1
+      },
+      "snpSegments": 14
     },
     "FL": {
       "name": "Florida",
@@ -99,7 +244,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 11,
       "pdpMedianPremium": 126,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 308,
+      "maWithPartD": 286,
+      "planTypes": {
+        "HMO": 234,
+        "PPO": 69,
+        "Regional PPO": 5
+      },
+      "orgs": 15,
+      "rated": 308,
+      "fourStarPlus": 257,
+      "medianMoop": 4200,
+      "snp": {
+        "D-SNP": 130,
+        "C-SNP": 110,
+        "I-SNP": 12
+      },
+      "snpSegments": 252
     },
     "GA": {
       "name": "Georgia",
@@ -108,7 +270,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 145.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 99,
+      "maWithPartD": 80,
+      "planTypes": {
+        "PPO": 56,
+        "HMO": 39,
+        "Regional PPO": 3,
+        "PFFS": 1
+      },
+      "orgs": 10,
+      "rated": 99,
+      "fourStarPlus": 47,
+      "medianMoop": 9850,
+      "snp": {
+        "D-SNP": 39,
+        "C-SNP": 16,
+        "I-SNP": 7
+      },
+      "snpSegments": 62
     },
     "HI": {
       "name": "Hawaii",
@@ -117,7 +297,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 32.2,
-      "pdpLowestPremium": 10.3
+      "pdpLowestPremium": 10.3,
+      "maSegments": 37,
+      "maWithPartD": 33,
+      "planTypes": {
+        "HMO": 12,
+        "PPO": 25
+      },
+      "orgs": 5,
+      "rated": 30,
+      "fourStarPlus": 16,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 6,
+        "C-SNP": 3,
+        "I-SNP": 0
+      },
+      "snpSegments": 9
     },
     "IA": {
       "name": "Iowa",
@@ -126,7 +322,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 41,
+      "maWithPartD": 32,
+      "planTypes": {
+        "PPO": 15,
+        "HMO": 25,
+        "PFFS": 1
+      },
+      "orgs": 8,
+      "rated": 41,
+      "fourStarPlus": 30,
+      "medianMoop": 6500,
+      "snp": {
+        "D-SNP": 9,
+        "C-SNP": 7,
+        "I-SNP": 7
+      },
+      "snpSegments": 23
     },
     "ID": {
       "name": "Idaho",
@@ -135,7 +348,23 @@
       "maMedianPremium": 64,
       "pdpPlans": 8,
       "pdpMedianPremium": 63.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 33,
+      "maWithPartD": 26,
+      "planTypes": {
+        "PPO": 13,
+        "HMO": 20
+      },
+      "orgs": 5,
+      "rated": 26,
+      "fourStarPlus": 17,
+      "medianMoop": 6700,
+      "snp": {
+        "D-SNP": 5,
+        "C-SNP": 4,
+        "I-SNP": 2
+      },
+      "snpSegments": 11
     },
     "IL": {
       "name": "Illinois",
@@ -144,7 +373,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 84.6,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 106,
+      "maWithPartD": 93,
+      "planTypes": {
+        "HMO": 48,
+        "PPO": 54,
+        "Regional PPO": 2,
+        "PFFS": 2
+      },
+      "orgs": 8,
+      "rated": 97,
+      "fourStarPlus": 60,
+      "medianMoop": 5200,
+      "snp": {
+        "D-SNP": 4,
+        "C-SNP": 23,
+        "I-SNP": 3
+      },
+      "snpSegments": 30
     },
     "IN": {
       "name": "Indiana",
@@ -153,7 +400,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 74.35,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 98,
+      "maWithPartD": 90,
+      "planTypes": {
+        "HMO": 36,
+        "PPO": 59,
+        "Regional PPO": 3
+      },
+      "orgs": 9,
+      "rated": 76,
+      "fourStarPlus": 40,
+      "medianMoop": 6750,
+      "snp": {
+        "D-SNP": 12,
+        "C-SNP": 21,
+        "I-SNP": 9
+      },
+      "snpSegments": 42
     },
     "KS": {
       "name": "Kansas",
@@ -162,7 +426,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 12,
       "pdpMedianPremium": 59.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 60,
+      "maWithPartD": 52,
+      "planTypes": {
+        "HMO": 21,
+        "PPO": 35,
+        "PFFS": 4
+      },
+      "orgs": 6,
+      "rated": 54,
+      "fourStarPlus": 32,
+      "medianMoop": 5500,
+      "snp": {
+        "D-SNP": 7,
+        "C-SNP": 10,
+        "I-SNP": 3
+      },
+      "snpSegments": 20
     },
     "KY": {
       "name": "Kentucky",
@@ -171,7 +452,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 74.35,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 80,
+      "maWithPartD": 72,
+      "planTypes": {
+        "PPO": 37,
+        "HMO": 39,
+        "Regional PPO": 3,
+        "PFFS": 1
+      },
+      "orgs": 8,
+      "rated": 79,
+      "fourStarPlus": 55,
+      "medianMoop": 6925,
+      "snp": {
+        "D-SNP": 22,
+        "C-SNP": 15,
+        "I-SNP": 6
+      },
+      "snpSegments": 43
     },
     "LA": {
       "name": "Louisiana",
@@ -180,7 +479,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 26.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 70,
+      "maWithPartD": 64,
+      "planTypes": {
+        "PPO": 28,
+        "HMO": 40,
+        "Regional PPO": 2
+      },
+      "orgs": 6,
+      "rated": 61,
+      "fourStarPlus": 36,
+      "medianMoop": 6300,
+      "snp": {
+        "D-SNP": 34,
+        "C-SNP": 17,
+        "I-SNP": 3
+      },
+      "snpSegments": 54
     },
     "MA": {
       "name": "Massachusetts",
@@ -189,7 +505,23 @@
       "maMedianPremium": 68,
       "pdpPlans": 10,
       "pdpMedianPremium": 114.75,
-      "pdpLowestPremium": 13.3
+      "pdpLowestPremium": 13.3,
+      "maSegments": 79,
+      "maWithPartD": 64,
+      "planTypes": {
+        "PPO": 22,
+        "HMO": 57
+      },
+      "orgs": 9,
+      "rated": 78,
+      "fourStarPlus": 62,
+      "medianMoop": 6000,
+      "snp": {
+        "D-SNP": 17,
+        "C-SNP": 1,
+        "I-SNP": 0
+      },
+      "snpSegments": 18
     },
     "MD": {
       "name": "Maryland",
@@ -198,7 +530,23 @@
       "maMedianPremium": 32.5,
       "pdpPlans": 9,
       "pdpMedianPremium": 36.6,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 30,
+      "maWithPartD": 23,
+      "planTypes": {
+        "PPO": 12,
+        "HMO": 18
+      },
+      "orgs": 6,
+      "rated": 30,
+      "fourStarPlus": 16,
+      "medianMoop": 7500,
+      "snp": {
+        "D-SNP": 13,
+        "C-SNP": 2,
+        "I-SNP": 2
+      },
+      "snpSegments": 17
     },
     "ME": {
       "name": "Maine",
@@ -207,7 +555,23 @@
       "maMedianPremium": 21.5,
       "pdpPlans": 8,
       "pdpMedianPremium": 37.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 32,
+      "maWithPartD": 26,
+      "planTypes": {
+        "PPO": 13,
+        "HMO": 19
+      },
+      "orgs": 6,
+      "rated": 32,
+      "fourStarPlus": 18,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 14,
+        "C-SNP": 3,
+        "I-SNP": 1
+      },
+      "snpSegments": 18
     },
     "MI": {
       "name": "Michigan",
@@ -216,7 +580,25 @@
       "maMedianPremium": 6.3,
       "pdpPlans": 11,
       "pdpMedianPremium": 49.8,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 131,
+      "maWithPartD": 122,
+      "planTypes": {
+        "HMO": 60,
+        "PPO": 68,
+        "Regional PPO": 2,
+        "PFFS": 1
+      },
+      "orgs": 11,
+      "rated": 123,
+      "fourStarPlus": 98,
+      "medianMoop": 6000,
+      "snp": {
+        "D-SNP": 30,
+        "C-SNP": 17,
+        "I-SNP": 3
+      },
+      "snpSegments": 50
     },
     "MN": {
       "name": "Minnesota",
@@ -225,7 +607,23 @@
       "maMedianPremium": 37.5,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 40,
+      "maWithPartD": 35,
+      "planTypes": {
+        "PPO": 35,
+        "HMO": 5
+      },
+      "orgs": 7,
+      "rated": 40,
+      "fourStarPlus": 32,
+      "medianMoop": 6900,
+      "snp": {
+        "D-SNP": 8,
+        "C-SNP": 5,
+        "I-SNP": 0
+      },
+      "snpSegments": 13
     },
     "MO": {
       "name": "Missouri",
@@ -234,7 +632,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 85.1,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 113,
+      "maWithPartD": 101,
+      "planTypes": {
+        "PPO": 42,
+        "HMO": 67,
+        "Regional PPO": 2,
+        "PFFS": 2
+      },
+      "orgs": 9,
+      "rated": 110,
+      "fourStarPlus": 71,
+      "medianMoop": 5500,
+      "snp": {
+        "D-SNP": 34,
+        "C-SNP": 18,
+        "I-SNP": 9
+      },
+      "snpSegments": 61
     },
     "MS": {
       "name": "Mississippi",
@@ -243,7 +659,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 109.2,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 51,
+      "maWithPartD": 45,
+      "planTypes": {
+        "PPO": 25,
+        "HMO": 24,
+        "Regional PPO": 2
+      },
+      "orgs": 8,
+      "rated": 49,
+      "fourStarPlus": 32,
+      "medianMoop": 6900,
+      "snp": {
+        "D-SNP": 36,
+        "C-SNP": 12,
+        "I-SNP": 3
+      },
+      "snpSegments": 51
     },
     "MT": {
       "name": "Montana",
@@ -252,7 +685,24 @@
       "maMedianPremium": 21,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 19,
+      "maWithPartD": 14,
+      "planTypes": {
+        "PPO": 14,
+        "HMO": 2,
+        "PFFS": 3
+      },
+      "orgs": 3,
+      "rated": 16,
+      "fourStarPlus": 14,
+      "medianMoop": 6750,
+      "snp": {
+        "D-SNP": 4,
+        "C-SNP": 0,
+        "I-SNP": 0
+      },
+      "snpSegments": 4
     },
     "NC": {
       "name": "North Carolina",
@@ -261,7 +711,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 11,
       "pdpMedianPremium": 130.2,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 120,
+      "maWithPartD": 107,
+      "planTypes": {
+        "HMO": 69,
+        "PPO": 47,
+        "Regional PPO": 3,
+        "PFFS": 1
+      },
+      "orgs": 10,
+      "rated": 119,
+      "fourStarPlus": 90,
+      "medianMoop": 6950,
+      "snp": {
+        "D-SNP": 28,
+        "C-SNP": 21,
+        "I-SNP": 10
+      },
+      "snpSegments": 59
     },
     "ND": {
       "name": "North Dakota",
@@ -270,7 +738,22 @@
       "maMedianPremium": 19.3,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 12,
+      "maWithPartD": 10,
+      "planTypes": {
+        "PPO": 12
+      },
+      "orgs": 4,
+      "rated": 12,
+      "fourStarPlus": 11,
+      "medianMoop": 6825,
+      "snp": {
+        "D-SNP": 2,
+        "C-SNP": 1,
+        "I-SNP": 2
+      },
+      "snpSegments": 5
     },
     "NE": {
       "name": "Nebraska",
@@ -279,7 +762,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 30,
+      "maWithPartD": 24,
+      "planTypes": {
+        "HMO": 11,
+        "PPO": 19
+      },
+      "orgs": 8,
+      "rated": 25,
+      "fourStarPlus": 15,
+      "medianMoop": 7000,
+      "snp": {
+        "D-SNP": 12,
+        "C-SNP": 3,
+        "I-SNP": 3
+      },
+      "snpSegments": 18
     },
     "NH": {
       "name": "New Hampshire",
@@ -288,7 +787,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 37.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 15,
+      "maWithPartD": 12,
+      "planTypes": {
+        "PPO": 10,
+        "HMO": 5
+      },
+      "orgs": 3,
+      "rated": 12,
+      "fourStarPlus": 12,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 0,
+        "C-SNP": 4,
+        "I-SNP": 1
+      },
+      "snpSegments": 5
     },
     "NJ": {
       "name": "New Jersey",
@@ -297,7 +812,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 11,
       "pdpMedianPremium": 120.5,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 56,
+      "maWithPartD": 48,
+      "planTypes": {
+        "HMO": 23,
+        "PPO": 32,
+        "Regional PPO": 1
+      },
+      "orgs": 10,
+      "rated": 52,
+      "fourStarPlus": 39,
+      "medianMoop": 9750,
+      "snp": {
+        "D-SNP": 5,
+        "C-SNP": 7,
+        "I-SNP": 3
+      },
+      "snpSegments": 15
     },
     "NM": {
       "name": "New Mexico",
@@ -306,7 +838,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 29.8,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 39,
+      "maWithPartD": 36,
+      "planTypes": {
+        "HMO": 12,
+        "PPO": 27
+      },
+      "orgs": 4,
+      "rated": 33,
+      "fourStarPlus": 31,
+      "medianMoop": 5900,
+      "snp": {
+        "D-SNP": 10,
+        "C-SNP": 12,
+        "I-SNP": 0
+      },
+      "snpSegments": 22
     },
     "NV": {
       "name": "Nevada",
@@ -315,7 +863,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 86.6,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 58,
+      "maWithPartD": 51,
+      "planTypes": {
+        "HMO": 42,
+        "PPO": 16
+      },
+      "orgs": 11,
+      "rated": 57,
+      "fourStarPlus": 38,
+      "medianMoop": 3950,
+      "snp": {
+        "D-SNP": 22,
+        "C-SNP": 17,
+        "I-SNP": 1
+      },
+      "snpSegments": 40
     },
     "NY": {
       "name": "New York",
@@ -324,7 +888,23 @@
       "maMedianPremium": 40.4,
       "pdpPlans": 9,
       "pdpMedianPremium": 169.3,
-      "pdpLowestPremium": 37.3
+      "pdpLowestPremium": 37.3,
+      "maSegments": 145,
+      "maWithPartD": 127,
+      "planTypes": {
+        "PPO": 49,
+        "HMO": 96
+      },
+      "orgs": 16,
+      "rated": 133,
+      "fourStarPlus": 74,
+      "medianMoop": 9750,
+      "snp": {
+        "D-SNP": 48,
+        "C-SNP": 20,
+        "I-SNP": 9
+      },
+      "snpSegments": 77
     },
     "OH": {
       "name": "Ohio",
@@ -333,7 +913,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 42,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 134,
+      "maWithPartD": 118,
+      "planTypes": {
+        "HMO": 92,
+        "PPO": 38,
+        "Regional PPO": 4
+      },
+      "orgs": 14,
+      "rated": 133,
+      "fourStarPlus": 89,
+      "medianMoop": 5900,
+      "snp": {
+        "D-SNP": 11,
+        "C-SNP": 24,
+        "I-SNP": 11
+      },
+      "snpSegments": 46
     },
     "OK": {
       "name": "Oklahoma",
@@ -342,7 +939,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 40,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 52,
+      "maWithPartD": 43,
+      "planTypes": {
+        "PPO": 27,
+        "HMO": 23,
+        "PFFS": 2
+      },
+      "orgs": 8,
+      "rated": 45,
+      "fourStarPlus": 33,
+      "medianMoop": 6050,
+      "snp": {
+        "D-SNP": 14,
+        "C-SNP": 13,
+        "I-SNP": 2
+      },
+      "snpSegments": 29
     },
     "OR": {
       "name": "Oregon",
@@ -351,7 +965,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 23.35,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 69,
+      "maWithPartD": 58,
+      "planTypes": {
+        "PPO": 36,
+        "HMO": 33
+      },
+      "orgs": 9,
+      "rated": 69,
+      "fourStarPlus": 18,
+      "medianMoop": 7100,
+      "snp": {
+        "D-SNP": 7,
+        "C-SNP": 13,
+        "I-SNP": 6
+      },
+      "snpSegments": 26
     },
     "PA": {
       "name": "Pennsylvania",
@@ -360,7 +990,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 65.05,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 267,
+      "maWithPartD": 245,
+      "planTypes": {
+        "PPO": 129,
+        "HMO": 135,
+        "Regional PPO": 2,
+        "PFFS": 1
+      },
+      "orgs": 15,
+      "rated": 266,
+      "fourStarPlus": 216,
+      "medianMoop": 7100,
+      "snp": {
+        "D-SNP": 39,
+        "C-SNP": 24,
+        "I-SNP": 8
+      },
+      "snpSegments": 71
     },
     "RI": {
       "name": "Rhode Island",
@@ -369,7 +1017,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 114.75,
-      "pdpLowestPremium": 13.3
+      "pdpLowestPremium": 13.3,
+      "maSegments": 13,
+      "maWithPartD": 10,
+      "planTypes": {
+        "HMO": 9,
+        "PPO": 4
+      },
+      "orgs": 3,
+      "rated": 13,
+      "fourStarPlus": 7,
+      "medianMoop": 6750,
+      "snp": {
+        "D-SNP": 7,
+        "C-SNP": 1,
+        "I-SNP": 1
+      },
+      "snpSegments": 9
     },
     "SC": {
       "name": "South Carolina",
@@ -378,7 +1042,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 50.2,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 68,
+      "maWithPartD": 54,
+      "planTypes": {
+        "PPO": 41,
+        "HMO": 23,
+        "PFFS": 1,
+        "Regional PPO": 3
+      },
+      "orgs": 8,
+      "rated": 68,
+      "fourStarPlus": 34,
+      "medianMoop": 9250,
+      "snp": {
+        "D-SNP": 11,
+        "C-SNP": 12,
+        "I-SNP": 6
+      },
+      "snpSegments": 29
     },
     "SD": {
       "name": "South Dakota",
@@ -387,7 +1069,22 @@
       "maMedianPremium": 60,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 15,
+      "maWithPartD": 12,
+      "planTypes": {
+        "PPO": 15
+      },
+      "orgs": 4,
+      "rated": 15,
+      "fourStarPlus": 15,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 5,
+        "C-SNP": 0,
+        "I-SNP": 2
+      },
+      "snpSegments": 7
     },
     "TN": {
       "name": "Tennessee",
@@ -396,7 +1093,24 @@
       "maMedianPremium": 0,
       "pdpPlans": 11,
       "pdpMedianPremium": 110.4,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 105,
+      "maWithPartD": 96,
+      "planTypes": {
+        "PPO": 46,
+        "HMO": 57,
+        "Regional PPO": 2
+      },
+      "orgs": 8,
+      "rated": 105,
+      "fourStarPlus": 42,
+      "medianMoop": 6200,
+      "snp": {
+        "D-SNP": 16,
+        "C-SNP": 27,
+        "I-SNP": 7
+      },
+      "snpSegments": 50
     },
     "TX": {
       "name": "Texas",
@@ -405,7 +1119,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 104.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 228,
+      "maWithPartD": 209,
+      "planTypes": {
+        "HMO": 157,
+        "PPO": 66,
+        "Regional PPO": 4,
+        "PFFS": 1
+      },
+      "orgs": 16,
+      "rated": 223,
+      "fourStarPlus": 142,
+      "medianMoop": 6500,
+      "snp": {
+        "D-SNP": 119,
+        "C-SNP": 67,
+        "I-SNP": 7
+      },
+      "snpSegments": 193
     },
     "UT": {
       "name": "Utah",
@@ -414,7 +1146,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 63.7,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 33,
+      "maWithPartD": 27,
+      "planTypes": {
+        "HMO": 10,
+        "PPO": 23
+      },
+      "orgs": 6,
+      "rated": 30,
+      "fourStarPlus": 29,
+      "medianMoop": 6700,
+      "snp": {
+        "D-SNP": 11,
+        "C-SNP": 5,
+        "I-SNP": 2
+      },
+      "snpSegments": 18
     },
     "VA": {
       "name": "Virginia",
@@ -423,7 +1171,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 9,
       "pdpMedianPremium": 100.8,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 106,
+      "maWithPartD": 94,
+      "planTypes": {
+        "PPO": 34,
+        "HMO": 66,
+        "Regional PPO": 3,
+        "PFFS": 3
+      },
+      "orgs": 8,
+      "rated": 96,
+      "fourStarPlus": 71,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 18,
+        "C-SNP": 19,
+        "I-SNP": 5
+      },
+      "snpSegments": 42
     },
     "VT": {
       "name": "Vermont",
@@ -432,7 +1198,22 @@
       "maMedianPremium": 0,
       "pdpPlans": 10,
       "pdpMedianPremium": 114.75,
-      "pdpLowestPremium": 13.3
+      "pdpLowestPremium": 13.3,
+      "maSegments": 5,
+      "maWithPartD": 4,
+      "planTypes": {
+        "PPO": 5
+      },
+      "orgs": 1,
+      "rated": 5,
+      "fourStarPlus": 5,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 0,
+        "C-SNP": 0,
+        "I-SNP": 0
+      },
+      "snpSegments": 0
     },
     "WA": {
       "name": "Washington",
@@ -441,7 +1222,23 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 23.35,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 71,
+      "maWithPartD": 62,
+      "planTypes": {
+        "PPO": 22,
+        "HMO": 49
+      },
+      "orgs": 10,
+      "rated": 56,
+      "fourStarPlus": 40,
+      "medianMoop": 6750,
+      "snp": {
+        "D-SNP": 24,
+        "C-SNP": 16,
+        "I-SNP": 4
+      },
+      "snpSegments": 44
     },
     "WI": {
       "name": "Wisconsin",
@@ -450,7 +1247,26 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 10.85,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 75,
+      "maWithPartD": 59,
+      "planTypes": {
+        "PPO": 35,
+        "MSA": 1,
+        "HMO": 36,
+        "Regional PPO": 2,
+        "PFFS": 1
+      },
+      "orgs": 11,
+      "rated": 70,
+      "fourStarPlus": 61,
+      "medianMoop": 5500,
+      "snp": {
+        "D-SNP": 22,
+        "C-SNP": 4,
+        "I-SNP": 2
+      },
+      "snpSegments": 28
     },
     "WV": {
       "name": "West Virginia",
@@ -459,7 +1275,25 @@
       "maMedianPremium": 0,
       "pdpPlans": 8,
       "pdpMedianPremium": 65.05,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 51,
+      "maWithPartD": 43,
+      "planTypes": {
+        "HMO": 11,
+        "PPO": 37,
+        "Regional PPO": 2,
+        "PFFS": 1
+      },
+      "orgs": 7,
+      "rated": 50,
+      "fourStarPlus": 27,
+      "medianMoop": 7150,
+      "snp": {
+        "D-SNP": 15,
+        "C-SNP": 1,
+        "I-SNP": 3
+      },
+      "snpSegments": 19
     },
     "WY": {
       "name": "Wyoming",
@@ -468,7 +1302,22 @@
       "maMedianPremium": 34.5,
       "pdpPlans": 9,
       "pdpMedianPremium": 33.3,
-      "pdpLowestPremium": 5.3
+      "pdpLowestPremium": 5.3,
+      "maSegments": 8,
+      "maWithPartD": 4,
+      "planTypes": {
+        "PPO": 8
+      },
+      "orgs": 2,
+      "rated": 5,
+      "fourStarPlus": 5,
+      "medianMoop": 7075,
+      "snp": {
+        "D-SNP": 0,
+        "C-SNP": 0,
+        "I-SNP": 0
+      },
+      "snpSegments": 0
     }
   }
 }
