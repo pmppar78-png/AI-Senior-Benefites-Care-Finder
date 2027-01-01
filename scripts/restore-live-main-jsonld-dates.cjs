@@ -272,12 +272,9 @@ const BADGE_STYLE = 'display:inline-block;margin-left:0.5rem;padding:0.1rem 0.5r
 
 function fixSourcesUsed(html, rel) {
   if (!TRUE_SOURCE_DATES[rel]) return html;
-  const date = TRUE_SOURCE_DATES[rel];
-  const badge = '<span class="source-verified" style="' + BADGE_STYLE + '">Checked ' + date + '</span>';
-  let s = html.replace(/Sources used on this page \(checked [^)]+\)/g, 'Sources used on this page ' + badge);
-  if (s.includes('Sources used on this page</li>') && !s.includes('Sources used on this page <span class="source-verified"')) {
-    s = s.replace('Sources used on this page</li>', 'Sources used on this page ' + badge + '</li>');
-  }
+  // Keep the Sources heading dateless; individual source entries retain their dates.
+  let s = html.replace(/Sources used on this page \(checked [^)]+\)/g, 'Sources used on this page');
+  s = s.replace(/Sources used on this page[ \t]*<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g, 'Sources used on this page');
   return s;
 }
 
