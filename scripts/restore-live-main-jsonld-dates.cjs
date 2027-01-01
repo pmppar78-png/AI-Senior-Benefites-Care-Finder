@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Final build step for Senior PR #106.
-// Restores JSON-LD datePublished and dateModified to the values on the published main site.
+// Restores JSON-LD datePublished, dateModified and lastReviewed to the values on the published main site.
 // The map is taken from a full Netlify-command build of main, not from committed HTML.
 // Runs after the residual patch so later steps cannot leave the dates changed.
 
@@ -10,7 +10,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const MAP = path.join(__dirname, 'data', 'senior-live-main-jsonld-dates.json');
-const FIELDS = ['datePublished', 'dateModified'];
+const FIELDS = ['datePublished', 'dateModified', 'lastReviewed'];
 
 function fail(msg) {
   console.error('[live-main-jsonld-dates] FAILED: ' + msg);
@@ -214,3 +214,170 @@ for (const file of walk(ROOT, [])) {
 }
 if (missing) fail('could not place dates on ' + missing + ' JSON-LD nodes');
 console.log('[live-main-jsonld-dates] checked ' + checked + ' pages; updated ' + changed + ' HTML files');
+
+const BADGES = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'senior-live-main-source-badges.json'), 'utf8'));
+const badgeSpan = /<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g;
+
+function restoreBadges(html, expected) {
+  const spans = html.match(badgeSpan) || [];
+  if (!expected.length) {
+    if (!spans.length) return html;
+    return html.replace(/\s*<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g, '');
+  }
+  if (spans.length !== expected.length) {
+    throw new Error('badge count ' + spans.length + ' != expected ' + expected.length);
+  }
+  let i = 0;
+  return html.replace(badgeSpan, (span) => {
+    const label = expected[i++];
+    return span.replace(/>[\s\S]*<\/span>$/, '>' + label + '</span>');
+  });
+}
+
+const TRUE_SOURCE_DATES = {
+  "medicaid/index.html": "December 29, 2026",
+  "contact/index.html": "December 27, 2026",
+  "compare/index.html": "May 9, 2026",
+  "care-matching/index.html": "Dec 24, 2026",
+  "senior-care-planning/index.html": "December 24, 2026",
+  "editorial-policy/index.html": "December 27, 2026",
+  "terms-of-use/index.html": "December 27, 2026",
+  "long-term-care/index.html": "December 29, 2026",
+  "veterans-benefits/index.html": "December 27, 2026",
+  "privacy-policy/index.html": "December 27, 2026",
+  "social-security/index.html": "December 27, 2026",
+  "senior-benefits-binder/index.html": "December 31, 2026",
+  "providers/index.html": "December 24, 2026",
+  "caregiver-resources/index.html": "December 29, 2026",
+  "prescription-assistance/index.html": "December 27, 2026",
+  "assisted-living/index.html": "December 24, 2026",
+  "disability-benefits/index.html": "December 27, 2026",
+  "low-income-programs/index.html": "December 30, 2026",
+  "senior-life-insurance/index.html": "December 24, 2026",
+  "medicare/index.html": "December 27, 2026",
+  "medical-review-policy/index.html": "December 24, 2026",
+  "about/index.html": "December 27, 2026",
+  "senior-financial-assistance/index.html": "December 24, 2026",
+  "transparency/index.html": "December 24, 2026",
+  "senior-legal/index.html": "December 27, 2026",
+  "home-care/index.html": "December 27, 2026",
+  "how-we-research/index.html": "December 27, 2026",
+  "sitemap-guide/index.html": "December 27, 2026",
+  "disclaimer/index.html": "December 23, 2026",
+  "author/paul-paradis/index.html": "December 24, 2026",
+  "tools/caseworker-prep-sheet/index.html": "December 27, 2026"
+};
+
+const BADGE_STYLE = 'display:inline-block;margin-left:0.5rem;padding:0.1rem 0.5rem;font-size:0.75em;background:rgba(56,189,248,0.12);color:var(--accent,#38bdf8);border-radius:3px;';
+
+function fixSourcesUsed(html, rel) {
+  if (!TRUE_SOURCE_DATES[rel]) return html;
+  const date = TRUE_SOURCE_DATES[rel];
+  const badge = '<span class="source-verified" style="' + BADGE_STYLE + '">Checked ' + date + '</span>';
+  let s = html.replace(/Sources used on this page \(checked [^)]+\)/g, 'Sources used on this page ' + badge);
+  if (s.includes('Sources used on this page</li>') && !s.includes('Sources used on this page <span class="source-verified"')) {
+    s = s.replace('Sources used on this page</li>', 'Sources used on this page ' + badge + '</li>');
+  }
+  return s;
+}
+
+function fixWording(html, rel) {
+  let s = html;
+  s = s.split('How much does VA Aid and Attendance pay in 2026 for').join('How much does VA Aid and Attendance pay in 2027 for');
+  s = s.split('($2,512/month single veteran max in 2026)').join('(rate effective Dec 1, 2026)');
+  s = s.split('within the 2026 SSI federal cap ($2,000 individual / $3,000 couple)').join('within the SSI federal resource limits ($2,000 individual / $3,000 couple)');
+  if (rel === 'providers/home-health-agencies/district-of-columbia/index.html') {
+    s = s.split('How much does home health agencies cost in Washington, DC in 2026?').join('How much does home health agencies cost in Washington, DC in 2027?');
+  }
+  if (rel === 'dual-eligible/index.html') {
+    s = s.split('https://www.medicare.gov/your-medicare-costs/get-help-paying-costs/medicare-savings-programs').join('https://www.medicare.gov/basics/costs/help/medicare-savings-programs');
+  }
+  if (rel === 'medicare/index.html') {
+    s = s.split('Check 2027 Medicare Savings Programs &amp; Extra Help').join('Check 2026 Medicare Savings Programs &amp; Extra Help');
+    s = s.split('Check 2027 Medicare Savings Programs & Extra Help').join('Check 2026 Medicare Savings Programs & Extra Help');
+  }
+  if (rel === 'providers/index.html') {
+    s = s.split('Senior Care Provider Directory: CMS Ratings &amp; Lookups (2027)').join('Senior Care Provider Directory: CMS Ratings &amp; Lookups');
+    s = s.split('Senior Care Provider Directory: CMS Ratings & Lookups (2027)').join('Senior Care Provider Directory: CMS Ratings & Lookups');
+    s = s.split('Senior Care Provider Directory (2027)').join('Senior Care Provider Directory');
+  }
+  if (rel === 'tools/benefits-screener/index.html') {
+    s = s.split('Household Benefits &amp; Spend-Down Screener (2027)').join('Household Benefits &amp; Spend-Down Screener');
+    s = s.split('Household Benefits & Spend-Down Screener (2027)').join('Household Benefits & Spend-Down Screener');
+  }
+  return s;
+}
+
+let postChanged = 0;
+let badgeErrors = 0;
+for (const file of walk(ROOT, [])) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (rel.startsWith('engines/')) continue;
+  const orig = fs.readFileSync(file, 'utf8');
+  let s = orig;
+  try {
+    if (rel in BADGES) s = restoreBadges(s, BADGES[rel]);
+  } catch (e) {
+    badgeErrors++;
+    console.error('[live-main-jsonld-dates] ' + rel + ': ' + e.message);
+  }
+  s = fixSourcesUsed(s, rel);
+  s = fixWording(s, rel);
+  if (s !== orig) {
+    fs.writeFileSync(file, s);
+    postChanged++;
+  }
+}
+if (badgeErrors) fail('badge restore failed on ' + badgeErrors + ' pages');
+console.log('[live-main-jsonld-dates] post-pass updated ' + postChanged + ' HTML files');
+
+const sitemapLastmod = {
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/california/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/florida/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/idaho/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/illinois/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/kansas/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/michigan/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/new-jersey/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/north-carolina/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/oklahoma/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/pennsylvania/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/south-carolina/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/wisconsin/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/tools/benefits-screener/': '2026-12-30',
+};
+for (const name of ['sitemap-low-income.xml', 'sitemap-tools.xml']) {
+  const fp = path.join(ROOT, name);
+  if (!fs.existsSync(fp)) continue;
+  let xml = fs.readFileSync(fp, 'utf8');
+  const before = xml;
+  for (const [loc, lm] of Object.entries(sitemapLastmod)) {
+    const re = new RegExp('<loc>' + loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc><lastmod>[^<]+</lastmod>');
+    xml = xml.replace(re, '<loc>' + loc + '</loc><lastmod>' + lm + '</lastmod>');
+  }
+  if (xml !== before) fs.writeFileSync(fp, xml);
+}
+console.log('[live-main-jsonld-dates] sitemap lastmod restored');
+
+const scPath = path.join(ROOT, 'low-income-programs', 'snap', 'south-carolina', 'index.html');
+const scBlockPath = path.join(__dirname, 'data', 'senior-sc-snap-local-guide.html');
+if (fs.existsSync(scPath) && fs.existsSync(scBlockPath)) {
+  let sc = fs.readFileSync(scPath, 'utf8');
+  if (!sc.includes('<!-- sitewide-local-guide-start -->')) {
+    const block = fs.readFileSync(scBlockPath, 'utf8');
+    const marker = '<!-- wave4-local-help-start -->';
+    if (!sc.includes(marker)) fail('south carolina snap insertion point missing');
+    sc = sc.replace(marker, block + '\n' + marker);
+    fs.writeFileSync(scPath, sc);
+    console.log('[live-main-jsonld-dates] restored South Carolina SNAP local guide');
+  }
+}
+
+const scLtc = path.join(ROOT, 'long-term-care', 'insurance', 'south-carolina', 'index.html');
+if (fs.existsSync(scLtc)) {
+  let html = fs.readFileSync(scLtc, 'utf8');
+  const before = html;
+  html = html.split('<title>South Carolina Long-Term Care Insurance</title>').join('<title>South Carolina Long-Term Care Insurance — Costs, Options &amp; Alternatives</title>');
+  html = html.split('content="South Carolina Long-Term Care Insurance"').join('content="South Carolina Long-Term Care Insurance — Costs, Options &amp; Alternatives"');
+  if (html !== before) fs.writeFileSync(scLtc, html);
+}
