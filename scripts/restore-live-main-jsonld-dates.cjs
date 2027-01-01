@@ -488,8 +488,7 @@ function applySweepFixes(html, rel) {
     s = s.split('Included in the MA plan premium; $14.00/month projected average (CMS)').join('Included in the MA plan premium; $12.00/month projected average for 2027 (CMS)');
   }
 
-  // --- Item 3: LIHEAP FY2026 -> FY2026, the most recent published ---
-  s = s.split('$200 to $1,000 per season (FY2026)').join('$200 to $1,000 per season (FY2026, the most recent published)');
+  // LIHEAP benefit ranges are removed in the final pass below.
 
   // --- Item 4: Extra Help (LIS) income limits -> latest published (2026) ---
   s = s.split('against 2026 Medicare Extra Help (LIS) limits ($23,940 single / $32,460 couple)')
@@ -545,8 +544,8 @@ function applySweepFixes(html, rel) {
     s = s.split('2026 SSA award letter, pension 1099-R, annuity statements').join('Current SSA award letter, pension 1099-R, annuity statements');
   }
   if (rel === 'medicare/index.html') {
-    s = s.split('Check 2026 Medicare Savings Programs &amp; Extra Help').join('Check Medicare Savings Programs &amp; Extra Help (2027 resources; 2026 income limits)');
-    s = s.split('Check 2026 Medicare Savings Programs & Extra Help').join('Check Medicare Savings Programs & Extra Help (2027 resources; 2026 income limits)');
+    s = s.split('Check 2026 Medicare Savings Programs &amp; Extra Help').join('Check Medicare Savings Programs &amp; Extra Help (2027 resources; latest published (2026) income limits)');
+    s = s.split('Check 2026 Medicare Savings Programs & Extra Help').join('Check Medicare Savings Programs & Extra Help (2027 resources; latest published (2026) income limits)');
   }
   if (rel === 'medicare/eligibility/index.html') {
     s = s.split('Medicare bases 2026 Income-Related Monthly Adjustment Amounts (IRMAA) on your 2024 IRS')
@@ -571,7 +570,7 @@ function applySweepFixes(html, rel) {
     const toolFixes = [
       ['2026 Medicare Savings Programs (QMB/SLMB/QI)', 'Medicare Savings Programs (QMB/SLMB/QI; 2027 resources, 2026 latest published income)'],
       ['2026 Medicare Savings Programs (QMB, SLMB, QI)', 'Medicare Savings Programs (QMB, SLMB, QI; 2027 resources $10,320/$15,470; 2026 latest published income)'],
-      ['title: "2026 Medicare Savings Programs"', 'title: "Medicare Savings Programs (2027 resources; 2026 income)"'],
+      ['title: "2026 Medicare Savings Programs"', 'title: "Medicare Savings Programs (2027 resources; latest published (2026) income)"'],
       ['title: "Part D Extra Help (LIS): 2026 HHS Income Limits"', 'title: "Part D Extra Help (LIS): Latest Published (2026) Income Limits"'],
       ['Above LIS Income Limit (2026 HHS FPL)', 'Above LIS Income Limit (latest published 2026 HHS FPL)'],
       ['under the 2026 HHS poverty guidelines', 'under the latest published (2026) HHS poverty guidelines'],
@@ -581,7 +580,7 @@ function applySweepFixes(html, rel) {
       ['based on 2026 HHS income limits', 'based on the latest published (2026) HHS income limits'],
       ['2026 Medicare Savings Programs', 'Medicare Savings Programs (2027 resources; latest published 2026 income)'],
       ['2026 QMB/SLMB/QI', 'QMB/SLMB/QI (2027 resources; latest published 2026 income)'],
-      ['2026 MSP, LIS, and LIHEAP', 'MSP (2027 resources; 2026 income), LIS, and LIHEAP'],
+      ['2026 MSP, LIS, and LIHEAP', 'MSP (2027 resources; latest published (2026) income limits), LIS, and LIHEAP'],
       ['2026 CMS Medicare Savings Program &amp; Extra Help limits', '2027 CMS MSP ($10,320/$15,470) &amp; Extra Help resource limits (latest published 2026 income limits)'],
       ['2026 Medicare.gov MSP &amp; Extra Help limits', '2027 CMS MSP &amp; Extra Help resource limits (latest published 2026 income limits)'],
       ['Part D Extra Help (LIS; 2026 HHS income limits)', 'Part D Extra Help (LIS; latest published 2026 HHS income limits)'],
@@ -1113,4 +1112,26 @@ if (fs.existsSync(scLtc)) {
   })(ROOT);
   if (remaining) fail(remaining + ' pages still have duplicate hub FAQ sections');
   console.log('[faq-dedupe] removed ' + removed + ' preexisting duplicate FAQ sections; remaining duplicate hub FAQ pages: 0');
+}
+
+// Final pass: LIHEAP, remaining year labels, retroactive tense, and sitewide FAQ parity.
+{
+  const { applyFinalFixes } = require('./senior-110-final-fixes.cjs');
+  let updated = 0;
+  for (const file of walk(ROOT, [])) {
+    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    if (rel.startsWith('engines/') || rel.startsWith('scripts/')) continue;
+    const orig = fs.readFileSync(file, 'utf8');
+    let next;
+    try {
+      next = applyFinalFixes(orig, rel);
+    } catch (e) {
+      fail(rel + ': ' + e.message);
+    }
+    if (next !== orig) {
+      fs.writeFileSync(file, next);
+      updated++;
+    }
+  }
+  console.log('[senior-110-final-fixes] updated ' + updated + ' HTML files');
 }
