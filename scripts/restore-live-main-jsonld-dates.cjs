@@ -340,11 +340,11 @@ function applySweepFixes(html, rel) {
     // 1b. Callout paragraphs leading with "through Dec 31, 2026"
     s = s.replace(
       /Applications submitted in ([^.<>]+) through Dec(?:ember)?\.?\s*31,\s*2026 can reach back 3 calendar months\.\s*If you apply in \1 on or after Jan(?:uary)?\.?\s*1,\s*2027, federal law limits retroactive coverage to 2 calendar months for seniors 65\+ and 1 month for expansion adults\./gi,
-      'Under PL 119-21 §71112, Medicaid applications filed in $1 on or after Jan 1, 2027 cover up to 2 prior calendar months for seniors 65+ and disabled adults, or 1 month for expansion adults (applications filed before Jan 1, 2027 could reach back 3 months).'
+      (_, geo) => 'Under PL 119-21 §71112, Medicaid applications filed in ' + geo + ' on or after Jan 1, 2027 cover up to 2 prior calendar months for seniors 65+ and disabled adults, or 1 month for expansion adults (applications filed before Jan 1, 2027 could reach back 3 months).'
     );
     s = s.replace(
       /In ([^,<>]+), applications filed through Dec(?:ember)?\.?\s*31,\s*2026 allow up to 3 prior calendar months, while for applications filed on or after Jan(?:uary)?\.?\s*1,\s*2027, federal law caps retroactive coverage at 2 months for seniors and disabled residents \(1 month for expansion adults\)\./gi,
-      'In $1, under PL 119-21 §71112, applications filed on or after Jan 1, 2027 cap retroactive coverage at 2 prior calendar months for seniors and disabled residents or 1 month for expansion adults (applications filed before Jan 1, 2027 allowed up to 3 months).'
+      (_, geo) => 'In ' + geo + ', under PL 119-21 §71112, applications filed on or after Jan 1, 2027 cap retroactive coverage at 2 prior calendar months for seniors and disabled residents or 1 month for expansion adults (applications filed before Jan 1, 2027 allowed up to 3 months).'
     );
     s = s.replace(
       /\(down from 3 months through Dec(?:ember)?\.?\s*31,\s*2026\)/gi,
@@ -405,6 +405,20 @@ function applySweepFixes(html, rel) {
         ['Last day to file a Medicaid application under the current 3-calendar-month retroactive coverage rule, which applies through December 31, 2026.',
          'Last day to file a Medicaid application under the prior 3-calendar-month retroactive coverage rule (applications filed on or after Jan 1, 2027 follow PL 119-21 §71112).'],
         ['Current Rule vs. 2027 Rule: Side-by-Side Comparison', 'Prior Rule vs. Current 2027 Rule: Side-by-Side Comparison'],
+        ['Calculate the earliest calendar month Medicaid covers under current rules and the rules starting in 2027 (PL 119-21 §71112).',
+         'Calculate the earliest calendar month Medicaid covers under the current 2027 rule (PL 119-21 §71112) and the prior pre-2027 rule.'],
+        ['Applications filed through December 31, 2026 can reach up to 3 calendar months before the application month. Applications filed on or after January 1, 2027 are federally capped at 1 earlier month for expansion adults and 2 earlier months for everyone else.',
+         'Applications filed on or after January 1, 2027 are federally capped at 1 earlier month for expansion adults and 2 earlier months for everyone else (PL 119-21 §71112). Applications filed before January 1, 2027 could reach back up to 3 calendar months.'],
+        ['under the current rule vs. the 2027 rule.',
+         'under the current 2027 rule vs. the prior pre-2027 rule.'],
+        ['For Medicaid applications filed <strong>through December 31, 2026</strong>, federal law allows up to <strong>3 calendar months</strong> before the application month. For applications filed <strong>on or after January 1, 2027</strong>, coverage reaches back to the <strong>month before</strong> the application month for expansion adults (19&ndash;64), and to the <strong>second month before</strong> the application month for everyone else&mdash;including seniors 65+, blind/disabled adults, nursing home applicants, children, and pregnant people.',
+         'For Medicaid applications filed <strong>on or after January 1, 2027</strong>, coverage reaches back to the <strong>month before</strong> the application month for expansion adults (19&ndash;64), and to the <strong>second month before</strong> the application month for everyone else&mdash;including seniors 65+, blind/disabled adults, nursing home applicants, children, and pregnant people. For applications filed <strong>before January 1, 2027</strong>, federal law allowed up to <strong>3 calendar months</strong> before the application month.'],
+        ['Current Rules vs. 2027 Rules', 'Prior Rule vs. Current 2027 Rule'],
+        ['If the family files the Medicaid application on <strong>December 31, 2026</strong>, the current 3-calendar-month rule reaches back to <strong>September 2026</strong>, covering October, November, and December. If the family waits until <strong>January 2, 2027</strong>, the new 2-calendar-month rule reaches back only to <strong>November 2026</strong>',
+         'If the family filed the Medicaid application on <strong>December 31, 2026</strong>, the prior 3-calendar-month rule reached back to <strong>September 2026</strong>, covering October, November, and December. If the family files on <strong>January 2, 2027</strong>, the current 2-calendar-month rule reaches back only to <strong>November 2026</strong>'],
+        ['An application filed on or before December 31, 2026', 'An application filed before January 1, 2027'],
+        ['gets the new 2-calendar-month window', 'gets the current 2-calendar-month window'],
+        ['before January 1, 2027, there is no federal 3-month retroactive CHIP requirement', 'for applications filed before January 1, 2027, there was no federal 3-month retroactive CHIP requirement'],
         ['Check the earliest covered calendar month under current rules and the rules starting in 2027',
          'Check the earliest covered calendar month under the current 2027 rule and the prior pre-2027 rule']
       ];
@@ -457,15 +471,15 @@ function applySweepFixes(html, rel) {
         : (fmtUsd2(rec.pdpMedianPremium) + ' median (lowest ' + fmtUsd2(rec.pdpLowestPremium) + ')');
       s = s.replace(
         /(<td>Medicare Advantage<\/td>\s*<td class="highlight-cell">)[^<]*(<\/td>\s*<td>)\$14\.00\/mo projected average(<\/td>)/,
-        '$1' + maCell + '$2$12.00/mo projected average$3'
+        (_, g1, g2, g3) => g1 + maCell + g2 + '$12.00/mo projected average' + g3
       );
       s = s.replace(
         /(<td>Part D Drug Plan<\/td>\s*<td class="highlight-cell">)[^<]*(<\/td>\s*<td>)\$34\.50\/mo projected average(<\/td>)/,
-        '$1' + pdpCell + '$2$36.00/mo projected average$3'
+        (_, g1, g2, g3) => g1 + pdpCell + g2 + '$36.00/mo projected average' + g3
       );
       s = s.replace(
         /State figures are medians of 2026 plan premiums from the CMS landscape file\. National figures are CMS's projected 2026 average monthly premiums \(Advantage: \$14\.00; stand-alone Part D: \$34\.50\)\s*<sup[^>]*><a href="https:\/\/www\.cms\.gov\/newsroom\/press-releases\/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2026"[^>]*>\[CMS press release, Sept 2025\]<\/a><\/sup>\./,
-        'State figures are medians of 2027 plan premiums from the CMS CY2027 landscape file (Dec 2026). National figures are CMS\'s projected 2027 average monthly premiums (Advantage: $12.00; stand-alone Part D: $36.00) <sup style="font-size:0.7em;"><a href="https://www.cms.gov/newsroom/press-releases/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2027" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[CMS press release, Sept 2026]</a></sup>.'
+        () => 'State figures are medians of 2027 plan premiums from the CMS CY2027 landscape file (Dec 2026). National figures are CMS\'s projected 2027 average monthly premiums (Advantage: $12.00; stand-alone Part D: $36.00) <sup style="font-size:0.7em;"><a href="https://www.cms.gov/newsroom/press-releases/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2027" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[CMS press release, Sept 2026]</a></sup>.'
       );
     }
   }
@@ -603,7 +617,6 @@ function applySweepFixes(html, rel) {
     s = s.split('Medicare Extra Help has a 2026 income limit of $23,940').join('Medicare Extra Help has a latest published (2026) income limit of $23,940');
   }
   if (rel === 'sources-methodology/index.html') {
-    s = s.replace(/Part D costs including the $2,100 2026 cap/g, 'Part D costs including the $2,400 2027 cap (up from $2,100 in 2026)');
     s = s.split('$2,100 2026 cap').join('$2,400 2027 cap (up from $2,100 in 2026)');
   }
   if (rel === 'studies/2026-medicaid-snap-senior-gap-report/index.html') {
