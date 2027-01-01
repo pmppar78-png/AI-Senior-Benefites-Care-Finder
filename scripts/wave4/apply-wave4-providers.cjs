@@ -1269,9 +1269,9 @@ function updateProvidersHub() {
   const hubPath = path.join(PROVIDERS_DIR, 'index.html');
   if (!fs.existsSync(hubPath)) return;
   let html = fs.readFileSync(hubPath, 'utf8');
-  html = html.replace(/<title>[^<]*<\/title>/, () => '<title>Senior Care Provider Directory: CMS Ratings &amp; Lookups (2026)</title>');
+  html = html.replace(/<title>[^<]*<\/title>/, () => '<title>Senior Care Provider Directory: CMS Ratings &amp; Lookups</title>');
   html = html.replace(/(<meta name="description" content=")[^"]*(")/, (_, m1, m2) => m1 + 'Compare 14,671 CMS-certified nursing homes, 12,360 home health agencies, and 6,422 hospices, plus official state assisted-living inspection lookups across all 50 states and D.C.' + m2);
-  html = html.replace(/<h1>[^<]*<\/h1>/, () => '<h1>Senior Care Provider Directory (2026)</h1>');
+  html = html.replace(/<h1>[^<]*<\/h1>/, () => '<h1>Senior Care Provider Directory</h1>');
   const introNew = '<p><strong>Direct Answer:</strong> You can compare <strong>14,671 Medicare- and Medicaid-certified nursing homes</strong>, <strong>12,360 certified home health agencies</strong>, and <strong>6,422 certified hospice providers</strong> directly in our live CMS-backed directories (Dec 2, 2026 release), and look up official state licensing and inspection records for assisted living and memory care across all <strong>50 states and Washington, D.C.</strong></p>\n        <p>Choosing care for a parent or spouse usually happens under time pressure &mdash; after a hospital discharge, a fall, or a sudden change in memory. Marketing brochures all sound the same. Public inspection records do not. We built this hub around two rules: show real federal inspection data wherever CMS publishes it, and link straight to the state agency that actually walks the halls when CMS does not.</p>';
   html = html.replace(/(<div class="intro-text">)[\s\S]*?(<\/div>)/, (_, m1, m2) => m1 + '\n        ' + introNew + '\n      ' + m2);
   html = html.replace(/Covers all 50 states(?! and)/g, 'Covers all 50 states and Washington, D.C.');
