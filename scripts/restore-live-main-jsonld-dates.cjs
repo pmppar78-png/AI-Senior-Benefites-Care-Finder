@@ -374,6 +374,12 @@ function applySweepFixes(html, rel) {
         ['both now and through the end of 2026.', 'under Florida’s ongoing policy.'],
         ['and that continues through 2026.', 'and that policy remains in effect.'],
         ['this state rule still applies through 2026.', 'this state rule remains in effect.'],
+        ['For statewide applications filed through Dec 31, 2026, federal law still permits up to 3 calendar months before the application month',
+         'For statewide applications filed before Jan 1, 2027, federal law permitted up to 3 calendar months before the application month'],
+        ['Through Dec 31, 2026, federal law permits St. Petersburg applications to look back up to 3 calendar months',
+         'For St. Petersburg applications filed before Jan 1, 2027, federal law permitted a lookback of up to 3 calendar months'],
+        ['Tampa residents submitting an application through Dec 31, 2026 have a federal maximum lookback of 3 calendar months before the application month.',
+         'Tampa residents who submitted an application before Jan 1, 2027 had a federal maximum lookback of 3 calendar months before the application month.'],
         ['For Fort Lauderdale filings made by Dec 31, 2026, federal law allows coverage up to 3 calendar months before the application month.',
          'For Fort Lauderdale filings made before Jan 1, 2027, federal law allowed coverage up to 3 calendar months before the application month (under PL 119-21 §71112, filings on or after Jan 1, 2027 are capped at 2 months for seniors/disabled and 1 month for expansion adults).']
       ];
@@ -383,6 +389,10 @@ function applySweepFixes(html, rel) {
     // 1d. /medicaid/2027-changes/ and /medicaid/retroactive-coverage/ (body + JSON-LD + inline JS)
     if (rel === 'medicaid/2027-changes/index.html' || rel === 'medicaid/retroactive-coverage/index.html') {
       const m27Fixes = [
+        ['Applications filed through December 31, 2026 can reach back up to 3 calendar months.',
+         'Applications filed before January 1, 2027 could reach back up to 3 calendar months.'],
+        ['Applications filed through December 31, 2026 keep the current 3-calendar-month rule, which applies through December 31, 2026.',
+         'Applications filed before January 1, 2027 kept the prior 3-calendar-month rule.'],
         ['Current Rule (Through Dec 31, 2026)', 'Prior Rule (Before Jan 1, 2027)'],
         ['New Rule (On or After Jan 1, 2027)', 'Current Rule (On or After Jan 1, 2027)'],
         ['Applications Through Dec 31, 2026', 'Applications Filed Before Jan 1, 2027'],
@@ -529,6 +539,8 @@ function applySweepFixes(html, rel) {
          .join('Medicare bases 2027 Income-Related Monthly Adjustment Amounts (IRMAA) on your 2025 IRS');
   }
   if (rel === 'providers/index.html' || rel === 'sources-methodology/index.html') {
+    s = s.split('Benefits Gap Report</a> &ndash; 2026 Medicaid spousal protections').join('Benefits Gap Report</a> &mdash; Medicaid spousal protections (2026 study baselines)');
+    s = s.split('Benefits Gap Report</a> – 2026 Medicaid spousal protections').join('Benefits Gap Report</a> — Medicaid spousal protections (2026 study baselines)');
     s = s.split('2026 Senior Medicaid &amp; SNAP Benefits Gap Report – 2026 Medicaid spousal protections')
          .join('2026 Senior Medicaid &amp; SNAP Benefits Gap Report — Medicaid spousal protections (2026 study baselines)');
     s = s.split('2026 Senior Medicaid & SNAP Benefits Gap Report – 2026 Medicaid spousal protections')
@@ -551,6 +563,8 @@ function applySweepFixes(html, rel) {
       ['under the 2026 HHS poverty guidelines', 'under the latest published (2026) HHS poverty guidelines'],
       ['exceeds the 2026 HHS FPL federal QI baseline', 'exceeds the latest published (2026) HHS FPL federal QI baseline'],
       ['For reference, 2026 federal QI reaches', 'For reference, the latest published (2026) federal QI limit reaches'],
+      ['2026 Medicare Savings Program thresholds', 'Medicare Savings Program thresholds (2027 resources; latest published 2026 income)'],
+      ['based on 2026 HHS income limits', 'based on the latest published (2026) HHS income limits'],
       ['2026 Medicare Savings Programs', 'Medicare Savings Programs (2027 resources; latest published 2026 income)'],
       ['2026 QMB/SLMB/QI', 'QMB/SLMB/QI (2027 resources; latest published 2026 income)'],
       ['2026 MSP, LIS, and LIHEAP', 'MSP (2027 resources; 2026 income), LIS, and LIHEAP'],
@@ -565,12 +579,14 @@ function applySweepFixes(html, rel) {
   }
   if (rel === 'chat.html') {
     s = s.split('using verified 2026 federal and state figures.').join('using verified 2027 federal and state figures.');
+    s = s.split('verifying 2026 Social Security retirement and survivor benefit rules').join('verifying 2027 Social Security retirement and survivor benefit rules');
     s = s.split('and 2026 VA Aid and Attendance rates ($2,512/month').join('and VA Aid and Attendance rates effective Dec 1, 2026 ($2,512/month');
   }
   if (rel === 'disclaimer/index.html') {
     s = s.split('fund our ongoing 2026 data verification').join('fund our ongoing data verification');
   }
   if (rel === 'dual-eligible/index.html') {
+    s = s.split('>2026 Medicare.gov limits</a>').join('>latest published (2026) Medicare.gov income limits</a> (2027 resource limits: $10,320 individual / $15,470 couple)');
     s = s.split('Medicare Savings Program amounts are the 2026 Medicare.gov limits').join('Medicare Savings Program income amounts are the latest published (2026) Medicare.gov limits (2027 resource limits: $10,320 individual / $15,470 couple)');
     s = s.split('For married couples, the 2026 monthly limits are').join('For married couples, the latest published (2026) monthly income limits are');
     s = s.split('under the 2026 Medicare.gov limit').join('under the latest published (2026) Medicare.gov income limit');
@@ -587,7 +603,8 @@ function applySweepFixes(html, rel) {
     s = s.split('Medicare Extra Help has a 2026 income limit of $23,940').join('Medicare Extra Help has a latest published (2026) income limit of $23,940');
   }
   if (rel === 'sources-methodology/index.html') {
-    s = s.split('Part D costs including the $2,100 2026 cap').join('Part D costs including the $2,400 2027 cap (up from $2,100 in 2026)');
+    s = s.replace(/Part D costs including the $2,100 2026 cap/g, 'Part D costs including the $2,400 2027 cap (up from $2,100 in 2026)');
+    s = s.replace(/$2,100 2026 cap/g, '$2,400 2027 cap (up from $2,100 in 2026)');
   }
   if (rel === 'studies/2026-medicaid-snap-senior-gap-report/index.html') {
     s = s.split('Under the 2026 federal spousal-impoverishment rules,').join('Under the 2026 federal spousal-impoverishment baselines used in this December 2026 study,');
@@ -595,6 +612,7 @@ function applySweepFixes(html, rel) {
     s = s.split('Federal 2026 Medicaid spousal-impoverishment and FY2027 SNAP figures').join('December 2026 study baselines: Medicaid spousal-impoverishment and FY2027 SNAP figures');
     s = s.split('<th>2026 / FY2027 Value</th>').join('<th>Study Baseline Value</th>');
     s = s.split('Medicaid spousal protections: 2026 CMS figures').join('Medicaid spousal protections: CMS 2026 study-baseline figures');
+    s = s.split('2026 CMS figures for the CSRA minimum').join('CMS 2026 study-baseline figures for the CSRA minimum');
   }
   if (rel === 'care-matching/index.html') {
     s = s.split('Status (December 2026):').join('Status (January 2027):');
@@ -855,7 +873,7 @@ const scBlockPath = path.join(__dirname, 'data', 'senior-sc-snap-local-guide.htm
 if (fs.existsSync(scPath) && fs.existsSync(scBlockPath)) {
   let sc = fs.readFileSync(scPath, 'utf8');
   if (!sc.includes('<!-- sitewide-local-guide-start -->')) {
-    const block = fs.readFileSync(scBlockPath, 'utf8');
+    const block = fs.readFileSync(scBlockPath, 'utf8').split('2026 Senior SNAP Benefits Summary — South Carolina').join('FY2027 Senior SNAP Benefits Summary — South Carolina');
     const marker = '<!-- wave4-local-help-start -->';
     if (!sc.includes(marker)) fail('south carolina snap insertion point missing');
     sc = sc.replace(marker, block + '\n' + marker);
