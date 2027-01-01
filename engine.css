@@ -1157,3 +1157,87 @@
   }
   .sitewide-local-guide table caption { display: block; width: 100%; text-align: left; }
 }
+
+/* Layout fix 2027-01-01: keep tables inside the screen on phones and on the desktop state table.
+   Phone: drop fixed minimum widths and nowrap so columns wrap instead of scrolling sideways. */
+@media (max-width: 700px) {
+  .cms-table,
+  .data-table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .cms-table th,
+  .cms-table td,
+  .data-table th,
+  .data-table td {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
+    letter-spacing: normal;
+    padding: 0.45rem 0.4rem !important;
+    font-size: 14px !important;
+  }
+
+  /* Four-column Medicaid 2027 tables become stacked cards, labelled from data-label. */
+  .m27-table-wrap:has(> .m27-table.m27-cards) {
+    overflow-x: visible;
+  }
+  .m27-table.m27-cards {
+    display: block;
+    width: 100%;
+  }
+  .m27-table.m27-cards > thead {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+  .m27-table.m27-cards > tbody {
+    display: block;
+    padding: 0.5rem;
+  }
+  .m27-table.m27-cards > tbody > tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #334155;
+    border-radius: 0.65rem;
+    background-color: #0f172a !important;
+  }
+  .m27-table.m27-cards > tbody > tr > td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.3rem 0;
+    border-bottom: none;
+    background-color: transparent !important;
+    font-size: 0.95rem;
+  }
+  .m27-table.m27-cards > tbody > tr > td:first-child {
+    font-weight: 700;
+    color: #fde68a !important;
+    font-size: 1rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.3rem;
+    border-bottom: 1px solid #1e293b;
+  }
+  .m27-table.m27-cards > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 700;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0.15rem 0 0.1rem;
+  }
+}
+
+/* Desktop: status badges that cannot wrap forced the 50-state work-requirement table wider than its box. */
+.m27-table .m27-badge {
+  white-space: normal;
+}
