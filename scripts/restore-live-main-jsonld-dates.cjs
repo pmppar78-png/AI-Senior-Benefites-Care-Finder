@@ -381,3 +381,59 @@ if (fs.existsSync(scLtc)) {
   html = html.split('content="South Carolina Long-Term Care Insurance"').join('content="South Carolina Long-Term Care Insurance — Costs, Options &amp; Alternatives"');
   if (html !== before) fs.writeFileSync(scLtc, html);
 }
+
+
+// The three hub pages below already contained two identical visible FAQ sections on live main.
+// Keep the final copy at the end of <main>, and leave the FAQPage JSON-LD and accordion script intact.
+{
+  const preexistingFaqDuplicates = [
+    'long-term-care/medicaid-planning/index.html',
+    'long-term-care/nursing-homes/index.html',
+    'medicaid/application/index.html'
+  ];
+  let removed = 0;
+  for (const rel of preexistingFaqDuplicates) {
+    const file = path.join(ROOT, rel);
+    if (!fs.existsSync(file)) fail('missing FAQ page ' + rel);
+    let html = fs.readFileSync(file, 'utf8');
+    const re = /[ \t]*<section class="section hub-faq-section">[\s\S]*?<\/section>/g;
+    const matches = [...html.matchAll(re)];
+    if (matches.length < 1) fail('missing FAQ section ' + rel);
+    if (matches.length > 1) {
+      const normalize = s => s.replace(/\s+/g, ' ').trim();
+      const last = normalize(matches[matches.length - 1][0]);
+      for (const m of matches) {
+        if (normalize(m[0]) !== last) fail('differing FAQ sections on ' + rel);
+      }
+      for (let i = matches.length - 2; i >= 0; i--) {
+        const m = matches[i];
+        let end = m.index + m[0].length;
+        while (html[end] === '\n') end++;
+        html = html.slice(0, m.index) + html.slice(end);
+        removed++;
+      }
+      fs.writeFileSync(file, html);
+    }
+  }
+
+  // Fail the build if any page still renders duplicate hub FAQ sections.
+  let remaining = 0;
+  (function check(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === '.git' || ent.name === 'node_modules') continue;
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (dir === ROOT && (ent.name === 'scripts' || ent.name === 'engines')) continue;
+        check(p);
+      } else if (ent.isFile() && ent.name.endsWith('.html')) {
+        const count = fs.readFileSync(p, 'utf8').split('<section class="section hub-faq-section">').length - 1;
+        if (count > 1) {
+          remaining++;
+          console.error('[faq-dedupe] duplicate hub FAQ sections: ' + path.relative(ROOT, p));
+        }
+      }
+    }
+  })(ROOT);
+  if (remaining) fail(remaining + ' pages still have duplicate hub FAQ sections');
+  console.log('[faq-dedupe] removed ' + removed + ' preexisting duplicate FAQ sections; remaining duplicate hub FAQ pages: 0');
+}
