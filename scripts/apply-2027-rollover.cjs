@@ -247,8 +247,7 @@ function fixCareCostLabels(html, rel) {
 
   const primary = [];
   for (const re of [/<title[^>]*>([\s\S]*?)<\/title>/gi, /<h1\b[^>]*>([\s\S]*?)<\/h1>/gi]) {
-    for (const m of s.matchAll(re)) primary.push(m[1]);
-  }
+    for (const m of s.matchAll(re)) primary.push(m[1]);  }
   const costWords = /\bcosts?\b|pricing|\bprices?\b|\$\s?\d/i;
   const costPage = care && (directCost || ltcLocal || primary.some(v => costWords.test(v)));
 
@@ -436,9 +435,9 @@ const FIGURE_YEAR_FIXES = [
     '$1'],
   ['legacy long-term care citation', /(nursing home \$[\d,]+\/mo(?: [^<>"\n,]{0,80}?)? median), (LTC insurance prices|premiums, Partnership status) \(CareScout 2025\)/g,
     (m, nursing, rest) => nursing + ' (CareScout 2025), ' + (rest === 'LTC insurance prices' ? 'LTC insurance prices (AALTCI 2026)' : 'premiums, Partnership status')],
-  ['assisted living hub costs', /\$5,500 to \$5,900 per month in 2027/g, '$5,500 to $5,900 per month in 2026'],
+  ['assisted living hub costs', /\$5,500 to \$5,900 per month in 202[67]/g, '$5,500 to $5,900 per month (CareScout 2025)'],
   ['assisted living hub caption', /Typical 202[67] Assisted Living Monthly Cost Breakdown/g, 'Typical Assisted Living Monthly Cost Breakdown'],
-  ['memory care hub costs', /\$6,800 to \$8,500 per month nationwide in 2027/g, '$6,800 to $8,500 per month nationwide in 2026'],
+  ['memory care hub costs', /\$6,800 to \$8,500 per month nationwide in 202[67]/g, '$6,800 to $8,500 per month nationwide (CareScout 2025)'],
   ['respite care hub costs', /In 2027, residential assisted living respite typically runs \$200 to \$350 per day/g, 'Residential assisted living respite typically runs $200 to $350 per day'],
   ['respite care hub caption', /202[67] Respite Care Settings (&amp;|&) Payment Options/g, 'Respite Care Settings $1 Payment Options'],
   ['home care hub costs', /In 2027, licensed non-medical home care agencies charge a national median of roughly \$32 to \$36 per hour/g,
@@ -497,8 +496,7 @@ const REMAINING_2027_FIXES = {
     ["(approximately $1,255 to $1,506/month for an individual in 2026)", "(above $1,350 and up to $1,616/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
     ["(approximately $1,506 to $1,694/month for an individual in 2026)", "(above $1,616 and up to $1,816/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
     ["approximately $1,715 in 2026 (about 138% of the federal poverty level in expansion states)", "approximately $1,835 (about 138% of the 2026 HHS federal poverty guideline, the latest published, in expansion states)"],
-    ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],
-    ["QMB covers individuals up to 100% FPL (about $1,255/month), SLMB up to 120% FPL (about $1,506/month), and QI up to 135% FPL (about $1,694/month).", "Under the 2026 Medicare.gov limits, which include the $20 disregard and usually update in the spring, QMB covers individuals up to 100% FPL ($1,350/month), SLMB up to 120% FPL ($1,616/month), and QI up to 135% FPL ($1,816/month)."],
+    ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],    ["QMB covers individuals up to 100% FPL (about $1,255/month), SLMB up to 120% FPL (about $1,506/month), and QI up to 135% FPL (about $1,694/month).", "Under the 2026 Medicare.gov limits, which include the $20 disregard and usually update in the spring, QMB covers individuals up to 100% FPL ($1,350/month), SLMB up to 120% FPL ($1,616/month), and QI up to 135% FPL ($1,816/month)."],
     ["$18,710 for an individual or $37,340 for a couple (2026, Medicare.gov)", "$18,710 for an individual or $37,340 for a couple (2027, CMS)"],
   ],
   "senior-care-planning/index.html": [
@@ -747,8 +745,7 @@ function applySiteBylineLabels(html) {
   });
   s = s.replace(/<span class="meta-badge">(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span class="meta-badge">2027 Edition</span>');
   // Keep source-entry check dates. Do not relabel source-verified badges as 2027 Edition.
-  s = s.replace(/<div class="hero-meta">([\s\S]*?)<\/div>/g, (all, inner) => {
-    const next = inner.replace(/<span>(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span>2027 Edition</span>');
+  s = s.replace(/<div class="hero-meta">([\s\S]*?)<\/div>/g, (all, inner) => {    const next = inner.replace(/<span>(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span>2027 Edition</span>');
     return '<div class="hero-meta">' + next + '</div>';
   });
   s = s.replace(/<p class="reviewed-line"([^>]*)>([\s\S]*?)<\/p>/g, (all, attrs, inner) => {

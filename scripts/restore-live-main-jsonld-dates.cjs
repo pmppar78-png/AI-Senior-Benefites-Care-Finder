@@ -247,8 +247,7 @@ const TRUE_SOURCE_DATES = {
   "privacy-policy/index.html": "December 27, 2026",
   "social-security/index.html": "December 27, 2026",
   "senior-benefits-binder/index.html": "December 31, 2026",
-  "providers/index.html": "December 24, 2026",
-  "caregiver-resources/index.html": "December 29, 2026",
+  "providers/index.html": "December 24, 2026",  "caregiver-resources/index.html": "December 29, 2026",
   "prescription-assistance/index.html": "December 27, 2026",
   "assisted-living/index.html": "December 24, 2026",
   "disability-benefits/index.html": "December 27, 2026",
@@ -352,6 +351,24 @@ function fixWording(html, rel) {
         return open + next + close;
       });
     }
+  }
+  // CareScout 2025 care-cost figures were labeled 2026. Name the source year; do not change figures.
+  if (rel === 'compare/nursing-home-vs-skilled-nursing/index.html') {
+    s = s.split('($104,025 per year) in 2026.').join('($104,025 per year) (CareScout 2025).');
+    s = s.split('(national median 2026)').join('(CareScout 2025 national median)');
+  }
+  if (rel === 'compare/home-health-aide-vs-personal-care-aide/index.html') {
+    s = s.split('approximately $37 per hour in 2026.').join('approximately $37 per hour (CareScout 2025).');
+    s = s.split('median (2026)').join('median (CareScout 2025)');
+  }
+  if (rel === 'assisted-living/cost/index.html') {
+    s = s.split('$5,500 to $5,900 per month in 2026').join('$5,500 to $5,900 per month (CareScout 2025)');
+  }
+  if (rel === 'assisted-living/memory-care/index.html') {
+    s = s.split('$6,800 to $8,500 per month nationwide in 2026').join('$6,800 to $8,500 per month nationwide (CareScout 2025)');
+  }
+  if (rel === 'assisted-living/respite-care/ohio/index.html' || rel === 'assisted-living/respite-care/indiana/index.html') {
+    s = s.split('See 2026 costs and payment help.').join('See costs and payment help.');
   }
   return s;
 }
@@ -479,8 +496,7 @@ if (fs.existsSync(scLtc)) {
           remaining++;
           console.error('[faq-dedupe] duplicate hub FAQ sections: ' + path.relative(ROOT, p));
         }
-      }
-    }
+      }    }
   })(ROOT);
   if (remaining) fail(remaining + ' pages still have duplicate hub FAQ sections');
   console.log('[faq-dedupe] removed ' + removed + ' preexisting duplicate FAQ sections; remaining duplicate hub FAQ pages: 0');
