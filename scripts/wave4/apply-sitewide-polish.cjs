@@ -218,7 +218,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
     // unreimbursed care expenses) are covered by the page's own application sections; the
     // checklist keeps the steps that name this page's forms, agency and local office.
     return [
-      'Prepare VA Form 21P-527EZ (pension) and VA Form 21-2680 (physician exam) if applying for 2026 Aid & Attendance in ' + geoLabel + '.',
+      'Prepare VA Form 21P-527EZ (pension) and VA Form 21-2680 (physician exam) if applying for 2027 Aid & Attendance in ' + geoLabel + '.',
       'File at zero cost with an accredited Veterans Service Officer through ' + agency + ' (' + phone + ') or ' + localOffice + '.',
     ];
   }
@@ -248,7 +248,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
   }
   if (top === 'social-security') {
     return [
-      'Review your official earnings history and 2026 Full Retirement Age estimate at ssa.gov/myaccount before filing in ' + geoLabel + '.',
+      'Review your official earnings history and 2027 retirement benefit estimate at ssa.gov/myaccount before filing in ' + geoLabel + '.',
       (sf && sf.taxesSsNote ? ('Compare claiming at 62, Full Retirement Age, or 70 — note that ' + sf.taxesSsNote) : ('Compare claiming at 62, Full Retirement Age, or 70 alongside ' + stateName + ' state income tax rules.')),
       'For survivor or spousal claims, gather certified marriage, divorce, or death certificates prior to calling SSA (' + phone + ').',
       'Coordinate your Social Security start date with Medicare Part B enrollment ($209.40/month standard in 2027) via ' + localOffice + '.',
@@ -345,7 +345,7 @@ function buildDataDrivenGuide(urlPath, info) {
     programName = medicaidProgram.toLowerCase().includes('waiver') ? medicaidProgram : (medicaidProgram + ' & Long-Term Care Support');
     agency = medicaidAgency;
     phone = medicaidPhone;
-    federalBenchmark = '$3,087/month 2027 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance';
+    federalBenchmark = '$3,087/month 2027 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance (VA rates effective December 1, 2026)';
   }
 
   let careCostRow = null;
@@ -387,7 +387,7 @@ function buildDataDrivenGuide(urlPath, info) {
     ['Primary Program', programName],
     ['Administering Agency & Phone', agency + ' (' + phone + ')'],
     ['Free Local Counseling / Intake', localOffice],
-    ['2027 Federal Figures', federalBenchmark],
+    [(top === 'low-income-programs' || top === 'senior-legal') ? 'Program Details' : '2027 Federal Figures', federalBenchmark],
   ];
   if (careCostRow) rows.push(['CareScout 2025 Cost Benchmark', careCostRow]);
   if (cmsRow) rows.push(['CMS Certified Providers', cmsRow]);
