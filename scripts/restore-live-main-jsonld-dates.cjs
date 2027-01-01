@@ -271,9 +271,15 @@ const TRUE_SOURCE_DATES = {
 const BADGE_STYLE = 'display:inline-block;margin-left:0.5rem;padding:0.1rem 0.5rem;font-size:0.75em;background:rgba(56,189,248,0.12);color:var(--accent,#38bdf8);border-radius:3px;';
 
 function fixSourcesUsed(html, rel) {
-  if (!TRUE_SOURCE_DATES[rel]) return html;
-  // Keep the Sources heading dateless; individual source entries retain their dates.
-  let s = html.replace(/Sources used on this page \(checked [^)]+\)/g, 'Sources used on this page');
+  // Remove only the placeholder Sources section. Sections with real source entries stay.
+  const stub = /<section class="sources-section"><h2>Sources<\/h2><ul class="sources-list"><li>Sources used on this page(?:[ \t]*<span class="source-verified"[^>]*>[\s\S]*?<\/span>| \(checked [^)]*\))?<\/li><\/ul><\/section>\n?/g;
+  let s = html.replace(stub, (section) => {
+    const listItems = section.match(/<li\b/g) || [];
+    return listItems.length === 1 && !/<a\b/i.test(section) ? '' : section;
+  });
+  if (!TRUE_SOURCE_DATES[rel]) return s;
+  // Any other Sources heading remains dateless; individual source entries retain their dates.
+  s = s.replace(/Sources used on this page \(checked [^)]+\)/g, 'Sources used on this page');
   s = s.replace(/Sources used on this page[ \t]*<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g, 'Sources used on this page');
   return s;
 }

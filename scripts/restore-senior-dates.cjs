@@ -215,6 +215,9 @@ function run() {
     s = datelessOwnChecks(s);
     s = currentYearFixes(s);
     if (bylineDates[rel]) s = addSourceCheck(s, bylineDates[rel], 'Sources used on this page');
+    // The December 24 date belongs to the state assisted-living registry record,
+    // not to Medicare.gov Care Compare. Keep the registry data and leave this link undated.
+    s = s.replace(/Care Compare \(CMS\) \(checked [^)]*\)/g, 'Care Compare (CMS)');
     s = restoreJsonLd(s, rel);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
