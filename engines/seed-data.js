@@ -321,6 +321,15 @@ function enrichStateCityEntries(filename, data) {
 function write(filename, data) {
   enrichStateCityEntries(filename, data);
   const fp = path.join(DATA_DIR, filename);
+  if (filename === 'comparison.json' && fs.existsSync(fp)) {
+    try {
+      const existing = JSON.parse(fs.readFileSync(fp, 'utf8'));
+      if (Array.isArray(existing) && existing.some(c => c && c.keyDifferences)) {
+        console.log('  Kept existing comparison.json');
+        return;
+      }
+    } catch (e) {}
+  }
   fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf8');
   console.log(`  Created ${filename} (${data.length} entries)`);
 }
