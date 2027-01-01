@@ -149,9 +149,9 @@ function fmtUsd(n) {
 function makeTitle(prefix, place, suffix) {
   const full = `${prefix} in ${place}: ${suffix}`;
   if (full.length <= 65) return full;
-  const shorter = `${prefix} in ${place} (2026 CMS)`;
+  const shorter = `${prefix} in ${place} (CMS)`;
   if (shorter.length <= 65) return shorter;
-  return `${prefix} in ${place} (2026)`;
+  return `${prefix} in ${place}`;
 }
 
 function buildLocalHelpSection(stOffice, citySlug, cityName) {
@@ -366,7 +366,7 @@ function applyCommonTransforms(html, { newTitle, directAnswerHtml, directorySect
   out = out.replace(/\bfacilitie\b/gi, (m) => m[0] === 'F' ? 'Facility' : 'facility');
   if (newTitle) {
     const tEsc = escHtml(newTitle);
-    const shortCrumb = newTitle.replace(/:\s*CMS (?:Ratings|Directory) \(2026\)$/, '');
+    const shortCrumb = newTitle.replace(/:\s*CMS (?:Ratings|Directory)(?: \(2026\))?$/, '');
     const shortCrumbEsc = escHtml(shortCrumb);
     out = out.replace(/<title>[^<]*<\/title>/, () => '<title>' + tEsc + '</title>');
     out = out.replace(/(<meta property="og:title" content=")[^"]*(")/, (_, m1, m2) => m1 + tEsc + m2);
@@ -458,7 +458,7 @@ function processNursingHomes() {
     const stateHtmlPath = path.join(stateDir, 'index.html');
     if (fs.existsSync(stateHtmlPath)) {
       const html = fs.readFileSync(stateHtmlPath, 'utf8');
-      const newTitle = makeTitle('Nursing Homes', stOffice.state, 'CMS Ratings (2026)');
+      const newTitle = makeTitle('Nursing Homes', stOffice.state, 'CMS Ratings');
       const directAnswer = `<strong>${escHtml(stOffice.state)}</strong> has <strong>${fmtNum(s.count)}</strong> Medicare/Medicaid-certified nursing homes with <strong>${fmtNum(s.beds)}</strong> certified beds, an average overall CMS star rating of <strong>${s.avgOverall ?? 'N/R'}</strong>, <strong>${fmtNum(s.fiveStar)}</strong> 5-star facilities, and <strong>${fmtNum(s.oneStar)}</strong> 1-star facilities. Data from CMS Care Compare, released Dec 2, 2026 (processing date Nov 1, 2026).`;
 
       const { rows, groupedByMetro } = selectRepresentativeNhForState(cms.facilities);
@@ -568,7 +568,7 @@ function processNursingHomes() {
 
       const cs = summarizeNh(displayList);
       const staticRows = displayList.slice(0, isMetroFallback ? 35 : 60);
-      const newTitle = makeTitle('Nursing Homes', `${cityName}, ${stOffice.abbr}`, 'CMS Ratings (2026)');
+      const newTitle = makeTitle('Nursing Homes', `${cityName}, ${stOffice.abbr}`, 'CMS Ratings');
 
       const directAnswer = isMetroFallback
         ? `CMS Care Compare lists <strong>0</strong> certified nursing homes within <strong>${escHtml(cityName)}</strong>${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}. The surrounding <strong>${escHtml(metroLabel || stOffice.state)} metro area</strong> has <strong>${fmtNum(cs.count)}</strong> certified nursing homes with <strong>${fmtNum(cs.beds)}</strong> certified beds (average overall rating <strong>${cs.avgOverall}</strong>, <strong>${fmtNum(cs.fiveStar)}</strong> five-star and <strong>${fmtNum(cs.oneStar)}</strong> one-star), shown below strictly as metro-area facilities. Data from CMS Care Compare, released Dec 2, 2026.`
@@ -664,7 +664,7 @@ function processHomeHealth() {
     const stateHtmlPath = path.join(stateDir, 'index.html');
     if (fs.existsSync(stateHtmlPath)) {
       const html = fs.readFileSync(stateHtmlPath, 'utf8');
-      const newTitle = makeTitle('Home Health Agencies', stOffice.state, 'CMS Ratings (2026)');
+      const newTitle = makeTitle('Home Health Agencies', stOffice.state, 'CMS Ratings');
       const directAnswer = `<strong>${escHtml(stOffice.state)}</strong> has <strong>${fmtNum(s.count)}</strong> Medicare-certified home health agencies (average CMS quality rating <strong>${s.avgQuality ?? 'N/R'}</strong> stars; <strong>${fmtNum(s.fiveStar)}</strong> 5-star agencies; <strong>${fmtNum(s.offersNursing)}</strong> offering skilled nursing). Data from CMS Care Compare, released Dec 2, 2026.`;
       const rows = cms.agencies.slice(0, 40);
       const dirSection = `<!-- wave4-cms-dir-start -->
@@ -740,7 +740,7 @@ function processHomeHealth() {
       const list = isFallback ? cms.agencies : exact;
       const cs = summarizeHh(list);
       const rows = list.slice(0, isFallback ? 30 : 50);
-      const newTitle = makeTitle('Home Health Agencies', `${cityName}, ${stOffice.abbr}`, 'CMS Ratings (2026)');
+      const newTitle = makeTitle('Home Health Agencies', `${cityName}, ${stOffice.abbr}`, 'CMS Ratings');
 
       const directAnswer = isFallback
         ? `CMS Care Compare lists <strong>0</strong> Medicare-certified home health agencies headquartered within <strong>${escHtml(cityName)}</strong>${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}; agencies in nearby ${escHtml(stOffice.state)} cities serve the area (<strong>${fmtNum(s.count)}</strong> certified agencies statewide, average quality rating <strong>${s.avgQuality ?? 'N/R'}</strong> stars). Data from CMS Care Compare, released Dec 2, 2026.`
@@ -859,7 +859,7 @@ function processHospice() {
     const stateHtmlPath = path.join(stateDir, 'index.html');
     if (fs.existsSync(stateHtmlPath)) {
       const html = fs.readFileSync(stateHtmlPath, 'utf8');
-      const newTitle = makeTitle('Hospice Providers', stOffice.state, 'CMS Directory (2026)');
+      const newTitle = makeTitle('Hospice Providers', stOffice.state, 'CMS Directory');
       const directAnswer = `<strong>${escHtml(stOffice.state)}</strong> has <strong>${fmtNum(s.count)}</strong> Medicare-certified hospice providers (<strong>${fmtNum(s.nonProfit)}</strong> non-profit, <strong>${fmtNum(s.forProfit)}</strong> for-profit, <strong>${fmtNum(s.government)}</strong> government). Data from CMS Care Compare, released Dec 2, 2026.`;
       const rows = cms.providers.slice(0, 40);
       const dirSection = `<!-- wave4-cms-dir-start -->
@@ -932,7 +932,7 @@ function processHospice() {
       const forProfit = list.filter((h) => h.ow === 'For-Profit').length;
       const otherOwn = list.length - nonProfit - forProfit;
       const rows = list.slice(0, isFallback ? 30 : 50);
-      const newTitle = makeTitle('Hospice Providers', `${cityName}, ${stOffice.abbr}`, 'CMS Directory (2026)');
+      const newTitle = makeTitle('Hospice Providers', `${cityName}, ${stOffice.abbr}`, 'CMS Directory');
 
       const directAnswer = isFallback
         ? `CMS Care Compare lists <strong>0</strong> Medicare-certified hospice offices within <strong>${escHtml(cityName)}</strong>${/\bcity$/i.test(cityName) ? ' limits' : ' city limits'}; regional hospices across ${escHtml(stOffice.state)} serve surrounding counties (<strong>${fmtNum(s.count)}</strong> certified hospices statewide). Data from CMS Care Compare, released Dec 2, 2026.`
@@ -1046,15 +1046,15 @@ function buildRehabUpgradeSection(stOffice, cityName) {
     '        <div class="cms-stat-card"><span class="cms-stat-label">Avg CMS Rating</span><span class="cms-stat-value">' + escHtml(avgStar) + ' &#9733;</span></div>\n' +
     '        <div class="cms-stat-card"><span class="cms-stat-label">5-Star Facilities</span><span class="cms-stat-value">' + fmtNum(fiveStar) + '</span></div>\n' +
     '      </div>\n' +
-    '      <h3>2026 Medicare Part A Skilled Nursing Rehab Coverage Rules</h3>\n' +
-    '      <div class="cms-note" style="margin-bottom:0.75rem;">Original Medicare Part A (2026) covers short-term SNF rehabilitation after a qualifying 3-day inpatient hospital stay (observation days do not count):</div>\n' +
+    '      <h3>2027 Medicare Part A Skilled Nursing Rehab Coverage Rules</h3>\n' +
+    '      <div class="cms-note" style="margin-bottom:0.75rem;">Original Medicare Part A (2027) covers short-term SNF rehabilitation after a qualifying 3-day inpatient hospital stay (observation days do not count):</div>\n' +
     '      <div class="cms-table-wrap"><table class="cms-table">\n' +
-    '        <caption>2026 Original Medicare Part A Skilled Nursing Facility (SNF) cost-sharing (CMS 2026 figures)</caption>\n' +
-    '        <thead><tr><th>Benefit Period</th><th>2026 Original Medicare Out-of-Pocket Cost</th><th>Key Rule</th></tr></thead>\n' +
+    '        <caption>2027 Original Medicare Part A Skilled Nursing Facility (SNF) cost-sharing (CMS 2027 figures)</caption>\n' +
+    '        <thead><tr><th>Benefit Period</th><th>2027 Original Medicare Out-of-Pocket Cost</th><th>Key Rule</th></tr></thead>\n' +
     '        <tbody>\n' +
-    '          <tr><td><strong>Inpatient Hospital Stay</strong></td><td>$1,736 Part A deductible per benefit period</td><td>Must be admitted as inpatient (not observation) for 3+ consecutive days</td></tr>\n' +
+    '          <tr><td><strong>Inpatient Hospital Stay</strong></td><td>$1,776 Part A deductible per benefit period</td><td>Must be admitted as inpatient (not observation) for 3+ consecutive days</td></tr>\n' +
     '          <tr><td><strong>SNF Rehab Days 1&ndash;20</strong></td><td><strong>$0 per day</strong></td><td>Covered in full at Medicare-certified rehab facilities</td></tr>\n' +
-    '          <tr><td><strong>SNF Rehab Days 21&ndash;100</strong></td><td><strong>$217.00 per day</strong> coinsurance</td><td>Medigap Plans C, D, F, G, M, and N typically cover this daily coinsurance</td></tr>\n' +
+    '          <tr><td><strong>SNF Rehab Days 21&ndash;100</strong></td><td><strong>$222.00 per day</strong> coinsurance</td><td>Medigap Plans C, D, F, G, M, and N typically cover this daily coinsurance</td></tr>\n' +
     '          <tr><td><strong>Days 101 and Beyond</strong></td><td>All costs (100% out-of-pocket)</td><td>Long-term custodial care is not covered by Medicare; Medicaid or LTC insurance may apply</td></tr>\n' +
     '        </tbody></table></div>\n' +
     '      <div class="cms-footnote"><em>Medicare Advantage note:</em> Many Part C plans waive the 3-day inpatient rule but require in-network facilities and written prior authorization before transferring to a rehab center in ' + escHtml(place) + '.</div>\n' +

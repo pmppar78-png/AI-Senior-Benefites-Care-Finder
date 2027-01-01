@@ -468,7 +468,7 @@
     ]
   },
   "/medicare/advantage/": {
-    "answer": "Medicare Advantage (Part C) plans bundle Part A hospital, Part B medical, and usually Part D prescription coverage into a single private insurer network approved by CMS. While many 2026 plans advertise $0 monthly plan premiums (you still pay the $209.40 Part B premium) and extra dental or vision allowances, they impose provider networks, prior authorizations, and annual out-of-pocket maximums.",
+    "answer": "Medicare Advantage (Part C) plans bundle Part A hospital, Part B medical, and usually Part D prescription coverage into a single private insurer network approved by CMS. While many plans advertise $0 monthly plan premiums (you still pay the $209.40 Part B premium) and extra dental or vision allowances, they impose provider networks, prior authorizations, and annual out-of-pocket maximums.",
     "tableCaption": "2027 Medicare Advantage vs. Original Medicare Trade-Offs",
     "headers": [
       "Feature",
