@@ -331,7 +331,7 @@ console.log('[wave4/apply-wave4-site] Linked original data studies from /sources
         'Many rehab pages on this site draw on CMS nursing home data, because a large share of short-term rehab for Medicare patients takes place in skilled nursing facilities. Where CMS reports it, you can see short-stay quality measures and staffing.',
       ]],
       ['Medicare Coverage for Skilled Nursing Rehab', [
-        'Medicare Part A covers skilled nursing facility care after a qualifying inpatient hospital stay when skilled care is needed daily. In 2026, days 1 through 20 are covered in full after the Part A deductible, and days 21 through 100 require a daily coinsurance. Coverage depends on continued medical need, not on a fixed number of days.',
+        'Medicare Part A covers skilled nursing facility care after a qualifying inpatient hospital stay when skilled care is needed daily. Days 1 through 20 are covered in full after the Part A deductible, and days 21 through 100 require a daily coinsurance. Coverage depends on continued medical need, not on a fixed number of days.',
       ]],
       ['Choosing a Rehab Setting', [
         'Ask the hospital discharge planner which settings fit the patient\'s needs, then compare nearby options on therapy staffing, discharge-to-community results, and inspection history. Ask how many therapy days per week are planned, whether family caregivers are trained for the return home, and how progress is shared with the family.',

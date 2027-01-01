@@ -218,7 +218,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
     // unreimbursed care expenses) are covered by the page's own application sections; the
     // checklist keeps the steps that name this page's forms, agency and local office.
     return [
-      'Prepare VA Form 21P-527EZ (pension) and VA Form 21-2680 (physician exam) if applying for 2026 Aid & Attendance in ' + geoLabel + '.',
+      'Prepare VA Form 21P-527EZ (pension) and VA Form 21-2680 (physician exam) if applying for 2027 Aid & Attendance in ' + geoLabel + '.',
       'File at zero cost with an accredited Veterans Service Officer through ' + agency + ' (' + phone + ') or ' + localOffice + '.',
     ];
   }
@@ -248,7 +248,7 @@ function buildTopicChecklist(top, sub, geoLabel, stateName, agency, phone, local
   }
   if (top === 'social-security') {
     return [
-      'Review your official earnings history and 2026 Full Retirement Age estimate at ssa.gov/myaccount before filing in ' + geoLabel + '.',
+      'Review your official earnings history and 2027 retirement benefit estimate at ssa.gov/myaccount before filing in ' + geoLabel + '.',
       (sf && sf.taxesSsNote ? ('Compare claiming at 62, Full Retirement Age, or 70 — note that ' + sf.taxesSsNote) : ('Compare claiming at 62, Full Retirement Age, or 70 alongside ' + stateName + ' state income tax rules.')),
       'For survivor or spousal claims, gather certified marriage, divorce, or death certificates prior to calling SSA (' + phone + ').',
       'Coordinate your Social Security start date with Medicare Part B enrollment ($209.40/month standard in 2027) via ' + localOffice + '.',
@@ -345,7 +345,7 @@ function buildDataDrivenGuide(urlPath, info) {
     programName = medicaidProgram.toLowerCase().includes('waiver') ? medicaidProgram : (medicaidProgram + ' & Long-Term Care Support');
     agency = medicaidAgency;
     phone = medicaidPhone;
-    federalBenchmark = '$3,087/month 2027 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance';
+    federalBenchmark = '$3,087/month 2027 Medicaid LTC income cap; $2,512/month max single-veteran VA Aid & Attendance (VA rates effective December 1, 2026)';
   }
 
   let careCostRow = null;
@@ -387,7 +387,7 @@ function buildDataDrivenGuide(urlPath, info) {
     ['Primary Program', programName],
     ['Administering Agency & Phone', agency + ' (' + phone + ')'],
     ['Free Local Counseling / Intake', localOffice],
-    ['2027 Federal Figures', federalBenchmark],
+    [(top === 'low-income-programs' || top === 'senior-legal') ? 'Program Details' : '2027 Federal Figures', federalBenchmark],
   ];
   if (careCostRow) rows.push(['CareScout 2025 Cost Benchmark', careCostRow]);
   if (cmsRow) rows.push(['CMS Certified Providers', cmsRow]);
@@ -462,7 +462,7 @@ const UTILITY_EXPANSIONS = {
     paragraphs: [
       'This 17-page printable PDF binder brings together selected 2027 federal benefit figures, document checklists, and call logs in one structured folder.',
       'Inside the packet you get the 2027 federal income and countable asset reference sheet, a line-by-line SNAP excess medical expense worksheet (for adults 60+ with monthly medical costs above $35), a 60-month Medicaid look-back account inventory, a caseworker call log, and a plain-English Fair Hearing appeal letter template.',
-      'After checkout through our secure payment processor, you receive instant access to the clean print-ready PDF—no subscription, no upsells, and no account login required. Key figures were checked against official government and industry sources on December 31, 2026, and each is labeled with its source year. State amounts vary, so confirm them with your state agency. Because it\'s an instant digital download, all sales are final.',
+      'After checkout through our secure payment processor, you receive instant access to the clean print-ready PDF—no subscription, no upsells, and no account login required. 2027 Edition: Each key figure is labeled with the year of its government or industry source. State amounts vary, so confirm them with your state agency. Because it\'s an instant digital download, all sales are final.',
     ],
   },
   '/tools/': {
@@ -477,17 +477,17 @@ const UTILITY_EXPANSIONS = {
     heading: 'Understanding 2026 State & Metro Care Cost Differences',
     paragraphs: [
       'Long-term care prices vary dramatically not only between states, but between neighboring metro areas in the same state. Using CareScout median cost benchmarks ($6,200/month assisted living, $6,673/month in-home care, and $9,581/month semi-private nursing home nationally), this explorer lets families compare monthly and annual expenses side by side.',
-      'When budgeting for care in 2026, remember that published assisted-living base rates cover room, board, and basic daily assistance—tiered care plans for memory care, medication management, or two-person transfers can add $1,000 to $2,500 per month. Pairing these local benchmarks with state Medicaid waivers and VA Aid and Attendance helps estimate true out-of-pocket costs.',
+      'When budgeting for care in 2027, remember that published assisted-living base rates cover room, board, and basic daily assistance—tiered care plans for memory care, medication management, or two-person transfers can add $1,000 to $2,500 per month. Pairing these local benchmarks with state Medicaid waivers and VA Aid and Attendance helps estimate true out-of-pocket costs.',
     ],
   },
   '/sitemap-guide/': {
     heading: 'How Senior Benefits Care Finder Guides Are Organized',
     paragraphs: [
-      'Senior Benefits Care Finder organizes more than 5,800 indexable state, city, and topic guides into clear benefit silos so older adults and caregivers can move straight from national 2026 rules to their exact state agency and county office. Each silo—Medicare, Medicaid, Social Security, Veterans Benefits, Assisted Living, Home Care, Long-Term Care, Prescription Assistance, Low-Income Programs, and Senior Legal—starts with a national hub and branches into state and local guides.',
+      'Senior Benefits Care Finder organizes more than 5,800 indexable state, city, and topic guides into clear benefit silos so older adults and caregivers can move straight from national 2027 rules to their exact state agency and county office. Each silo—Medicare, Medicaid, Social Security, Veterans Benefits, Assisted Living, Home Care, Long-Term Care, Prescription Assistance, Low-Income Programs, and Senior Legal—starts with a national hub and branches into state and local guides.',
       'Our Provider Directory silo combines official CMS Care Compare datasets for nursing homes, home health agencies, and hospice providers with state licensing registries and ethical care-matching guidance for assisted living, memory care, rehabilitation centers, and adult day care.',
-      'Every state and city page draws from verified 2026 primary public sources—CMS Care Compare quality and inspection data, CareScout median care cost benchmarks, USDA SNAP tables, Social Security Administration 2026 COLA figures, and verified state Medicaid, SHIP, and Area Agency on Aging directories.',
+      'Every state and city page draws from primary public sources—CMS Care Compare quality and inspection data, CareScout median care cost benchmarks, USDA SNAP tables, Social Security Administration 2027 COLA figures, and verified state Medicaid, SHIP, and Area Agency on Aging directories.',
       'If you are helping a parent or spouse for the first time, start with our free Household Benefits & Spend-Down Screener under Tools, review your state Medicaid and Medicare Savings Program pages, and check our Ethical Care Matching directory before calling any commercial placement agency. Free federally funded counselors through your local Area Agency on Aging (1-800-677-1116) and SHIP (1-877-839-2675) can review your exact paperwork at no cost.',
-      'All XML sitemaps on Senior Benefits Care Finder are split by benefit silo and kept synchronized with our indexable pages after every 2026 data update. Use the links above or our AI Senior Benefits Guide to jump directly to any state, city, calculator, or original 2026 research study.',
+      'All XML sitemaps on Senior Benefits Care Finder are split by benefit silo and kept synchronized with our indexable pages after every data update. Use the links above or our AI Senior Benefits Guide to jump directly to any state, city, calculator, or our research studies from 2026.',
       'For caregivers comparing care settings side by side, our Comparison Hub covers 20 high-impact decisions—including Assisted Living vs. Nursing Home, Medicare Advantage vs. Medigap, SSDI vs. SSI, and Traditional vs. Hybrid Long-Term Care Insurance—while our Tools directory provides private, browser-based calculators for SNAP and Medicaid spend-down screening, Medicare late-enrollment penalties, and local CareScout care cost benchmarks across all 50 states and Washington, D.C.',
     ],
   },
@@ -646,7 +646,7 @@ for (const fp of allFiles) {
         } else {
           const dirWord = alabamaIdx < insertPosUtil ? 'above' : 'below';
           utilH2 = 'How to Use Our 2026 ' + topic + ' State & City Guides';
-          utilP1 = 'Because ' + (topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility') + ' limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
+          utilP1 = 'Because ' + (topic === 'Medicaid Eligibility' ? 'Medicaid eligibility' : topic + ' eligibility') + ' limits, waiver waitlists, and local care costs vary by state, select your state ' + dirWord + ' to view agency contacts, state-specific rules, and free local counseling numbers. Every 2027 federal figure referenced across our ' + topic + ' pages—including the 3.6% Social Security COLA, $1,029/month SSI federal maximum, $209.40/month Medicare Part B premium, $3,087/month Medicaid long-term care income cap, and December 1, 2026 VA Aid & Attendance rates—is checked against primary government sources.';
         }
         const utilP2 = 'Before paying any commercial placement service or private application preparer for ' + topic + ' help, contact your local Area Agency on Aging via the federal Eldercare Locator (1-800-677-1116) or your State Health Insurance Assistance Program (SHIP, 1-877-839-2675) for free, unbiased guidance. Both federally funded networks can review your exact income statements, drug formularies, and 2027 application deadlines at zero cost.';
         const block = [

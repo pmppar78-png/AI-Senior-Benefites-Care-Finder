@@ -94,7 +94,7 @@ const hubs = [
     faqs: [
       { q: 'When should I start collecting Social Security?', a: 'You can start at 62 (reduced benefits), at your Full Retirement Age or FRA (66-67 depending on birth year) for full benefits, or delay up to age 70 for maximum benefits (about 8% increase per year of delay). The best time depends on your health, finances, and life expectancy.' },
       { q: 'Which states tax Social Security benefits?', a: 'Most states do not tax Social Security benefits. However, a handful of states do tax some or all benefits, including Colorado, Connecticut, Kansas, Minnesota, Missouri, Montana, Nebraska, New Mexico, Rhode Island, Utah, Vermont, and West Virginia (rules vary).' },
-      { q: 'What is the maximum Social Security benefit?', a: 'The maximum monthly Social Security retirement benefit depends on when you claim. For someone claiming at FRA in 2026, the maximum is approximately $3,800-$4,000/month. Delaying to age 70 increases this further.' }
+      { q: 'What is the maximum Social Security benefit?', a: 'The maximum monthly Social Security retirement benefit depends on when you claim. According to SSA, for a worker retiring at FRA in 2027, the maximum is $4,188/month. Delaying to age 70 increases this further.' }
     ]
   },
   {

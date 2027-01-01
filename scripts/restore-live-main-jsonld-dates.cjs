@@ -1,0 +1,442 @@
+#!/usr/bin/env node
+'use strict';
+// Final build step for Senior PR #106.
+// Restores JSON-LD datePublished, dateModified and lastReviewed to the values on the published main site.
+// The map is taken from a full Netlify-command build of main, not from committed HTML.
+// Runs after the residual patch so later steps cannot leave the dates changed.
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const MAP = path.join(__dirname, 'data', 'senior-live-main-jsonld-dates.json');
+const FIELDS = ['datePublished', 'dateModified', 'lastReviewed'];
+
+function fail(msg) {
+  console.error('[live-main-jsonld-dates] FAILED: ' + msg);
+  process.exit(1);
+}
+
+if (!fs.existsSync(MAP)) fail('missing ' + MAP);
+const map = JSON.parse(fs.readFileSync(MAP, 'utf8'));
+
+function skipWs(s, i) {
+  while (i < s.length && /\s/.test(s[i])) i++;
+  return i;
+}
+
+function parseString(s, i) {
+  if (s[i] !== '"') throw new Error('expected string at ' + i);
+  let j = i + 1;
+  while (j < s.length) {
+    if (s[j] === '\\') { j += 2; continue; }
+    if (s[j] === '"') return j + 1;
+    j++;
+  }
+  throw new Error('unterminated string');
+}
+
+function parseValue(s, i, path, objects) {
+  i = skipWs(s, i);
+  const c = s[i];
+  if (c === '{') return parseObject(s, i, path, objects);
+  if (c === '[') return parseArray(s, i, path, objects);
+  if (c === '"') return parseString(s, i);
+  const m = /^(?:true|false|null|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/.exec(s.slice(i));
+  if (!m) throw new Error('bad value at ' + i);
+  return i + m[0].length;
+}
+
+function parseArray(s, i, path, objects) {
+  i++;
+  let idx = 0;
+  i = skipWs(s, i);
+  if (s[i] === ']') return i + 1;
+  while (i < s.length) {
+    i = parseValue(s, i, path + '[' + idx + ']', objects);
+    idx++;
+    i = skipWs(s, i);
+    if (s[i] === ',') { i++; continue; }
+    if (s[i] === ']') return i + 1;
+    throw new Error('bad array at ' + i);
+  }
+  throw new Error('unterminated array');
+}
+
+function parseObject(s, i, path, objects) {
+  const start = i;
+  i++;
+  const keys = {};
+  i = skipWs(s, i);
+  if (s[i] === '}') {
+    objects.push({ path, start, end: i + 1, keys });
+    return i + 1;
+  }
+  while (i < s.length) {
+    i = skipWs(s, i);
+    const keyStart = i;
+    const keyEnd = parseString(s, i);
+    const key = JSON.parse(s.slice(keyStart, keyEnd));
+    i = skipWs(s, keyEnd);
+    if (s[i] !== ':') throw new Error('expected colon at ' + i);
+    i = skipWs(s, i + 1);
+    const valueStart = i;
+    const valueEnd = parseValue(s, i, path + '.' + key, objects);
+    keys[key] = { keyStart, keyEnd, valueStart, valueEnd };
+    i = skipWs(s, valueEnd);
+    if (s[i] === ',') { i++; continue; }
+    if (s[i] === '}') {
+      objects.push({ path, start, end: i + 1, keys });
+      return i + 1;
+    }
+    throw new Error('bad object at ' + i);
+  }
+  throw new Error('unterminated object');
+}
+
+function scan(body) {
+  const objects = [];
+  parseValue(body, 0, '$', objects);
+  return objects;
+}
+
+function editObject(body, obj, want) {
+  const edits = [];
+  for (const field of FIELDS) {
+    const has = Object.prototype.hasOwnProperty.call(obj.keys, field);
+    const wanted = want && Object.prototype.hasOwnProperty.call(want, field);
+    if (wanted && has) {
+      const cur = JSON.parse(body.slice(obj.keys[field].valueStart, obj.keys[field].valueEnd));
+      if (cur !== want[field]) {
+        edits.push({ start: obj.keys[field].valueStart, end: obj.keys[field].valueEnd, text: JSON.stringify(want[field]) });
+      }
+    } else if (wanted && !has) {
+      const anchor = obj.keys['@type'] || null;
+      const insertAt = anchor ? anchor.valueEnd : obj.start + 1;
+      const piece = (anchor ? '' : '') + ',"' + field + '":' + JSON.stringify(want[field]);
+      // If inserting right after "{", don't lead with a comma when the object is empty.
+      let text = piece;
+      if (!anchor) {
+        const next = skipWs(body, obj.start + 1);
+        text = '"' + field + '":' + JSON.stringify(want[field]) + (body[next] === '}' ? '' : ',');
+      }
+      edits.push({ start: insertAt, end: insertAt, text });
+    } else if (!wanted && has) {
+      // Remove the key, including one adjacent comma.
+      let start = obj.keys[field].keyStart;
+      let end = obj.keys[field].valueEnd;
+      let before = start - 1;
+      while (before > obj.start && /\s/.test(body[before])) before--;
+      let after = end;
+      while (after < obj.end && /\s/.test(body[after])) after++;
+      if (body[before] === ',') start = before;
+      else if (body[after] === ',') end = after + 1;
+      edits.push({ start, end, text: '' });
+    }
+  }
+  if (!edits.length) return body;
+  edits.sort((a, b) => b.start - a.start || b.end - a.end);
+  let out = body;
+  for (const e of edits) out = out.slice(0, e.start) + e.text + out.slice(e.end);
+  return out;
+}
+
+const scriptRe = /<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+
+function applyPage(html, items) {
+  const byScript = new Map();
+  for (const item of items) {
+    if (!byScript.has(item.script)) byScript.set(item.script, []);
+    byScript.get(item.script).push(item);
+  }
+  let scriptIndex = -1;
+  let missing = 0;
+  const next = html.replace(scriptRe, (all, body) => {
+    scriptIndex++;
+    const wanted = byScript.get(scriptIndex) || [];
+    let objects;
+    try { objects = scan(body); } catch (e) { missing++; return all; }
+    const byPath = new Map();
+    for (const obj of objects) {
+      if (!byPath.has(obj.path)) byPath.set(obj.path, []);
+      byPath.get(obj.path).push(obj);
+    }
+    // Apply from the end of the script so earlier offsets stay valid.
+    const jobs = [];
+    const seen = new Set();
+    for (const item of wanted) {
+      const list = byPath.get(item.path);
+      const obj = list && list.length ? list.shift() : null;
+      if (!obj) { missing++; continue; }
+      seen.add(obj);
+      jobs.push({ obj, dates: item.dates });
+    }
+    for (const obj of objects) {
+      if (seen.has(obj)) continue;
+      const has = FIELDS.some(f => Object.prototype.hasOwnProperty.call(obj.keys, f));
+      if (has) jobs.push({ obj, dates: {} });
+    }
+    jobs.sort((a, b) => b.obj.start - a.obj.start);
+    let updated = body;
+    for (const job of jobs) updated = editObject(updated, job.obj, job.dates);
+    if (updated === body) return all;
+    return all.replace(body, updated);
+  });
+  return { html: next, missing };
+}
+
+function walk(dir, out) {
+  for (const name of fs.readdirSync(dir)) {
+    if (name === 'node_modules' || name === '.git') continue;
+    const fp = path.join(dir, name);
+    const st = fs.statSync(fp);
+    if (st.isDirectory()) walk(fp, out);
+    else if (name.endsWith('.html')) out.push(fp);
+  }
+  return out;
+}
+
+let changed = 0;
+let missing = 0;
+let checked = 0;
+for (const file of walk(ROOT, [])) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (rel.startsWith('engines/')) continue;
+  if (!(rel in map)) continue;
+  checked++;
+  const orig = fs.readFileSync(file, 'utf8');
+  const res = applyPage(orig, map[rel]);
+  missing += res.missing;
+  if (res.html !== orig) {
+    fs.writeFileSync(file, res.html);
+    changed++;
+  }
+}
+if (missing) fail('could not place dates on ' + missing + ' JSON-LD nodes');
+console.log('[live-main-jsonld-dates] checked ' + checked + ' pages; updated ' + changed + ' HTML files');
+
+const BADGES = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'senior-live-main-source-badges.json'), 'utf8'));
+const badgeSpan = /<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g;
+
+function restoreBadges(html, expected) {
+  const spans = html.match(badgeSpan) || [];
+  if (!expected.length) {
+    if (!spans.length) return html;
+    return html.replace(/\s*<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g, '');
+  }
+  if (spans.length !== expected.length) {
+    throw new Error('badge count ' + spans.length + ' != expected ' + expected.length);
+  }
+  let i = 0;
+  return html.replace(badgeSpan, (span) => {
+    const label = expected[i++];
+    return span.replace(/>[\s\S]*<\/span>$/, '>' + label + '</span>');
+  });
+}
+
+const TRUE_SOURCE_DATES = {
+  "medicaid/index.html": "December 29, 2026",
+  "contact/index.html": "December 27, 2026",
+  "compare/index.html": "May 9, 2026",
+  "care-matching/index.html": "Dec 24, 2026",
+  "senior-care-planning/index.html": "December 24, 2026",
+  "editorial-policy/index.html": "December 27, 2026",
+  "terms-of-use/index.html": "December 27, 2026",
+  "long-term-care/index.html": "December 29, 2026",
+  "veterans-benefits/index.html": "December 27, 2026",
+  "privacy-policy/index.html": "December 27, 2026",
+  "social-security/index.html": "December 27, 2026",
+  "senior-benefits-binder/index.html": "December 31, 2026",
+  "providers/index.html": "December 24, 2026",
+  "caregiver-resources/index.html": "December 29, 2026",
+  "prescription-assistance/index.html": "December 27, 2026",
+  "assisted-living/index.html": "December 24, 2026",
+  "disability-benefits/index.html": "December 27, 2026",
+  "low-income-programs/index.html": "December 30, 2026",
+  "senior-life-insurance/index.html": "December 24, 2026",
+  "medicare/index.html": "December 27, 2026",
+  "medical-review-policy/index.html": "December 24, 2026",
+  "about/index.html": "December 27, 2026",
+  "senior-financial-assistance/index.html": "December 24, 2026",
+  "transparency/index.html": "December 24, 2026",
+  "senior-legal/index.html": "December 27, 2026",
+  "home-care/index.html": "December 27, 2026",
+  "how-we-research/index.html": "December 27, 2026",
+  "sitemap-guide/index.html": "December 27, 2026",
+  "disclaimer/index.html": "December 23, 2026",
+  "author/paul-paradis/index.html": "December 24, 2026",
+  "tools/caseworker-prep-sheet/index.html": "December 27, 2026"
+};
+
+const BADGE_STYLE = 'display:inline-block;margin-left:0.5rem;padding:0.1rem 0.5rem;font-size:0.75em;background:rgba(56,189,248,0.12);color:var(--accent,#38bdf8);border-radius:3px;';
+
+function fixSourcesUsed(html, rel) {
+  // Remove only the placeholder Sources section. Sections with real source entries stay.
+  const stub = /<section class="sources-section"><h2>Sources<\/h2><ul class="sources-list"><li>Sources used on this page(?:[ \t]*<span class="source-verified"[^>]*>[\s\S]*?<\/span>| \(checked [^)]*\))?<\/li><\/ul><\/section>\n?/g;
+  let s = html.replace(stub, (section) => {
+    const listItems = section.match(/<li\b/g) || [];
+    return listItems.length === 1 && !/<a\b/i.test(section) ? '' : section;
+  });
+  if (!TRUE_SOURCE_DATES[rel]) return s;
+  // Any other Sources heading remains dateless; individual source entries retain their dates.
+  s = s.replace(/Sources used on this page \(checked [^)]+\)/g, 'Sources used on this page');
+  s = s.replace(/Sources used on this page[ \t]*<span class="source-verified"[^>]*>[\s\S]*?<\/span>/g, 'Sources used on this page');
+  return s;
+}
+
+function fixWording(html, rel) {
+  let s = html;
+  s = s.split('How much does VA Aid and Attendance pay in 2026 for').join('How much does VA Aid and Attendance pay in 2027 for');
+  s = s.split('($2,512/month single veteran max in 2026)').join('(rate effective Dec 1, 2026)');
+  s = s.split('within the 2026 SSI federal cap ($2,000 individual / $3,000 couple)').join('within the SSI federal resource limits ($2,000 individual / $3,000 couple)');
+  if (rel === 'providers/home-health-agencies/district-of-columbia/index.html') {
+    s = s.split('How much does home health agencies cost in Washington, DC in 2026?').join('How much does home health agencies cost in Washington, DC in 2027?');
+  }
+  if (rel === 'dual-eligible/index.html') {
+    s = s.split('https://www.medicare.gov/your-medicare-costs/get-help-paying-costs/medicare-savings-programs').join('https://www.medicare.gov/basics/costs/help/medicare-savings-programs');
+  }
+  if (rel === 'medicare/index.html') {
+    s = s.split('Check 2027 Medicare Savings Programs &amp; Extra Help').join('Check 2026 Medicare Savings Programs &amp; Extra Help');
+    s = s.split('Check 2027 Medicare Savings Programs & Extra Help').join('Check 2026 Medicare Savings Programs & Extra Help');
+  }
+  if (rel === 'providers/index.html') {
+    s = s.split('Senior Care Provider Directory: CMS Ratings &amp; Lookups (2027)').join('Senior Care Provider Directory: CMS Ratings &amp; Lookups');
+    s = s.split('Senior Care Provider Directory: CMS Ratings & Lookups (2027)').join('Senior Care Provider Directory: CMS Ratings & Lookups');
+    s = s.split('Senior Care Provider Directory (2027)').join('Senior Care Provider Directory');
+  }
+  if (rel === 'tools/benefits-screener/index.html') {
+    s = s.split('Household Benefits &amp; Spend-Down Screener (2027)').join('Household Benefits &amp; Spend-Down Screener');
+    s = s.split('Household Benefits & Spend-Down Screener (2027)').join('Household Benefits & Spend-Down Screener');
+  }
+  return s;
+}
+
+let postChanged = 0;
+let badgeErrors = 0;
+for (const file of walk(ROOT, [])) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (rel.startsWith('engines/')) continue;
+  const orig = fs.readFileSync(file, 'utf8');
+  let s = orig;
+  try {
+    if (rel in BADGES) s = restoreBadges(s, BADGES[rel]);
+  } catch (e) {
+    badgeErrors++;
+    console.error('[live-main-jsonld-dates] ' + rel + ': ' + e.message);
+  }
+  s = fixSourcesUsed(s, rel);
+  s = fixWording(s, rel);
+  if (s !== orig) {
+    fs.writeFileSync(file, s);
+    postChanged++;
+  }
+}
+if (badgeErrors) fail('badge restore failed on ' + badgeErrors + ' pages');
+console.log('[live-main-jsonld-dates] post-pass updated ' + postChanged + ' HTML files');
+
+const sitemapLastmod = {
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/california/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/florida/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/idaho/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/illinois/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/kansas/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/michigan/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/new-jersey/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/north-carolina/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/oklahoma/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/pennsylvania/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/south-carolina/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/low-income-programs/snap/wisconsin/': '2026-12-30',
+  'https://seniorbenefitscarefinder.com/tools/benefits-screener/': '2026-12-30',
+};
+for (const name of ['sitemap-low-income.xml', 'sitemap-tools.xml']) {
+  const fp = path.join(ROOT, name);
+  if (!fs.existsSync(fp)) continue;
+  let xml = fs.readFileSync(fp, 'utf8');
+  const before = xml;
+  for (const [loc, lm] of Object.entries(sitemapLastmod)) {
+    const re = new RegExp('<loc>' + loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc><lastmod>[^<]+</lastmod>');
+    xml = xml.replace(re, '<loc>' + loc + '</loc><lastmod>' + lm + '</lastmod>');
+  }
+  if (xml !== before) fs.writeFileSync(fp, xml);
+}
+console.log('[live-main-jsonld-dates] sitemap lastmod restored');
+
+const scPath = path.join(ROOT, 'low-income-programs', 'snap', 'south-carolina', 'index.html');
+const scBlockPath = path.join(__dirname, 'data', 'senior-sc-snap-local-guide.html');
+if (fs.existsSync(scPath) && fs.existsSync(scBlockPath)) {
+  let sc = fs.readFileSync(scPath, 'utf8');
+  if (!sc.includes('<!-- sitewide-local-guide-start -->')) {
+    const block = fs.readFileSync(scBlockPath, 'utf8');
+    const marker = '<!-- wave4-local-help-start -->';
+    if (!sc.includes(marker)) fail('south carolina snap insertion point missing');
+    sc = sc.replace(marker, block + '\n' + marker);
+    fs.writeFileSync(scPath, sc);
+    console.log('[live-main-jsonld-dates] restored South Carolina SNAP local guide');
+  }
+}
+
+const scLtc = path.join(ROOT, 'long-term-care', 'insurance', 'south-carolina', 'index.html');
+if (fs.existsSync(scLtc)) {
+  let html = fs.readFileSync(scLtc, 'utf8');
+  const before = html;
+  html = html.split('<title>South Carolina Long-Term Care Insurance</title>').join('<title>South Carolina Long-Term Care Insurance — Costs, Options &amp; Alternatives</title>');
+  html = html.split('content="South Carolina Long-Term Care Insurance"').join('content="South Carolina Long-Term Care Insurance — Costs, Options &amp; Alternatives"');
+  if (html !== before) fs.writeFileSync(scLtc, html);
+}
+
+
+// The three hub pages below already contained two identical visible FAQ sections on live main.
+// Keep the final copy at the end of <main>, and leave the FAQPage JSON-LD and accordion script intact.
+{
+  const preexistingFaqDuplicates = [
+    'long-term-care/medicaid-planning/index.html',
+    'long-term-care/nursing-homes/index.html',
+    'medicaid/application/index.html'
+  ];
+  let removed = 0;
+  for (const rel of preexistingFaqDuplicates) {
+    const file = path.join(ROOT, rel);
+    if (!fs.existsSync(file)) fail('missing FAQ page ' + rel);
+    let html = fs.readFileSync(file, 'utf8');
+    const re = /[ \t]*<section class="section hub-faq-section">[\s\S]*?<\/section>/g;
+    const matches = [...html.matchAll(re)];
+    if (matches.length < 1) fail('missing FAQ section ' + rel);
+    if (matches.length > 1) {
+      const normalize = s => s.replace(/\s+/g, ' ').trim();
+      const last = normalize(matches[matches.length - 1][0]);
+      for (const m of matches) {
+        if (normalize(m[0]) !== last) fail('differing FAQ sections on ' + rel);
+      }
+      for (let i = matches.length - 2; i >= 0; i--) {
+        const m = matches[i];
+        let end = m.index + m[0].length;
+        while (html[end] === '\n') end++;
+        html = html.slice(0, m.index) + html.slice(end);
+        removed++;
+      }
+      fs.writeFileSync(file, html);
+    }
+  }
+
+  // Fail the build if any page still renders duplicate hub FAQ sections.
+  let remaining = 0;
+  (function check(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === '.git' || ent.name === 'node_modules') continue;
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (dir === ROOT && (ent.name === 'scripts' || ent.name === 'engines')) continue;
+        check(p);
+      } else if (ent.isFile() && ent.name.endsWith('.html')) {
+        const count = fs.readFileSync(p, 'utf8').split('<section class="section hub-faq-section">').length - 1;
+        if (count > 1) {
+          remaining++;
+          console.error('[faq-dedupe] duplicate hub FAQ sections: ' + path.relative(ROOT, p));
+        }
+      }
+    }
+  })(ROOT);
+  if (remaining) fail(remaining + ' pages still have duplicate hub FAQ sections');
+  console.log('[faq-dedupe] removed ' + removed + ' preexisting duplicate FAQ sections; remaining duplicate hub FAQ pages: 0');
+}

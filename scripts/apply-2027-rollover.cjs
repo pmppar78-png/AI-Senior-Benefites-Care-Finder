@@ -161,8 +161,7 @@ function plainCmsYears(html) {
 // Page-level titles and structured data use the year of the page's data.
 function alignPageYears(html, rel) {
   let target = null;
-  if (rel === 'providers/index.html') target = '2026';
-  else if (rel === 'long-term-care/nursing-homes/index.html') target = '2025';
+  if (rel === 'long-term-care/nursing-homes/index.html') target = '2025';
   else if (rel === 'veterans-benefits/aid-attendance/index.html'
       || /^veterans-benefits\/[^/]+\/index\.html$/.test(rel)) target = '2026';
   else if (/^assisted-living\/cost\/(?:arizona\/phoenix|california\/los-angeles|florida\/miami|texas\/houston)\/index\.html$/.test(rel)) target = '2025';
@@ -441,10 +440,10 @@ const FIGURE_YEAR_FIXES = [
   ['assisted living hub costs', /\$5,500 to \$5,900 per month in 2027/g, '$5,500 to $5,900 per month in 2026'],
   ['assisted living hub caption', /Typical 2027 Assisted Living Monthly Cost Breakdown/g, 'Typical 2026 Assisted Living Monthly Cost Breakdown'],
   ['memory care hub costs', /\$6,800 to \$8,500 per month nationwide in 2027/g, '$6,800 to $8,500 per month nationwide in 2026'],
-  ['respite care hub costs', /In 2027, residential assisted living respite typically runs \$200 to \$350 per day/g, 'In 2026, residential assisted living respite typically runs $200 to $350 per day'],
+  ['respite care hub costs', /In 2027, residential assisted living respite typically runs \$200 to \$350 per day/g, 'Residential assisted living respite typically runs $200 to $350 per day'],
   ['respite care hub caption', /2027 Respite Care Settings (&amp;|&) Payment Options/g, '2026 Respite Care Settings $1 Payment Options'],
   ['home care hub costs', /In 2027, licensed non-medical home care agencies charge a national median of roughly \$32 to \$36 per hour/g,
-    'In 2026, licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour'],
+    'Licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour'],
   ['nursing home hub costs', /national median private-pay rates exceeding \$9,500 per month for a semi-private room and \$10,800\+ for a private room in 202[67]/g,
     "CareScout 2025 national median private-pay rates of $9,581 per month for a semi-private room and $10,798 per month for a private room"],
   ['nursing home hub caption', /2027 Medicare Skilled Nursing Facility \(SNF\) vs\. Long-Term Medicaid/g, '2026 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid'],
@@ -478,6 +477,304 @@ function fixLegacyCmsDescriptions(html) {
   return s;
 }
 
+// Targeted final corrections for remaining 2027 rollover items.
+const REMAINING_2027_FIXES = {
+  "senior-benefits-binder/index.html": [
+    ["Key figures were checked against official government and industry sources on December 31, 2026, and each is labeled with its source year.", "2027 Edition: Each key figure is labeled with the year of its government or industry source."],
+    ["A numbered list of links to official sources for the federal benefit figures and rules in this binder. Sources were checked on December 31, 2026.", "A numbered list of links to official sources for the federal benefit figures and rules in this 2027 edition."],
+  ],
+  "senior-life-insurance/index.html": [
+    ["For 2026, the federal estate tax exemption is approximately $13.6 million per individual ($27.2 million per married couple).", "For 2027, the federal estate tax exemption is $15.48 million per individual, according to the <a href=\"https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts\" rel=\"noopener\">IRS</a>. A married couple can potentially exclude up to $30.96 million combined by using both spouses’ exclusions."],
+    [">2026 national average funeral costs</a>", ">national average funeral costs</a>"],
+  ],
+  "dual-eligible/index.html": [
+    ["What are the income limits for dual eligibility in 2026?", "What are the income limits for dual eligibility in 2027?"],
+    ["While specific limits depend on your state, here are the approximate federal benchmarks used to determine dual eligibility in 2026:", "While specific limits depend on your state, here are the federal benchmarks in the 48 contiguous states and D.C. The full Medicaid amount is calculated from the latest published <a href=\"https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines\" rel=\"noopener\">2026 HHS poverty guideline</a> ($15,960 per year for one person). Medicare Savings Program amounts are the <a href=\"https://www.medicare.gov/basics/costs/help/medicare-savings-programs\" rel=\"noopener\">2026 Medicare.gov limits</a>, which include the $20 monthly general income disregard. These limits usually update in the spring. For married couples, the 2026 monthly limits are $1,824 for QMB, $2,184 for SLMB and $2,455 for QI. The individual benchmarks are:"],
+    ["<strong>$1,715/month</strong>", "<strong>$1,835/month</strong>"],
+    ["(approximately $1,255/month in 2026)", "(up to $1,350/month under the 2026 Medicare.gov limit)"],
+    ["(approximately $1,255 to $1,506/month)", "(above $1,350 and up to $1,616/month under the 2026 Medicare.gov limit)"],
+    ["(approximately $1,506 to $1,694/month)", "(above $1,616 and up to $1,816/month under the 2026 Medicare.gov limit)"],
+    ["In 2026, QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> (approximately $1,255/month for an individual).", "QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> ($1,350/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)."],
+    ["(approximately $1,255 to $1,506/month for an individual in 2026)", "(above $1,350 and up to $1,616/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
+    ["(approximately $1,506 to $1,694/month for an individual in 2026)", "(above $1,616 and up to $1,816/month for an individual under the 2026 Medicare.gov limit, including the $20 disregard)"],
+    ["approximately $1,715 in 2026 (about 138% of the federal poverty level in expansion states)", "approximately $1,835 (about 138% of the 2026 HHS federal poverty guideline, the latest published, in expansion states)"],
+    ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],
+    ["QMB covers individuals up to 100% FPL (about $1,255/month), SLMB up to 120% FPL (about $1,506/month), and QI up to 135% FPL (about $1,694/month).", "Under the 2026 Medicare.gov limits, which include the $20 disregard and usually update in the spring, QMB covers individuals up to 100% FPL ($1,350/month), SLMB up to 120% FPL ($1,616/month), and QI up to 135% FPL ($1,816/month)."],
+    ["$18,710 for an individual or $37,340 for a couple (2026, Medicare.gov)", "$18,710 for an individual or $37,340 for a couple (2027, CMS)"],
+  ],
+  "senior-care-planning/index.html": [
+    ["senior care in 2026", "senior care in 2027"],
+  ],
+  "how-we-research/index.html": [
+    ["https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles", "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"],
+    ["For 2026 that means a $209.40 Part B premium", "For 2027 that means a $209.40 Part B premium"],
+  ],
+  "providers/index.html": [
+    ["Senior Care Provider Directory: CMS Ratings &amp; Lookups (2026)", "Senior Care Provider Directory: CMS Ratings &amp; Lookups (2027)"],
+    ["Senior Care Provider Directory (2026)", "Senior Care Provider Directory (2027)"],
+  ],
+  "tools/benefits-screener/index.html": [
+    ["Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)", "Household Benefits &amp; Spend-Down Screener (2027)"],
+    ["For <strong>2026 Medicare Savings Programs</strong>, federal baseline monthly limits", "In early 2027, this tool screens for <strong>Medicare Savings Programs</strong> using the latest published limits, from 2026. Those federal baseline monthly limits"],
+    ["2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS),", "2026 Medicare Savings Programs (QMB, SLMB, QI), Part D Extra Help (LIS; 2026 HHS income limits),"],
+    ["<strong>2026 Part D Extra Help (LIS)</strong> covers individuals", "<strong>Part D Extra Help (LIS), based on 2026 HHS income limits,</strong> covers individuals"],
+    ["Medicare.gov — 2027 Part D Extra Help (LIS) Limits (2026 HHS FPL income; 2027 CMS assets &amp; $2,400 cap)", "Medicare.gov — Part D Extra Help (LIS) Limits (2026 HHS FPL income limits)"],
+    ["\"Above 2026 LIS Limit\"", "\"Above LIS Income Limit (2026 HHS FPL)\""],
+    ["Income is at or below the 2026 Part D Extra Help (LIS) baseline of ", "Income is at or below the Part D Extra Help (LIS) income baseline under the 2026 HHS poverty guidelines, or "],
+    ["(2026 resource limit: $18,710 single / $37,340 couple with burial)", "(2027 CMS resource limit: $18,710 single / $37,340 couple with burial)"],
+    ["Income exceeds the 2026 federal Extra Help baseline of ", "Income exceeds the Extra Help income baseline under the 2026 HHS poverty guidelines, which is "],
+    ["{ title: \"2026 Part D Extra Help (LIS)\",", "{ title: \"Part D Extra Help (LIS): 2026 HHS Income Limits\","],
+  ],
+  "social-security/index.html": [
+    ["For someone claiming at FRA in 2026, the maximum is approximately $3,800-$4,000/month.", "According to SSA, for a worker retiring at FRA in 2027, the maximum is $4,188/month."],
+    ["to view verified 2026 agency contacts, state-specific rules, and free local counseling numbers.", "to view agency contacts, state-specific rules, and free local counseling numbers."],
+  ],
+  "dental-vision-hearing/index.html": [
+    ["As of 2026, approximately 70% of Medicare Advantage plans include some level of dental coverage, and many also include vision and hearing benefits.", "In 2027, 98% of individual Medicare Advantage plans include some level of dental coverage, and most also include vision and hearing benefits, according to <a href=\"https://www.kff.org/medicare/medicare-advantage-2027-spotlight-a-first-look-at-plan-premiums-benefits-and-out-of-pocket-limits/\" rel=\"noopener\">KFF</a>."],
+    ["As of 2026, most states provide at least emergency dental coverage through Medicaid", "Most states provide at least emergency dental coverage through Medicaid"],
+  ],
+  "medical-alert-systems/index.html": [
+    ["Typical ranges in 2026 are:", "The following ranges are estimates from 2026. Confirm current 2027 prices with each provider:"],
+  ],
+  "caregiver-resources/index.html": [
+    ["As of 2026, 13 states and the District of Columbia have enacted paid family and medical leave programs", "A number of states and the District of Columbia have enacted paid family and medical leave programs"],
+  ],
+  "senior-discounts/index.html": [
+    [">California senior aid programs for 2026</a>", ">California senior aid programs for 2027</a>"],
+    [">Maryland senior aid options for 2026</a>", ">Maryland senior aid options for 2027</a>"],
+    ["pair everyday discounts with high-impact 2026 federal programs: the <strong>2026 Social Security 3.6% COLA</strong>", "pair everyday discounts with high-impact federal programs: the <strong>2027 Social Security 3.6% COLA</strong>"],
+  ],
+  "tools/senior-care-cost-explorer/index.html": [
+    ["When budgeting for care in 2026,", "When budgeting for care in 2027,"],
+    ["compare 2026 waiver income caps ($3,087/mo)", "compare 2027 waiver income caps ($3,087/mo)"],
+  ],
+  "sitemap-guide/index.html": [
+    ["from national 2026 rules to their exact state agency", "from national 2027 rules to their exact state agency"],
+    ["Every state and city page draws from verified 2026 primary public sources—CMS Care Compare quality and inspection data, CareScout median care cost benchmarks, USDA SNAP tables, Social Security Administration 2026 COLA figures,", "Every state and city page draws from primary public sources—CMS Care Compare quality and inspection data, CareScout median care cost benchmarks, USDA SNAP tables, Social Security Administration 2027 COLA figures,"],
+    ["kept synchronized with our indexable pages after every 2026 data update.", "kept synchronized with our indexable pages after every data update."],
+    ["or original 2026 research study.", "or our research studies from 2026."],
+  ],
+};
+
+const replacementStatus = new Map();
+const globalReplacementCounts = { partd: 0, summary: 0, eligibility: 0 };
+
+function applyRemaining2027Fixes(html, rel) {
+  let s = html;
+  (REMAINING_2027_FIXES[rel] || []).forEach(([from, to], index) => {
+    const key = rel + '#' + index;
+    if (s.includes(from)) {
+      s = s.split(from).join(to);
+      replacementStatus.set(key, true);
+    } else if (s.includes(to)) {
+      // The source HTML or an earlier generator already contains the corrected text.
+      replacementStatus.set(key, true);
+    } else {
+      replacementStatus.set(key, false);
+    }
+  });
+  // Current-year Plan Finder guidance; CMS historical plan-count sentences are untouched.
+  s = s.replace(/(Find Medicare Part D drug plans in [^<"]+ for )202[67]\./g, (all, before) => { globalReplacementCounts.partd++; return before + '2027.'; });
+
+  // Local summary tables mix 2027 benefits with CareScout 2025 costs.
+  // Name the data years present in each table.
+  if (s.includes('cms-table-title">2026 ')) {
+    const top = rel.split('/')[0];
+    s = s.replace(/(<div class="cms-table-title">)2026 ([^<]*? Summary) (—|&mdash;) ([^<]*<\/div>)(\s*<div class="cms-table-wrap">\s*<table[\s\S]*?<\/table>)/g,
+      (all, open, topic, dash, rest, table) => {
+        const hasCare = table.includes('CareScout 2025 Cost Benchmark');
+        let label;
+        if (top === 'low-income-programs' || top === 'senior-legal') {
+          // General program and legal guidance, with no annual benefit amount.
+          label = topic + (hasCare ? ' (CareScout 2025 Costs)' : '');
+        } else if (top === 'veterans-benefits') {
+          label = topic + ' (VA Rates Effective Dec 1, 2026' + (hasCare ? '; CareScout 2025 Costs' : '') + ')';
+        } else if ((top === 'assisted-living' || top === 'home-care' || top === 'long-term-care') && !rel.startsWith('long-term-care/medicaid-planning/') && hasCare) {
+          label = topic + ' (CareScout 2025 Costs and 2027 Benefits)';
+        } else if (hasCare) {
+          label = topic + ' (2027 Benefits and CareScout 2025 Costs)';
+        } else {
+          label = '2027 ' + topic;
+        }
+        return open + label + ' ' + dash + ' ' + rest + table;
+      });
+  }
+
+  // Eligibility prompts invite visitors to ask about applying for benefits now.
+  if (s.includes('ask our Senior Benefits AI assistant to walk through 2026 ')) {
+    const top = rel.split('/')[0];
+    s = s.replace(/(ask our Senior Benefits AI assistant to walk through )2026 ([^<"]+? eligibility limits for )([^<"]*?)\.(?=<)/g,
+      (all, before, middle, topic) => {
+        // LIHEAP and housing follow state schedules; prescription assistance can
+        // use 2026 poverty guidelines; legal help and provider directories have
+        // no single 2027 eligibility year.
+        if (top === 'low-income-programs') return before + (/SNAP/.test(topic) ? 'FY2027 ' : '') + middle + topic + '.';
+        if (top === 'prescription-assistance' || top === 'senior-legal' || top === 'providers') return before + middle + topic + '.';
+        if (['medicaid', 'medicare', 'social-security', 'disability-benefits', 'veterans-benefits',
+             'assisted-living', 'home-care', 'long-term-care'].includes(top)) return before + '2027 ' + middle + topic + '.';
+        return all;
+      });
+  }
+
+  if (s.includes('<!-- sitewide-local-guide-start -->')) {
+    const n = s.match(/<div class="cms-table-title">[^<]* Summary [^<]*<\/div>/g);
+    if (n) globalReplacementCounts.summary += n.length;
+  }
+  if (s.includes('ask our Senior Benefits AI assistant to walk through ')) {
+    const n = s.match(/ask our Senior Benefits AI assistant to walk through [^<"]+? eligibility limits for /g);
+    if (n) globalReplacementCounts.eligibility += n.length;
+  }
+  if (/Find Medicare Part D drug plans in [^<"]+ for 2027\./.test(s)) globalReplacementCounts.partd += 1;
+
+  s = applySiteBylineLabels(s);
+  s = applyCheckSentences(s, rel);
+  s = applyExactCurrentYearFixes(s, rel);
+
+  // Force browsers to fetch the updated affiliates.js.
+  return s.replace(/(<script\b[^>]*\bsrc=["'])\/affiliates\.js(?:\?[^"']*)?(["'])/gi, '$1/affiliates.js?v=20261231b$2');
+}
+
+
+const DATE_2026 = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.? \\d{1,2}, 2026|December 2026';
+
+function rewriteCheckDateText(text) {
+  return text;
+}
+
+const CHECK_DATE = '((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?\\s+\\d{1,2},\\s+2026)';
+
+function extractOurCheckDate(inner) {
+  const plain = inner.replace(/<[^>]+>/g, ' ');
+  const patterns = [
+    new RegExp('\\b(?:Checked|Verified|Last updated|Updated)\\s+' + CHECK_DATE),
+    new RegExp('\\b(?:verified|checked|reviewed|confirmed|calibrated|Calibrated)\\s+' + CHECK_DATE),
+    new RegExp('\\b(?:[Rr]ead|consulted|gathered|copied|taken|compared|opened|accessed|calibrated|Calibrated|checked)\\b(?:(?!effective|began|since|apply)[^.<]){0,70}?\\b(?:on\\s+)?' + CHECK_DATE),
+    new RegExp('\\b(?:published|stood|appeared|directory)\\s+on\\s+' + CHECK_DATE),
+    new RegExp('\\bas of\\s+' + CHECK_DATE),
+  ];
+  for (const re of patterns) {
+    const m = plain.match(re);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function datelessCheckSentence(inner, date) {
+  let t = inner;
+  const esc = date.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+  t = t.replace(new RegExp('\\b(Checked|Verified)\\s+' + esc + '\\s+against\\b'), 'Checked against');
+  t = t.replace(new RegExp('\\bUpdated\\s+' + esc + '\\s+using\\b'), 'This page uses');
+  t = t.replace(new RegExp('\\b(verified|checked|reviewed|confirmed|calibrated)\\s+' + esc), '$1');
+  t = t.replace(new RegExp('\\s+(?:on\\s+)?' + esc), '');
+  t = t.replace(new RegExp('\\bas of\\s+' + esc), '');
+  t = t.replace(/\s{2,}/g, ' ');
+  t = t.replace(/\s+([,.;:])/g, '$1');
+  if (!/Source dates are listed below/.test(t)) {
+    if (/<\/em>\s*$/.test(t)) t = t.replace(/<\/em>\s*$/, ' Source dates are listed below.</em>');
+    else t += ' Source dates are listed below.';
+  }
+  return t;
+}
+
+function addDateToOneSource(html, date, hint) {
+  const re = /<h2[^>]*>[^<]*(?:sources|references)[^<]*<\/h2>\s*<ul>([\s\S]*?)<\/ul>/i;
+  const m = re.exec(html);
+  if (!m) return { html, placed: false };
+  const ul = m[1];
+  const items = [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)];
+  if (!items.length) return { html, placed: false };
+  let chosen = 0;
+  const hintWords = (hint || '').toLowerCase().replace(/<[^>]+>/g, ' ').match(/[a-z]{4,}/g) || [];
+  let best = -99;
+  items.forEach((it, i) => {
+    const text = it[1].toLowerCase();
+    let score = 0;
+    for (const w of hintWords) if (text.includes(w)) score++;
+    if (/updated\s+(?:nov|november)/i.test(text)) score -= 1;
+    if (score > best) { best = score; chosen = i; }
+  });
+  const item = items[chosen][0];
+  if (item.includes('(checked ' + date + ')')) return { html, placed: true };
+  let updated = item;
+  if (/<\/a>/.test(updated)) updated = updated.replace(/<\/a>/, ' (checked ' + date + ')</a>');
+  else updated = updated.replace(/<\/li>/, ' (checked ' + date + ')</li>');
+  const newUl = ul.replace(item, updated);
+  return { html: html.replace(ul, newUl), placed: true };
+}
+
+function ensureSourceList(html, date, hint) {
+  const placed = addDateToOneSource(html, date, hint);
+  if (placed.placed) return placed.html;
+  const label = (hint || 'Sources named on this page').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+  const block = '\n<section class="info-block"><h2>Sources</h2><ul><li>' + label.replace(/Source dates are listed below\.?/, '').trim() + ' (checked ' + date + ')</li></ul></section>\n';
+  return html.replace(/(<p class="(?:reviewed-line|engine-updated)"[^>]*>[\s\S]*?<\/p>)/, '$1' + block);
+}
+
+function applyCheckSentences(html, rel) {
+  let s = html;
+  const blocks = [...s.matchAll(/<p class="(reviewed-line|engine-updated)"([^>]*)>([\s\S]*?)<\/p>/g)];
+  for (const m of blocks) {
+    const inner = m[3];
+    const plain = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/Last updated\s+/i.test(plain) && !/\busing\b|\bagainst\b/i.test(plain)) {
+      const next = inner.replace(/Last updated\s+(?:<time\b[^>]*>)?[^<]*2026(?:<\/time>)?\.?/, '2027 Edition.');
+      s = s.replace(m[0], '<p class="' + m[1] + '"' + m[2] + '>' + next + '</p>');
+      continue;
+    }
+    const date = extractOurCheckDate(inner);
+    if (!date) continue;
+    const nextInner = datelessCheckSentence(inner, date);
+    s = s.replace(m[0], '<p class="' + m[1] + '"' + m[2] + '>' + nextInner + '</p>');
+    s = ensureSourceList(s, date, plain);
+  }
+  s = s.replace(/(<div class="cms-table-title"[^>]*>Verified [^<]*oversight contacts) \(verified (Dec 24, 2026)\)(<\/div>[\s\S]*?<tbody>\s*<tr>\s*<td><strong>)([^<]+)(<\/strong>)/,
+    (all, title, date, mid, name) => {
+      if (name.includes('checked ' + date)) return all;
+      return title + mid + name + ' (checked ' + date + ')</strong>';
+    });
+  return s;
+}
+
+function applySiteBylineLabels(html) {
+  let s = html;
+  s = s.replace(/<p class="page-byline"([^>]*)>([\s\S]*?)<\/p>/g, (all, attrs, inner) => {
+    const next = inner
+      .replace(/&middot;\s*Updated\s+(<time\b[^>]*>[^<]*2026<\/time>)/g, '&middot; 2027 Edition')
+      .replace(/&middot;\s*Sources as of\s+(<time\b[^>]*>[^<]*2026<\/time>)/g, '&middot; 2027 Edition');
+    return '<p class="page-byline"' + attrs + '>' + next + '</p>';
+  });
+  s = s.replace(/<span class="meta-badge">(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span class="meta-badge">2027 Edition</span>');
+  // Keep source-entry check dates. Do not relabel source-verified badges as 2027 Edition.
+  s = s.replace(/<div class="hero-meta">([\s\S]*?)<\/div>/g, (all, inner) => {
+    const next = inner.replace(/<span>(?:Updated:?|Sources as of)\s+([^<]*2026)<\/span>/g, '<span>2027 Edition</span>');
+    return '<div class="hero-meta">' + next + '</div>';
+  });
+  s = s.replace(/<p class="reviewed-line"([^>]*)>([\s\S]*?)<\/p>/g, (all, attrs, inner) => {
+    return '<p class="reviewed-line"' + attrs + '>' + rewriteCheckDateText(inner) + '</p>';
+  });
+  s = s.replace(/<p class="engine-updated"([^>]*)>([\s\S]*?)<\/p>/g, (all, attrs, inner) => {
+    return '<p class="engine-updated"' + attrs + '>' + rewriteCheckDateText(inner) + '</p>';
+  });
+  s = s.replace(/<p class="cms-cat-summary"([^>]*)>([\s\S]*?)<\/p>/g, (all, attrs, inner) => {
+    const next = inner.replace(/<em>Updated December 24, 2026\.<\/em>/g, '<em>2027 Edition.</em>');
+    return '<p class="cms-cat-summary"' + attrs + '>' + next + '</p>';
+  });
+  return s;
+}
+
+function applyExactCurrentYearFixes(html, rel) {
+  let s = html;
+  const pairs = [
+    ['In 2026, the SGA limit is adjusted annually.', 'The SGA limit is adjusted annually.'],
+    ['In 2026, the limit is adjusted annually.', 'The limit is adjusted annually.'],
+    ['The standard Part B premium is $209.40 per month in 2026,', 'The standard Part B premium is $209.40 per month in 2027,'],
+    ['Assisted Living Cost Help (2026)', 'Assisted Living Cost Help (2027)'],
+    ['<em>Updated using official USDA FNS FY2027 SNAP tables', '<em>This page uses official USDA FNS FY2027 SNAP tables'],
+  ];
+  for (const [from, to] of pairs) if (s.includes(from)) s = s.split(from).join(to);
+  return s;
+}
+
 function run() {
   const files = walk(ROOT, []);
   let changed = 0;
@@ -485,7 +782,7 @@ function run() {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     if (SKIP_FILES.has(rel)) {
       const origSkip = fs.readFileSync(file, 'utf8');
-      const nextSkip = origSkip.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027');
+      const nextSkip = applyRemaining2027Fixes(origSkip.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027'), rel);
       if (nextSkip !== origSkip) { fs.writeFileSync(file, nextSkip); changed++; }
       continue;
     }
@@ -515,10 +812,36 @@ function run() {
       s = s.replace(/(<strong>)2027 (Quick Answer:<\/strong>)/gi, '$1$2');
     }
     s = alignPageYears(s, rel);
+    s = applyRemaining2027Fixes(s, rel);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
+  const missing = [];
+  for (const [rel, pairs] of Object.entries(REMAINING_2027_FIXES)) {
+    pairs.forEach(([from], index) => {
+      if (replacementStatus.get(rel + '#' + index) !== true) {
+        missing.push(rel + ': expected replacement matched nothing: ' + JSON.stringify(from));
+      }
+    });
+  }
+  for (const [name, count] of Object.entries(globalReplacementCounts)) {
+    if (!count) missing.push('sitewide ' + name + ': expected replacement matched nothing');
+  }
+  const oldLeft = { summary: 0, eligibility: 0, partd: 0 };
+  for (const file of files) {
+    const html = fs.readFileSync(file, 'utf8');
+    oldLeft.summary += (html.match(/cms-table-title">2026 /g) || []).length;
+    oldLeft.eligibility += (html.match(/walk through 2026 /g) || []).length;
+    oldLeft.partd += (html.match(/Find Medicare Part D drug plans in [^<"]+ for 2026/g) || []).length;
+  }
+  for (const [name, count] of Object.entries(oldLeft)) {
+    if (count) missing.push('sitewide ' + name + ': old 2026 string still present ' + count + ' time(s)');
+  }
+  if (missing.length) {
+    throw new Error('[2027-rollover] Build failed; ' + missing.length + ' expected replacement(s) matched nothing:\n' + missing.map(m => '  - ' + m).join('\n'));
+  }
+  console.log('[2027-rollover] verified ' + replacementStatus.size + ' page-specific replacements and sitewide replacements');
   console.log('[2027-rollover] updated ' + changed + ' of ' + files.length + ' HTML files');
 }
 
 module.exports = { run, flipYear, keepYear, fixFigureYears, FIGURE_YEAR_FIXES };
-if (require.main === module) run();
+if (require.main === module) { run(); require('./restore-senior-dates.cjs').run(); }

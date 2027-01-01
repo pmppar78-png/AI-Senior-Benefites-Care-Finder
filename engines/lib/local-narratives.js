@@ -580,7 +580,7 @@ function buildTopicNarrativesMain(top, sub, topicLabel, ctx) {
     );
   } else if (top === 'veterans-benefits') {
     const careClause = alMonthly
-      ? ('For ' + topicLabel + ' budgeting in ' + geoLabel + ', where ' + costArea + ' assisted living medians are ' + alMonthly + '/month, the 2027 single-veteran Aid and Attendance maximum ($2,512/month; $2,978/month married) offsets roughly ' + Math.min(99, Math.round((2512 / cc.assistedLiving) * 100)) + '% of typical monthly residential costs.')
+      ? ('For ' + topicLabel + ' budgeting in ' + geoLabel + ', where ' + costArea + ' assisted living medians are ' + alMonthly + '/month, the 2027 single-veteran Aid and Attendance maximum ($2,512/month; $2,978/month married; VA rates effective December 1, 2026) offsets roughly ' + Math.min(99, Math.round((2512 / cc.assistedLiving) * 100)) + '% of typical monthly residential costs.')
       : ('Under the December 1, 2026 VA MAPR schedule, ' + geoLabel + ' wartime veterans pursuing ' + topicLabel + ' can qualify for up to $2,512/month single or $2,978/month married.');
     paras.push(
       'Wartime veterans and surviving spouses seeking ' + topicLabel + ' in ' + geoLabel + ' can obtain free accredited VA claims help from ' + vaDept + ' and local county veteran service officers.' + ' ' + careClause
@@ -991,7 +991,7 @@ function buildTopicNarrativesCurrent(top, sub, topicLabel, ctx) {
     );
   } else if (top === 'veterans-benefits') {
     const careClause = alMonthly
-      ? ('For ' + topicLabel + ' budgeting in ' + geoLabel + ', where ' + costArea + ' assisted living medians are ' + alMonthly + '/month, the 2027 single-veteran Aid and Attendance maximum ($2,512/month; $2,978/month married) offsets roughly ' + Math.min(99, Math.round((2512 / cc.assistedLiving) * 100)) + '% of typical monthly residential costs.')
+      ? ('For ' + topicLabel + ' budgeting in ' + geoLabel + ', where ' + costArea + ' assisted living medians are ' + alMonthly + '/month, the 2027 single-veteran Aid and Attendance maximum ($2,512/month; $2,978/month married; VA rates effective December 1, 2026) offsets roughly ' + Math.min(99, Math.round((2512 / cc.assistedLiving) * 100)) + '% of typical monthly residential costs.')
       : ('Under the December 1, 2026 VA MAPR schedule, ' + geoLabel + ' wartime veterans pursuing ' + topicLabel + ' can qualify for up to $2,512/month single or $2,978/month married.');
     paras.push(
       'Wartime veterans and surviving spouses seeking ' + topicLabel + ' in ' + geoLabel + ' can obtain free accredited VA claims help from ' + vaDept + ' and local county veteran service officers.' + ' ' + careClause
@@ -1573,7 +1573,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
 
   if (engineId === 'social-security') {
     return [
-      { method: 'Create your my Social Security account in ' + geoLabel, title: 'Create your my Social Security account in ' + geoLabel, description: 'Review your 2026 earnings record and 3.6% COLA benefit estimate at ssa.gov before claiming retirement or SSDI in ' + geoLabel + ', noting that ' + (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security rules.')) },
+      { method: 'Create your my Social Security account in ' + geoLabel, title: 'Create your my Social Security account in ' + geoLabel, description: 'Review your earnings record and 2027 COLA benefit estimate at ssa.gov before claiming retirement or SSDI in ' + geoLabel + ', noting that ' + (sf && sf.taxesSsNote ? sf.taxesSsNote : (stateName + ' follows federal Social Security rules.')) },
       { method: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', title: 'Check ' + stateName + ' SSI supplement & ' + medicaidProgram + ' rules', description: (sf && sf.ssiSupplement ? ssiSupplementSentence(sf.ssiSupplement, stateName).replace(/\.$/, '') + ', which affects SSI applicants in ' + geoLabel + '.' : (stateName + ' uses the $1,029/month federal SSI individual max ($1,544/month couples) in 2027.')) + ' Confirm combined SSI and ' + medicaidProgram + ' eligibility for ' + geoLabel + ' residents via ' + medicaidAgency + ' (' + medicaidPhone + ').' },
       { method: 'Coordinate Part B ($209.40/mo) with ' + shipName, title: 'Coordinate Part B ($209.40/mo) with ' + shipName, description: 'Call ' + shipName + ' (' + shipPhone + ') three months before turning 65 in ' + geoLabel + ' to align Medicare Part B enrollment with Social Security and avoid late-enrollment penalties.' },
       { method: 'Book free local screening with ' + geoLabel + ' aging counselors', title: 'Book free local screening with ' + geoLabel + ' aging counselors', description: 'Reach ' + localOffice + ' or call SSA (1-800-772-1213) to schedule a free ' + geoLabel + ' appointment covering Social Security, SNAP medical deductions, and Medicare Savings Programs.' },
@@ -1615,7 +1615,7 @@ function buildEngineActionSteps(engineId, stateSlug, citySlug) {
   }
   // long-term-care
   return [
-    { title: 'Map 3-to-5-year ' + costArea + ' care costs', description: (alM && nhM ? ('Use CareScout 2025 medians for ' + costArea + ' (' + alM + '/month assisted living; ' + nhM + '/month semi-private nursing home) to project realistic private-pay needs in ' + geoLabel + '.') : ('Request written 2026 rate schedules from local ' + geoLabel + ' home care, assisted living, and skilled nursing providers to map multi-year costs.')) },
+    { title: 'Map 3-to-5-year ' + costArea + ' care costs', description: (alM && nhM ? ('Use CareScout 2025 medians for ' + costArea + ' (' + alM + '/month assisted living; ' + nhM + '/month semi-private nursing home) to project realistic private-pay needs in ' + geoLabel + '.') : ('Request written 2027 rate schedules from local ' + geoLabel + ' home care, assisted living, and skilled nursing providers to map multi-year costs.')) },
     { title: 'Verify LTC insurance rules with ' + stateName + ' regulators', description: 'Review policy inflation riders, elimination periods, and Partnership asset protection ' + insuranceRegulatorClause(sf, stateName, 'review') + ' for ' + geoLabel + ' residents.' },
     { title: 'Compare ' + medicaidProgram + ' & CMS facility ratings in ' + geoLabel, description: 'Confirm 2027 ' + medicaidProgram + ' ($3,087/month cap) and ' + waiverName + ' rules via ' + medicaidAgency + ' (' + medicaidPhone + ')' + (cms.nh ? (' alongside ' + cms.nh.scopeCount + ' CMS-certified nursing facilities in ' + (cms.nh.isCityMatch ? cityName : stateName) + '.') : '.') },
     { title: 'Consult ' + geoLabel + ' Ombudsman & local AAA before signing', description: 'Contact ' + localOffice + ' for free long-term care options counseling and ' + ombName + ' (' + ombPhone + ') to check facility complaint histories in ' + geoLabel + '.' },

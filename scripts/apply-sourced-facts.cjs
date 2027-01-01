@@ -39,7 +39,7 @@ const FIXED = [
   ['Some programs accept Medicare beneficiaries, particularly those in the Part D coverage gap. Each manufacturer sets its own criteria. Income limits range from $40,000 to $100,000+ for a single person depending on the company. Some programs consider medical expenses and family size.',
     'Some programs accept Medicare beneficiaries, though many now ask Part D enrollees to apply for Extra Help first. Each manufacturer sets its own criteria and income limit, so check the program\'s current rules. Some programs consider medical expenses and family size.'],
   ['These programs may supplement Medicare Part D, cover the Part D donut hole gap, or provide standalone coverage.',
-    'These programs may help with Part D premiums, deductibles or copays, or provide standalone coverage. As of 2026 only about a dozen states run one.'],
+    'These programs may help with Part D premiums, deductibles or copays, or provide standalone coverage. Only about a dozen states run one.'],
   ['Extra Help eliminates the Medicare Part D "donut hole" coverage gap, so you continue to pay low copays throughout the year.',
     'With Extra Help you pay low copays all year, and the 2027 $2,400 Part D out-of-pocket cap applies to everyone with Part D.'],
   // VA pension with Aid & Attendance: MAPR $30,141/yr for a veteran with no dependents (VA, effective Dec 1, 2026)
