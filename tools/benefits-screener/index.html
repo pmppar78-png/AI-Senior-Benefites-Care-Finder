@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)</title>
+  <title>Household Benefits &amp; Spend-Down Screener</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Free 5-input senior benefits screener for all 50 states + DC: check FY2027 SNAP (with AK/HI adjustments &amp; medical deductions), 2026 Medicare Savings Programs, Part D Extra Help, Medicaid Spend-Down, and LIHEAP." />
   <link rel="canonical" href="https://seniorbenefitscarefinder.com/tools/benefits-screener/" />
-  <meta property="og:title" content="Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)" />
+  <meta property="og:title" content="Household Benefits &amp; Spend-Down Screener" />
   <meta property="og:description" content="Screen a senior household in seconds for FY2027 SNAP, 2026 QMB/SLMB/QI, Part D Extra Help, Medicaid Spend-Down, and LIHEAP—with zero server storage and shareable URL links." />
   <meta property="og:url" content="https://seniorbenefitscarefinder.com/tools/benefits-screener/" />
   <meta property="og:type" content="website" />
@@ -132,7 +132,7 @@
     <article class="engine-content">
       <h1>Household Benefits &amp; Spend-Down Screener</h1>
       <p class="page-byline" style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0 1rem;">By <a href="/author/paul-paradis/">Paul Paradis</a> &middot; Updated <time datetime="2026-12-23">December 27, 2026</time></p>
-      <p class="engine-intro">Enter five household numbers below to see screening signals for FY2027 SNAP (with Alaska/Hawaii tables and medical expense deductions), 2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS), Medicaid Spend-Down, and LIHEAP utility assistance. Calculations run privately in your browser.</p>
+      <p class="engine-intro">Enter five household numbers below to see screening signals for FY2027 SNAP (with Alaska/Hawaii tables and medical expense deductions), 2026 Medicare Savings Programs (QMB, SLMB, QI), Part D Extra Help (LIS; 2026 HHS income limits), Medicaid Spend-Down, and LIHEAP utility assistance. Calculations run privately in your browser.</p>
       <p class="reviewed-line"><em>Calibrated December 27, 2026 to USDA FNS FY2027 SNAP standards, 2026 HHS Federal Poverty Guidelines, and 2026 CMS Medicare Savings Program &amp; Extra Help limits.</em></p>
 
       <div class="privacy-badge">Private by design: zero server storage, no login required. Share a scenario anytime with the Copy Shareable Link button.</div>
@@ -202,7 +202,7 @@
       <section class="info-block">
         <h2>How the 2026–FY2027 screening math works</h2>
         <p>For <strong>FY2027 SNAP</strong> (effective October 1, 2026 through September 30, 2027), USDA sets 100% net monthly income limits at $1,330 (1 person) / $1,804 (2 people) in the 48 contiguous states and DC, $1,663 / $2,255 in Alaska, and $1,530 / $2,075 in Hawaii. Adults age 60+ or disabled deduct unreimbursed medical costs over $35 per month—or a flat Standard Medical Deduction (SMD) in 25 participating states—plus uncapped excess shelter costs.</p>
-        <p>For <strong>2026 Medicare Savings Programs</strong>, federal baseline monthly limits (including the $20 general disregard) are $1,350/$1,824 for QMB, $1,616/$2,184 for SLMB, and $1,816/$2,455 for QI in the 48 states and DC (higher in Alaska and Hawaii, and several states set even higher limits or remove asset tests). <strong>2026 Part D Extra Help (LIS)</strong> covers individuals up to $23,940/year ($1,995/mo) and couples up to $32,460/year ($2,705/mo).</p>
+        <p>In early 2027, this tool screens for <strong>Medicare Savings Programs</strong> using the latest published limits, from 2026. Those federal baseline monthly limits (including the $20 general disregard) are $1,350/$1,824 for QMB, $1,616/$2,184 for SLMB, and $1,816/$2,455 for QI in the 48 states and DC (higher in Alaska and Hawaii, and several states set even higher limits or remove asset tests). <strong>Part D Extra Help (LIS), based on 2026 HHS income limits,</strong> covers individuals up to $23,940/year ($1,995/mo) and couples up to $32,460/year ($2,705/mo).</p>
       </section>
 
       <section class="info-block">
@@ -211,7 +211,7 @@
           <li><a href="https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy27-incomeEligibilityStandards.pdf" rel="noopener">USDA FNS — SNAP FY2027 Income Eligibility Standards (48 States, AK, HI)</a></li>
           <li><a href="https://www.fns.usda.gov/snap/broad-based-categorical-eligibility" rel="noopener">USDA FNS — Broad-Based Categorical Eligibility Chart (Nov 2026)</a></li>
           <li><a href="https://www.medicare.gov/basics/costs/help/medicare-savings-programs" rel="noopener">Medicare.gov — 2026 Medicare Savings Programs (QMB, SLMB, QI)</a></li>
-          <li><a href="https://www.medicare.gov/basics/costs/help/drug-costs" rel="noopener">Medicare.gov — 2027 Part D Extra Help (LIS) Limits (2026 HHS FPL income; 2027 CMS assets &amp; $2,400 cap)</a></li>
+          <li><a href="https://www.medicare.gov/basics/costs/help/drug-costs" rel="noopener">Medicare.gov — Part D Extra Help (LIS) Limits (2026 HHS FPL income limits)</a></li>
         </ul>
       </section>
     </article>
@@ -379,10 +379,10 @@
       // Part D Extra Help (LIS)
       var lisLimit = m.lis[mspIdx];
       var lisStatus = Number(age) >= 65 ? (inc <= lisLimit ? "pill-likely" : "pill-info") : "pill-info";
-      var lisLabel = Number(age) >= 65 ? (inc <= lisLimit ? "Strong Extra Help Signal" : "Above 2026 LIS Limit") : "Applies with Medicare";
+      var lisLabel = Number(age) >= 65 ? (inc <= lisLimit ? "Strong Extra Help Signal" : "Above LIS Income Limit (2026 HHS FPL)") : "Applies with Medicare";
       var lisText = inc <= lisLimit
-        ? "Income is at or below the 2026 Part D Extra Help (LIS) baseline of " + fmt(lisLimit) + "/mo (" + fmt(lisLimit * 12) + "/yr), which eliminates Part D premiums/deductibles and caps generic/brand copays (2026 resource limit: $18,710 single / $37,340 couple with burial)."
-        : "Income exceeds the 2026 federal Extra Help baseline of " + fmt(lisLimit) + "/mo. You still benefit from the 2027 $2,400 Part D annual out-of-pocket cap and the Medicare Prescription Payment Plan.";
+        ? "Income is at or below the Part D Extra Help (LIS) income baseline under the 2026 HHS poverty guidelines, which is " + fmt(lisLimit) + "/mo (" + fmt(lisLimit * 12) + "/yr), which eliminates Part D premiums/deductibles and caps generic/brand copays (2027 CMS resource limit: $18,710 single / $37,340 couple with burial)."
+        : "Income exceeds the Extra Help income baseline under the 2026 HHS poverty guidelines, which is " + fmt(lisLimit) + "/mo. You still benefit from the 2027 $2,400 Part D annual out-of-pocket cap and the Medicare Prescription Payment Plan.";
 
       // Medicaid Spend-Down Pathway
       var afterMed = Math.max(0, inc - med);
@@ -409,7 +409,7 @@
         cards: [
           { title: "FY2027 SNAP Food Benefits", pill: snapStatus, label: snapLabel, text: snapText },
           { title: "2026 Medicare Savings Programs", pill: mspStatus, label: mspLabel, text: mspText },
-          { title: "2026 Part D Extra Help (LIS)", pill: lisStatus, label: lisLabel, text: lisText },
+          { title: "Part D Extra Help (LIS): 2026 HHS Income Limits", pill: lisStatus, label: lisLabel, text: lisText },
           { title: "Medicaid & Spend-Down Pathway", pill: spendStatus, label: spendLabel, text: spendText },
           { title: "LIHEAP Heating & Cooling Help", pill: liheapStatus, label: liheapLabel, text: liheapText }
         ]
