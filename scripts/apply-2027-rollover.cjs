@@ -572,6 +572,9 @@ function applyRemaining2027Fixes(html, rel) {
       replacementStatus.set(key, false);
     }
   });
+  if (rel === 'senior-discounts/index.html') {
+    s = s.replace(/<h2>December 2026 Verification Note: Winter Savings &amp; 202[67] Benefit Pairing<\/h2>/g, '<h2>Winter Savings &amp; 2027 Benefit Pairing</h2>');
+  }
   // Current-year Plan Finder guidance; CMS historical plan-count sentences are untouched.
   s = s.replace(/(Find Medicare Part D drug plans in [^<"]+ for )202[67]\./g, (all, before) => { globalReplacementCounts.partd++; return before + '2027.'; });
 
