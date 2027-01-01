@@ -29,6 +29,8 @@ try {
   fail('could not decode residual patch: ' + e.message);
 }
 
+patchText = patchText.split('Live 2026 Directory').join('Live Directory');
+
 const parts = patchText.split(/(?=^diff --git )/m);
 const kept = [];
 let skippedDeletes = 0;

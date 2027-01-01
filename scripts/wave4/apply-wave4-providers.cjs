@@ -1212,7 +1212,7 @@ function ensureDistrictOfColumbiaPages() {
         const dcCard = '\n        <a class="affiliate-card" href="' + dcHref + '" style="border-color:var(--border-subtle);">\n          <div class="affiliate-name">District of Columbia</div>\n          <div class="affiliate-desc">Washington, D.C. directory &amp; official contacts</div>\n        </a>';
         if (deRe.test(idxHtml)) idxHtml = idxHtml.replace(deRe, (_, m1) => m1 + dcCard);
       }
-      const summaryBanner = '<!-- wave4-cat-summary-start -->\n    <p class="cms-cat-summary" style="margin:0.75rem 0 1.25rem;padding:0.85rem 1rem;background:rgba(30,41,59,0.65);border-left:3px solid var(--accent-blue,#38bdf8);border-radius:0.5rem;"><strong>Live 2026 Directory Coverage:</strong> ' + cat.summary + ' <em>Updated December 24, 2026.</em></p>\n<!-- wave4-cat-summary-end -->';
+      const summaryBanner = '<!-- wave4-cat-summary-start -->\n    <p class="cms-cat-summary" style="margin:0.75rem 0 1.25rem;padding:0.85rem 1rem;background:rgba(30,41,59,0.65);border-left:3px solid var(--accent-blue,#38bdf8);border-radius:0.5rem;"><strong>Live Directory Coverage:</strong> ' + cat.summary + ' <em>Updated December 24, 2026.</em></p>\n<!-- wave4-cat-summary-end -->';
       if (/<\/h1>/.test(idxHtml)) idxHtml = idxHtml.replace(/<\/h1>/, () => '</h1>\n' + summaryBanner);
       fs.writeFileSync(catIdxPath, idxHtml);
       idxUpdated++;

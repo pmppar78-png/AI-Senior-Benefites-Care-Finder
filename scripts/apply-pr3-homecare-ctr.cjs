@@ -329,7 +329,7 @@ function content(url, index) {
         'Respite care in ' + f.short + ': compare in-home, adult day and facility options. In-home care benchmark ' + hr + '/hr (CareScout 2025).',
         'Respite care in ' + loc + ': compare in-home, adult day and facility options. Home care benchmark ' + hr + '/hr (CareScout 2025).',
         'Respite care in ' + loc + ': in-home and adult day options. Home care benchmark ' + hr + '/hr (CareScout 2025).'
-      ], ['Find help paying.', 'See 2026 costs and payment help.', 'Learn how caregivers can get help paying.', 'See how to find care and help paying.'], url);
+      ], ['Find help paying.', 'See costs and payment help.', 'Learn how caregivers can get help paying.', 'See how to find care and help paying.'], url);
     }
     homeRow('In-home care benchmark');
     adultRow();

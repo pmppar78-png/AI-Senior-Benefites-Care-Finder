@@ -737,7 +737,7 @@
     ]
   },
   "/assisted-living/cost/": {
-    "answer": "National median assisted living costs sit near $5,500 to $5,900 per month in 2026, though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
+    "answer": "The CareScout 2025 national median for assisted living is $6,200 per month ($74,400 per year), though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
     "tableCaption": "Typical 2026 Assisted Living Monthly Cost Breakdown",
     "headers": [
       "Billing Line Item",
@@ -799,11 +799,15 @@
       {
         "name": "VA.gov — Aid and Attendance Benefits",
         "url": "https://www.va.gov/pension/aid-attendance-housebound/"
+      },
+      {
+        "name": "CareScout (formerly Genworth) — Cost of Care Survey 2025",
+        "url": "https://www.carescout.com/cost-of-care"
       }
     ]
   },
   "/assisted-living/memory-care/": {
-    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide in 2026—roughly 20% to 30% above standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
+    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide—typically more than standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
     "tableCaption": "Memory Care vs. Standard Assisted Living Safety & Cost Benchmarks",
     "headers": [
       "Care Feature",
@@ -813,7 +817,7 @@
     "rows": [
       [
         "Typical 2026 Monthly Cost",
-        "$5,500 – $5,900 median",
+        "$6,200/mo (CareScout 2025)",
         "$6,800 – $8,500 median"
       ],
       [
@@ -865,6 +869,10 @@
       {
         "name": "ACL.gov — Long-Term Care Ombudsman Program",
         "url": "https://acl.gov/programs/Protecting-Rights-and-Preventing-Abuse/Long-term-Care-Ombudsman-Program"
+      },
+      {
+        "name": "CareScout (formerly Genworth) — Cost of Care Survey 2025",
+        "url": "https://www.carescout.com/cost-of-care"
       }
     ]
   },
