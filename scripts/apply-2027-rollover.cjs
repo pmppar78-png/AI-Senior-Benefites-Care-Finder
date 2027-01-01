@@ -162,8 +162,7 @@ function plainCmsYears(html) {
 function alignPageYears(html, rel) {
   let target = null;
   if (rel === 'long-term-care/nursing-homes/index.html') target = '2025';
-  else if (rel === 'veterans-benefits/aid-attendance/index.html'
-      || /^veterans-benefits\/[^/]+\/index\.html$/.test(rel)) target = '2026';
+  // Veterans Benefits state pages and Aid & Attendance use 2027 (effective Dec 1, 2026 VA rates).
   else if (/^assisted-living\/cost\/(?:arizona\/phoenix|california\/los-angeles|florida\/miami|texas\/houston)\/index\.html$/.test(rel)) target = '2025';
 
   let s = html;
@@ -438,25 +437,25 @@ const FIGURE_YEAR_FIXES = [
   ['legacy long-term care citation', /(nursing home \$[\d,]+\/mo(?: [^<>"\n,]{0,80}?)? median), (LTC insurance prices|premiums, Partnership status) \(CareScout 2025\)/g,
     (m, nursing, rest) => nursing + ' (CareScout 2025), ' + (rest === 'LTC insurance prices' ? 'LTC insurance prices (AALTCI 2026)' : 'premiums, Partnership status')],
   ['assisted living hub costs', /\$5,500 to \$5,900 per month in 2027/g, '$5,500 to $5,900 per month in 2026'],
-  ['assisted living hub caption', /Typical 2027 Assisted Living Monthly Cost Breakdown/g, 'Typical 2026 Assisted Living Monthly Cost Breakdown'],
+  ['assisted living hub caption', /Typical 202[67] Assisted Living Monthly Cost Breakdown/g, 'Typical Assisted Living Monthly Cost Breakdown'],
   ['memory care hub costs', /\$6,800 to \$8,500 per month nationwide in 2027/g, '$6,800 to $8,500 per month nationwide in 2026'],
   ['respite care hub costs', /In 2027, residential assisted living respite typically runs \$200 to \$350 per day/g, 'Residential assisted living respite typically runs $200 to $350 per day'],
-  ['respite care hub caption', /2027 Respite Care Settings (&amp;|&) Payment Options/g, '2026 Respite Care Settings $1 Payment Options'],
+  ['respite care hub caption', /202[67] Respite Care Settings (&amp;|&) Payment Options/g, 'Respite Care Settings $1 Payment Options'],
   ['home care hub costs', /In 2027, licensed non-medical home care agencies charge a national median of roughly \$32 to \$36 per hour/g,
     'Licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour'],
   ['nursing home hub costs', /national median private-pay rates exceeding \$9,500 per month for a semi-private room and \$10,800\+ for a private room in 202[67]/g,
     "CareScout 2025 national median private-pay rates of $9,581 per month for a semi-private room and $10,798 per month for a private room"],
-  ['nursing home hub caption', /2027 Medicare Skilled Nursing Facility \(SNF\) vs\. Long-Term Medicaid/g, '2026 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid'],
+  ['nursing home hub caption', /2026 Medicare Skilled Nursing Facility \(SNF\) vs\. Long-Term Medicaid/g, '2027 Medicare Skilled Nursing Facility (SNF) vs. Long-Term Medicaid'],
   ['assisted living directory description', /2027 monthly prices, care levels, payment options, and tips for choosing the right community\./g,
     'Monthly prices (CareScout 2025), care levels, payment options, and tips for choosing the right community.'],
   ['care cost explorer heading', /Understanding 2027 State (&amp;|&) Metro Care Cost Differences/g, 'Understanding State $1 Metro Care Cost Differences (CareScout 2025)'],
   ['reduce home care costs', /How to Reduce Home Care Costs in 2027/g, 'How to Reduce Home Care Costs'],
   ['Miami assisted living description', /Compare 2027 Miami assisted living costs,/g, 'Compare Miami assisted living costs,'],
   ['Houston assisted living description', /Compare Houston assisted living costs for 2027 with care levels,/g, 'Compare Houston assisted living costs with care levels,'],
-  ['VA aid and attendance hub caption', /2027 VA Aid (&amp;|&) Attendance Maximum Annual (&amp;|&) Monthly Rates \(Est\. 3\.6% COLA\)/g,
-    '2026 VA Aid $1 Attendance Maximum Annual $2 Monthly Rates (Est. 3.6% COLA)'],
-  ['VA pension hub caption', /2027 VA Basic Pension vs\. Housebound vs\. Aid (&amp;|&) Attendance Tiers/g,
-    '2026 VA Basic Pension vs. Housebound vs. Aid $1 Attendance Tiers'],
+  ['VA aid and attendance hub caption', /202[67] VA Aid (&amp;|&) Attendance Maximum Annual (&amp;|&) Monthly Rates(?: \(Est\. 3\.6% COLA\))?/g,
+    '2027 VA Aid $1 Attendance Maximum Annual $2 Monthly Rates'],
+  ['VA pension hub caption', /202[67] VA Basic Pension vs\. Housebound vs\. Aid (&amp;|&) Attendance Tiers/g,
+    '2027 VA Basic Pension vs. Housebound vs. Aid $1 Attendance Tiers'],
   ['Medicaid home equity limits', /(<tr><td>Home Equity Limit \(Federal Floor \/ Cap\)<\/td><td>)\$730,000 – \$1,097,000(<\/td>)/g,
     (m, a, b) => a + '$780,000 – $1,172,000' + b],
   ['preserve Medicare plan-count year', /(CMS counted \d[\d,]* Medicare Advantage and \d[\d,]* Part D plans (?:across|in) [^<>"\n.]{1,100}? for )2027\./g, (m, a) => a + '2026.'],
@@ -770,7 +769,31 @@ function applyExactCurrentYearFixes(html, rel) {
     ['The standard Part B premium is $209.40 per month in 2026,', 'The standard Part B premium is $209.40 per month in 2027,'],
     ['Assisted Living Cost Help (2026)', 'Assisted Living Cost Help (2027)'],
     ['<em>Updated using official USDA FNS FY2027 SNAP tables', '<em>This page uses official USDA FNS FY2027 SNAP tables'],
+    // C: VA Aid & Attendance and Pension 2027 table headers & official Dec 1, 2026 VA.gov rates
+    ['>2026 Max Monthly Rate<', '>2027 Max Monthly Rate<'],
+    ['>2026 Net Worth Ceiling<', '>2027 Net Worth Ceiling<'],
+    ['>2026 Single Veteran Max (Approx.)<', '>2027 Single Veteran Max (Approx.)<'],
+    ['VA.gov — 2026 Veterans Pension Rate Tables', 'VA.gov — Veterans Pension Rate Tables'],
+    // D: CMS 2027 SNF coinsurance ($222/day) and Medicare Eligibility 2027 Standard Monthly Cost
+    ['>Medicare Part A SNF Benefit (2026)<', '>Medicare Part A SNF Benefit (2027)<'],
+    ['$217 / day coinsurance (Medigap Plan G/N covers)', '$222 / day coinsurance (Medigap Plan G/N covers)'],
+    ['>2026 Standard Monthly Cost<', '>2027 Standard Monthly Cost<'],
+    ['$0 (40+ credits); $285–$518 if bought', '$0 (40+ credits); $328–$597 if bought'],
+    // E: Medicaid SSI-derived 2027 headers and CareScout-based year-free headers
+    ['>Typical 2026 Monthly Income Limit<', '>Typical 2027 Monthly Income Limit<'],
+    ['>Typical 2026 Standard<', '>Typical 2027 Standard<'],
+    ['>Typical 2026 Monthly Cost<', '>Typical Monthly Cost<'],
+    ['>Typical 2026 Cost<', '>Typical Cost<'],
   ];
+  if (rel === 'veterans-benefits/pension/index.html') {
+    s = s.split('~$1,452 / month').join('~$1,506 / month');
+    s = s.split('~$1,774 / month').join('~$1,840 / month');
+    s = s.split('~$973 / month').join('~$1,010 / month');
+    s = s.split('~$169,593 in 2027').join('$169,593 in 2027');
+  }
+  if (rel === 'veterans-benefits/aid-attendance/index.html') {
+    s = s.split('~$169,593').join('$169,593');
+  }
   for (const [from, to] of pairs) if (s.includes(from)) s = s.split(from).join(to);
   return s;
 }
