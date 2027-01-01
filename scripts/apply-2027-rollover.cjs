@@ -517,7 +517,7 @@ const REMAINING_2027_FIXES = {
     ["For <strong>2026 Medicare Savings Programs</strong>, federal baseline monthly limits", "In early 2027, this tool screens for <strong>Medicare Savings Programs</strong> using the latest published limits, from 2026. Those federal baseline monthly limits"],
     ["2026 Medicare Savings Programs (QMB, SLMB, QI), 2026 Part D Extra Help (LIS),", "2026 Medicare Savings Programs (QMB, SLMB, QI), Part D Extra Help (LIS; 2026 HHS income limits),"],
     ["<strong>2026 Part D Extra Help (LIS)</strong> covers individuals", "<strong>Part D Extra Help (LIS), based on 2026 HHS income limits,</strong> covers individuals"],
-    ["Medicare.gov — 2027 Part D Extra Help (LIS) Limits (2026 HHS FPL income; 2027 CMS assets &amp; $2,400 cap)", "Medicare.gov — Part D Extra Help (LIS) Limits (latest published 2026 HHS FPL income limits)"],
+    ["Medicare.gov — 2027 Part D Extra Help (LIS) Limits (2026 HHS FPL income; 2027 CMS assets &amp; $2,400 cap)", "Medicare.gov — Part D Extra Help (LIS) Limits (2026 HHS FPL income limits)"],
     ["\"Above 2026 LIS Limit\"", "\"Above LIS Income Limit (2026 HHS FPL)\""],
     ["Income is at or below the 2026 Part D Extra Help (LIS) baseline of ", "Income is at or below the Part D Extra Help (LIS) income baseline under the 2026 HHS poverty guidelines, or "],
     ["(2026 resource limit: $18,710 single / $37,340 couple with burial)", "(2027 CMS resource limit: $18,710 single / $37,340 couple with burial)"],
