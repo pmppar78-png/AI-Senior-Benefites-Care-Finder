@@ -407,6 +407,71 @@ function fixWording(html, rel) {
       return open + next + close;
     });
   }
+  // PR #108 sitewide national median audit; primary source: https://www.carescout.com/cost-of-care
+  {
+    const auditFixes = {
+      'assisted-living/memory-care/index.html': [
+        ['$5,500 – $5,900 median', '$6,200/mo (CareScout 2025)']
+      ],
+      'providers/nursing-homes/index.html': [
+        ['The national median cost for a semi-private room in a nursing home is approximately $8,000–$9,500 per month, though costs vary significantly by state and region. Private rooms typically cost 10–20% more.',
+         'Nursing home medians in CareScout’s 2025 survey are $9,581 monthly ($114,975 annually) for semi-private rooms and $10,798 monthly ($129,575 annually) for private rooms, although local prices differ.']
+      ],
+      'home-care/index.html': [
+        ['The national median for home health aide services is about $27-$30 per hour.',
+         'Homemakers and aides together fall under non-medical in-home care, whose median hourly rate was $35 in the CareScout 2025 survey.']
+      ],
+      'home-care/cost/index.html': [
+        ['Licensed non-medical home care agencies charge a national median of roughly $32 to $36 per hour—meaning 20 hours of weekly help runs about $2,750 to $3,100 per month, while 44 hours per week exceeds $6,100 per month.',
+         "CareScout's 2025 survey puts non-medical in-home care at a median $35 hourly. Calculated from that median, 20 hours weekly is about $3,033 per month and 44 hours weekly is about $6,673 per month."]
+      ],
+      'senior-care-planning/index.html': [
+        ['a semi-private nursing home room at $9,581 a month (about $115,000 a year)',
+         'a semi-private nursing home room at $9,581 a month ($114,975 a year)']
+      ]
+    };
+    if (rel === 'home-care/cost/index.html') {
+      for (const year of ['2026', '2027']) {
+        const [from, to] = auditFixes[rel][0];
+        const prefixed = 'In ' + year + ', licensed' + from.slice('Licensed'.length);
+        s = s.split(prefixed).join(to);
+      }
+    }
+    if (rel === 'providers/nursing-homes/index.html') {
+      const [from, to] = auditFixes[rel][0];
+      s = s.split(from.replace(/–/g, '&ndash;')).join(to);
+      s = s.split(from.replace(/–/g, '&#8211;')).join(to);
+    }
+    for (const [from, to] of (auditFixes[rel] || [])) s = s.split(from).join(to);
+    const newSourceHeadings = {
+      'providers/nursing-homes/index.html': 'Nursing Home Cost Source',
+      'home-care/index.html': 'Home Care Cost Source',
+      'senior-care-planning/index.html': 'Care Planning Cost Source'
+    };
+    if (newSourceHeadings[rel]) {
+      if (!s.includes('<!-- carescout-cost-source-start -->')) {
+        if (!s.includes('</main>')) fail('missing main for CareScout source on ' + rel);
+        const section = '<section class="sources-section"><!-- carescout-cost-source-start --><h2>' + newSourceHeadings[rel] + '</h2><ul><li><a href="https://www.carescout.com/cost-of-care" target="_blank" rel="noopener noreferrer">CareScout (formerly Genworth) — Cost of Care Survey 2025</a></li></ul></section>\n';
+        s = s.replace('</main>', section + '</main>');
+      }
+    } else if (rel === 'assisted-living/memory-care/index.html' || rel === 'home-care/cost/index.html') {
+      let found = false;
+      s = s.replace(/<section\b[^>]*class="[^"]*hub-sources-section[^"]*"[^>]*>[\s\S]*?<\/section>/gi, section => {
+        if (!section.includes('https://www.carescout.com/cost-of-care')) {
+          section = section.replace('</ul>', '<li><a href="https://www.carescout.com/cost-of-care" target="_blank" rel="noopener noreferrer">CareScout (formerly Genworth) — Cost of Care Survey 2025</a></li></ul>');
+        }
+        found = section.includes('https://www.carescout.com/cost-of-care');
+        return section;
+      });
+      if (!found) fail('missing source list on ' + rel);
+    }
+  }
+  // AdSense: $35/hour is the combined non-medical in-home caregiver median.
+  if (rel === 'compare/home-health-aide-vs-personal-care-aide/index.html') {
+    s = s.split("The national median cost for home health aide services is $35 per hour (CareScout 2025). CareScout reports the same hourly median for personal care, grouping home health aides and homemaker services as non-medical caregivers.")
+      .join("CareScout's 2025 national median for a non-medical in-home caregiver is $35 per hour.");
+    s = s.split('$35/hour median (CareScout 2025)').join('$35/hr (non-medical in-home caregiver; CareScout 2025)');
+  }
   if (rel === 'assisted-living/respite-care/ohio/index.html' || rel === 'assisted-living/respite-care/indiana/index.html') {
     s = s.split('See 2026 costs and payment help.').join('See costs and payment help.');
   }

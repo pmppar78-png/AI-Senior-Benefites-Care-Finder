@@ -807,7 +807,7 @@
     ]
   },
   "/assisted-living/memory-care/": {
-    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide—roughly 20% to 30% above standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
+    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide—typically more than standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
     "tableCaption": "Memory Care vs. Standard Assisted Living Safety & Cost Benchmarks",
     "headers": [
       "Care Feature",
@@ -817,7 +817,7 @@
     "rows": [
       [
         "Typical 2026 Monthly Cost",
-        "$5,500 – $5,900 median",
+        "$6,200/mo (CareScout 2025)",
         "$6,800 – $8,500 median"
       ],
       [
@@ -869,6 +869,10 @@
       {
         "name": "ACL.gov — Long-Term Care Ombudsman Program",
         "url": "https://acl.gov/programs/Protecting-Rights-and-Preventing-Abuse/Long-term-Care-Ombudsman-Program"
+      },
+      {
+        "name": "CareScout (formerly Genworth) — Cost of Care Survey 2025",
+        "url": "https://www.carescout.com/cost-of-care"
       }
     ]
   },
