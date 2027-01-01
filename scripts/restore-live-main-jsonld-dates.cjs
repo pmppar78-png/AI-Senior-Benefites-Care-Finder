@@ -328,6 +328,31 @@ function fixWording(html, rel) {
   if (rel === 'medicare/advantage/index.html') {
     s = s.split('Compare Medicare Advantage plans in every state for 2026').join('Compare Medicare Advantage plans in every state for 2027');
   }
+  // Provider hub titles and schema names are year-free, matching their H1s.
+  if (/^providers\/[^/]+\/index\.html$/.test(rel)) {
+    const h1 = s.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+    if (h1 && !/\b202[67]\b/.test(h1[1])) {
+      const yearFree = (text) => text.replace(/ \(202[67]\)/g, '');
+      s = s.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, yearFree);
+      s = s.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:title|twitter:title)["'][^>]*>/gi, yearFree);
+      s = s.replace(/(<script\b[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/gi, (all, open, body, close) => {
+        const data = JSON.parse(body);
+        const nodes = [data, ...(data && Array.isArray(data['@graph']) ? data['@graph'] : [])].flat().filter(Boolean);
+        let next = body;
+        for (const node of nodes) {
+          if (!['CollectionPage', 'WebPage', 'MedicalWebPage', 'Article'].includes(node['@type'])) continue;
+          for (const key of ['name', 'headline']) {
+            if (typeof node[key] !== 'string' || yearFree(node[key]) === node[key]) continue;
+            const before = JSON.stringify(key) + ':' + JSON.stringify(node[key]);
+            const after = JSON.stringify(key) + ':' + JSON.stringify(yearFree(node[key]));
+            if (next.includes(before)) next = next.split(before).join(after);
+            else fail('could not update provider hub schema ' + rel + ' ' + key);
+          }
+        }
+        return open + next + close;
+      });
+    }
+  }
   return s;
 }
 
