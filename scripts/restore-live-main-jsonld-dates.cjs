@@ -475,6 +475,7 @@ function fixWording(html, rel) {
   if (rel === 'assisted-living/respite-care/ohio/index.html' || rel === 'assisted-living/respite-care/indiana/index.html') {
     s = s.split('See 2026 costs and payment help.').join('See costs and payment help.');
   }
+  s = applySweepFixes(s, rel);
   return s;
 }
 
@@ -606,4 +607,323 @@ if (fs.existsSync(scLtc)) {
   })(ROOT);
   if (remaining) fail(remaining + ' pages still have duplicate hub FAQ sections');
   console.log('[faq-dedupe] removed ' + removed + ' preexisting duplicate FAQ sections; remaining duplicate hub FAQ pages: 0');
+}
+
+
+// === Sweep currency fixes + PR #109 mobile table layout ===
+const CMS_2027_MEDIANS = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'cms-2027-state-medians.json'), 'utf8'));
+  } catch (e) {
+    return null;
+  }
+})();
+
+const STATE_SLUG_TO_ABBR = {
+  'alabama': 'AL', 'alaska': 'AK', 'arizona': 'AZ', 'arkansas': 'AR', 'california': 'CA',
+  'colorado': 'CO', 'connecticut': 'CT', 'delaware': 'DE', 'district-of-columbia': 'DC',
+  'florida': 'FL', 'georgia': 'GA', 'hawaii': 'HI', 'idaho': 'ID', 'illinois': 'IL',
+  'indiana': 'IN', 'iowa': 'IA', 'kansas': 'KS', 'kentucky': 'KY', 'louisiana': 'LA',
+  'maine': 'ME', 'maryland': 'MD', 'massachusetts': 'MA', 'michigan': 'MI', 'minnesota': 'MN',
+  'mississippi': 'MS', 'missouri': 'MO', 'montana': 'MT', 'nebraska': 'NE', 'nevada': 'NV',
+  'new-hampshire': 'NH', 'new-jersey': 'NJ', 'new-mexico': 'NM', 'new-york': 'NY',
+  'north-carolina': 'NC', 'north-dakota': 'ND', 'ohio': 'OH', 'oklahoma': 'OK', 'oregon': 'OR',
+  'pennsylvania': 'PA', 'rhode-island': 'RI', 'south-carolina': 'SC', 'south-dakota': 'SD',
+  'tennessee': 'TN', 'texas': 'TX', 'utah': 'UT', 'vermont': 'VT', 'virginia': 'VA',
+  'washington': 'WA', 'west-virginia': 'WV', 'wisconsin': 'WI', 'wyoming': 'WY'
+};
+
+function fmtUsd(n) {
+  if (n === 0) return '$0';
+  return '$' + Number(n).toFixed(2);
+}
+
+function fmtUsd2(n) {
+  return '$' + Number(n).toFixed(2);
+}
+
+function applySweepFixes(html, rel) {
+  let s = html;
+
+  // --- Item 1: Retroactive Medicaid (PL 119-21 §71112; CMS CIB Nov 18, 2026) ---
+  if (rel.startsWith('medicaid/') || rel.startsWith('long-term-care/')) {
+    // 1a. Swap 2-bullet retroactive lists so the Jan 1, 2027 rule leads and pre-2027 is past tense.
+    s = s.replace(/<ul>(<li>[^<]*?through Dec(?:ember)?\.?\s*31,\s*2026[\s\S]*?<\/li>)(<li>[\s\S]*?Jan(?:uary)?\.?\s*1,\s*2027[\s\S]*?<\/li>)<\/ul>/gi,
+      (all, liOld, liNew) => {
+        let past = liOld
+          .replace(/through Dec(?:ember)?\.?\s*31,\s*2026/gi, 'before Jan 1, 2027')
+          .replace(/federal law permits coverage/gi, 'federal law permitted coverage')
+          .replace(/can include up to 3 calendar months before the application month under the federal rule that still applies through that date/gi,
+                   'could include up to 3 calendar months before the application month under the prior federal rule')
+          .replace(/can reach back up to 3 calendar months/gi, 'could reach back up to 3 calendar months')
+          .replace(/can reach unpaid covered bills up to 3 calendar months/gi, 'could reach unpaid covered bills up to 3 calendar months')
+          .replace(/can reach up to 3 calendar months/gi, 'could reach up to 3 calendar months');
+        return '<ul>' + liNew + past + '</ul>';
+      }
+    );
+
+    // 1b. Callout paragraphs leading with "through Dec 31, 2026"
+    s = s.replace(
+      /Applications submitted in ([^.<>]+) through Dec(?:ember)?\.?\s*31,\s*2026 can reach back 3 calendar months\.\s*If you apply in \1 on or after Jan(?:uary)?\.?\s*1,\s*2027, federal law limits retroactive coverage to 2 calendar months for seniors 65\+ and 1 month for expansion adults\./gi,
+      'Under PL 119-21 §71112, Medicaid applications filed in $1 on or after Jan 1, 2027 cover up to 2 prior calendar months for seniors 65+ and disabled adults, or 1 month for expansion adults (applications filed before Jan 1, 2027 could reach back 3 months).'
+    );
+    s = s.replace(
+      /In ([^,<>]+), applications filed through Dec(?:ember)?\.?\s*31,\s*2026 allow up to 3 prior calendar months, while for applications filed on or after Jan(?:uary)?\.?\s*1,\s*2027, federal law caps retroactive coverage at 2 months for seniors and disabled residents \(1 month for expansion adults\)\./gi,
+      'In $1, under PL 119-21 §71112, applications filed on or after Jan 1, 2027 cap retroactive coverage at 2 prior calendar months for seniors and disabled residents or 1 month for expansion adults (applications filed before Jan 1, 2027 allowed up to 3 months).'
+    );
+    s = s.replace(
+      /\(down from 3 months through Dec(?:ember)?\.?\s*31,\s*2026\)/gi,
+      '(down from 3 months for applications filed before Jan 1, 2027)'
+    );
+    // Catch any remaining standalone "through Dec 31, 2026" in Medicaid/LTC body sentences
+    s = s.replace(
+      /A Medicaid planning application filed through Dec(?:ember)?\.?\s*31,\s*2026 can reach unpaid covered bills up to 3 calendar months before the application month\./gi,
+      'Under PL 119-21 §71112, a Medicaid planning application filed on or after Jan 1, 2027 covers up to 2 prior calendar months for seniors and disabled applicants or 1 month for expansion adults (applications filed before Jan 1, 2027 could reach back 3 months).'
+    );
+    s = s.replace(
+      /A nursing home Medicaid application filed through Dec(?:ember)?\.?\s*31,\s*2026 can reach up to 3 calendar months before the application month\./gi,
+      'Under PL 119-21 §71112, a nursing home Medicaid application filed on or after Jan 1, 2027 covers up to 2 prior calendar months (applications filed before Jan 1, 2027 could reach back 3 months).'
+    );
+
+    // 1c. Florida Medicaid application pages (11 pages with expired "through 2026" wording)
+    if (rel.startsWith('medicaid/application/florida/')) {
+      const flFixes = [
+        ['Through the rest of 2026, the state rule continues to start those adults', 'Under Florida’s ongoing state rule, those adults'],
+        ['under a rule that remains in effect through 2026.', 'under a state rule that remains in effect.'],
+        ['a policy that remains unchanged through 2026;', 'a state policy that remains in effect;'],
+        ['their application is received, throughout 2026.', 'their application is received.'],
+        ['including for applications made through 2026.', 'under Florida’s ongoing policy.'],
+        ['and that rule continues through 2026.', 'and that state rule remains in effect.'],
+        ['and the same state rule applies through 2026.', 'and that state rule remains in effect.'],
+        ['this remains true through 2026.', 'this state rule remains in effect.'],
+        ['both now and through the end of 2026.', 'under Florida’s ongoing policy.'],
+        ['and that continues through 2026.', 'and that policy remains in effect.'],
+        ['this state rule still applies through 2026.', 'this state rule remains in effect.'],
+        ['For Fort Lauderdale filings made by Dec 31, 2026, federal law allows coverage up to 3 calendar months before the application month.',
+         'For Fort Lauderdale filings made before Jan 1, 2027, federal law allowed coverage up to 3 calendar months before the application month (under PL 119-21 §71112, filings on or after Jan 1, 2027 are capped at 2 months for seniors/disabled and 1 month for expansion adults).']
+      ];
+      for (const [a, b] of flFixes) s = s.split(a).join(b);
+    }
+
+    // 1d. /medicaid/2027-changes/ and /medicaid/retroactive-coverage/ (body + JSON-LD + inline JS)
+    if (rel === 'medicaid/2027-changes/index.html' || rel === 'medicaid/retroactive-coverage/index.html') {
+      const m27Fixes = [
+        ['Current Rule (Through Dec 31, 2026)', 'Prior Rule (Before Jan 1, 2027)'],
+        ['New Rule (On or After Jan 1, 2027)', 'Current Rule (On or After Jan 1, 2027)'],
+        ['Applications Through Dec 31, 2026', 'Applications Filed Before Jan 1, 2027'],
+        ['2026 (Current Rule)', 'Prior Rule (Before Jan 1, 2027)'],
+        ['gets the current 3-calendar-month window', 'received the prior 3-calendar-month window'],
+        ['Current Federal Rule Applies (Through Dec 31, 2026)', 'Prior Federal Rule Applied (Filed Before Jan 1, 2027)'],
+        ['Pre-2027 CHIP Rule Applies (Through Dec 31, 2026)', 'Prior CHIP Rule Applied (Filed Before Jan 1, 2027)'],
+        ['Under the current rule (through Dec 31, 2026), earliest coverage would be', 'Under the prior rule (filings before Jan 1, 2027), earliest coverage was'],
+        ['Through December 31, 2026, Medicaid can cover care', 'For applications filed before January 1, 2027, Medicaid could cover care'],
+        ['Last day to file a Medicaid application under the current 3-calendar-month retroactive coverage rule, which applies through December 31, 2026.',
+         'Last day to file a Medicaid application under the prior 3-calendar-month retroactive coverage rule (applications filed on or after Jan 1, 2027 follow PL 119-21 §71112).'],
+        ['Current Rule vs. 2027 Rule: Side-by-Side Comparison', 'Prior Rule vs. Current 2027 Rule: Side-by-Side Comparison'],
+        ['Check the earliest covered calendar month under current rules and the rules starting in 2027',
+         'Check the earliest covered calendar month under the current 2027 rule and the prior pre-2027 rule']
+      ];
+      for (const [a, b] of m27Fixes) s = s.split(a).join(b);
+      if (!s.includes('cib111826.pdf')) {
+        s = s.replace(/<\/ul>\s*<\/section>(?![\s\S]*<\/ul>\s*<\/section>)/i,
+          '<li><a href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf" target="_blank" rel="noopener noreferrer">CMS Informational Bulletin (Nov 18, 2026) — Implementation of PL 119-21 §71112 Retroactive Eligibility</a></li></ul></section>');
+      }
+    }
+  }
+
+  // --- PR #109 layout fold-in: m27-cards + data-label on 3 Medicaid pages ---
+  if (
+    rel === 'medicaid/2027-changes/index.html' ||
+    rel === 'medicaid/retroactive-coverage/index.html' ||
+    rel === 'medicaid/work-requirements/index.html'
+  ) {
+    s = s.replace(/<table class="m27-table">([\s\S]*?)<\/table>/g, (all, inner) => {
+      const ths = [...inner.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map(m =>
+        m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;')
+      );
+      if (ths.length < 3 || ths.length > 4) return all;
+      const updatedInner = inner.replace(/<tbody>([\s\S]*?)<\/tbody>/i, (tbAll, tbInner) => {
+        const nextRows = tbInner.replace(/<tr([^>]*)>([\s\S]*?)<\/tr>/gi, (trAll, trAttr, trInner) => {
+          let colIdx = 0;
+          const nextCells = trInner.replace(/<td(\s[^>]*)?>/gi, (tdTag, tdAttr) => {
+            const i = colIdx++;
+            if (i === 0 || !ths[i] || /data-label=/i.test(tdTag)) return tdTag;
+            return '<td data-label="' + ths[i] + '"' + (tdAttr || '') + '>';
+          });
+          return '<tr' + trAttr + '>' + nextCells + '</tr>';
+        });
+        return '<tbody>' + nextRows + '</tbody>';
+      });
+      return '<table class="m27-table m27-cards">' + updatedInner + '</table>';
+    });
+  }
+
+  // --- Item 2: CMS 2027 MA & Part D state medians + national projected averages ---
+  if (CMS_2027_MEDIANS && rel.startsWith('medicare/')) {
+    const seg = rel.split('/')[1];
+    const abbr = STATE_SLUG_TO_ABBR[seg];
+    const rec = abbr && CMS_2027_MEDIANS.states && CMS_2027_MEDIANS.states[abbr];
+    if (rec && s.includes('medians of 2026 plan premiums from the CMS landscape file')) {
+      const maCell = rec.maPlans === 0
+        ? 'No MA plans available'
+        : (fmtUsd(rec.maMedianPremium) + ' median (' + rec.maZeroPremium + ' of ' + rec.maPlans + ' plans)');
+      const pdpCell = rec.pdpMedianPremium === null
+        ? 'Varies by plan'
+        : (fmtUsd2(rec.pdpMedianPremium) + ' median (lowest ' + fmtUsd2(rec.pdpLowestPremium) + ')');
+      s = s.replace(
+        /(<td>Medicare Advantage<\/td>\s*<td class="highlight-cell">)[^<]*(<\/td>\s*<td>)\$14\.00\/mo projected average(<\/td>)/,
+        '$1' + maCell + '$2$12.00/mo projected average$3'
+      );
+      s = s.replace(
+        /(<td>Part D Drug Plan<\/td>\s*<td class="highlight-cell">)[^<]*(<\/td>\s*<td>)\$34\.50\/mo projected average(<\/td>)/,
+        '$1' + pdpCell + '$2$36.00/mo projected average$3'
+      );
+      s = s.replace(
+        /State figures are medians of 2026 plan premiums from the CMS landscape file\. National figures are CMS's projected 2026 average monthly premiums \(Advantage: \$14\.00; stand-alone Part D: \$34\.50\)\s*<sup[^>]*><a href="https:\/\/www\.cms\.gov\/newsroom\/press-releases\/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2026"[^>]*>\[CMS press release, Sept 2025\]<\/a><\/sup>\./,
+        'State figures are medians of 2027 plan premiums from the CMS CY2027 landscape file (Dec 2026). National figures are CMS\'s projected 2027 average monthly premiums (Advantage: $12.00; stand-alone Part D: $36.00) <sup style="font-size:0.7em;"><a href="https://www.cms.gov/newsroom/press-releases/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2027" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">[CMS press release, Sept 2026]</a></sup>.'
+      );
+    }
+  }
+  if (rel === 'compare/part-d-vs-advantage-drug/index.html') {
+    s = s.split('$34.50/month projected average for 2026 (CMS)').join('$36.00/month projected average for 2027 (CMS)');
+    s = s.split('Included in the MA plan premium; $14.00/month projected average (CMS)').join('Included in the MA plan premium; $12.00/month projected average for 2027 (CMS)');
+  }
+
+  // --- Item 3: LIHEAP FY2026 -> FY2026, the most recent published ---
+  s = s.split('$200 to $1,000 per season (FY2026)').join('$200 to $1,000 per season (FY2026, the most recent published)');
+
+  // --- Item 4: Extra Help (LIS) income limits -> latest published (2026) ---
+  s = s.split('against 2026 Medicare Extra Help (LIS) limits ($23,940 single / $32,460 couple)')
+       .join('against the latest published (2026) Medicare Extra Help (LIS) income limits ($23,940 single / $32,460 couple)');
+
+  // --- Item 6: CareScout source links (dedupe /home-care/cost/, add missing source links) ---
+  if (rel === 'home-care/cost/index.html') {
+    let seenCs = false;
+    s = s.replace(/<li><a[^>]*href="https:\/\/www\.carescout\.com\/cost-of-care"[^>]*>[\s\S]*?<\/a><\/li>\s*/gi, (m) => {
+      if (seenCs) return '';
+      seenCs = true;
+      return m;
+    });
+  }
+  if (s.includes('(CareScout 2025)')) {
+    const hasCareScoutInSourceSection = /<section\b[^>]*(?:class|id)="[^"]*(?:source|reference|citation)[^"]*"[^>]*>[\s\S]*?carescout\.com[\s\S]*?<\/section>/i.test(s)
+      || /<h[23][^>]*>[^<]*(?:Source|Reference|Citation)[^<]*<\/h[23]>\s*<ul[^>]*>[\s\S]*?carescout\.com[\s\S]*?<\/ul>/i.test(s);
+    if (!hasCareScoutInSourceSection) {
+      const li = '<li><a href="https://www.carescout.com/cost-of-care" target="_blank" rel="noopener noreferrer">CareScout — 2025 Cost of Care Survey</a></li>';
+      let injected = false;
+      s = s.replace(/(<section\b[^>]*(?:class|id)="[^"]*(?:source|reference|citation)[^"]*"[^>]*>[\s\S]*?)(<\/ul>)/i, (all, pre, ulEnd) => {
+        injected = true;
+        return pre + li + ulEnd;
+      });
+      if (!injected) {
+        s = s.replace(/(<h[23][^>]*>[^<]*(?:Source|Reference|Citation)[^<]*<\/h[23]>\s*<ul[^>]*>[\s\S]*?)(<\/ul>)/i, (all, pre, ulEnd) => {
+          injected = true;
+          return pre + li + ulEnd;
+        });
+      }
+      if (!injected && s.includes('</main>')) {
+        s = s.replace('</main>', '<section class="sources-section"><h2>Care Cost Source</h2><ul>' + li + '</ul></section>\n</main>');
+      }
+    }
+  }
+
+  // --- Item 7: All remaining flagged items ---
+  if (rel === 'compare/ssdi-vs-ssi/index.html') {
+    s = s.split('<td><strong>2026 Benefit</strong></td>').join('<td><strong>Monthly Benefit</strong></td>');
+  }
+  if (rel === 'low-income-programs/snap/michigan/index.html') {
+    s = s.split('MDHHS notes that upgraded chip- and tap-enabled Bridge Cards are coming later in 2026, so keep the mailing address current')
+         .join('MDHHS rolled out upgraded chip- and tap-enabled Bridge Cards in 2026, so keep your mailing address current');
+  }
+  if (rel === 'low-income-programs/snap/michigan/warren/index.html') {
+    s = s.split('watch for the new chip- and tap-enabled Bridge Cards MDHHS says are coming later in 2026.')
+         .join('use the upgraded chip- and tap-enabled Bridge Cards MDHHS rolled out in 2026.');
+  }
+  if (rel === 'low-income-programs/snap/south-carolina/index.html') {
+    s = s.split('2026 Senior SNAP Benefits Summary — South Carolina').join('FY2027 Senior SNAP Benefits Summary — South Carolina');
+  }
+  if (rel === 'medicaid/application/index.html') {
+    s = s.split('2026 SSA award letter, pension 1099-R, annuity statements').join('Current SSA award letter, pension 1099-R, annuity statements');
+  }
+  if (rel === 'medicare/index.html') {
+    s = s.split('Check 2026 Medicare Savings Programs &amp; Extra Help').join('Check Medicare Savings Programs &amp; Extra Help (2027 resources; 2026 income limits)');
+    s = s.split('Check 2026 Medicare Savings Programs & Extra Help').join('Check Medicare Savings Programs & Extra Help (2027 resources; 2026 income limits)');
+  }
+  if (rel === 'medicare/eligibility/index.html') {
+    s = s.split('Medicare bases 2026 Income-Related Monthly Adjustment Amounts (IRMAA) on your 2024 IRS')
+         .join('Medicare bases 2027 Income-Related Monthly Adjustment Amounts (IRMAA) on your 2025 IRS');
+  }
+  if (rel === 'providers/index.html' || rel === 'sources-methodology/index.html') {
+    s = s.split('2026 Senior Medicaid &amp; SNAP Benefits Gap Report – 2026 Medicaid spousal protections')
+         .join('2026 Senior Medicaid &amp; SNAP Benefits Gap Report — Medicaid spousal protections (2026 study baselines)');
+    s = s.split('2026 Senior Medicaid & SNAP Benefits Gap Report – 2026 Medicaid spousal protections')
+         .join('2026 Senior Medicaid & SNAP Benefits Gap Report — Medicaid spousal protections (2026 study baselines)');
+  }
+  if (rel === 'providers/rehabilitation-centers/index.html') {
+    s = s.split('2026 Medicare Part A SNF coverage rules').join('2027 Medicare Part A SNF coverage rules');
+  }
+  if (rel === 'social-security/retirement-planning/index.html') {
+    s = s.split('(2024 for 2026)').join('(2025 for 2027)');
+    s = s.split('Verify your updated 2026 benefit statement').join('Verify your updated 2027 benefit statement');
+  }
+  if (rel === 'tools/index.html' || rel === 'tools/benefits-screener/index.html' || rel === 'tools/caseworker-prep-sheet/index.html') {
+    const toolFixes = [
+      ['2026 Medicare Savings Programs (QMB/SLMB/QI)', 'Medicare Savings Programs (QMB/SLMB/QI; 2027 resources, 2026 latest published income)'],
+      ['2026 Medicare Savings Programs (QMB, SLMB, QI)', 'Medicare Savings Programs (QMB, SLMB, QI; 2027 resources $10,320/$15,470; 2026 latest published income)'],
+      ['title: "2026 Medicare Savings Programs"', 'title: "Medicare Savings Programs (2027 resources; 2026 income)"'],
+      ['title: "Part D Extra Help (LIS): 2026 HHS Income Limits"', 'title: "Part D Extra Help (LIS): Latest Published (2026) Income Limits"'],
+      ['Above LIS Income Limit (2026 HHS FPL)', 'Above LIS Income Limit (latest published 2026 HHS FPL)'],
+      ['under the 2026 HHS poverty guidelines', 'under the latest published (2026) HHS poverty guidelines'],
+      ['exceeds the 2026 HHS FPL federal QI baseline', 'exceeds the latest published (2026) HHS FPL federal QI baseline'],
+      ['For reference, 2026 federal QI reaches', 'For reference, the latest published (2026) federal QI limit reaches'],
+      ['2026 Medicare Savings Programs', 'Medicare Savings Programs (2027 resources; latest published 2026 income)'],
+      ['2026 QMB/SLMB/QI', 'QMB/SLMB/QI (2027 resources; latest published 2026 income)'],
+      ['2026 MSP, LIS, and LIHEAP', 'MSP (2027 resources; 2026 income), LIS, and LIHEAP'],
+      ['2026 CMS Medicare Savings Program &amp; Extra Help limits', '2027 CMS MSP ($10,320/$15,470) &amp; Extra Help resource limits (latest published 2026 income limits)'],
+      ['2026 Medicare.gov MSP &amp; Extra Help limits', '2027 CMS MSP &amp; Extra Help resource limits (latest published 2026 income limits)'],
+      ['Part D Extra Help (LIS; 2026 HHS income limits)', 'Part D Extra Help (LIS; latest published 2026 HHS income limits)'],
+      ['test real 2026 federal numbers privately', 'test current 2027 federal numbers privately'],
+      ['How the 2026–FY2027 screening math works', 'How the 2027 &amp; FY2027 screening math works'],
+      ['using the latest published limits, from 2026.', 'using 2027 resource limits ($10,320 individual / $15,470 couple, CMS CIB Nov 24, 2026) and the latest published (2026) HHS FPL income limits.']
+    ];
+    for (const [a, b] of toolFixes) s = s.split(a).join(b);
+  }
+  if (rel === 'chat.html') {
+    s = s.split('using verified 2026 federal and state figures.').join('using verified 2027 federal and state figures.');
+    s = s.split('and 2026 VA Aid and Attendance rates ($2,512/month').join('and VA Aid and Attendance rates effective Dec 1, 2026 ($2,512/month');
+  }
+  if (rel === 'disclaimer/index.html') {
+    s = s.split('fund our ongoing 2026 data verification').join('fund our ongoing data verification');
+  }
+  if (rel === 'dual-eligible/index.html') {
+    s = s.split('Medicare Savings Program amounts are the 2026 Medicare.gov limits').join('Medicare Savings Program income amounts are the latest published (2026) Medicare.gov limits (2027 resource limits: $10,320 individual / $15,470 couple)');
+    s = s.split('For married couples, the 2026 monthly limits are').join('For married couples, the latest published (2026) monthly income limits are');
+    s = s.split('under the 2026 Medicare.gov limit').join('under the latest published (2026) Medicare.gov income limit');
+    s = s.split('Under the 2026 Medicare.gov limits').join('Under the latest published (2026) Medicare.gov income limits');
+  }
+  if (rel === 'fact-checking/index.html') {
+    s = s.split('and 2026 out-of-pocket drug costs are capped at $2,400.').join('and 2027 out-of-pocket drug costs are capped at $2,400 (up from $2,100 in 2026).');
+    s = s.split('dated list of current 2026 figures').join('dated list of verified federal figures');
+  }
+  if (rel === 'medical-alert-systems/index.html') {
+    s = s.split('The following ranges are estimates from 2026.').join('The following ranges are market estimates checked in December 2026.');
+  }
+  if (rel === 'senior-financial-assistance/index.html') {
+    s = s.split('Medicare Extra Help has a 2026 income limit of $23,940').join('Medicare Extra Help has a latest published (2026) income limit of $23,940');
+  }
+  if (rel === 'sources-methodology/index.html') {
+    s = s.split('Part D costs including the $2,100 2026 cap').join('Part D costs including the $2,400 2027 cap (up from $2,100 in 2026)');
+  }
+  if (rel === 'studies/2026-medicaid-snap-senior-gap-report/index.html') {
+    s = s.split('Under the 2026 federal spousal-impoverishment rules,').join('Under the 2026 federal spousal-impoverishment baselines used in this December 2026 study,');
+    s = s.split('2026 Federal Baselines Used in This Report').join('Federal Baselines Used in This December 2026 Report');
+    s = s.split('Federal 2026 Medicaid spousal-impoverishment and FY2027 SNAP figures').join('December 2026 study baselines: Medicaid spousal-impoverishment and FY2027 SNAP figures');
+    s = s.split('<th>2026 / FY2027 Value</th>').join('<th>Study Baseline Value</th>');
+    s = s.split('Medicaid spousal protections: 2026 CMS figures').join('Medicaid spousal protections: CMS 2026 study-baseline figures');
+  }
+  if (rel === 'care-matching/index.html') {
+    s = s.split('Status (December 2026):').join('Status (January 2027):');
+  }
+
+  return s;
 }
