@@ -436,7 +436,7 @@ const FIGURE_YEAR_FIXES = [
     '$1'],
   ['legacy long-term care citation', /(nursing home \$[\d,]+\/mo(?: [^<>"\n,]{0,80}?)? median), (LTC insurance prices|premiums, Partnership status) \(CareScout 2025\)/g,
     (m, nursing, rest) => nursing + ' (CareScout 2025), ' + (rest === 'LTC insurance prices' ? 'LTC insurance prices (AALTCI 2026)' : 'premiums, Partnership status')],
-  ['assisted living hub costs', /\$5,500 to \$5,900 per month in 202[67]/g, '$5,500 to $5,900 per month'],
+  ['assisted living hub costs', /National median assisted living costs sit near \$5,500 to \$5,900 per month in 202[67]/g, () => 'The CareScout 2025 national median for assisted living is $6,200 per month ($74,400 per year)'],
   ['assisted living hub caption', /Typical 202[67] Assisted Living Monthly Cost Breakdown/g, 'Typical Assisted Living Monthly Cost Breakdown'],
   ['memory care hub costs', /\$6,800 to \$8,500 per month nationwide in 202[67]/g, '$6,800 to $8,500 per month nationwide'],
   ['respite care hub costs', /In 2027, residential assisted living respite typically runs \$200 to \$350 per day/g, 'Residential assisted living respite typically runs $200 to $350 per day'],

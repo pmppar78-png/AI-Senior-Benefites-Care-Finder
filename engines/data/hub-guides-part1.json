@@ -737,7 +737,7 @@
     ]
   },
   "/assisted-living/cost/": {
-    "answer": "National median assisted living costs sit near $5,500 to $5,900 per month, though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
+    "answer": "The CareScout 2025 national median for assisted living is $6,200 per month ($74,400 per year), though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
     "tableCaption": "Typical 2026 Assisted Living Monthly Cost Breakdown",
     "headers": [
       "Billing Line Item",
@@ -799,6 +799,10 @@
       {
         "name": "VA.gov — Aid and Attendance Benefits",
         "url": "https://www.va.gov/pension/aid-attendance-housebound/"
+      },
+      {
+        "name": "CareScout (formerly Genworth) — Cost of Care Survey 2025",
+        "url": "https://www.carescout.com/cost-of-care"
       }
     ]
   },
