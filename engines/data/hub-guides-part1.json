@@ -737,7 +737,7 @@
     ]
   },
   "/assisted-living/cost/": {
-    "answer": "National median assisted living costs sit near $5,500 to $5,900 per month (CareScout 2025), though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
+    "answer": "National median assisted living costs sit near $5,500 to $5,900 per month, though state medians range from roughly $4,000 in lower-cost Midwest and Southern states to over $7,500 in coastal metro areas. Most communities quote a base monthly rent-and-meals rate plus tiered level-of-care fees that can add $800 to $2,500 per month as mobility or memory needs grow.",
     "tableCaption": "Typical 2026 Assisted Living Monthly Cost Breakdown",
     "headers": [
       "Billing Line Item",
@@ -803,7 +803,7 @@
     ]
   },
   "/assisted-living/memory-care/": {
-    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide (CareScout 2025)—roughly 20% to 30% above standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
+    "answer": "Memory care units are specialized assisted living or nursing wings designed for seniors with Alzheimer's disease or related dementias, averaging $6,800 to $8,500 per month nationwide—roughly 20% to 30% above standard assisted living. Higher pricing reflects 24-hour dementia-trained staffing, secured exits to prevent wandering, and structured cognitive programming.",
     "tableCaption": "Memory Care vs. Standard Assisted Living Safety & Cost Benchmarks",
     "headers": [
       "Care Feature",

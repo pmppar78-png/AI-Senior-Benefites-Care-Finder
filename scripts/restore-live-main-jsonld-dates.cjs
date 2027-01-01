@@ -353,7 +353,7 @@ function fixWording(html, rel) {
       });
     }
   }
-  // CareScout 2025 care-cost figures were labeled 2026. Name the source year; do not change figures.
+  // Remove incorrect 2026 cost labels. Name CareScout only when the page itself cites it; do not change figures.
   if (rel === 'compare/nursing-home-vs-skilled-nursing/index.html') {
     s = s.split('($104,025 per year) in 2026.').join('($104,025 per year) (CareScout 2025).');
     s = s.split('(national median 2026)').join('(CareScout 2025 national median)');
@@ -363,10 +363,27 @@ function fixWording(html, rel) {
     s = s.split('median (2026)').join('median (CareScout 2025)');
   }
   if (rel === 'assisted-living/cost/index.html') {
-    s = s.split('$5,500 to $5,900 per month in 2026').join('$5,500 to $5,900 per month (CareScout 2025)');
+    s = s.split('$5,500 to $5,900 per month in 2026').join('$5,500 to $5,900 per month');
   }
   if (rel === 'assisted-living/memory-care/index.html') {
-    s = s.split('$6,800 to $8,500 per month nationwide in 2026').join('$6,800 to $8,500 per month nationwide (CareScout 2025)');
+    s = s.split('$6,800 to $8,500 per month nationwide in 2026').join('$6,800 to $8,500 per month nationwide');
+  }
+  // PR #108: keep title, social titles and page schema consistent with year-free H1s.
+  const titleLabels = {
+    'assisted-living/cost/index.html': ' (CareScout 2025)',
+    'assisted-living/memory-care/index.html': ' (2027)',
+    'compare/nursing-home-vs-skilled-nursing/index.html': ' (2027)',
+    'compare/home-health-aide-vs-personal-care-aide/index.html': ' (2027)'
+  };
+  if (titleLabels[rel]) {
+    const label = titleLabels[rel];
+    const dropLabel = (text) => text.split(label).join('');
+    s = s.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, dropLabel);
+    s = s.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:title|twitter:title)["'][^>]*>/gi, dropLabel);
+    s = s.replace(/(<script\b[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/gi, (all, open, body, close) => {
+      const next = body.replace(/("(?:name|headline)"\s*:\s*")((?:[^"\\]|\\.)*)(")/g, (m, start, value, end) => start + dropLabel(value) + end);
+      return open + next + close;
+    });
   }
   if (rel === 'assisted-living/respite-care/ohio/index.html' || rel === 'assisted-living/respite-care/indiana/index.html') {
     s = s.split('See 2026 costs and payment help.').join('See costs and payment help.');
