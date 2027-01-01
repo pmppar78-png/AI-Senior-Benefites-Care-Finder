@@ -63,7 +63,7 @@
       heading: 'Official Medicare Plan & Counseling Resources',
       subtitle: 'Start with official government plan comparison tools and free local SHIP counseling before choosing or changing Medicare coverage.',
       partners: [
-        { key: 'medicare-gov', name: 'Medicare.gov', url: 'https://www.medicare.gov/', tagline: 'Official Medicare benefits, coverage, and 2026 cost information' },
+        { key: 'medicare-gov', name: 'Medicare.gov', url: 'https://www.medicare.gov/', tagline: 'Official Medicare benefits, coverage, and 2027 cost information' },
         { key: 'medicare-plan-finder', name: 'Medicare.gov Plan Finder', url: 'https://www.medicare.gov/plan-compare/', tagline: 'Compare Medicare Advantage, Part D, and Medigap plans directly' },
         { key: 'ship-help', name: 'SHIP Help', url: 'https://www.shiphelp.org/', tagline: 'Free, unbiased local Medicare counseling in all 50 states' },
         { key: 'medicare-medigap', name: 'Medicare Medigap Guide', url: 'https://www.medicare.gov/health-drug-plans/medigap', tagline: 'Official Medigap (Medicare Supplement) enrollment and rights' }
@@ -101,10 +101,10 @@
     },
     'social-security': {
       heading: 'Official Social Security & Retirement Tools',
-      subtitle: 'Check your personal earnings record, 2026 COLA benefit estimate, and SSI eligibility directly through SSA.gov.',
+      subtitle: 'Check your personal earnings record, 2027 COLA benefit estimate, and SSI eligibility directly through SSA.gov.',
       partners: [
         { key: 'ssa-myaccount', name: 'SSA.gov my Social Security', url: 'https://www.ssa.gov/myaccount/', tagline: 'View your official benefit statement and manage payments online' },
-        { key: 'ssa-ssi', name: 'SSA.gov SSI Program', url: 'https://www.ssa.gov/ssi/', tagline: 'Official 2026 Supplemental Security Income rules and application' },
+        { key: 'ssa-ssi', name: 'SSA.gov SSI Program', url: 'https://www.ssa.gov/ssi/', tagline: 'Official 2027 Supplemental Security Income rules and application' },
         { key: 'ssa-extra-help', name: 'Medicare Part D Extra Help', url: 'https://www.ssa.gov/medicare/part-d-extra-help', tagline: 'Apply online for Low-Income Subsidy prescription cost savings' }
       ]
     },
@@ -158,7 +158,7 @@
     },
     'disability-benefits': {
       heading: 'SSI & Disability Benefit Resources',
-      subtitle: 'Verify 2026 SSI federal benefit rates ($994/mo individual, $1,491/mo couple) and SSDI rules directly at SSA.gov.',
+      subtitle: 'Verify 2027 SSI federal benefit rates ($1,029/mo individual, $1,544/mo couple) and SSDI rules directly at SSA.gov.',
       partners: [
         { key: 'ssa-ssi', name: 'SSA.gov SSI & Disability', url: 'https://www.ssa.gov/benefits/disability/', tagline: 'Official Social Security disability and SSI application portal' },
         { key: 'medicaid-gov', name: 'Medicaid.gov Eligibility', url: 'https://www.medicaid.gov/', tagline: 'Check automatic or state-linked Medicaid coverage with SSI' },

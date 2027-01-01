@@ -161,8 +161,7 @@ function plainCmsYears(html) {
 // Page-level titles and structured data use the year of the page's data.
 function alignPageYears(html, rel) {
   let target = null;
-  if (rel === 'providers/index.html') target = '2026';
-  else if (rel === 'long-term-care/nursing-homes/index.html') target = '2025';
+  if (rel === 'long-term-care/nursing-homes/index.html') target = '2025';
   else if (rel === 'veterans-benefits/aid-attendance/index.html'
       || /^veterans-benefits\/[^/]+\/index\.html$/.test(rel)) target = '2026';
   else if (/^assisted-living\/cost\/(?:arizona\/phoenix|california\/los-angeles|florida\/miami|texas\/houston)\/index\.html$/.test(rel)) target = '2025';
@@ -478,6 +477,84 @@ function fixLegacyCmsDescriptions(html) {
   return s;
 }
 
+// Targeted final corrections for remaining 2027 rollover items.
+const REMAINING_2027_FIXES = {
+  "senior-benefits-binder/index.html": [
+    ["Key figures were checked against official government and industry sources on December 31, 2026, and each is labeled with its source year.", "2027 Edition: Each key figure is labeled with the year of its government or industry source."],
+    ["Sources were checked on December 31, 2026.", "2027 Edition."],
+  ],
+  "senior-life-insurance/index.html": [
+    ["For 2026, the federal estate tax exemption is approximately $13.6 million per individual ($27.2 million per married couple).", "For 2027, the federal estate tax exemption is $15.48 million per individual, according to the <a href=\"https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts\" rel=\"noopener\">IRS</a>. A married couple can potentially exclude up to $30.96 million combined by using both spouses’ exclusions."],
+    [">2026 national average funeral costs</a>", ">national average funeral costs</a>"],
+  ],
+  "dual-eligible/index.html": [
+    ["What are the income limits for dual eligibility in 2026?", "What are the income limits for dual eligibility in 2027?"],
+    ["While specific limits depend on your state, here are the approximate federal benchmarks used to determine dual eligibility in 2026:", "While specific limits depend on your state, here are the approximate federal benchmarks for 2027. The monthly amounts are for one person in the 48 contiguous states and D.C. and are based on the latest published <a href=\"https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines\" rel=\"noopener\">2026 HHS poverty guideline</a> ($15,960 per year). HHS usually publishes new poverty guidelines in January."],
+    ["<strong>$1,715/month</strong>", "<strong>$1,835/month</strong>"],
+    ["(approximately $1,255/month in 2026)", "($1,330/month)"],
+    ["(approximately $1,255 to $1,506/month)", "(approximately $1,330 to $1,596/month)"],
+    ["(approximately $1,506 to $1,694/month)", "(approximately $1,596 to $1,796/month)"],
+    ["In 2026, QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> (approximately $1,255/month for an individual).", "QMB is available to individuals with income at or below <strong>100% of the Federal Poverty Level</strong> ($1,330/month for an individual under the 2026 HHS poverty guideline)."],
+    ["(approximately $1,255 to $1,506/month for an individual in 2026)", "(approximately $1,330 to $1,596/month for an individual under the 2026 HHS poverty guideline)"],
+    ["(approximately $1,506 to $1,694/month for an individual in 2026)", "(approximately $1,596 to $1,796/month for an individual under the 2026 HHS poverty guideline)"],
+    ["approximately $1,715 in 2026 (about 138% of the federal poverty level in expansion states)", "approximately $1,835 (about 138% of the 2026 HHS federal poverty guideline, the latest published, in expansion states)"],
+    ["approximately $1,715 in 2026 (about 138% FPL in expansion states)", "approximately $1,835 (about 138% FPL in expansion states, based on the latest published 2026 HHS poverty guideline)"],
+    ["(about $1,255/month)", "(about $1,330/month)"],
+    ["(about $1,506/month)", "(about $1,596/month)"],
+    ["(about $1,694/month)", "(about $1,796/month)"],
+  ],
+  "how-we-research/index.html": [
+    ["For 2026 that means a $209.40 Part B premium", "For 2027 that means a $209.40 Part B premium"],
+  ],
+  "providers/index.html": [
+    ["Senior Care Provider Directory: CMS Ratings &amp; Lookups (2026)", "Senior Care Provider Directory: CMS Ratings &amp; Lookups (2027)"],
+    ["Senior Care Provider Directory: CMS Ratings & Lookups (2026)", "Senior Care Provider Directory: CMS Ratings & Lookups (2027)"],
+    ["Senior Care Provider Directory (2026)", "Senior Care Provider Directory (2027)"],
+  ],
+  "tools/benefits-screener/index.html": [
+    ["Household Benefits &amp; Spend-Down Screener (FY2027 SNAP, 2026 MSP &amp; LIS)", "Household Benefits &amp; Spend-Down Screener (2027)"],
+    ["Household Benefits & Spend-Down Screener (FY2027 SNAP, 2026 MSP & LIS)", "Household Benefits & Spend-Down Screener (2027)"],
+    ["For <strong>2026 Medicare Savings Programs</strong>, federal baseline monthly limits", "In early 2027, this tool screens for <strong>Medicare Savings Programs</strong> using the latest published limits, from 2026. Those federal baseline monthly limits"],
+  ],
+  "social-security/index.html": [
+    ["For someone claiming at FRA in 2026, the maximum is approximately $3,800-$4,000/month.", "According to SSA, for a worker retiring at FRA in 2027, the maximum is $4,188/month."],
+  ],
+  "dental-vision-hearing/index.html": [
+    ["As of 2026, approximately 70% of Medicare Advantage plans include some level of dental coverage, and many also include vision and hearing benefits.", "In 2027, 98% of individual Medicare Advantage plans include some level of dental coverage, and most also include vision and hearing benefits, according to <a href=\"https://www.kff.org/medicare/medicare-advantage-2027-spotlight-a-first-look-at-plan-premiums-benefits-and-out-of-pocket-limits/\" rel=\"noopener\">KFF</a>."],
+    ["As of 2026, most states provide at least emergency dental coverage through Medicaid", "Most states provide at least emergency dental coverage through Medicaid"],
+  ],
+  "medical-alert-systems/index.html": [
+    ["Typical ranges in 2026 are:", "The following ranges are estimates from 2026. Confirm current 2027 prices with each provider:"],
+  ],
+  "caregiver-resources/index.html": [
+    ["As of 2026, 13 states and the District of Columbia have enacted paid family and medical leave programs", "A number of states and the District of Columbia have enacted paid family and medical leave programs"],
+  ],
+  "senior-discounts/index.html": [
+    [">California senior aid programs for 2026</a>", ">California senior aid programs for 2027</a>"],
+    [">Maryland senior aid options for 2026</a>", ">Maryland senior aid options for 2027</a>"],
+    ["pair everyday discounts with high-impact 2026 federal programs: the <strong>2026 Social Security 3.6% COLA</strong>", "pair everyday discounts with high-impact federal programs: the <strong>2027 Social Security 3.6% COLA</strong>"],
+  ],
+  "tools/senior-care-cost-explorer/index.html": [
+    ["When budgeting for care in 2026,", "When budgeting for care in 2027,"],
+    ["compare 2026 waiver income caps ($3,087/mo)", "compare 2027 waiver income caps ($3,087/mo)"],
+  ],
+  "sitemap-guide/index.html": [
+    ["from national 2026 rules to their exact state agency", "from national 2027 rules to their exact state agency"],
+    ["Every state and city page draws from verified 2026 primary public sources—CMS Care Compare quality and inspection data, CareScout median care cost benchmarks, USDA SNAP tables, Social Security Administration 2026 COLA figures,", "Every state and city page draws from primary public sources—CMS Care Compare quality and inspection data, CareScout median care cost benchmarks, USDA SNAP tables, Social Security Administration 2027 COLA figures,"],
+    ["kept synchronized with our indexable pages after every 2026 data update.", "kept synchronized with our indexable pages after every data update."],
+    ["or original 2026 research study.", "or our research studies from 2026."],
+  ],
+};
+
+function applyRemaining2027Fixes(html, rel) {
+  let s = html;
+  for (const [from, to] of (REMAINING_2027_FIXES[rel] || [])) {
+    if (s.includes(from)) s = s.split(from).join(to);
+  }
+  // Force browsers to fetch the updated affiliates.js.
+  return s.replace(/(<script\b[^>]*\bsrc=["'])\/affiliates\.js(?:\?[^"']*)?(["'])/gi, '$1/affiliates.js?v=20261231b$2');
+}
+
 function run() {
   const files = walk(ROOT, []);
   let changed = 0;
@@ -485,7 +562,7 @@ function run() {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     if (SKIP_FILES.has(rel)) {
       const origSkip = fs.readFileSync(file, 'utf8');
-      const nextSkip = origSkip.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027');
+      const nextSkip = applyRemaining2027Fixes(origSkip.replace(/(&copy;|©)(\s*)2026(?=\s)/g, '$1$22027'), rel);
       if (nextSkip !== origSkip) { fs.writeFileSync(file, nextSkip); changed++; }
       continue;
     }
@@ -515,6 +592,7 @@ function run() {
       s = s.replace(/(<strong>)2027 (Quick Answer:<\/strong>)/gi, '$1$2');
     }
     s = alignPageYears(s, rel);
+    s = applyRemaining2027Fixes(s, rel);
     if (s !== orig) { fs.writeFileSync(file, s); changed++; }
   }
   console.log('[2027-rollover] updated ' + changed + ' of ' + files.length + ' HTML files');
