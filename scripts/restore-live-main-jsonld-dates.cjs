@@ -604,7 +604,7 @@ function applySweepFixes(html, rel) {
   }
   if (rel === 'sources-methodology/index.html') {
     s = s.replace(/Part D costs including the $2,100 2026 cap/g, 'Part D costs including the $2,400 2027 cap (up from $2,100 in 2026)');
-    s = s.replace(/$2,100 2026 cap/g, '$2,400 2027 cap (up from $2,100 in 2026)');
+    s = s.split('$2,100 2026 cap').join('$2,400 2027 cap (up from $2,100 in 2026)');
   }
   if (rel === 'studies/2026-medicaid-snap-senior-gap-report/index.html') {
     s = s.split('Under the 2026 federal spousal-impoverishment rules,').join('Under the 2026 federal spousal-impoverishment baselines used in this December 2026 study,');
